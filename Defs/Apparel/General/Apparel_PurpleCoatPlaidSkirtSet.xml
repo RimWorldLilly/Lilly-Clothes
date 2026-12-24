@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- PurpleCoatPlaidSkirtSet: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PurpleCoatPlaidSkirtSet</defName>
+    <label>보라 코트 체크 스커트 세트</label>
+    <description>진보라 목도리와 흰 니트, 보라 체크 플리츠 스커트가 있는 보라 롱코트 세트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/PurpleCoatPlaidSkirtSet/PurpleCoatPlaidSkirtSet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/General/PurpleCoatPlaidSkirtSet/PurpleCoatPlaidSkirtSet</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

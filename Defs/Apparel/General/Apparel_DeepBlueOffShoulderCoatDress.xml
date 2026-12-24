@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- DeepBlueOffShoulderCoatDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_DeepBlueOffShoulderCoatDress</defName>
+    <label>진파랑 오프숄더 코트 드레스</label>
+    <description>오프숄더 와이드 칼라와 리본, 은색 더블버튼, 검정 프릴 밑단이 있는 진파랑 코트 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/DeepBlueOffShoulderCoatDress/DeepBlueOffShoulderCoatDress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/General/DeepBlueOffShoulderCoatDress/DeepBlueOffShoulderCoatDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
