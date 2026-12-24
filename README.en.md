@@ -61,3 +61,8 @@ To avoid unnecessary image generation, create only one initial sample image, the
 ## Research and crafting skill restrictions
 
 Cosmetic apparel has no research prerequisite or crafting skill-level restriction by default. Add either restriction to an individual item only when explicitly requested by the user.
+
+
+## Side-view apparel alignment
+
+When the side-view body reference is tilted, the clothing must follow the same direction and degree of tilt. Do not straighten the clothing independently. Align shoulder and waist lines, hems, seams, folds, and decorative details to the body's pose. Measure the actual reference pixels instead of guessing a fixed angle.
