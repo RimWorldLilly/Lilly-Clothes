@@ -1,3 +1,7 @@
+v0.5.23
+- [추가] LillyDress의 Textures/Apparel/Lilly PNG(bak 제외)를 복사해 드레스 6종과 헤드드레스 5종의 Def 및 텍스처 적용
+- [변경] 192px를 넘는 아이콘은 192x192로 축소, 없던 Lilly_RedHeadDress2 아이콘은 남쪽 텍스처로 생성
+
 v0.4.21
 - [추가] 일반옷 계열 크림 프릴 원피스 Def, 인벤토리 아이콘(192x192) 및 Female 남쪽·북쪽·동쪽 착용 텍스처(128x128) 추가
 - [검증] 흰 배경 제거 후 LillyDress Female 바디 기준 이미지에 합성해 정렬 확인 (게임 내 착용 테스트 미실행)
