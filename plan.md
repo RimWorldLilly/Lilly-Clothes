@@ -643,7 +643,7 @@ ApparelMakeableBase
 | 2026-12-24 | 전기 없는 1×1 수동 재봉 작업대 ThingDef 추가 | Lilly-Clothes 의상 전용 제작 장소 마련 | REQ-17, TEST-17 |
 
 
-## 16. 폰 기본 몸체 렌더링 숨김 기능
+## 21. 폰 기본 몸체 렌더링 숨김 기능
 
 ### REQ-18 — Lilly-Clothes 일반 의상 착용 시 기본 몸체 숨김 옵션
 
