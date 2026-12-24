@@ -28,13 +28,5 @@
         <li>Legs</li>
       </bodyPartGroups>
       <wornGraphicPath>Apparel/Harajuku/LolitaDress/HarajukuLolitaDress</wornGraphicPath>
-    </apparel>
-
-    <recipeMaker>
-      <researchPrerequisite>ComplexClothing</researchPrerequisite>
-      <skillRequirements>
-        <Crafting>4</Crafting>
-      </skillRequirements>
-    </recipeMaker>
-  </ThingDef>
+    </apparel></ThingDef>
 </Defs>

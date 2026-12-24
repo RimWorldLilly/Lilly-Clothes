@@ -56,3 +56,8 @@ Every item must include an inventory icon and worn graphics. Initial regular app
 ## Artwork production workflow
 
 To avoid unnecessary image generation, create only one initial sample image, then proceed directly to the actual in-game apparel PNGs. Do not create multiple candidates, concept boards, or repeated intermediate renders unless explicitly requested. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md).
+
+
+## Research and crafting skill restrictions
+
+Cosmetic apparel has no research prerequisite or crafting skill-level restriction by default. Add either restriction to an individual item only when explicitly requested by the user.
