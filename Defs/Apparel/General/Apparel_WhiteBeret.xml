@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Gothic Nun Veil: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WhiteBeret</defName>
+    <label>흰 베레모</label>
+    <description>금 단추가 달린 흰 베레모입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/WhiteBeret/WhiteBeret</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBeret/WhiteBeret</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
