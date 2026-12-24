@@ -1,10 +1,10 @@
 # Lilly-Clothes
 
-A modern women's apparel mod for RimWorld 1.7.
+A modern women's apparel and visual-customization mod for RimWorld 1.7.
 
 ## Project goal
 
-The goal is to add modern women's clothing that fits RimWorld pawns naturally. The exact clothing list, item count, garment categories, recipes, materials, and apparel statistics have not been finalized.
+The goal is visual customization of pawns through modern women's clothing, not gameplay power. Apparel uses project-specific wear-layer definitions. Aside from durability and values essential to an item, clothing must not grant combat, movement, environmental, or other performance bonuses.
 
 ## Pawn body and head reference
 
@@ -21,8 +21,17 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Targets RimWorld 1.7.
 - The main scope is modern women's apparel.
 - XML ThingDefs and image textures are the initial implementation direction. Do not add C# code or a Harmony dependency unless an actual requirement and verified technical reason call for them.
-- The clothing list, supported body variants, directional texture layout, and gameplay balance are still under investigation.
-- The relationship with the existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) project and the PackageId are not finalized. Decide whether this repository is a successor to the existing mod or a separate mod before assigning an identifier.
+- Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
+- Apparel uses custom ApparelLayerDef identifiers owned by this project rather than reusing generic vanilla or third-party layer IDs.
+- This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
+- The clothing list, supported body variants, directional texture layout, and recipes are still under investigation.
+
+## Cosmetic and image rules
+
+- Do not add movement-speed, armor, insulation, toxic/vacuum resistance, work-speed, carrying-capacity, mood, or other performance bonuses.
+- Keep only durability and the item data required for normal game handling; avoid unnecessary stat overrides.
+- Final apparel PNG canvas dimensions must each be 192 pixels or less.
+- Use uniquely named project-owned apparel layers and verify their in-game draw order and co-wear behavior.
 
 ## Development documents
 
