@@ -406,3 +406,39 @@ C# 빌드는 C# 프로젝트가 추가되는 경우에만 필수 검증에 포�
 - 게임 실행: 미실행
 - 텍스처 합성 테스트: 미실행
 - 게임 내 착용 테스트: 미실행
+
+
+## 13. 인벤토리 아이콘 및 파일명 규칙
+
+### REQ-08 — 모든 의상에 아이콘 제공
+
+- 목적: 제작한 의상을 인벤토리와 거래·제작 UI에서 정상적으로 식별할 수 있게 한다.
+- 요구사항: 모든 의상 ThingDef마다 인벤토리 아이콘 PNG를 반드시 제공한다.
+- 연결: 기본 아이콘은 `graphicData.texPath`에 연결한다. 폰 착용용 그래픽은 `apparel.wornGraphicPath`를 사용한다.
+- 기본 패턴에서는 두 경로가 같은 파일명 stem을 공유한다. 아이콘이 별도 그림이면 `texPath`에 별도 경로를 지정한다.
+- 수용 기준: 아이콘 파일이 존재하고 게임 인벤토리에서 정상 표시된다.
+
+### REQ-09 — 의상 자산 파일명 표준
+
+기존 LillyDress의 실제 Def와 텍스처 파일을 조사해 다음 패턴을 새 모드 표준으로 사용한다.
+
+```text
+Defs/Apparel/<Category>/<Set>/Apparel_<ItemName>.xml
+Textures/Apparel/<Category>/<Set>/<ItemName>.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_east.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_north.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_south.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_<BodyType>_<Direction>.png
+```
+
+- 아이콘 기본 파일은 `<ItemName>.png`이다.
+- 체형별 접미사 순서는 `<ItemName>_<BodyType>_<Direction>`이다.
+- 확인된 기존 체형 이름 예시는 Female, Male, Fat, Hulk, Thin이며 실제 지원 키를 확인한다.
+- 아이콘 및 모든 변형 PNG는 가로·세로 각각 최대 192px이다.
+- 수용 기준: XML 경로와 실제 파일 목록을 검사해 누락·오타·대소문자 오류가 없다.
+
+| 테스트 ID | 대상 요구사항 | 준비 조건 | 절차 | 기대 결과 | 실제 결과 / 근거 | 상태 |
+|---|---|---|---|---|---|---|
+| TEST-08 | REQ-08 | 모든 의상 ThingDef와 아이콘 PNG | texPath 확인 후 인벤토리 표시 | 모든 의상에 아이콘이 표시됨 | 미실행 | [ ] |
+| TEST-09 | REQ-09 | Def XML 및 Textures 목록 | stem, suffix, 대소문자와 참조 경로 대조 | 모든 파일명이 규칙에 맞고 누락 없음 | 미실행 | [ ] |
+

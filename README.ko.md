@@ -26,6 +26,10 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - 새 모드의 PackageId는 Lilly.Clothes입니다. 기존 [LillyDress](https://github.com/RimWorldLilly/LillyDress)는 Lilly.Dress로 변경합니다.
 - 의상 목록, 체형 지원 범위, 방향별 텍스처 구성 및 제작 재료는 조사·설계 중입니다.
 
+## 아이콘 및 파일명 규칙
+
+모든 의상은 인벤토리 아이콘과 폰 착용용 방향별 텍스처를 함께 준비합니다. 기본 파일명은 아이템 이름을 공통으로 사용하고 방향·체형 접미사로 구분합니다. 구체적인 경로와 예시는 [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 따릅니다.
+
 ## 게임 밸런스 및 이미지 규칙
 
 - 목적은 외형 꾸미기이며 이동 속도, 방어력, 단열, 독성·진공 저항 등 성능 보너스를 추가하지 않습니다.

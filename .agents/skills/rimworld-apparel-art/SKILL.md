@@ -187,3 +187,56 @@ C# 또는 Harmony는 XML과 텍스처만으로 구현할 수 없는 요구사항
 - 미확인 항목과 알려진 문제
 
 확인하지 못한 기준 이미지나 게임 테스트가 있다면 정확히 밝힌다.
+
+## 12. 아이콘 제작 및 파일명 규칙
+
+모든 의상 아이템에는 게임 인벤토리에서 표시될 아이콘이 반드시 필요하다. 폰에 입혀지는 그래픽만 있고 아이콘이 없는 상태는 완료로 보지 않는다.
+
+### 아이콘과 착용 그래픽
+
+- `graphicData.texPath`는 아이템 그래픽 및 인벤토리 아이콘의 기본 경로를 가리킨다.
+- `apparel.wornGraphicPath`는 폰 착용 그래픽의 기본 경로를 가리킨다.
+- 기존 LillyDress의 대표 Def에서는 두 경로가 같은 파일명 stem을 사용한다. 예를 들어 `Apparel/Maid/CP/LillyMaidDressCP`가 기본 경로다.
+- 기본 `<ItemName>.png`를 인벤토리 아이콘으로 준비한다. 방향별 착용 텍스처는 같은 stem에 방향 접미사를 붙인다.
+- 아이콘이 착용용 기본 이미지와 다른 구도여야 한다면 별도 파일로 제작하고, `graphicData.texPath`를 그 아이콘 파일 경로로 명시한다. 기존 패턴에 없는 `_Icon` 접미사를 임의로 만들지 않는다.
+
+### 표준 폴더 및 파일명 패턴
+
+```text
+Defs/Apparel/<Category>/<Set>/Apparel_<ItemName>.xml
+Textures/Apparel/<Category>/<Set>/<ItemName>.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_east.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_north.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_south.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_<BodyType>_east.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_<BodyType>_north.png
+Textures/Apparel/<Category>/<Set>/<ItemName>_<BodyType>_south.png
+```
+
+- `<ItemName>`은 단일 의상 아이템을 구분하는 공통 파일명 stem이다.
+- 아이콘 기본 파일은 `<ItemName>.png`이며 `graphicData.texPath`가 참조한다.
+- 방향 접미사는 `_east`, `_north`, `_south`를 사용한다. 서쪽 그래픽이 별도 파일을 요구하는지는 RimWorld 1.7 그래픽 클래스의 실제 동작을 확인한다.
+- 체형별 파일은 `<ItemName>_<BodyType>_<Direction>.png` 순서로 쓴다. 기존 저장소에서 확인한 체형 이름 예시는 `Female`, `Male`, `Fat`, `Hulk`, `Thin`이다. 실제 대상 체형 키를 확인한 뒤 사용한다.
+- Def XML은 `Apparel_<ItemName>.xml` 형태를 기본으로 하고 Defs/와 Textures/의 Category/Set 경로를 대응시킨다.
+- 기존 LillyDress의 실제 파일에는 오래된 명명 방식도 섞여 있다. 새 모드에서는 위 패턴을 일관되게 적용하고, 이전 모드의 불규칙한 파일명을 그대로 복사하지 않는다.
+
+### 파일명 예시
+
+```text
+Defs/Apparel/Modern/Office/Apparel_OfficeBlouse01.xml
+Textures/Apparel/Modern/Office/OfficeBlouse01.png
+Textures/Apparel/Modern/Office/OfficeBlouse01_east.png
+Textures/Apparel/Modern/Office/OfficeBlouse01_north.png
+Textures/Apparel/Modern/Office/OfficeBlouse01_south.png
+Textures/Apparel/Modern/Office/OfficeBlouse01_Female_east.png
+```
+
+### 검증
+
+- [ ] 모든 ThingDef에 인벤토리 아이콘 PNG가 있다.
+- [ ] `graphicData.texPath`가 실제 아이콘을 가리킨다.
+- [ ] `apparel.wornGraphicPath`와 방향별 착용 파일의 stem이 일치한다.
+- [ ] 체형별 파일 이름이 지원 체형 키 및 방향 규칙과 일치한다.
+- [ ] 아이콘·방향·체형별 PNG가 각각 가로·세로 192px 이하이다.
+- [ ] Def XML 참조, 파일명 대소문자 및 실제 경로를 대조했다.
+- [ ] 게임 인벤토리에서 아이콘이 정상 표시된다.

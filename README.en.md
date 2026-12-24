@@ -26,6 +26,10 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
 - The clothing list, supported body variants, directional texture layout, and recipes are still under investigation.
 
+## Icons and file naming
+
+Every apparel item must include an inventory icon as well as pawn-worn directional textures. Use one shared item-name stem and distinguish directional and body-type variants with suffixes. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md) for the exact pattern and XML path mapping.
+
 ## Cosmetic and image rules
 
 - Do not add movement-speed, armor, insulation, toxic/vacuum resistance, work-speed, carrying-capacity, mood, or other performance bonuses.

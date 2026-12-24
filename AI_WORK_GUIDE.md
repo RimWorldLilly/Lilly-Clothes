@@ -143,3 +143,26 @@
 - [ ] 자체 ApparelLayerDef ID를 사용하고 겹쳐 입기 및 그리기 순서를 확인했다.
 - [ ] 내구도·필수 아이템 값 외에 성능 보너스를 추가하지 않았다.
 - [ ] 검증하지 않은 결과를 완료 처리하지 않았다.
+
+
+## 아이콘 및 파일명 규칙
+
+모든 의상 아이템은 게임 인벤토리에서 표시될 아이콘을 반드시 가져야 한다. 폰에 입혀지는 그래픽만 있고 아이콘이 없는 상태는 완료로 보지 않는다.
+
+- 기본 아이콘 파일은 `<ItemName>.png`이며, `graphicData.texPath`가 이 기본 파일을 참조한다.
+- 착용 그래픽은 `apparel.wornGraphicPath`로 연결한다. 기존 LillyDress의 대표 Def에서는 `graphicData.texPath`와 `wornGraphicPath`가 같은 파일명 stem을 사용한다.
+- 방향별 착용 파일은 `<ItemName>_east.png`, `<ItemName>_north.png`, `<ItemName>_south.png` 패턴을 사용한다.
+- 체형별 착용 파일은 `<ItemName>_<BodyType>_<Direction>.png` 패턴을 사용한다. 기존 LillyDress에서 확인한 체형 접미사 예시는 `Female`, `Male`, `Fat`, `Hulk`, `Thin`이다. 새 모드의 실제 지원 체형 키와 RimWorld 1.7 그래픽 로딩 규칙을 확인한 뒤 사용한다.
+- Def 파일은 `Apparel_<ItemName>.xml`을 기본으로 하고, Defs와 Textures 경로는 `<Category>/<Set>` 구조를 대응시킨다.
+- 예시: `Defs/Apparel/Modern/Office/Apparel_OfficeBlouse01.xml`, `Textures/Apparel/Modern/Office/OfficeBlouse01.png`, `OfficeBlouse01_east.png`, `OfficeBlouse01_Female_north.png`.
+- 별도 구도의 아이콘 파일을 둘 경우에는 `graphicData.texPath`가 실제 아이콘 경로를 명시적으로 가리켜야 한다. 기존 패턴에 없는 `_Icon` 접미사나 자동 탐색 동작을 임의로 가정하지 않는다.
+- 아이콘·방향·체형별 PNG도 각각 가로·세로 192px 제한을 지킨다.
+- 파일명 stem, 접미사, 대소문자 및 XML 경로가 모두 일치하는지 검사한다. 파일이 존재한다는 사실만으로 게임에서 자동 연결된다고 가정하지 않는다.
+
+### 제작 완료 체크
+
+- [ ] 모든 의상 아이템에 인벤토리 아이콘이 있다.
+- [ ] `graphicData.texPath`와 `apparel.wornGraphicPath`의 실제 경로를 확인했다.
+- [ ] 아이콘 및 방향별 파일이 같은 아이템 stem 규칙을 따른다.
+- [ ] 필요한 체형별 접미사와 파일이 실제 지원 대상과 일치한다.
+- [ ] 아이콘을 포함한 모든 PNG의 가로·세로가 각각 192px 이하다.
