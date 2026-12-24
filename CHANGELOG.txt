@@ -1,3 +1,6 @@
+v0.6.26
+- [변경] LillyClothes_TailoringBench 크기를 3×1에서 1×1로 변경 (건설 크기 및 그래픽 drawSize)
+
 v0.6.25
 - [추가] LillyClothes_TailoringBench 전용 수동 재봉 작업대 ThingDef 추가 (3×1, 비전동, Bills 탭)
 - [분리] 의상 RecipeDef는 작업대 Def와 분리하고 개별 recipeUsers로 연결하도록 설계

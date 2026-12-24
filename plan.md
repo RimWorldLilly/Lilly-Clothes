@@ -621,7 +621,7 @@ ApparelMakeableBase
 
 - Def 이름: `LillyClothes_TailoringBench`
 - 파일: `Defs/Buildings/Building_LillyClothes.xml`
-- 바닐라 `BenchBase`를 상속하는 3×1 수동 작업대이며 전력 의존성을 두지 않는다.
+- 바닐라 `BenchBase`를 상속하는 1×1 수동 작업대이며 전력 의존성을 두지 않는다.
 - Bills 탭, 작업대 상호작용 셀, Tool Cabinet 시설 연결을 제공한다.
 - 개별 의상 RecipeDef는 이 작업대 Def와 분리하고, 각 RecipeDef의 `recipeUsers`에 작업대 Def를 지정한다.
 - 연구 선행 조건과 제작 기술 제한은 추가하지 않는다.
@@ -640,4 +640,4 @@ ApparelMakeableBase
 
 | 날짜 | 결정 / 변경 | 이유 | 영향 |
 |---|---|---|---|
-| 2026-12-24 | 전기 없는 3×1 수동 재봉 작업대 ThingDef 추가 | Lilly-Clothes 의상 전용 제작 장소 마련 | REQ-17, TEST-17 |
+| 2026-12-24 | 전기 없는 1×1 수동 재봉 작업대 ThingDef 추가 | Lilly-Clothes 의상 전용 제작 장소 마련 | REQ-17, TEST-17 |

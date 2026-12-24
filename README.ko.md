@@ -72,6 +72,6 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 ## 전용 제작 작업대
 
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`)
-- 전기가 필요 없는 3×1 수동 재봉 작업대입니다.
+- 전기가 필요 없는 1×1 수동 재봉 작업대입니다.
 - 작업대 Def만 추가했으며, 개별 의상 RecipeDef 및 작업대 연결은 아직 추가하지 않았습니다.
 - 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`이며 해당 텍스처는 별도 제작이 필요합니다.

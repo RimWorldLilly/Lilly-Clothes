@@ -204,7 +204,7 @@
 ## 9. 전용 재봉 작업대
 
 - 전용 작업대 Def는 `Defs/Buildings/Building_LillyClothes.xml`의 `LillyClothes_TailoringBench`다.
-- RimWorld 1.7의 `BenchBase`를 상속하는 3×1 수동·비전동 작업대다.
+- RimWorld 1.7의 `BenchBase`를 상속하는 1×1 수동·비전동 작업대다.
 - 작업대 Def와 의상 RecipeDef는 분리한다. 작업대 파일에 개별 의상 RecipeDef를 임의로 추가하지 않는다.
 - 새 의상 레시피를 만들 때 RecipeDef의 `recipeUsers`에 `LillyClothes_TailoringBench`를 연결한다.
 - 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`다. 해당 PNG가 없으면 텍스처 누락이므로 별도 아트를 준비한다.

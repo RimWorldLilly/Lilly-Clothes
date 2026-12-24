@@ -71,6 +71,6 @@ When the side-view body reference is tilted, the clothing must follow the same d
 ## Dedicated crafting workbench
 
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`).
-- A 3×1 manual tailoring bench that does not require electricity.
+- A 1×1 manual tailoring bench that does not require electricity.
 - Only the workbench ThingDef has been added; apparel RecipeDefs and recipe-to-workbench links remain separate work.
 - Its graphic path is `Things/Building/Production/LillyClothes_TailoringBench`; the texture must be created separately.
