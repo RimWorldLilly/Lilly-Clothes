@@ -75,10 +75,10 @@
 
 ## 5. ThingDef 상속 구조
 
-- `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. 공통 제작 기본값은 Fabric 재료, costStuffCount 45, MaxHitPoints 100, WorkToMake 2400이다. 특별한 요구가 있을 때만 자식 Def에서 재정의한다. Mass 등 아이템마다 달라질 수 있는 속성은 개별 Def에 둔다. 전투·이동·환경 성능 스탯은 추가하지 않는다.
+- `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. 현재 공통 설정은 내구도 사용뿐이며 전투·이동·환경 성능 스탯, 임의의 재료·가격·제작 속성을 추가하지 않는다.
 - `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 `UpperHead`, 레이어는 `Overhead`다.
 - `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 일반 의류용 기본 bodyPartGroups와 `LillyClothes_Layer_Outer`를 제공한다. 개별 아이템은 실제 덮는 부위와 조합 설계에 따라 `bodyPartGroups`와 `layers`를 명시적으로 재정의한다.
-- 구체 의상은 위 두 범주 중 하나를 상속한다. 공통 재료·재료 수량·내구도·작업량은 LillyClothes_EquipmentBase에 둔다. 개별 Def에는 이름, 아이콘, 착용 그래픽 경로, 아이템별 질량 등 공통화할 수 없는 속성을 둔다. 기본값과 다른 재료나 작업량이 필요한 경우에만 자식 Def에서 재정의한다.
+- 구체 의상은 위 두 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
 - RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 착용 레이어가 실제 `Overhead` 또는 `EyeCover` Def와 동일한 경우 체형 접미사를 추가하지 않는다. 따라서 머리 장식품은 방향별 텍스처만 사용하도록 `Overhead`를 유지한다.
 - 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
 
@@ -200,11 +200,15 @@
 - 정렬 검사는 측면 바디 원본 위에 의상 오버레이를 합성해 수행한다. 어깨·허리·골반 기준선이 바디와 어긋나거나 옷만 똑바로 서 보이면 수정한다.
 - 원본의 실제 기울기 각도와 좌표는 PNG를 측정해 확인한다. 임의의 고정 각도를 추측해 적용하지 않는다.
 
+## 체형 기준 부위 표시
 
-## 9. 전용 재봉 작업대
+림월드 캐릭터는 몸통과 머리만 그리는 2등신 비율이다. 의상은 원본 몸통(`Naked_Female_*`)과 머리(`Female_Average_Normal_*`)에 합성해 확인한다.
 
-- 전용 작업대 Def는 `Defs/Buildings/Building_LillyClothes.xml`의 `LillyClothes_TailoringBench`다.
-- RimWorld 1.7의 `BenchBase`를 상속하는 1×1 수동·비전동 작업대다.
-- 작업대 Def와 의상 RecipeDef는 분리한다. 작업대 파일에 개별 의상 RecipeDef를 임의로 추가하지 않는다.
-- 새 의상 레시피를 만들 때 RecipeDef의 `recipeUsers`에 `LillyClothes_TailoringBench`를 연결한다.
-- 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`다. 해당 PNG가 없으면 텍스처 누락이므로 별도 아트를 준비한다.
+- 측면(east)에서 오른쪽으로 나온 삼각형 부분이 가슴이다. 그 아래 들어간 곳이 허리, 아래쪽 큰 덩어리가 배·골반이다.
+- 정면·후면도 같은 높이 기준으로 가슴·허리·배 위치를 맞춘다.
+- 가슴만 툭 튀어나오게 그리지 않는다. 옷 상체는 몸통 덩어리를 덮는 두께로 그리고, 등쪽에 몸 윤곽(검은 선)이 보이지 않게 한다.
+- 측면은 몸 기울기에 맞춰 살짝 기울인다.
+- 정면·후면·측면 디자인 요소(리본, 레이스, 밑단 등)는 서로 일치해야 한다.
+- 한 벌씩 미리보기(몸통+머리 합성)를 확인한 뒤 커밋한다.
+
+![체형 부위 표시](docs/body-reference.png)
