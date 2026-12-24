@@ -473,3 +473,51 @@ Textures/Apparel/<Category>/<Set>/<ItemName>_<BodyType>_<Direction>.png
 |---|---|---|---|
 | 2026-12-24 | 초기 일반 의상은 Female 체형만 제작 | 초기 아트 제작 범위를 제한하고 기준 체형 정렬을 우선 검증 | REQ-10, TASK-04, TASK-06 |
 | 2026-12-24 | 모자·머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작 | 머리 장식품에 불필요한 체형별 텍스처 중복을 만들지 않음 | REQ-11, TEST-11 |
+
+## 15. 공통 장비 및 범주별 추상 ThingDef
+
+### REQ-12 — Lilly-Clothes 공통 추상 Def 계층
+
+모든 의류형 장비는 모드 고유의 공통 추상 Def를 거쳐 범주별 추상 Def를 상속한다.
+
+```text
+ApparelMakeableBase
+└── LillyClothes_EquipmentBase
+    ├── LillyClothes_HeadwearBase
+    └── LillyClothes_ClothingBase
+```
+
+| Def 이름 | 파일 | 역할 |
+|---|---|---|
+| LillyClothes_EquipmentBase | Defs/Apparel/Apparel_Base.xml | 모든 의류형 장비의 공통 부모. 현재 내구도 사용만 공통 설정 |
+| LillyClothes_HeadwearBase | Defs/Apparel/Apparel_Base.xml | 모자·머리 장식품. UpperHead / Overhead |
+| LillyClothes_ClothingBase | Defs/Apparel/Apparel_Base.xml | 일반 의상. 기본 bodyPartGroups 및 LillyClothes_Layer_Outer |
+
+- `LillyClothes_EquipmentBase`는 바닐라 `ApparelMakeableBase`를 상속한다.
+- 머리 장식품은 RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel` 체형 접미사 생략 조건을 만족하도록 마지막 레이어를 바닐라 `Overhead`로 유지한다.
+- 일반 의상은 `LillyClothes_Layer_Outer`를 기본 레이어로 사용한다. 구체 아이템은 실제 착용 부위에 맞춰 bodyPartGroups와 layers를 재정의한다.
+- 추상 Def에는 아이템별 이름, 아이콘, wornGraphicPath, 재료, 가격, 제작 시간 또는 성능 보너스를 넣지 않는다.
+- Female은 초기 텍스처 body type 범위다. Pawn gender 착용 제한과 동일한 의미로 취급하지 않는다.
+
+### TASK-10 — 추상 ThingDef 및 의류 레이어 추가
+
+- [x] `LillyClothes_EquipmentBase` 추가
+- [x] `LillyClothes_HeadwearBase` 추가
+- [x] `LillyClothes_ClothingBase` 추가
+- [x] 기본 일반 의류 레이어 `LillyClothes_Layer_Outer` 추가
+- [ ] RimWorld 1.7 게임 실행으로 Def 로드 및 계층 상속 확인
+- [ ] 테스트용 구체 아이템으로 모자 방향별 그래픽과 일반 의상 Female 그래픽 확인
+
+### TEST-12 — 추상 Def 및 상속 검증
+
+| 테스트 ID | 대상 요구사항 | 준비 조건 | 절차 | 기대 결과 | 실제 결과 / 근거 | 상태 |
+|---|---|---|---|---|---|---|
+| TEST-12A | REQ-12 | RimWorld 1.7 및 모드 | 모드 로드 후 Def 로딩 로그 확인 | 부모 미발견·필수 필드·XML 오류 없음 | 미실행 | [ ] |
+| TEST-12B | REQ-12 | 임시 구체 의상 Def | 각 범주 base 상속, 장착 및 그래픽 확인 | 모자는 Overhead 방향 그래픽, 의상은 Female 체형 그래픽 정상 | 미실행 | [ ] |
+
+### 결정 이력
+
+| 날짜 | 결정 / 변경 | 이유와 근거 | 영향받는 요구사항·단계 |
+|---|---|---|---|
+| 2026-12-24 | 공통 LillyClothes_EquipmentBase 아래에 HeadwearBase와 ClothingBase를 두는 3단계 추상 Def 계층 채택 | 공통 속성과 범주별 착용 규칙을 한 곳에서 관리 | REQ-12, TASK-10 |
+| 2026-12-24 | 모자는 기본 Overhead 레이어를 유지 | RimWorld 1.7 그래픽 getter가 Overhead/EyeCover일 때 체형 접미사를 생략 | REQ-11, REQ-12 |

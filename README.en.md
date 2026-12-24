@@ -22,10 +22,18 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - The main scope is modern women's apparel.
 - XML ThingDefs and image textures are the initial implementation direction. Do not add C# code or a Harmony dependency unless an actual requirement and verified technical reason call for them.
 - Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
-- Apparel uses custom ApparelLayerDef identifiers owned by this project rather than reusing generic vanilla or third-party layer IDs.
+- Regular clothing uses a project-owned ApparelLayerDef. Headwear retains the vanilla `Overhead` layer because RimWorld 1.7 checks that exact layer when deciding whether to append a body-type suffix to worn graphics.
+- All wearable items inherit `LillyClothes_EquipmentBase`, then either `LillyClothes_HeadwearBase` or `LillyClothes_ClothingBase`.
 - Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
 - The clothing list, supported body variants, directional texture layout, and recipes are still under investigation.
+
+## Abstract ThingDef hierarchy
+
+- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`; it enables durability without adding gameplay bonuses.
+- `LillyClothes_HeadwearBase` provides the shared headwear body coverage and the vanilla `Overhead` layer.
+- `LillyClothes_ClothingBase` provides default clothing body groups and the project-owned `LillyClothes_Layer_Outer`. Individual items must override coverage and layers when their design requires it.
+- Concrete items inherit one of the two category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
 
 ## Icons and file naming
 

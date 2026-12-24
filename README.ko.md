@@ -22,10 +22,18 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - 현대 여성 의상 추가가 핵심 범위입니다.
 - 초기 구조는 XML Def와 이미지 텍스처를 우선 검토합니다. C# 코드와 Harmony 의존성은 필요한 근거와 요구사항이 생기기 전까지 추가하지 않습니다.
 - 의상 PNG 한 장의 가로·세로 크기는 각각 최대 192px(192×192px)입니다. 방향별 파일도 각각 이 제한을 지킵니다.
-- 의상은 자체 ApparelLayerDef를 사용합니다. 다른 모드나 바닐라의 일반 레이어 ID를 임의로 공유하지 않습니다.
+- 일반 의상은 자체 ApparelLayerDef를 사용합니다. 머리 장식품은 RimWorld 1.7의 체형 접미사 생략 규칙 때문에 기본 `Overhead` 레이어를 사용합니다.
+- 모든 장비는 `LillyClothes_EquipmentBase`를 공통 부모로 하고, `LillyClothes_HeadwearBase` 또는 `LillyClothes_ClothingBase`를 상속합니다.
 - 초기 일반 의상은 Female 체형만 제작합니다. 모자·헤드기어 등 머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작합니다.
 - 새 모드의 PackageId는 Lilly.Clothes입니다. 기존 [LillyDress](https://github.com/RimWorldLilly/LillyDress)는 Lilly.Dress로 변경합니다.
 - 의상 목록, 체형 지원 범위, 방향별 텍스처 구성 및 제작 재료는 조사·설계 중입니다.
+
+## Def 상속 구조
+
+- `LillyClothes_EquipmentBase`: `ApparelMakeableBase`를 상속하는 모드 공통 추상 Def이며 내구도 사용만 공통으로 설정합니다.
+- `LillyClothes_HeadwearBase`: 머리 장식품용 추상 Def입니다. `UpperHead`와 `Overhead`를 사용합니다.
+- `LillyClothes_ClothingBase`: 일반 의상용 추상 Def입니다. 기본 몸 부위 그룹과 `LillyClothes_Layer_Outer`를 제공하며, 개별 아이템은 실제 디자인에 맞게 덮는 부위와 레이어를 재정의해야 합니다.
+- 실제 아이템은 추상 Def 중 하나를 상속하고 `defName`, 이름, 아이콘 경로, 착용 그래픽 경로, 재료 및 제작 설정을 개별 지정합니다.
 
 ## 아이콘 및 파일명 규칙
 

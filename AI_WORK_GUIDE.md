@@ -18,7 +18,7 @@
 | 초기 구현 방향 | XML Def + 이미지 텍스처 우선 검토 |
 | C# / Harmony | 현재 요구사항으로 확정되지 않음 |
 | PackageId | Lilly.Clothes |
-| 상태 | 가이드 및 초기 계획 작성 단계 |
+| 상태 | 추상 ThingDef 기반 구조 추가 단계 |
 
 ### PackageId 및 기존 모드 분리
 
@@ -71,13 +71,18 @@
 
 ## 4. 프로젝트 파일과 구조
 
-저장소 초기 상태에서 확인한 기존 파일은 루트 README.md뿐이었다. 이 가이드와 스킬, 계획 문서는 초기 문서 작업으로 추가된다.
+현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 아직 구체적인 의상 아이템 Def와 Textures 리소스는 없다. Languages, Build 스크립트 또는 C# 프로젝트도 추가되지 않았다.
 
-아직 실제 Def, About, Textures, Languages, Build 스크립트 또는 C# 프로젝트가 존재한다고 가정하지 않는다.
+## 5. ThingDef 상속 구조
 
-예상 구조는 기술 조사 후 확정한다. 예를 들어 Defs/와 Textures/를 사용할 수 있지만, 실제 의상 XML 및 텍스처 경로를 확인하지 않고 빈 디렉터리나 임의의 프로젝트 구조를 만들지 않는다.
+- `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. 현재 공통 설정은 내구도 사용뿐이며 전투·이동·환경 성능 스탯, 임의의 재료·가격·제작 속성을 추가하지 않는다.
+- `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 `UpperHead`, 레이어는 `Overhead`다.
+- `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 일반 의류용 기본 bodyPartGroups와 `LillyClothes_Layer_Outer`를 제공한다. 개별 아이템은 실제 덮는 부위와 조합 설계에 따라 `bodyPartGroups`와 `layers`를 명시적으로 재정의한다.
+- 구체 의상은 위 두 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
+- RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 착용 레이어가 실제 `Overhead` 또는 `EyeCover` Def와 동일한 경우 체형 접미사를 추가하지 않는다. 따라서 머리 장식품은 방향별 텍스처만 사용하도록 `Overhead`를 유지한다.
+- 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
 
-## 5. 의상 레이어 및 게임 밸런스 정책
+## 6. 의상 레이어 및 게임 밸런스 정책
 
 ### 5.1 외형 꾸미기 목적
 
@@ -98,7 +103,7 @@
 - 실제 Def 경로, 상속 구조, drawOrder 및 RimWorld 1.7의 레이어 정렬 방식은 게임 데이터와 검증된 XML에서 확인한다. 조사 없이 XML 필드나 순서를 추측하지 않는다.
 - 기존 의상 및 다른 모드와 함께 착용하는 테스트로 레이어 충돌과 그리기 순서를 검증한다.
 
-## 6. 구현 원칙
+## 7. 구현 원칙
 
 - 가능한 한 XML Def와 텍스처만으로 구현한다. 필요한 기능이 XML만으로 가능한지 RimWorld 1.7의 실제 Def와 기존 동작을 확인한다.
 - ThingDef의 부모, apparel 설정, 착용 부위 그룹, 자체 레이어, 그래픽 경로, 내구도, 필수 아이템 값, 제작법 및 재료는 실제 1.7 기준 예제와 참조를 조사한 다음 작성한다.
@@ -108,7 +113,7 @@
 - 원본 참고 모드의 Def, 텍스처 또는 설명을 무단으로 그대로 복사하지 않는다. 재사용이 필요하면 원본 파일, 라이선스, 저작권 및 사용자 의도를 확인한다.
 - C#이 필요해지는 경우에만 공통 RimWorld 개발·빌드 스킬과 Build.bat / GitHub Actions 규칙을 추가 적용한다. XML·텍스처만 사용하는 동안 C# 전용 구성을 억지로 만들지 않는다.
 
-## 7. 검증 기준
+## 8. 검증 기준
 
 각 의상은 최소한 다음을 확인한다.
 
@@ -122,7 +127,7 @@
 
 텍스처 합성 검사, XML 구조 확인, 게임 로드 확인 및 실제 착용 확인은 서로 다른 검증 단계로 기록한다.
 
-## 8. 문서 및 진행 상태
+## 9. 문서 및 진행 상태
 
 - 사용자 요구사항, 실제 확인 결과 및 미확인 사항을 구분한다.
 - 의상 목록이나 디자인이 확정되면 plan.md와 이 가이드를 함께 갱신한다.
@@ -131,7 +136,7 @@
 - 공통 버전, CHANGELOG 및 커밋 규칙은 RimWorldModBase의 관련 문서를 따른다.
 - PackageId는 Lilly.Clothes로 확정되었다. 새 저장소의 About/About.xml에 이 값을 사용한다. 기존 LillyDress의 PackageId는 Lilly.Dress로 분리한다.
 
-## 9. 작업 시작 전 체크리스트
+## 10. 작업 시작 전 체크리스트
 
 - [ ] 저장소 메인 README.md를 읽었다.
 - [ ] RimWorldModBase 공통 README.MD를 읽었다.

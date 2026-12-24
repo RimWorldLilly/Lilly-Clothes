@@ -242,3 +242,33 @@ Textures/Apparel/Modern/Office/OfficeBlouse01_Female_east.png
 - [ ] 아이콘·방향·체형별 PNG가 각각 가로·세로 192px 이하이다.
 - [ ] Def XML 참조, 파일명 대소문자 및 실제 경로를 대조했다.
 - [ ] 게임 인벤토리에서 아이콘이 정상 표시된다.
+
+## 13. Lilly-Clothes 추상 ThingDef 상속 기준
+
+구체적인 의상 Def를 작성하기 전에 공통 상속 구조를 사용한다.
+
+```text
+ApparelMakeableBase
+└── LillyClothes_EquipmentBase
+    ├── LillyClothes_HeadwearBase
+    └── LillyClothes_ClothingBase
+```
+
+- 공통 부모는 `Defs/Apparel/Apparel_Base.xml`의 `LillyClothes_EquipmentBase`다.
+- 모자·머리 장식품은 `LillyClothes_HeadwearBase`를 상속한다. 기본 bodyPartGroups는 `UpperHead`, 마지막 레이어는 RimWorld 기본 `Overhead`다.
+- 일반 의상은 `LillyClothes_ClothingBase`를 상속한다. 초기 기본 레이어는 `LillyClothes_Layer_Outer`다.
+- 일반 의상은 기본 bodyPartGroups를 그대로 사용하지 말고 실제 디자인에 맞춰 필요한 부위만 `Inherit="False"`로 재정의한다.
+- 일반 의상은 초기 Female body type 텍스처를 사용한다. 이 텍스처 접미사 규칙과 Pawn의 `gender` 착용 제한은 별개다. 실제 착용 성별을 제한하는 Def 필드는 요구사항이 확정될 때만 설정한다.
+- `LillyClothes_EquipmentBase`에 전투·이동·단열·환경 저항 같은 성능 스탯을 넣지 않는다. 내구도 외 공통 스탯도 필요성이 확인될 때만 추가한다.
+- 아이템별 `graphicData.texPath`는 인벤토리 아이콘을 가리키고, `apparel.wornGraphicPath`는 폰 착용 그래픽 stem을 가리킨다. 각 아이템이 경로를 명시한다.
+- RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 ApparelLayer가 실제 `ApparelLayerDefOf.Overhead` 또는 `EyeCover`와 동일한 경우에만 체형 접미사를 생략한다. 커스텀 레이어 이름만 비슷하게 짓는 것으로는 이 동작을 얻지 못한다.
+- 머리 장식품은 이 이유로 마지막 레이어가 `Overhead`여야 하며, 방향별 텍스처만 제작한다. 일반 의상은 Female body type 변형을 사용한다.
+
+### 추상 Def 추가 후 검증
+
+- [ ] 세 추상 ThingDef가 모두 `Abstract="True"`다.
+- [ ] 부모 참조가 `ApparelMakeableBase` → `LillyClothes_EquipmentBase` → 범주별 Def 순서로 올바르다.
+- [ ] 각 구체 아이템이 모자 또는 일반 의상 중 올바른 범주를 상속한다.
+- [ ] 모자 마지막 레이어가 기본 `Overhead`인지 확인한다.
+- [ ] 일반 의상은 실제 덮는 부위와 겹쳐 입기 설계에 맞게 bodyPartGroups/layers를 재정의한다.
+- [ ] 공통 추상 Def에 금지된 성능 스탯이나 임의의 제작 설정이 들어 있지 않다.
