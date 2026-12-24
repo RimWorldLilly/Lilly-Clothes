@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BurgundyTweedFurCapeDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BurgundyTweedFurCapeDress</defName>
+    <label>버건디 트위드 퍼 케이프 드레스</label>
+    <description>큰 리본과 흰 퍼 트림이 있는 버건디 트위드 케이프 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/BurgundyTweedFurCapeDress/BurgundyTweedFurCapeDress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/General/BurgundyTweedFurCapeDress/BurgundyTweedFurCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
