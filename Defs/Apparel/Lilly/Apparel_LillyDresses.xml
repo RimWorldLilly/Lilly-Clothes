@@ -8,8 +8,8 @@
       <texPath>Apparel/Lilly/Lilly_BlueDress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
     <apparel>
       <bodyPartGroups>
@@ -27,8 +27,8 @@
       <texPath>Apparel/Lilly/Lilly_BlueDress2</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
     <apparel>
       <bodyPartGroups>
@@ -46,8 +46,8 @@
       <texPath>Apparel/Lilly/Lilly_RedDress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
     <apparel>
       <bodyPartGroups>
@@ -65,8 +65,8 @@
       <texPath>Apparel/Lilly/Lilly_RedDress2</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
     <apparel>
       <bodyPartGroups>
@@ -84,8 +84,8 @@
       <texPath>Apparel/Lilly/Lilly_GreenDress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
     <apparel>
       <bodyPartGroups>
@@ -103,8 +103,8 @@
       <texPath>Apparel/Lilly/Lilly_Dress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
     <apparel>
       <bodyPartGroups>

@@ -489,14 +489,14 @@ ApparelMakeableBase
 
 | Def 이름 | 파일 | 역할 |
 |---|---|---|
-| LillyClothes_EquipmentBase | Defs/Apparel/Apparel_Base.xml | 모든 의류형 장비의 공통 부모. 현재 내구도 사용만 공통 설정 |
+| LillyClothes_EquipmentBase | Defs/Apparel/Apparel_Base.xml | 모든 의류형 장비의 공통 부모. Fabric 45, MaxHitPoints 100, WorkToMake 2400 등 공통 제작 기본값 설정 |
 | LillyClothes_HeadwearBase | Defs/Apparel/Apparel_Base.xml | 모자·머리 장식품. UpperHead / Overhead |
 | LillyClothes_ClothingBase | Defs/Apparel/Apparel_Base.xml | 일반 의상. 기본 bodyPartGroups 및 LillyClothes_Layer_Outer |
 
 - `LillyClothes_EquipmentBase`는 바닐라 `ApparelMakeableBase`를 상속한다.
 - 머리 장식품은 RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel` 체형 접미사 생략 조건을 만족하도록 마지막 레이어를 바닐라 `Overhead`로 유지한다.
 - 일반 의상은 `LillyClothes_Layer_Outer`를 기본 레이어로 사용한다. 구체 아이템은 실제 착용 부위에 맞춰 bodyPartGroups와 layers를 재정의한다.
-- 추상 Def에는 아이템별 이름, 아이콘, wornGraphicPath, 재료, 가격, 제작 시간 또는 성능 보너스를 넣지 않는다.
+- 공통 재료·재료 수량·내구도·작업량은 LillyClothes_EquipmentBase에 둔다. 아이템별 이름, 아이콘, wornGraphicPath, 질량 등은 구체 Def에 둔다. 가격과 별도 제작법 설정은 별도 결정 및 조사 대상으로 유지한다.
 - Female은 초기 텍스처 body type 범위다. Pawn gender 착용 제한과 동일한 의미로 취급하지 않는다.
 
 ### TASK-10 — 추상 ThingDef 및 의류 레이어 추가

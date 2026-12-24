@@ -10,8 +10,8 @@
       <texPath>Apparel/Harajuku/SweetPinkLolitaDress/SweetPinkLolitaDress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-<statBases>
-<Mass>0.5</Mass>
+    <statBases>
+      <Mass>0.5</Mass>
     </statBases>
 
     <apparel>
