@@ -67,3 +67,11 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 ## 측면 의상 정렬
 
 측면 바디 원본이 기울어져 있으면 의상도 같은 방향과 정도로 기울여 제작합니다. 의상만 수직으로 세우지 않으며, 어깨선·허리선·옷자락과 주름까지 바디 자세에 맞춰 정렬합니다. 실제 각도는 원본 PNG를 측정해 결정합니다.
+
+
+## 전용 제작 작업대
+
+- Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`)
+- 전기가 필요 없는 3×1 수동 재봉 작업대입니다.
+- 작업대 Def만 추가했으며, 개별 의상 RecipeDef 및 작업대 연결은 아직 추가하지 않았습니다.
+- 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`이며 해당 텍스처는 별도 제작이 필요합니다.

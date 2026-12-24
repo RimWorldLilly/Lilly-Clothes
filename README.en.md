@@ -66,3 +66,11 @@ Cosmetic apparel has no research prerequisite or crafting skill-level restrictio
 ## Side-view apparel alignment
 
 When the side-view body reference is tilted, the clothing must follow the same direction and degree of tilt. Do not straighten the clothing independently. Align shoulder and waist lines, hems, seams, folds, and decorative details to the body's pose. Measure the actual reference pixels instead of guessing a fixed angle.
+
+
+## Dedicated crafting workbench
+
+- Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`).
+- A 3×1 manual tailoring bench that does not require electricity.
+- Only the workbench ThingDef has been added; apparel RecipeDefs and recipe-to-workbench links remain separate work.
+- Its graphic path is `Things/Building/Production/LillyClothes_TailoringBench`; the texture must be created separately.

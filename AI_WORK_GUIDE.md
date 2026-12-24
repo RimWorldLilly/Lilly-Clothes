@@ -199,3 +199,12 @@
 - 옷자락, 솔기, 주름 및 장식도 착용자의 기울어진 자세에 자연스럽게 이어지도록 배치한다. 단순히 완성된 옷 이미지를 회전시키는 것만으로 처리하지 말고 실루엣과 세부 형태를 함께 조정한다.
 - 정렬 검사는 측면 바디 원본 위에 의상 오버레이를 합성해 수행한다. 어깨·허리·골반 기준선이 바디와 어긋나거나 옷만 똑바로 서 보이면 수정한다.
 - 원본의 실제 기울기 각도와 좌표는 PNG를 측정해 확인한다. 임의의 고정 각도를 추측해 적용하지 않는다.
+
+
+## 9. 전용 재봉 작업대
+
+- 전용 작업대 Def는 `Defs/Buildings/Building_LillyClothes.xml`의 `LillyClothes_TailoringBench`다.
+- RimWorld 1.7의 `BenchBase`를 상속하는 3×1 수동·비전동 작업대다.
+- 작업대 Def와 의상 RecipeDef는 분리한다. 작업대 파일에 개별 의상 RecipeDef를 임의로 추가하지 않는다.
+- 새 의상 레시피를 만들 때 RecipeDef의 `recipeUsers`에 `LillyClothes_TailoringBench`를 연결한다.
+- 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`다. 해당 PNG가 없으면 텍스처 누락이므로 별도 아트를 준비한다.

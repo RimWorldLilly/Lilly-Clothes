@@ -613,3 +613,31 @@ ApparelMakeableBase
 |---|---|---|---|
 | 2026-12-24 | Fabric 45, MaxHitPoints 100, WorkToMake 2400을 LillyClothes_EquipmentBase로 이동 | 기존 의상·머리 장식품에 반복되던 공통값을 한 곳에서 관리 | REQ-16, TEST-16 |
 | 2026-12-24 | Mass는 아이템별 속성으로 유지 | 아이템 크기와 형태에 따라 달라질 수 있음 | REQ-16 |
+
+
+## 20. 전용 수동 재봉 작업대
+
+### REQ-17 — Lilly-Clothes 전용 작업대 Def
+
+- Def 이름: `LillyClothes_TailoringBench`
+- 파일: `Defs/Buildings/Building_LillyClothes.xml`
+- 바닐라 `BenchBase`를 상속하는 3×1 수동 작업대이며 전력 의존성을 두지 않는다.
+- Bills 탭, 작업대 상호작용 셀, Tool Cabinet 시설 연결을 제공한다.
+- 개별 의상 RecipeDef는 이 작업대 Def와 분리하고, 각 RecipeDef의 `recipeUsers`에 작업대 Def를 지정한다.
+- 연구 선행 조건과 제작 기술 제한은 추가하지 않는다.
+- 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`이며 텍스처 아트는 별도 작업이다.
+
+### TEST-17 — 작업대 정적·게임 검증
+
+| 테스트 ID | 절차 | 기대 결과 | 상태 |
+|---|---|---|---|
+| TEST-17A | XML 파싱 및 Def 구조 확인 | ThingDef, BenchBase 부모, Building_WorkTable, ITab_Bills 구성이 유효 | 정적 구조 확인 |
+| TEST-17B | RimWorld 1.7에서 모드 로드 | 작업대 Def 오류 없이 로드 | 게임 테스트 미실행 |
+| TEST-17C | 건설 후 Bills 탭 확인 | 작업대 설치 및 Bills UI 표시 | 게임 테스트 미실행 |
+| TEST-17D | 그래픽 리소스 확인 | 지정 texPath의 그래픽 존재 | 아트 미제작 |
+
+### 결정 이력
+
+| 날짜 | 결정 / 변경 | 이유 | 영향 |
+|---|---|---|---|
+| 2026-12-24 | 전기 없는 3×1 수동 재봉 작업대 ThingDef 추가 | Lilly-Clothes 의상 전용 제작 장소 마련 | REQ-17, TEST-17 |
