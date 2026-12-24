@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- CatEarBeret: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CatEarBeret</defName>
+    <label>고양이귀 베레</label>
+    <description>고양이귀가 달린 흰 베레입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/CatEarBeret/CatEarBeret</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/CatEarBeret/CatEarBeret</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

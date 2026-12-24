@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- WhiteLaceBlouseSkirtSet: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLaceBlouseSkirtSet</defName>
+    <label>화이트 레이스 블라우스 스커트 세트</label>
+    <description>레이스 요크와 가슴 프릴이 있는 흰 블라우스와 흰 스커트 세트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/WhiteLaceBlouseSkirtSet/WhiteLaceBlouseSkirtSet</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/General/WhiteLaceBlouseSkirtSet/WhiteLaceBlouseSkirtSet</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
