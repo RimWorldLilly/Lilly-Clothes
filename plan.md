@@ -780,3 +780,32 @@ ApparelMakeableBase
 
 ### 결정 이력
 - 실제 헤어스타일은 `Defs/Hair/Hair_Base.xml`의 `LillyClothes_HairBase`를 상속한다. 모자·리본·티아라 등 착용형 머리 장식품은 기존 `LillyClothes_HeadwearBase`를 계속 사용한다.
+## 29. 실제 헤어스타일 아트 제작 및 파일명 표준 (2026-12-25)
+
+### REQ-21 — 실제 헤어스타일 전용 제작 규칙
+- 실제 헤어스타일은 HairDef / StyleItemDef 계층을 사용하며 착용형 ThingDef / Apparel과 분리한다.
+- 전용 스킬은 .agents/skills/rimworld-hairstyle-art/SKILL.md에 두고 의상 아트 스킬과 별개로 관리한다.
+- 구체 Def 파일은 Defs/Hair/<Group>/Hair_<Name>.xml, defName은 LillyClothes_Hair_<Name> 규칙을 사용한다.
+- 텍스처는 Textures/Hair/<Group>/<Name>/<Name>_<Direction>.png에 두고 texPath는 Textures 접두사·확장자·방향 접미사 없는 stem으로 지정한다.
+- HairDef와 Apparel 모두 Graphic_Multi 네 방향 슬롯을 사용한다. 기본 헤어 자산은 _north, _east, _south 세 장이며, 서쪽이 비대칭일 때 _west를 추가한다. 생략된 서쪽은 동쪽 텍스처를 반전하여 사용할 수 있다.
+- 기본 스타일 아이콘은 texPath + _south이며, 전용 iconPath는 선택 사항이다.
+- HairDef는 CutoutHair 셰이더와 Pawn 헤어 색상을 사용한다. 중립적인 명암·투명 배경을 기본으로 제작하고 Core 헤어 텍스처와 게임 내 머리 크기를 비교한다.
+- styleGender는 성별 기반 선택 가중치이며 하드 제한이 아니다. styleTags는 연령 단계 필터와 스타일 선택에 영향을 줄 수 있으므로 검증된 태그만 사용한다.
+- 헤어스타일에는 Apparel의 192×192px 제한, _Female 체형 접미사, 착용 레이어 및 재봉 작업대 규칙을 적용하지 않는다.
+
+### TASK-21 — 헤어스타일 제작 스킬과 문서 연결
+- [x] rimworld-hairstyle-art SKILL.md 생성
+- [x] Def/텍스처 폴더 및 파일명 규칙 정의
+- [x] 방향별 슬롯, 서쪽 자동 반전, 남쪽 기본 아이콘 규칙 기록
+- [x] 헤어 색상 틴트, styleGender, styleTags, 조건부 표시 필드 문서화
+- [x] README 한국어·영어, AI_WORK_GUIDE 및 개발 문서 링크 갱신
+- [ ] 구체 헤어스타일 및 텍스처 추가 후 게임 검증
+
+### TEST-21 — 헤어스타일 자산 검증
+- [x] HairDef, StyleItemDef, Graphic_Multi, PawnRenderNode_Hair, PawnStyleItemChooser 및 ApparelGraphicRecordGetter의 RimWorld 1.7 소스 확인
+- [x] 네 방향 슬롯, 서쪽 반전 fallback, 기본 아이콘 경로 및 Apparel 체형 접미사 차이 확인
+- [ ] 첫 구체 헤어 Def의 XML 파싱과 경로 검사
+- [ ] Styling Station 아이콘·헤어 색상 틴트·네 방향 렌더링 확인
+
+### 결정 이력
+- 헤어스타일 자산은 의류 자산과 분리해 Defs/Hair 및 Textures/Hair 아래에 관리한다. 기본 자산은 북·동·남 세 장으로 하되 비대칭 서쪽 그래픽이 필요한 경우에만 서쪽 PNG를 별도 제공한다.

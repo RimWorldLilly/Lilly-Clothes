@@ -42,6 +42,21 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
 - Only the shared hairstyle base is included at this stage; individual hairstyle Defs and their textures have not yet been added.
 
+## Actual hairstyle files and texture rules
+
+Hairstyles follow a separate asset convention from apparel. See the [hairstyle art skill](.agents/skills/rimworld-hairstyle-art/SKILL.md) for the full production and validation workflow.
+
+- Def file: `Defs/Hair/<Group>/Hair_<Name>.xml`
+- defName: `LillyClothes_Hair_<Name>`
+- Texture folder: `Textures/Hair/<Group>/<Name>/`
+- Base texPath: `Hair/<Group>/<Name>/<Name>` (omit the `Textures/` prefix, `.png`, and direction suffix)
+- Prepare `_north`, `_east`, and `_south` by default. Add `_west` when the west-facing style is asymmetric to the east-facing one; otherwise the game can mirror the east texture for west.
+- The default style icon uses the south texture. Add `<Name>_icon.png` and `iconPath` only when a separate icon is needed.
+- Both HairDef and apparel graphics support four directional slots, but HairDef does not append an Apparel body-type suffix.
+- HairDef uses `Graphic_Multi` with the `CutoutHair` shader and receives the pawn's hair color. Use neutral shading and a transparent background as the baseline.
+- `styleGender` affects gender-based selection weighting; it is not a hard gender restriction. `styleTags` can affect age filters and style selection, so only use verified tags.
+- Do not apply the apparel-specific 192×192px limit or `_Female` body-type suffix convention to hairstyles. Determine canvas dimensions by comparing with actual Core hair textures and in-game head rendering.
+
 ## Icons and file naming
 
 Every item must include an inventory icon and worn graphics. Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, with no gender- or body-type-specific variants. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md) for naming and XML path rules.
@@ -57,6 +72,7 @@ Every item must include an inventory icon and worn graphics. Initial regular app
 
 - [AI work guide](AI_WORK_GUIDE.md)
 - [Apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md)
+- [Hairstyle art skill](.agents/skills/rimworld-hairstyle-art/SKILL.md)
 - [Development plan](plan.md)
 - [RimWorldModBase common development rules](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
 

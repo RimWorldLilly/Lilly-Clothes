@@ -1,3 +1,7 @@
+v0.101.128
+- [문서] 실제 헤어스타일 전용 rimworld-hairstyle-art 스킬 추가: HairDef 구조, 파일명·방향별 텍스처, 서쪽 반전 fallback, south 기본 아이콘, 헤어 색상 틴트, styleGender/styleTags 및 검증 절차
+- [문서] 헤어스타일 규칙을 plan.md, AI_WORK_GUIDE.md, 한국어·영어 README에 연결하고 의상 아트 규칙과 분리
+
 v0.101.127
 - [추가] 실제 헤어스타일용 공통 추상 HairDef `LillyClothes_HairBase`를 `Defs/Hair/Hair_Base.xml`에 추가하고 의류 ThingDef 계층과 분리
 - [문서] 헤어스타일이 인벤토리 장비·제작 레시피가 아닌 HairDef 기반 스타일 정의임을 한국어·영어 README와 AI 작업 가이드에 반영

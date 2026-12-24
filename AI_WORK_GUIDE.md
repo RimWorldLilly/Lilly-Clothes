@@ -18,7 +18,7 @@
 | 초기 구현 방향 | XML Def + 이미지 텍스처 및 필요한 C# Harmony 패치 |
 | C# / Harmony | 기본 몸체 렌더링 숨김 Harmony 패치 구현, .NET SDK 10 프로젝트 사용 |
 | PackageId | Lilly.Clothes |
-| 상태 | 추상 ThingDef·의류 Def·전용 작업대 및 렌더링 패치 구현 단계 |
+| 상태 | 추상 ThingDef·HairDef·의류 Def·전용 작업대 및 렌더링 패치 구현 단계 |
 
 ### PackageId 및 기존 모드 분리
 
@@ -56,7 +56,7 @@
 
 - https://github.com/RimWorldLilly/LillyDress/tree/main/Textures/body
 
-의상 이미지 생성 또는 편집을 시작하기 전에 [rimworld-apparel-art 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 읽는다.
+의상 이미지 생성 또는 편집 전에는 [rimworld-apparel-art 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 읽는다. 실제 헤어스타일 이미지 제작 전에는 [rimworld-hairstyle-art 스킬](.agents/skills/rimworld-hairstyle-art/SKILL.md)을 읽는다.
 
 특히 다음을 지킨다.
 
@@ -72,7 +72,7 @@
 
 ## 4. 프로젝트 파일과 구조
 
-현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`, `Defs/Apparel/Apparel_Layers.xml`, `Defs/Hair/Hair_Base.xml`, `Defs/Buildings/Building_LillyClothes.xml`이다. 구체 의상 Def와 텍스처는 `Defs/Apparel/` 및 `Textures/Apparel/` 아래에 있으며, 한국어·영어 번역은 `Languages/`에 있다. 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`의 Harmony 패치로 구현되어 있고 프로젝트는 `Source/LillyClothes.csproj`, 루트 `Build.bat`, `.github/workflows/build.yml`을 사용한다. 게임 내 착용 및 Bills UI 테스트는 별도 실행이 필요하다.
+현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`, `Defs/Apparel/Apparel_Layers.xml`, `Defs/Hair/Hair_Base.xml`, `Defs/Buildings/Building_LillyClothes.xml`이다. 실제 헤어스타일 제작 지침은 `.agents/skills/rimworld-hairstyle-art/SKILL.md`에 둔다. 구체 의상 Def와 텍스처는 `Defs/Apparel/` 및 `Textures/Apparel/` 아래에 있으며, 한국어·영어 번역은 `Languages/`에 있다. 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`의 Harmony 패치로 구현되어 있고 프로젝트는 `Source/LillyClothes.csproj`, 루트 `Build.bat`, `.github/workflows/build.yml`을 사용한다. 게임 내 착용 및 Bills UI 테스트는 별도 실행이 필요하다.
 
 2026-12-24 참고 이미지 기반 의상 9종(버건디 체크 리본 케이프 코트, 흑백 메이드 로리타, 핑크 꽃무늬 와이드 슬리브, 블랙 세일러, 핑크 꽃무늬 티어드 로리타, 버건디 마녀, 핑크 퍼 케이프 코트, 블루 로즈 메이드, 화이트 블루 리본)과 헤드웨어 2종(버건디 빅 리본, 버건디 마녀 모자)을 `Defs/Apparel/General/`·`Textures/Apparel/General/<Item>/`에 추가하고 의상별 미리보기와 창작마당 프리뷰 3장을 갱신했다. 제작법은 의상마다 2x2 시트(아이콘·남·북·동) 1장을 생성해 단색 배경을 제거하고 기준 몸체 좌표에 정렬하는 방식이었다.
 같은 날 참고 이미지 12장을 기준으로 의상 12종(검정 레이스 케이프 로리타 드레스, 흑백 캣 메이드 드레스, 하늘색 눈꽃 퍼 케이프 드레스, 크림 퍼 리본 케이프 코트, 연보라 고양이 퍼 케이프 코트, 클래식 메이드 롱드레스, 블랙 핑크 밀리터리 드레스, 버건디 트위드 퍼 케이프 드레스, 버건디 화이트 로리타 드레스, 화이트 블라우스 체크 스커트 세트, 핑크 베어 퍼 코트, 네이비 크림 프린스 드레스)과 헤드웨어 3종(고양이귀 메이드 헤드드레스, 메이드 헤드드레스, 핑크 곰귀 후드)을 같은 방식으로 추가했다. 곰귀 후드는 머리 장식이라 코트와 분리한 별도 헤드웨어 아이템으로 구현했다.
@@ -90,6 +90,17 @@
 - 구체 의상은 위 두 의류 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
 - RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 착용 레이어가 실제 `Overhead` 또는 `EyeCover` Def와 동일한 경우 체형 접미사를 추가하지 않는다. 따라서 머리 장식품은 방향별 텍스처만 사용하도록 `Overhead`를 유지한다.
 - 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
+
+## 실제 헤어스타일 제작 규칙
+
+- 실제 헤어스타일은 `HairDef` / `StyleItemDef` 계층만 사용한다. 착용형 머리 장식품은 기존 `LillyClothes_HeadwearBase`를 사용한다.
+- 공통 부모는 `LillyClothes_HairBase`이며 파일은 `Defs/Hair/Hair_Base.xml`이다.
+- 구체 Def·텍스처 파일명, texPath, 방향 접미사, 아이콘 규칙은 [rimworld-hairstyle-art 스킬](.agents/skills/rimworld-hairstyle-art/SKILL.md)을 단일 기준으로 삼는다.
+- 헤어와 의류 모두 `Graphic_Multi`의 북·동·남·서 네 슬롯을 사용한다. `_north`, `_east`, `_south`를 기본 자산으로 두며, 서쪽이 비대칭이면 `_west`를 별도 제작하고 그렇지 않으면 동쪽 텍스처의 자동 반전을 사용할 수 있다.
+- HairDef의 `texPath`는 그대로 사용되며 Apparel 체형 접미사가 붙지 않는다. 기본 스타일 아이콘은 `texPath + "_south"`이므로 별도 `iconPath`가 없으면 남쪽 파일이 필요하다.
+- 기본 그래픽은 `CutoutHair` 셰이더와 Pawn 헤어 색상을 사용한다. `styleGender`는 성별 제한이 아닌 선택 가중치에 영향을 주고, `styleTags`는 연령 필터 및 스타일 선택에 영향을 줄 수 있으므로 검증된 태그만 사용한다.
+- 헤어스타일에는 의상의 192×192px 제한, `_Female` 접미사, Apparel 레이어, 제작 작업대, recipeMaker를 적용하지 않는다. 캔버스는 RimWorld Core 헤어 텍스처와 게임 렌더링을 비교해 정한다.
+- 구체 헤어스타일이 추가되기 전까지 현재 구현은 공통 HairDef 베이스만 포함한다.
 
 ## 6. 의상 레이어 및 게임 밸런스 정책
 
@@ -157,6 +168,7 @@
 - [ ] 저장소 메인 README.md를 읽었다.
 - [ ] RimWorldModBase 공통 README.MD를 읽었다.
 - [ ] 현재 작업에 필요한 SKILL.md를 직접 읽었다.
+- [ ] 실제 헤어스타일 작업이면 rimworld-hairstyle-art SKILL.md를 읽고 파일명·방향·아이콘 규칙을 적용했다.
 - [ ] 수정 대상 파일과 관련 Def·텍스처·경로를 실제로 확인했다.
 - [ ] 참조 체형의 PNG 크기와 정렬 정보를 확인했다.
 - [ ] 미확인 사항을 확정 사실로 기록하지 않았다.
@@ -195,7 +207,7 @@
 
 ## 11. 이미지 생성 수 최소화 규칙
 
-의상 제작은 **최초 샘플 이미지 1장만 생성한 다음 즉시 실제 게임용 의상 PNG 제작**으로 진행한다. 사용자가 여러 시안을 명시적으로 요구하지 않는 한 후보 이미지, 컨셉 보드, 색상별 변형, 각도별 컨셉 그림, 장식용 이미지 및 반복 중간 렌더를 만들지 않는다. 샘플을 확인한 뒤 반복적인 컨셉 이미지 단계를 두지 말고, 해당 디자인을 기준으로 인벤토리 아이콘과 필요한 방향·체형별 착용 PNG를 바로 제작한다. 정렬 확인은 기준 몸체와 기존 PNG를 합성해 수행하고, 검사용 합성 이미지는 배포하지 않는다. 추가 이미지 생성 대신 기존 게임용 PNG를 직접 수정하며, 새 이미지 생성은 사용자가 구체적으로 재시안을 요청한 경우에만 허용한다. 상세 절차는 [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 따른다.
+의상 제작은 **최초 샘플 이미지 1장만 생성한 다음 즉시 실제 게임용 의상 PNG 제작**으로 진행한다. 헤어스타일도 전용 아트 스킬에 따라 불필요한 후보·컨셉 이미지를 만들지 않고 필요한 샘플 1장 후 실제 방향별 PNG로 진행한다. 사용자가 여러 시안을 명시적으로 요구하지 않는 한 후보 이미지, 컨셉 보드, 색상별 변형, 각도별 컨셉 그림, 장식용 이미지 및 반복 중간 렌더를 만들지 않는다. 샘플을 확인한 뒤 반복적인 컨셉 이미지 단계를 두지 말고, 해당 디자인을 기준으로 인벤토리 아이콘과 필요한 방향·체형별 착용 PNG를 바로 제작한다. 정렬 확인은 기준 몸체와 기존 PNG를 합성해 수행하고, 검사용 합성 이미지는 배포하지 않는다. 추가 이미지 생성 대신 기존 게임용 PNG를 직접 수정하며, 새 이미지 생성은 사용자가 구체적으로 재시안을 요청한 경우에만 허용한다. 상세 절차는 [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 따른다.
 
 
 ## 측면 바디 기울기와 의상 정렬 규칙

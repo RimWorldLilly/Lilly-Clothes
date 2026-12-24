@@ -42,6 +42,21 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - 실제 헤어스타일은 의류 `ThingDef`가 아니라 `HairDef`를 사용합니다. `Defs/Hair/Hair_Base.xml`의 `LillyClothes_HairBase`는 `HairDef`를 상속하는 별도 추상 베이스이며 기본 `styleGender`는 `Any`입니다. 구체 헤어 Def에서 `label`, `texPath`와 필요한 스타일 태그를 지정하고, 필요하면 `styleGender`를 개별 재정의합니다. 헤어스타일은 인벤토리 장비나 제작 대상이 아니므로 의상 베이스 및 재봉 작업대를 사용하지 않습니다.
 - 현재는 헤어스타일 상속용 추상 베이스만 추가되어 있으며, 개별 헤어스타일 Def와 텍스처는 아직 포함하지 않습니다.
 
+## 실제 헤어스타일 파일 및 텍스처 규칙
+
+실제 헤어스타일은 의상과 별도 규칙을 사용합니다. 자세한 제작 절차는 [헤어스타일 아트 제작 스킬](.agents/skills/rimworld-hairstyle-art/SKILL.md)을 따릅니다.
+
+- Def 파일: `Defs/Hair/<Group>/Hair_<Name>.xml`
+- defName: `LillyClothes_Hair_<Name>`
+- 텍스처 폴더: `Textures/Hair/<Group>/<Name>/`
+- 기본 texPath: `Hair/<Group>/<Name>/<Name>` (`Textures/`, `.png`, 방향 접미사 제외)
+- 방향 텍스처: `_north`, `_east`, `_south`를 기본으로 준비합니다. 서쪽이 동쪽과 비대칭이면 `_west`도 별도 제작합니다. 서쪽 파일이 없으면 게임이 동쪽을 반전해 사용할 수 있습니다.
+- 기본 스타일 아이콘은 남쪽 텍스처를 사용합니다. 별도 아이콘이 필요할 때만 `<Name>_icon.png`와 `iconPath`를 추가합니다.
+- 헤어와 의류 모두 네 방향 슬롯을 지원하지만, HairDef는 Apparel처럼 체형 접미사를 붙이지 않습니다.
+- HairDef는 `Graphic_Multi`와 `CutoutHair` 셰이더를 사용하고 폰의 헤어 색상을 전달받으므로 중립적인 명암과 투명 배경을 기준으로 제작합니다.
+- `styleGender`는 성별별 선택 가중치이지 하드 제한이 아닙니다. `styleTags`는 연령 필터 및 스타일 선택에 영향을 줄 수 있으므로 검증된 태그만 사용합니다.
+- 헤어에는 의상의 192×192px 제한이나 `_Female` 체형 접미사 규칙을 적용하지 않습니다. 실제 Core 헤어 텍스처와 게임 내 머리 크기를 비교해 캔버스를 결정합니다.
+
 ## 아이콘 및 파일명 규칙
 
 모든 아이템은 인벤토리 아이콘과 착용 그래픽을 준비합니다. 초기 일반 의상은 Female 변형만 제작하며, 모자·헤드기어 같은 머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작합니다. 구체적인 경로와 예시는 [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 따릅니다.
@@ -57,6 +72,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 - [AI 작업 가이드](AI_WORK_GUIDE.md)
 - [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)
+- [헤어스타일 아트 제작 스킬](.agents/skills/rimworld-hairstyle-art/SKILL.md)
 - [개발 계획](plan.md)
 - [RimWorldModBase 공통 개발 지침](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
 

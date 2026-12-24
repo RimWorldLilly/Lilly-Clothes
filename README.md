@@ -1,4 +1,4 @@
-[AI 작업 가이드](AI_WORK_GUIDE.md) | [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md) | [공통 개발 지침](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
+[AI 작업 가이드](AI_WORK_GUIDE.md) | [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md) | [헤어스타일 아트 제작 스킬](.agents/skills/rimworld-hairstyle-art/SKILL.md) | [공통 개발 지침](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
 
 [한국어](README.ko.md) | [English](README.en.md)
 
