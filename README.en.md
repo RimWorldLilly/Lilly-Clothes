@@ -33,12 +33,14 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Six more outfits were added next (Cream Fur-Collar Long Coat, Beige Fur-Collar Long Coat, White Wedding Dress, White-Blue Sheep Dress, Pink Cape Dress, and Black Dragon Qipao Dress) plus two separate headwear items (Silver Tiara and Sheep-Horn Headdress).
 - Eleven more outfits were added next (White-Pink Petal Dress, Deep Blue Off-Shoulder Coat Dress, Pink Strawberry Lolita Dress, Lavender Sailor Lolita Dress, Black-Gold Military Cape Dress, Black-White Corset Maid Dress, Sky Stripe Sailor Dress, Sky-Blue Snow Fur Coat Set, Purple Coat Plaid Skirt Set, Blue Butterfly Dress, and White-Pink Chinese Dress) plus three separate headwear items (Strawberry Hat, White Marine Hat, and White Snow Beret).
 
-## Abstract ThingDef hierarchy
+## Abstract Def hierarchy and actual hairstyles
 
 - `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Fabric costs, durability, and work amount, and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
 - `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses the vanilla `Overhead` layer.
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
-- Concrete items inherit one of the two category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
+- Concrete wearable items inherit one of the apparel category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
+- Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
+- Only the shared hairstyle base is included at this stage; individual hairstyle Defs and their textures have not yet been added.
 
 ## Icons and file naming
 

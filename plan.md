@@ -760,3 +760,23 @@ ApparelMakeableBase
 - 각 아이템은 아이콘(192x192)과 Female 남·북·동 착용 텍스처(128x128, 헤드웨어는 방향별만), Def XML을 갖췄고, 의상별 미리보기 11장을 추가해 총 52장, 창작마당 프리뷰는 총 108종을 7장 구성으로 갱신했다. About Preview.png 아이콘 격자도 전체 아이템 기준으로 재생성했다.
 - 검증: XML 파싱, 텍스처 경로·파일명 일치, PNG 192px 이하, 기준 몸체·머리 합성 미리보기 확인. 게임 내 로드·착용 테스트는 아직 실행하지 않았다.
 - 버전: 앞 추가분과 같은 커밋으로 묶는 전제로 PATCH 120을 유지하고 MINOR만 신규 아이템 14종만큼 올려 v0.101.120 항목으로 갱신했다. About.xml의 modVersion은 0.10.48 그대로다.
+## 28. 실제 헤어스타일용 HairDef 추상 베이스 추가 (2026-12-25)
+
+### REQ-20 — 실제 헤어스타일은 HairDef 계층 사용
+- 실제 헤어스타일은 의류용 `ThingDef` 또는 `Apparel`을 상속하지 않고 RimWorld 1.7의 `HairDef`를 사용한다.
+- `Defs/Hair/Hair_Base.xml`에 공통 추상 `LillyClothes_HairBase`를 둔다.
+- 공통 기본 성별은 `Any`로 설정하며, 구체 헤어스타일에서 필요할 때 성별과 스타일 태그를 재정의한다.
+- 헤어스타일은 인벤토리 아이템이나 재봉 작업대 제작 레시피로 취급하지 않는다.
+
+### TASK-20 — 헤어스타일 추상 Def 추가
+- [x] `LillyClothes_HairBase` 추상 HairDef 추가
+- [x] README 한국어·영어 및 AI 작업 가이드에 의류 계층과의 차이 기록
+- [ ] 구체 헤어스타일 Def 및 방향별 텍스처 추가
+
+### TEST-20 — 헤어스타일 상속 및 게임 내 표시
+- [x] RimWorld 1.7의 `HairDef : StyleItemDef` 구조와 기본 `styleGender=Any` 확인
+- [ ] XML 로드 및 자식 HairDef 상속 확인
+- [ ] 게임 내 헤어스타일 선택 UI 및 렌더링 확인
+
+### 결정 이력
+- 실제 헤어스타일은 `Defs/Hair/Hair_Base.xml`의 `LillyClothes_HairBase`를 상속한다. 모자·리본·티아라 등 착용형 머리 장식품은 기존 `LillyClothes_HeadwearBase`를 계속 사용한다.
