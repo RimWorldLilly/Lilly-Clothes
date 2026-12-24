@@ -26,7 +26,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - 모든 장비는 `LillyClothes_EquipmentBase`를 공통 부모로 하고, `LillyClothes_HeadwearBase` 또는 `LillyClothes_ClothingBase`를 상속합니다.
 - 초기 일반 의상은 Female 체형만 제작합니다. 모자·헤드기어 등 머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작합니다.
 - 새 모드의 PackageId는 Lilly.Clothes입니다. 기존 [LillyDress](https://github.com/RimWorldLilly/LillyDress)는 Lilly.Dress로 변경합니다.
-- 의상 목록, 체형 지원 범위, 방향별 텍스처 구성 및 제작 재료는 조사·설계 중입니다.
+- 하라주쿠·고딕 블랙·스위트 핑크 로리타 드레스 3종의 Def, 아이콘과 Female 방향별 착용 텍스처가 추가되었습니다. 게임 내 착용 테스트는 아직 실행하지 않았습니다.
 
 ## Def 상속 구조
 

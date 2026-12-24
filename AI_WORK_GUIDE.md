@@ -71,7 +71,7 @@
 
 ## 4. 프로젝트 파일과 구조
 
-현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 아직 구체적인 의상 아이템 Def와 Textures 리소스는 없다. Languages, Build 스크립트 또는 C# 프로젝트도 추가되지 않았다.
+현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 구체적인 의상 아이템으로 하라주쿠 로리타 드레스 Def(`Defs/Apparel/Harajuku/Apparel_HarajukuLolitaDress.xml`)와 아이콘·Female 방향별 텍스처(`Textures/Apparel/Harajuku/LolitaDress/`)가 있다. 게임 내 착용 테스트는 아직 실행하지 않았다. Languages, Build 스크립트 또는 C# 프로젝트도 추가되지 않았다.
 
 ## 5. ThingDef 상속 구조
 

@@ -26,7 +26,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - All wearable items inherit `LillyClothes_EquipmentBase`, then either `LillyClothes_HeadwearBase` or `LillyClothes_ClothingBase`.
 - Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
-- The clothing list, supported body variants, directional texture layout, and recipes are still under investigation.
+- The Harajuku, Gothic Black, and Sweet Pink Lolita Dresses now have Defs, inventory icons, and Female directional worn textures. In-game wear testing has not been run yet.
 
 ## Abstract ThingDef hierarchy
 
