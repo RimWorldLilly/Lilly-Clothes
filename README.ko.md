@@ -30,10 +30,10 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 ## Def 상속 구조
 
-- `LillyClothes_EquipmentBase`: `ApparelMakeableBase`를 상속하는 모드 공통 추상 Def이며 내구도 사용만 공통으로 설정합니다.
+- `LillyClothes_EquipmentBase`: `ApparelMakeableBase`를 상속하는 모드 공통 추상 Def입니다. Fabric 재료, 재료 수량 45, 최대 내구도 100, 제작 작업량 2400을 공통 설정하며, 개별 아이템은 필요한 경우 재정의할 수 있습니다.
 - `LillyClothes_HeadwearBase`: 머리 장식품용 추상 Def입니다. `UpperHead`와 `Overhead`를 사용합니다.
 - `LillyClothes_ClothingBase`: 일반 의상용 추상 Def입니다. 기본 몸 부위 그룹과 `LillyClothes_Layer_Outer`를 제공하며, 개별 아이템은 실제 디자인에 맞게 덮는 부위와 레이어를 재정의해야 합니다.
-- 실제 아이템은 추상 Def 중 하나를 상속하고 `defName`, 이름, 아이콘 경로, 착용 그래픽 경로, 재료 및 제작 설정을 개별 지정합니다.
+- 실제 아이템은 추상 Def 중 하나를 상속하고 `defName`, 이름, 아이콘 경로, 착용 그래픽 경로, 아이템별 질량 등을 지정합니다. 기본 재료·재료 수량·내구도·작업량은 공통 부모에서 상속하며, 예외적인 아이템만 개별 재정의합니다.
 
 ## 아이콘 및 파일명 규칙
 

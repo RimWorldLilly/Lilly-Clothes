@@ -8,14 +8,8 @@
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
+<statBases>
+<Mass>0.5</Mass>
     </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_BlueHeadDress</wornGraphicPath>
@@ -29,14 +23,8 @@
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress2</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
+<statBases>
+<Mass>0.5</Mass>
     </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_BlueHeadDress2</wornGraphicPath>
@@ -50,14 +38,8 @@
       <texPath>Apparel/Lilly/Lilly_RedHeadDress</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
+<statBases>
+<Mass>0.5</Mass>
     </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress</wornGraphicPath>
@@ -71,14 +53,8 @@
       <texPath>Apparel/Lilly/Lilly_RedHeadDress2</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
+<statBases>
+<Mass>0.5</Mass>
     </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress2</wornGraphicPath>
@@ -92,14 +68,8 @@
       <texPath>Apparel/Lilly/Lilly_RedHeadDress3</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
+<statBases>
+<Mass>0.5</Mass>
     </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress3</wornGraphicPath>

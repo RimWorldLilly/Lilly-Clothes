@@ -577,3 +577,39 @@ ApparelMakeableBase
 | 날짜 | 결정 / 변경 | 이유 | 영향 |
 |---|---|---|---|
 | 2026-12-24 | 측면 의상 텍스처는 측면 바디 원본의 기울기를 그대로 따른다 | 바디 자세와 의상 정렬 불일치 방지 | REQ-15, TEST-15, 의상 아트 스킬 |
+
+
+## 19. 공통 제작 기본값의 최상위 추상 Def 통합
+
+### REQ-16 — 공통 재료·내구도·작업량 상속
+
+모든 장비가 공유하는 제작 기본값을 범주별 Def가 아닌 최상위 LillyClothes_EquipmentBase에 정의한다.
+
+| 속성 | 공통 기본값 | 설정 위치 |
+|---|---:|---|
+| 재료 카테고리 | Fabric | EquipmentBase |
+| 재료 수량 | 45 | EquipmentBase의 costStuffCount |
+| 최대 내구도 | 100 | EquipmentBase의 statBases |
+| 제작 작업량 | 2400 | EquipmentBase의 statBases |
+| 질량 | 공통화하지 않음 | 개별 아이템 |
+
+- 모든 머리 장식품과 일반 의상은 기본적으로 같은 제작 재료와 작업량을 상속한다.
+- 특별한 재료나 제작량이 필요한 아이템만 개별 ThingDef에서 재정의한다.
+- Mass는 아이템 크기·형태에 따라 달라질 수 있으므로 최상위 공통값으로 이동하지 않는다.
+- 현재 Def에 recipeMaker 또는 별도 RecipeDef를 추가하지 않는다. 실제 제작법·작업대·레시피 연결은 별도 조사 및 결정 사항이다.
+- 기존 아이템 Def에 반복 정의되어 있던 값을 공통화한다.
+
+### TEST-16 — 공통 제작값 상속 검사
+
+| 테스트 ID | 절차 | 기대 결과 | 상태 |
+|---|---|---|---|
+| TEST-16A | EquipmentBase와 자식 Def의 costStuffCount/stuffCategories 비교 | 공통값은 부모에만 존재하고 아이템별 중복 정의 없음 | 정적 확인 완료 |
+| TEST-16B | 모든 자식 Def의 statBases 확인 | MaxHitPoints와 WorkToMake는 공통 부모에 있고 Mass는 아이템별 유지 | 정적 확인 완료 |
+| TEST-16C | RimWorld 1.7에서 상속 결과 및 제작 관련 UI 확인 | 모든 의류형 장비가 기본값을 정상 상속 | 게임 테스트 미실행 |
+
+### 결정 이력
+
+| 날짜 | 결정 / 변경 | 이유 | 영향 |
+|---|---|---|---|
+| 2026-12-24 | Fabric 45, MaxHitPoints 100, WorkToMake 2400을 LillyClothes_EquipmentBase로 이동 | 기존 의상·머리 장식품에 반복되던 공통값을 한 곳에서 관리 | REQ-16, TEST-16 |
+| 2026-12-24 | Mass는 아이템별 속성으로 유지 | 아이템 크기와 형태에 따라 달라질 수 있음 | REQ-16 |

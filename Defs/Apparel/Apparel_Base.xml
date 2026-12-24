@@ -3,6 +3,15 @@
   <!-- Lilly-Clothes의 모든 의류형 장비가 공유하는 최상위 추상 Def. -->
   <ThingDef Name="LillyClothes_EquipmentBase" ParentName="ApparelMakeableBase" Abstract="True">
     <useHitPoints>true</useHitPoints>
+    <!-- 공통 제작 기본값: 필요한 개별 아이템은 자식 Def에서 재정의 가능 -->
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+    </statBases>
   </ThingDef>
 
   <!-- 모자·머리 장식품 공통 추상 Def. Overhead는 체형 접미사 생략에 필요한 기본 레이어다. -->
