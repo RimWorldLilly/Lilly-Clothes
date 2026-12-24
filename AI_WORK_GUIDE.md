@@ -76,8 +76,8 @@
 ## 5. ThingDef 상속 구조
 
 - `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. 현재 공통 설정은 내구도 사용뿐이며 전투·이동·환경 성능 스탯, 임의의 재료·가격·제작 속성을 추가하지 않는다.
-- `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 `UpperHead`, 레이어는 `Overhead`다.
-- `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 일반 의류용 기본 bodyPartGroups와 `LillyClothes_Layer_Outer`를 제공한다. 개별 아이템은 실제 덮는 부위와 조합 설계에 따라 `bodyPartGroups`와 `layers`를 명시적으로 재정의한다.
+- `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `Overhead`다.
+- `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 머리부터 발까지 기본 인체 전체를 덮는 `bodyPartGroups`와 `LillyClothes_Layer_Outer`를 제공한다. RimWorld 1.7 Core의 유효한 인체 그룹(`FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`)만 사용하며, 존재가 확인되지 않은 `MiddleFingers`는 사용하지 않는다. 개별 아이템에서 별도 부위 목록을 추가할 경우 XML 상속 규칙상 부모 목록에 항목이 추가될 수 있으므로 의도적인 전체 재정의가 필요하면 `Inherit="False"`를 명시한다.
 - 구체 의상은 위 두 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
 - RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 착용 레이어가 실제 `Overhead` 또는 `EyeCover` Def와 동일한 경우 체형 접미사를 추가하지 않는다. 따라서 머리 장식품은 방향별 텍스처만 사용하도록 `Overhead`를 유지한다.
 - 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
@@ -236,3 +236,11 @@
 - 측면은 실제 사람 허리 기준으로 그리지 않는다. 허리 곡선 없는 짧고 두꺼운 통형 몸통 기준.
 - 치마단 등 디자인은 정면 버전을 기준으로 모든 방향을 일치시킨다.
 - 측면 텍스처는 기본으로 시계방향 10도 기울여 배치한다.
+
+
+## 12. 전신 의상 및 머리 전체 커버리지 결정 (2026-12-24)
+
+- `LillyClothes_HeadwearBase`는 `FullHead`와 `Overhead`를 사용한다. Overhead 전역 drawOrder는 변경하지 않는다.
+- `LillyClothes_ClothingBase`는 머리부터 발까지 Core의 유효한 인체 BodyPartGroupDef 전체를 포함한다: `FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`.
+- `MiddleFingers`는 RimWorld 1.7 Core의 `BodyPartGroups.xml`에서 확인되지 않아 제거한다.
+- 개별 의상 Def의 bodyPartGroups 자식 목록은 XML 상속 시 부모 목록에 추가되므로, 부모 커버리지를 줄이는 재정의가 필요하면 `Inherit="False"`를 명시해야 한다.

@@ -31,8 +31,8 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 ## Abstract ThingDef hierarchy
 
 - `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`; it enables durability without adding gameplay bonuses.
-- `LillyClothes_HeadwearBase` provides the shared headwear body coverage and the vanilla `Overhead` layer.
-- `LillyClothes_ClothingBase` provides default clothing body groups and the project-owned `LillyClothes_Layer_Outer`. Individual items must override coverage and layers when their design requires it.
+- `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses the vanilla `Overhead` layer.
+- `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
 - Concrete items inherit one of the two category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
 
 ## Icons and file naming

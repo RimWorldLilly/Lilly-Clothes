@@ -490,7 +490,7 @@ ApparelMakeableBase
 | Def 이름 | 파일 | 역할 |
 |---|---|---|
 | LillyClothes_EquipmentBase | Defs/Apparel/Apparel_Base.xml | 모든 의류형 장비의 공통 부모. Fabric 45, MaxHitPoints 100, WorkToMake 2400 등 공통 제작 기본값 설정 |
-| LillyClothes_HeadwearBase | Defs/Apparel/Apparel_Base.xml | 모자·머리 장식품. UpperHead / Overhead |
+| LillyClothes_HeadwearBase | Defs/Apparel/Apparel_Base.xml | 모자·머리 장식품. FullHead / Overhead |
 | LillyClothes_ClothingBase | Defs/Apparel/Apparel_Base.xml | 일반 의상. 기본 bodyPartGroups 및 LillyClothes_Layer_Outer |
 
 - `LillyClothes_EquipmentBase`는 바닐라 `ApparelMakeableBase`를 상속한다.
@@ -689,3 +689,32 @@ ApparelMakeableBase
 | 2026-12-24 | 일반 의상에만 적용하고 Overhead 머리 장식품은 제외 | 모자 단독 착용으로 몸 전체가 사라지는 문제 방지 |
 | 2026-12-24 | 기본 몸체 렌더 노드만 제어 | 머리·헤어·의상 등 다른 렌더 노드 유지 |
 | 2026-12-24 | 전체 모드 의상 적용 여부를 별도 옵션으로 제공하고 기본값은 끔 | 기존 Lilly-Clothes 전용 동작 보존 |
+
+
+## 22. 전신 의상 커버리지 및 머리 전체 커버리지
+
+### REQ-19 — 공통 의상 추상 Def는 전신을 덮는다
+
+- `LillyClothes_HeadwearBase`는 `FullHead`를 사용하고 착용 레이어는 기존 `Overhead`를 유지한다.
+- `LillyClothes_ClothingBase`는 머리부터 발까지 모든 기본 인간형 인체 그룹을 포함한다: `FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`.
+- 단일 `FullBody` 그룹은 RimWorld 1.7 Core에 없으므로 사용하지 않는다.
+- `MiddleFingers`는 Core의 `BodyPartGroups.xml`에 정의되지 않아 사용하지 않는다.
+- 개별 의상 Def의 `bodyPartGroups` 자식 목록은 XML 상속 시 부모 목록에 추가된다. 부모 범위를 줄이려면 `Inherit="False"`를 사용해야 하며, 일반 전신 드레스는 공통 부모 목록을 그대로 상속한다.
+- `Overhead`의 전역 `drawOrder`는 변경하지 않는다.
+
+### TEST-19 — 전신 커버리지 정적 확인
+
+| 테스트 ID | 절차 | 기대 결과 | 상태 |
+|---|---|---|---|
+| TEST-19A | Apparel_Base.xml의 HeadwearBase 확인 | `FullHead` + `Overhead` | [x] |
+| TEST-19B | Apparel_Base.xml의 ClothingBase 확인 | 위에 명시된 11개 Core 인체 그룹이 각각 한 번씩 존재하고 `MiddleFingers`가 없음 | [x] |
+| TEST-19C | 구체 의상 Def 상속 확인 | 일반 전신 의상이 ClothingBase의 전신 커버리지를 상속 | [x] |
+| TEST-19D | Apparel_Layers.xml 확인 | 바닐라 `Overhead` 전역 drawOrder를 수정하지 않음 | [x] |
+
+### 결정 이력
+
+| 날짜 | 결정 / 변경 | 이유 | 영향 |
+|---|---|---|---|
+| 2026-12-24 | 모자 추상 Def의 커버리지를 `UpperHead`에서 `FullHead`로 변경하고 `Overhead`는 유지 | 모자류가 머리 전체를 덮도록 함 | REQ-19, TEST-19A |
+| 2026-12-24 | 일반 의상 추상 Def에 `FullHead`를 추가하고 Core에 없는 `MiddleFingers`를 제거 | 의상 공통 기본값을 머리부터 발까지 전신 커버리지로 통일 | REQ-19, TEST-19B–C |
+| 2026-12-24 | `Overhead` 전역 drawOrder는 변경하지 않음 | 다른 모드의 모자 렌더링에 영향을 주지 않도록 함 | REQ-19, TEST-19D |
