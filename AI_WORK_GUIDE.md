@@ -73,6 +73,8 @@
 
 현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 구체적인 의상 아이템으로 하라주쿠 로리타 드레스 Def(`Defs/Apparel/Harajuku/Apparel_HarajukuLolitaDress.xml`)와 아이콘·Female 방향별 텍스처(`Textures/Apparel/Harajuku/LolitaDress/`)가 있다. 게임 내 착용 테스트는 아직 실행하지 않았다. Languages, Build 스크립트 또는 C# 프로젝트도 추가되지 않았다.
 
+2026-12-24 참고 이미지 기반 의상 9종(버건디 체크 리본 케이프 코트, 흑백 메이드 로리타, 핑크 꽃무늬 와이드 슬리브, 블랙 세일러, 핑크 꽃무늬 티어드 로리타, 버건디 마녀, 핑크 퍼 케이프 코트, 블루 로즈 메이드, 화이트 블루 리본)과 헤드웨어 2종(버건디 빅 리본, 버건디 마녀 모자)을 `Defs/Apparel/General/`·`Textures/Apparel/General/<Item>/`에 추가하고 의상별 미리보기와 창작마당 프리뷰 3장을 갱신했다. 제작법은 의상마다 2x2 시트(아이콘·남·북·동) 1장을 생성해 단색 배경을 제거하고 기준 몸체 좌표에 정렬하는 방식이었다.
+
 ## 5. ThingDef 상속 구조
 
 - `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. 현재 공통 설정은 내구도 사용뿐이며 전투·이동·환경 성능 스탯, 임의의 재료·가격·제작 속성을 추가하지 않는다.

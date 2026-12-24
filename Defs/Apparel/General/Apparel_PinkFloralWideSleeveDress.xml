@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- PinkFloralWideSleeveDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PinkFloralWideSleeveDress</defName>
+    <label>핑크 꽃무늬 와이드 슬리브 드레스</label>
+    <description>넓게 퍼지는 소매와 흰 프릴 스커트가 있는 연핑크 꽃무늬 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/PinkFloralWideSleeveDress/PinkFloralWideSleeveDress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/General/PinkFloralWideSleeveDress/PinkFloralWideSleeveDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

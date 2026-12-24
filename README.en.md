@@ -27,6 +27,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
 - The Harajuku, Gothic Black, and Sweet Pink Lolita Dresses the general-clothing Cream Frill Dress, and six dresses and five headdresses copied from LillyDress now have Defs, inventory icons, and directional worn textures. In-game wear testing has not been run yet.
+- More general outfits have been added since; on 2026-12-24 nine outfits were added (Burgundy Plaid Bow Cape Coat, Black-White Maid Lolita Dress, Pink Floral Wide-Sleeve Dress, Black Sailor Dress, Pink Floral Tiered Lolita Dress, Burgundy Witch Dress, Pink Fur Cape Coat, Blue Rose Maid Dress, and White-Blue Ribbon Dress) plus two separate headwear items (Burgundy Big Bow and Burgundy Witch Hat). Per-outfit previews are in `docs/previews/`.
 
 ## Abstract ThingDef hierarchy
 
