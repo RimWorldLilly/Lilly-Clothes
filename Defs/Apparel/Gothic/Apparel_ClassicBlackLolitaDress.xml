@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ClassicBlackLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_ClassicBlackLolitaDress</defName>
+    <label>클래식 블랙 로리타 드레스</label>
+    <description>회색 세일러 칼라와 큰 리본, 검은 레이스가 달린 흰 러플 속치마가 특징인 클래식 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/Gothic/ClassicBlackLolitaDress/ClassicBlackLolitaDress</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToMake>2400</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Apparel/Gothic/ClassicBlackLolitaDress/ClassicBlackLolitaDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
