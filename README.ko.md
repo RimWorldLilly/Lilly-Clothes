@@ -53,3 +53,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - [개발 계획](plan.md)
 - [RimWorldModBase 공통 개발 지침](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
 
+
+## 이미지 제작 절차
+
+불필요한 이미지 생성을 줄이기 위해 최초 샘플 이미지는 1장만 만든 뒤 곧바로 실제 게임용 의상 PNG를 제작합니다. 여러 후보·컨셉 보드·중간 렌더는 사용자가 요청한 경우에만 생성합니다. 자세한 규칙은 [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 따릅니다.

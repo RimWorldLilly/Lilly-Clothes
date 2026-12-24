@@ -52,3 +52,7 @@ Every item must include an inventory icon and worn graphics. Initial regular app
 - [Apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md)
 - [Development plan](plan.md)
 - [RimWorldModBase common development rules](https://github.com/RimWorldLilly/RimWorldModBase/blob/master/README.MD)
+
+## Artwork production workflow
+
+To avoid unnecessary image generation, create only one initial sample image, then proceed directly to the actual in-game apparel PNGs. Do not create multiple candidates, concept boards, or repeated intermediate renders unless explicitly requested. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md).
