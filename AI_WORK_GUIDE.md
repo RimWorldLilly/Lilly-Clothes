@@ -15,10 +15,10 @@
 | 기본 브랜치 | main |
 | 대상 게임 | RimWorld 1.7 |
 | 개발 방향 | 현대 여성 의상 및 외형 꾸미기 |
-| 초기 구현 방향 | XML Def + 이미지 텍스처 우선 검토 |
-| C# / Harmony | 현재 요구사항으로 확정되지 않음 |
+| 구현 방향 | XML Def + 이미지 텍스처 + 필요한 기능의 C# / Harmony |
+| C# / Harmony | 기본 몸체 표시 제어 및 모드 옵션에 사용 |
 | PackageId | Lilly.Clothes |
-| 상태 | 추상 ThingDef 기반 구조 추가 단계 |
+| 상태 | 의상 콘텐츠 및 기본 몸체 표시 옵션 구현 단계 |
 
 ### PackageId 및 기존 모드 분리
 
@@ -71,7 +71,7 @@
 
 ## 4. 프로젝트 파일과 구조
 
-현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 구체적인 의상 아이템으로 하라주쿠 로리타 드레스 Def(`Defs/Apparel/Harajuku/Apparel_HarajukuLolitaDress.xml`)와 아이콘·Female 방향별 텍스처(`Textures/Apparel/Harajuku/LolitaDress/`)가 있다. 게임 내 착용 테스트는 아직 실행하지 않았다. Languages, Build 스크립트 또는 C# 프로젝트도 추가되지 않았다.
+현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 구체적인 의상 아이템으로 하라주쿠 로리타 드레스 Def(`Defs/Apparel/Harajuku/Apparel_HarajukuLolitaDress.xml`)와 아이콘·Female 방향별 텍스처(`Textures/Apparel/Harajuku/LolitaDress/`)가 있다. 게임 내 착용 테스트는 아직 실행하지 않았다. 폰 기본 몸체 표시 옵션을 위한 C# 프로젝트, Build.bat, GitHub Actions 및 한국어·영어 키드 번역이 추가되었다. 실제 게임 로드 및 UI 테스트는 별도 확인이 필요하다.
 
 ## 5. ThingDef 상속 구조
 
@@ -235,3 +235,23 @@
 - 픽셀 변형(왜곡)으로 치마가 잘리면 조작하지 말고 다시 그린다.
 - 측면은 실제 사람 허리 기준으로 그리지 않는다. 허리 곡선 없는 짧고 두꺼운 통형 몸통 기준.
 - 치마단 등 디자인은 정면 버전을 기준으로 모든 방향을 일치시킨다.
+
+
+## 16. 폰 기본 몸체 표시 제어
+
+### 기능
+
+- 모드 옵션의 `LillyClothes_HideBaseBodyWhenWearingLillyClothes` 설정으로 Lilly-Clothes 일반 의상 착용자의 기본 몸체 그래픽을 숨긴다.
+- 기본값은 `false`다. 기존 세이브와 기본 외형은 설정을 켜기 전까지 바뀌지 않는다.
+- Harmony 패치 대상은 RimWorld 1.7의 `PawnRenderNodeWorker_Body.CanDrawNow(PawnRenderNode, PawnDrawParms)`다. 원본 반환값이 `true`일 때만 조건부로 `false`로 바꾸며, 원래 게임 로직이 숨긴 몸체를 다시 표시하지 않는다.
+- 착용 중인 의상 중 `modContentPack.PackageId == Lilly.Clothes`인 아이템을 찾고, 그 아이템의 ApparelLayerDef에 `Overhead`가 아닌 레이어가 있으면 일반 의상으로 판정한다.
+- 따라서 Lilly-Clothes 모자·헤드기어만 착용한 경우에는 몸체를 숨기지 않는다. 다른 모드의 의상만 착용한 폰에도 영향을 주지 않는다.
+- 머리·헤어·모자·의상 및 다른 렌더 노드는 패치하지 않는다. 초상화 렌더에도 같은 조건이 적용된다.
+- 설정 및 패치는 `Source/LillyClothesMod.cs`, `Source/LillyClothesSettings.cs`, `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`에 둔다.
+- 설정 UI 아이콘은 `Textures/Lilly_64.png`를 사용한다.
+
+### 주의 및 검증
+
+- 현재 패치는 기본 `PawnRenderNodeWorker_Body`의 메서드에 적용된다. 다른 종족 모드가 별도 Worker를 사용해 해당 메서드를 재정의하면 그 Worker는 별도 호환 검토가 필요하다.
+- 침대·누운 자세·스토리텔러 연출 등 원본 게임 로직에서 몸체가 숨겨진 경우를 변경하지 않는다.
+- 설정 켜기/끄기, Lilly 의상 착용/해제, 모자만 착용, 다른 모드 의상만 착용, 초상화, 침대 자세를 테스트한다.

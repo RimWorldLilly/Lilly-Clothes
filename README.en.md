@@ -74,3 +74,14 @@ When the side-view body reference is tilted, the clothing must follow the same d
 - A 1×1 manual tailoring bench that does not require electricity.
 - Only the workbench ThingDef has been added; apparel RecipeDefs and recipe-to-workbench links remain separate work.
 - Its graphic path is `Things/Building/Production/LillyClothes_TailoringBench`; the texture must be created separately.
+
+
+## Hide the pawn's base body
+
+Enable **Hide base body when wearing Lilly-Clothes apparel** in Mod Settings to hide only the pawn's default body graphic while at least one regular Lilly-Clothes apparel item is worn.
+
+- Disabled by default to preserve the existing appearance.
+- Wearing only Lilly-Clothes headwear on the Overhead layer does not hide the body.
+- Head, hair, hats, apparel, and other render nodes remain visible.
+- The base body becomes visible again after the qualifying apparel is removed or only apparel from other mods is worn.
+- The setting also applies to pawn portraits.

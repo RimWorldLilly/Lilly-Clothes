@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyClothes_HideBaseBodyWhenWearingLillyClothes>Hide base body when wearing Lilly-Clothes apparel</LillyClothes_HideBaseBodyWhenWearingLillyClothes>
+  <LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>Hides only the default pawn body when a regular Lilly-Clothes apparel item is worn. Headwear alone does not hide the body.</LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>
+</LanguageData>
