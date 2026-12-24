@@ -1,13 +1,5 @@
-v0.6.26
-- [변경] LillyClothes_TailoringBench 크기를 3×1에서 1×1로 변경 (건설 크기 및 그래픽 drawSize)
-
-v0.6.25
-- [추가] LillyClothes_TailoringBench 전용 수동 재봉 작업대 ThingDef 추가 (3×1, 비전동, Bills 탭)
-- [분리] 의상 RecipeDef는 작업대 Def와 분리하고 개별 recipeUsers로 연결하도록 설계
-
-v0.5.24
-- [변경] Fabric 재료 카테고리, 재료 수량 45, 최대 내구도 100, 작업량 2400을 LillyClothes_EquipmentBase로 통합
-- [정리] 기존 의상·머리 장식품 Def에서 중복 제작 기본값 제거, 아이템별 Mass는 유지
+v0.5.25
+- [추가] 전용 수동 재봉 작업대 LillyClothes_TailoringBench 텍스처 4장(기본·동쪽·북쪽·남쪽, 128x128 투명 배경) 추가
 
 v0.5.23
 - [추가] LillyDress의 Textures/Apparel/Lilly PNG(bak 제외)를 복사해 드레스 6종과 헤드드레스 5종의 Def 및 텍스처 적용
