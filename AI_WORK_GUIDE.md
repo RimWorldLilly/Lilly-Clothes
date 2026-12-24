@@ -15,10 +15,10 @@
 | 기본 브랜치 | main |
 | 대상 게임 | RimWorld 1.7 |
 | 개발 방향 | 현대 여성 의상 및 외형 꾸미기 |
-| 초기 구현 방향 | XML Def + 이미지 텍스처 우선 검토 |
-| C# / Harmony | 현재 요구사항으로 확정되지 않음 |
+| 초기 구현 방향 | XML Def + 이미지 텍스처 및 필요한 C# Harmony 패치 |
+| C# / Harmony | 기본 몸체 렌더링 숨김 Harmony 패치 구현, .NET SDK 10 프로젝트 사용 |
 | PackageId | Lilly.Clothes |
-| 상태 | 추상 ThingDef 기반 구조 추가 단계 |
+| 상태 | 추상 ThingDef·의류 Def·전용 작업대 및 렌더링 패치 구현 단계 |
 
 ### PackageId 및 기존 모드 분리
 
@@ -45,6 +45,7 @@
 - 방향별 텍스처 파일 구성과 실제 파일명 규칙
 - 상의·하의·전신 의상의 구분과 자체 레이어 세분화
 - 제작 재료, 제작 작업대, 가격 및 아이템 필수 속성
+- 전용 작업대 연결은 개별 RecipeDef가 아니라 EquipmentBase의 recipeMaker.recipeUsers 상속으로 관리
 - C# 코드 또는 외부 프레임워크의 필요 여부
 
 이 항목을 AI가 임의로 확정하지 않는다. 근거가 충분한 기술적 세부사항은 조사 후 제안하고, 콘텐츠·밸런스 결정은 사용자 확정 사항으로 관리한다.
@@ -71,7 +72,7 @@
 
 ## 4. 프로젝트 파일과 구조
 
-현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`과 `Defs/Apparel/Apparel_Layers.xml`이다. 구체적인 의상 아이템으로 하라주쿠 로리타 드레스 Def(`Defs/Apparel/Harajuku/Apparel_HarajukuLolitaDress.xml`)와 아이콘·Female 방향별 텍스처(`Textures/Apparel/Harajuku/LolitaDress/`)가 있다. 게임 내 착용 테스트는 아직 실행하지 않았다. Languages, Build 스크립트 또는 C# 프로젝트도 추가되지 않았다.
+현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`, `Defs/Apparel/Apparel_Layers.xml`, `Defs/Buildings/Building_LillyClothes.xml`이다. 구체 의상 Def와 텍스처는 `Defs/Apparel/` 및 `Textures/Apparel/` 아래에 있으며, 한국어·영어 번역은 `Languages/`에 있다. 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`의 Harmony 패치로 구현되어 있고 프로젝트는 `Source/LillyClothes.csproj`, 루트 `Build.bat`, `.github/workflows/build.yml`을 사용한다. 게임 내 착용 및 Bills UI 테스트는 별도 실행이 필요하다.
 
 2026-12-24 참고 이미지 기반 의상 9종(버건디 체크 리본 케이프 코트, 흑백 메이드 로리타, 핑크 꽃무늬 와이드 슬리브, 블랙 세일러, 핑크 꽃무늬 티어드 로리타, 버건디 마녀, 핑크 퍼 케이프 코트, 블루 로즈 메이드, 화이트 블루 리본)과 헤드웨어 2종(버건디 빅 리본, 버건디 마녀 모자)을 `Defs/Apparel/General/`·`Textures/Apparel/General/<Item>/`에 추가하고 의상별 미리보기와 창작마당 프리뷰 3장을 갱신했다. 제작법은 의상마다 2x2 시트(아이콘·남·북·동) 1장을 생성해 단색 배경을 제거하고 기준 몸체 좌표에 정렬하는 방식이었다.
 같은 날 참고 이미지 12장을 기준으로 의상 12종(검정 레이스 케이프 로리타 드레스, 흑백 캣 메이드 드레스, 하늘색 눈꽃 퍼 케이프 드레스, 크림 퍼 리본 케이프 코트, 연보라 고양이 퍼 케이프 코트, 클래식 메이드 롱드레스, 블랙 핑크 밀리터리 드레스, 버건디 트위드 퍼 케이프 드레스, 버건디 화이트 로리타 드레스, 화이트 블라우스 체크 스커트 세트, 핑크 베어 퍼 코트, 네이비 크림 프린스 드레스)과 헤드웨어 3종(고양이귀 메이드 헤드드레스, 메이드 헤드드레스, 핑크 곰귀 후드)을 같은 방식으로 추가했다. 곰귀 후드는 머리 장식이라 코트와 분리한 별도 헤드웨어 아이템으로 구현했다.
@@ -80,7 +81,8 @@
 
 ## 5. ThingDef 상속 구조
 
-- `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. 현재 공통 설정은 내구도 사용뿐이며 전투·이동·환경 성능 스탯, 임의의 재료·가격·제작 속성을 추가하지 않는다.
+- `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. Fabric 재료 수량 45, 최대 내구도 100, 제작 작업량 2400을 공통 설정하며 전투·이동·환경 성능 보너스를 추가하지 않는다.
+- RimWorld 1.7은 `ThingDef.recipeMaker`에서 `Make_<defName>` 형식의 제작법을 자동 생성한다. 공통 Def의 `recipeMaker.recipeUsers Inherit="False"`는 `LillyClothes_TailoringBench`만 지정하므로 의상과 헤드웨어의 자동 제작법은 모두 전용 작업대에만 표시된다. 새 의상을 추가할 때 별도 RecipeDef를 중복 작성하지 말고 이 상속을 유지한다.
 - `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `Overhead`다.
 - `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 머리부터 발까지 기본 인체 전체를 덮는 `bodyPartGroups`와 `LillyClothes_Layer_Outer`를 제공한다. RimWorld 1.7 Core의 유효한 인체 그룹(`FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`)만 사용하며, 존재가 확인되지 않은 `MiddleFingers`는 사용하지 않는다. 개별 아이템에서 별도 부위 목록을 추가할 경우 XML 상속 규칙상 부모 목록에 항목이 추가될 수 있으므로 의도적인 전체 재정의가 필요하면 `Inherit="False"`를 명시한다.
 - 구체 의상은 위 두 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.

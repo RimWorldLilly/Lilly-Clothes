@@ -20,7 +20,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 - RimWorld 1.7을 대상으로 합니다.
 - 현대 여성 의상 추가가 핵심 범위입니다.
-- 초기 구조는 XML Def와 이미지 텍스처를 우선 검토합니다. C# 코드와 Harmony 의존성은 필요한 근거와 요구사항이 생기기 전까지 추가하지 않습니다.
+- 아이템 Def와 그래픽은 XML 및 이미지 텍스처로 구성하고, 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`의 Harmony 패치로 처리합니다. C# 프로젝트는 .NET SDK 10을 대상으로 하며 루트 `Build.bat`과 GitHub Actions 빌드를 사용합니다.
 - 의상 PNG 한 장의 가로·세로 크기는 각각 최대 192px(192×192px)입니다. 방향별 파일도 각각 이 제한을 지킵니다.
 - 일반 의상은 자체 ApparelLayerDef를 사용합니다. 머리 장식품은 RimWorld 1.7의 체형 접미사 생략 규칙 때문에 기본 `Overhead` 레이어를 사용합니다.
 - 모든 장비는 `LillyClothes_EquipmentBase`를 공통 부모로 하고, `LillyClothes_HeadwearBase` 또는 `LillyClothes_ClothingBase`를 상속합니다.
@@ -34,7 +34,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 ## Def 상속 구조
 
-- `LillyClothes_EquipmentBase`: `ApparelMakeableBase`를 상속하는 모드 공통 추상 Def입니다. Fabric 재료, 재료 수량 45, 최대 내구도 100, 제작 작업량 2400을 공통 설정하며, 개별 아이템은 필요한 경우 재정의할 수 있습니다.
+- `LillyClothes_EquipmentBase`: `ApparelMakeableBase`를 상속하는 모드 공통 추상 Def입니다. Fabric 재료, 재료 수량 45, 최대 내구도 100, 제작 작업량 2400을 공통 설정합니다. 또한 자동 제작법의 `recipeMaker.recipeUsers`를 `LillyClothes_TailoringBench`로 지정하므로 모든 의상과 헤드웨어의 `Make_<defName>` 제작법이 전용 작업대에 등록됩니다.
 - `LillyClothes_HeadwearBase`: 머리 전체를 덮는 `FullHead` 그룹과 바닐라 `Overhead` 착용 레이어를 사용합니다.
 - `LillyClothes_ClothingBase`: 머리(`FullHead`)부터 목·몸통·어깨·팔·손·허리·다리·발까지 전체 인체 부위를 덮고 `LillyClothes_Layer_Outer`를 사용합니다. 별도 부위 커버리지가 필요한 아이템만 의도적으로 재정의합니다.
 - 실제 아이템은 추상 Def 중 하나를 상속하고 `defName`, 이름, 아이콘 경로, 착용 그래픽 경로, 아이템별 질량 등을 지정합니다. 기본 재료·재료 수량·내구도·작업량은 공통 부모에서 상속하며, 예외적인 아이템만 개별 재정의합니다.
@@ -77,7 +77,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`)
 - 전기가 필요 없는 1×1 수동 재봉 작업대입니다.
-- 작업대 Def만 추가했으며, 개별 의상 RecipeDef 및 작업대 연결은 아직 추가하지 않았습니다.
+- 모든 의상 및 헤드웨어의 자동 생성 제작법은 공통 `LillyClothes_EquipmentBase`에서 `recipeMaker.recipeUsers`를 전용 작업대로 지정해 연결합니다. 아이템마다 별도 `RecipeDef` XML을 만들 필요가 없습니다.
 - 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`이며 해당 텍스처는 별도 제작이 필요합니다.
 
 

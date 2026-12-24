@@ -20,7 +20,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 
 - Targets RimWorld 1.7.
 - The main scope is modern women's apparel.
-- XML ThingDefs and image textures are the initial implementation direction. Do not add C# code or a Harmony dependency unless an actual requirement and verified technical reason call for them.
+- Item Defs and artwork use XML and textures. Hiding the pawn's base-body render is implemented by the Harmony patch in `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`. The C# project targets .NET SDK 10 and uses the root `Build.bat` plus GitHub Actions build workflow.
 - Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
 - Regular clothing uses a project-owned ApparelLayerDef. Headwear retains the vanilla `Overhead` layer because RimWorld 1.7 checks that exact layer when deciding whether to append a body-type suffix to worn graphics.
 - All wearable items inherit `LillyClothes_EquipmentBase`, then either `LillyClothes_HeadwearBase` or `LillyClothes_ClothingBase`.
@@ -34,7 +34,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 
 ## Abstract ThingDef hierarchy
 
-- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`; it enables durability without adding gameplay bonuses.
+- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Fabric costs, durability, and work amount, and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
 - `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses the vanilla `Overhead` layer.
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
 - Concrete items inherit one of the two category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
@@ -76,7 +76,7 @@ When the side-view body reference is tilted, the clothing must follow the same d
 
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`).
 - A 1×1 manual tailoring bench that does not require electricity.
-- Only the workbench ThingDef has been added; apparel RecipeDefs and recipe-to-workbench links remain separate work.
+- Automatically generated recipes for all apparel and headwear are routed to this workbench by `recipeMaker.recipeUsers` in the shared `LillyClothes_EquipmentBase`. Separate per-item `RecipeDef` XML files are not required.
 - Its graphic path is `Things/Building/Production/LillyClothes_TailoringBench`; the texture must be created separately.
 
 

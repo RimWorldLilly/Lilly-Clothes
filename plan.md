@@ -9,7 +9,7 @@
 | 항목 | 값 |
 |---|---|
 | 계획 상태 | [?] 기획 및 조사 중 |
-| 최종 갱신일 | 2026-12-24 |
+| 최종 갱신일 | 2026-12-25 |
 | 모드 이름 | Lilly-Clothes |
 | GitHub 저장소 | https://github.com/RimWorldLilly/Lilly-Clothes |
 | PackageId | Lilly.Clothes | 사용자 확정; 기존 LillyDress는 Lilly.Dress로 변경 |
@@ -596,7 +596,7 @@ ApparelMakeableBase
 - 모든 머리 장식품과 일반 의상은 기본적으로 같은 제작 재료와 작업량을 상속한다.
 - 특별한 재료나 제작량이 필요한 아이템만 개별 ThingDef에서 재정의한다.
 - Mass는 아이템 크기·형태에 따라 달라질 수 있으므로 최상위 공통값으로 이동하지 않는다.
-- 현재 Def에 recipeMaker 또는 별도 RecipeDef를 추가하지 않는다. 실제 제작법·작업대·레시피 연결은 별도 조사 및 결정 사항이다.
+- 아이템별 RecipeDef XML을 중복 정의하지 않는다. `ApparelMakeableBase`에서 상속한 자동 제작법을 사용하고, `LillyClothes_EquipmentBase.recipeMaker.recipeUsers`에서 전용 작업대를 지정한다.
 - 기존 아이템 Def에 반복 정의되어 있던 값을 공통화한다.
 
 ### TEST-16 — 공통 제작값 상속 검사
@@ -623,7 +623,7 @@ ApparelMakeableBase
 - 파일: `Defs/Buildings/Building_LillyClothes.xml`
 - 바닐라 `BenchBase`를 상속하는 1×1 수동 작업대이며 전력 의존성을 두지 않는다.
 - Bills 탭, 작업대 상호작용 셀, Tool Cabinet 시설 연결을 제공한다.
-- 개별 의상 RecipeDef는 이 작업대 Def와 분리하고, 각 RecipeDef의 `recipeUsers`에 작업대 Def를 지정한다.
+- 각 아이템의 자동 제작법은 `ApparelMakeableBase`의 `recipeMaker`에서 생성된다. 공통 `LillyClothes_EquipmentBase.recipeMaker.recipeUsers`를 `Inherit="False"`로 재정의해 `LillyClothes_TailoringBench`만 지정하며, 별도 RecipeDef 파일은 필요하지 않다.
 - 연구 선행 조건과 제작 기술 제한은 추가하지 않는다.
 - 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`이며 텍스처 아트는 별도 작업이다.
 
@@ -635,12 +635,14 @@ ApparelMakeableBase
 | TEST-17B | RimWorld 1.7에서 모드 로드 | 작업대 Def 오류 없이 로드 | 게임 테스트 미실행 |
 | TEST-17C | 건설 후 Bills 탭 확인 | 작업대 설치 및 Bills UI 표시 | 게임 테스트 미실행 |
 | TEST-17D | 그래픽 리소스 확인 | 지정 texPath의 그래픽 존재 | 아트 미제작 |
+| TEST-17E | EquipmentBase의 recipeMaker 상속 및 recipeUsers 정적 확인 | 자동 제작법의 recipeUsers가 LillyClothes_TailoringBench만 포함 | XML 연결 설정 추가, 게임 내 Bills UI 테스트 미실행 |
 
 ### 결정 이력
 
 | 날짜 | 결정 / 변경 | 이유 | 영향 |
 |---|---|---|---|
 | 2026-12-24 | 전기 없는 1×1 수동 재봉 작업대 ThingDef 추가 | Lilly-Clothes 의상 전용 제작 장소 마련 | REQ-17, TEST-17 |
+| 2026-12-25 | 공통 EquipmentBase의 recipeMaker.recipeUsers를 전용 작업대로 고정 | 자동 생성 제작법이 작업대 Bills 목록에 등록되지 않던 연결 누락 수정 | REQ-16, REQ-17, TEST-17E |
 
 
 ## 21. 폰 기본 몸체 렌더링 숨김 기능
