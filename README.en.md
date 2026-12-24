@@ -23,12 +23,13 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - XML ThingDefs and image textures are the initial implementation direction. Do not add C# code or a Harmony dependency unless an actual requirement and verified technical reason call for them.
 - Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
 - Apparel uses custom ApparelLayerDef identifiers owned by this project rather than reusing generic vanilla or third-party layer IDs.
+- Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
 - The clothing list, supported body variants, directional texture layout, and recipes are still under investigation.
 
 ## Icons and file naming
 
-Every apparel item must include an inventory icon as well as pawn-worn directional textures. Use one shared item-name stem and distinguish directional and body-type variants with suffixes. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md) for the exact pattern and XML path mapping.
+Every item must include an inventory icon and worn graphics. Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, with no gender- or body-type-specific variants. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md) for naming and XML path rules.
 
 ## Cosmetic and image rules
 
