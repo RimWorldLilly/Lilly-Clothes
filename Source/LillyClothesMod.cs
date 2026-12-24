@@ -25,6 +25,10 @@ public sealed class LillyClothesMod : Mod
             "LillyClothes_HideBaseBodyWhenWearingLillyClothes".Translate(),
             ref Settings.HideBaseBodyWhenWearingLillyClothes);
         listing.Label("LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description".Translate());
+        listing.CheckboxLabeled(
+            "LillyClothes_HideBaseBodyForAllApparel".Translate(),
+            ref Settings.HideBaseBodyForAllApparel);
+        listing.Label("LillyClothes_HideBaseBodyForAllApparel_Description".Translate());
         listing.End();
     }
 }

@@ -10,8 +10,8 @@ internal static class PawnRenderNodeWorkerBodyPatch
 {
     private static void Postfix(PawnDrawParms parms, ref bool __result)
     {
-        if (!__result || LillyClothesMod.Settings == null ||
-            !LillyClothesMod.Settings.HideBaseBodyWhenWearingLillyClothes)
+        LillyClothesSettings settings = LillyClothesMod.Settings;
+        if (!__result || settings == null || !settings.HideBaseBodyWhenWearingLillyClothes)
         {
             return;
         }
@@ -22,25 +22,28 @@ internal static class PawnRenderNodeWorkerBodyPatch
             return;
         }
 
+        bool applyToAllMods = settings.HideBaseBodyForAllApparel;
         var wornApparel = pawn.apparel.WornApparel;
         for (int i = 0; i < wornApparel.Count; i++)
         {
             ThingDef apparelDef = wornApparel[i]?.def;
-            if (apparelDef?.modContentPack == null ||
-                !string.Equals(apparelDef.modContentPack.PackageId, LillyClothesMod.PackageId, StringComparison.OrdinalIgnoreCase))
+            if (apparelDef?.apparel?.layers == null)
             {
                 continue;
             }
 
-            var layers = apparelDef.apparel?.layers;
-            if (layers == null)
+            if (!applyToAllMods &&
+                (apparelDef.modContentPack == null ||
+                 !string.Equals(apparelDef.modContentPack.PackageId, LillyClothesMod.PackageId, StringComparison.OrdinalIgnoreCase)))
             {
                 continue;
             }
 
+            var layers = apparelDef.apparel.layers;
             for (int layerIndex = 0; layerIndex < layers.Count; layerIndex++)
             {
-                if (layers[layerIndex] != ApparelLayerDefOf.Overhead)
+                ApparelLayerDef layer = layers[layerIndex];
+                if (layer != ApparelLayerDefOf.Overhead && layer != ApparelLayerDefOf.EyeCover)
                 {
                     __result = false;
                     return;

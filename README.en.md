@@ -81,7 +81,8 @@ When the side-view body reference is tilted, the clothing must follow the same d
 Enable **Hide base body when wearing Lilly-Clothes apparel** in Mod Settings to hide only the pawn's default body graphic while at least one regular Lilly-Clothes apparel item is worn.
 
 - Disabled by default to preserve the existing appearance.
-- Wearing only Lilly-Clothes headwear on the Overhead layer does not hide the body.
+- **Apply to apparel from all mods** controls whether apparel from other mods is also checked; when disabled, only Lilly-Clothes apparel is checked.
+- Headwear (`Overhead`) and eyewear (`EyeCover`) layers alone do not hide the body.
 - Head, hair, hats, apparel, and other render nodes remain visible.
-- The base body becomes visible again after the qualifying apparel is removed or only apparel from other mods is worn.
+- The base body becomes visible again after all qualifying apparel is removed.
 - The setting also applies to pawn portraits.

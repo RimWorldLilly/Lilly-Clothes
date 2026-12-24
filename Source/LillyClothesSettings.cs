@@ -5,6 +5,7 @@ namespace Lilly.Clothes;
 public sealed class LillyClothesSettings : ModSettings
 {
     public bool HideBaseBodyWhenWearingLillyClothes;
+    public bool HideBaseBodyForAllApparel;
 
     public override void ExposeData()
     {
@@ -12,6 +13,10 @@ public sealed class LillyClothesSettings : ModSettings
         Scribe_Values.Look(
             ref HideBaseBodyWhenWearingLillyClothes,
             "hideBaseBodyWhenWearingLillyClothes",
+            false);
+        Scribe_Values.Look(
+            ref HideBaseBodyForAllApparel,
+            "hideBaseBodyForAllApparel",
             false);
     }
 }

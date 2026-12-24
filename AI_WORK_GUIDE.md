@@ -241,13 +241,14 @@
 
 ### 기능
 
-- 모드 옵션의 `LillyClothes_HideBaseBodyWhenWearingLillyClothes` 설정으로 Lilly-Clothes 일반 의상 착용자의 기본 몸체 그래픽을 숨긴다.
+- 모드 옵션의 `LillyClothes_HideBaseBodyWhenWearingLillyClothes` 설정으로 기본 몸체 숨김 기능을 켜고 끈다.
+- `LillyClothes_HideBaseBodyForAllApparel` 설정이 꺼져 있으면 Lilly-Clothes PackageId의 일반 의상만 검사하고, 켜져 있으면 모든 모드의 착용 의상을 검사한다.
 - 기본값은 `false`다. 기존 세이브와 기본 외형은 설정을 켜기 전까지 바뀌지 않는다.
 - Harmony 패치 대상은 RimWorld 1.7의 `PawnRenderNodeWorker_Body.CanDrawNow(PawnRenderNode, PawnDrawParms)`다. 원본 반환값이 `true`일 때만 조건부로 `false`로 바꾸며, 원래 게임 로직이 숨긴 몸체를 다시 표시하지 않는다.
-- 착용 중인 의상 중 `modContentPack.PackageId == Lilly.Clothes`인 아이템을 찾고, 그 아이템의 ApparelLayerDef에 `Overhead`가 아닌 레이어가 있으면 일반 의상으로 판정한다.
-- 따라서 Lilly-Clothes 모자·헤드기어만 착용한 경우에는 몸체를 숨기지 않는다. 다른 모드의 의상만 착용한 폰에도 영향을 주지 않는다.
+- 일반 의상 판정은 `Overhead` 및 `EyeCover`가 아닌 ApparelLayerDef가 하나 이상 있는지로 판단한다. 따라서 모자·안경 등 머리 장식 레이어만 착용한 경우에는 몸체를 숨기지 않는다.
+- 전체 모드 적용 옵션을 켜면 다른 모드 의상도 판정 대상이 된다.
 - 머리·헤어·모자·의상 및 다른 렌더 노드는 패치하지 않는다. 초상화 렌더에도 같은 조건이 적용된다.
-- 설정 및 패치는 `Source/LillyClothesMod.cs`, `Source/LillyClothesSettings.cs`, `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`에 둔다.
+- 두 설정은 `Source/LillyClothesSettings.cs`에서 저장하며 UI는 `Source/LillyClothesMod.cs`, 렌더 판정은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`에 둔다.
 - 설정 UI 아이콘은 `Textures/Lilly_64.png`를 사용한다.
 
 ### 주의 및 검증

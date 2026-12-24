@@ -2,4 +2,6 @@
 <LanguageData>
   <LillyClothes_HideBaseBodyWhenWearingLillyClothes>Lilly-Clothes 의상 착용 시 기본 몸체 숨기기</LillyClothes_HideBaseBodyWhenWearingLillyClothes>
   <LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>Lilly-Clothes 일반 의상을 착용했을 때 폰의 기본 몸체만 숨깁니다. 모자나 머리 장식품만 착용한 경우에는 숨기지 않습니다.</LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>
+  <LillyClothes_HideBaseBodyForAllApparel>모든 모드의 의상에 적용</LillyClothes_HideBaseBodyForAllApparel>
+  <LillyClothes_HideBaseBodyForAllApparel_Description>켜면 다른 모드의 일반 의상을 착용해도 기본 몸체를 숨깁니다. 모자와 안경 등 머리 장식 레이어만 착용한 경우에는 적용하지 않습니다.</LillyClothes_HideBaseBodyForAllApparel_Description>
 </LanguageData>

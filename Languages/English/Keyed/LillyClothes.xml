@@ -2,4 +2,6 @@
 <LanguageData>
   <LillyClothes_HideBaseBodyWhenWearingLillyClothes>Hide base body when wearing Lilly-Clothes apparel</LillyClothes_HideBaseBodyWhenWearingLillyClothes>
   <LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>Hides only the default pawn body when a regular Lilly-Clothes apparel item is worn. Headwear alone does not hide the body.</LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>
+  <LillyClothes_HideBaseBodyForAllApparel>Apply to apparel from all mods</LillyClothes_HideBaseBodyForAllApparel>
+  <LillyClothes_HideBaseBodyForAllApparel_Description>When enabled, regular apparel from other mods also hides the base body. Headwear and eyewear layers alone do not trigger this option.</LillyClothes_HideBaseBodyForAllApparel_Description>
 </LanguageData>
