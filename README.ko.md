@@ -114,6 +114,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`)
 - 전기가 필요 없는 1×1 수동 재봉 작업대입니다.
 - 모든 의상 및 헤드웨어의 자동 생성 제작법은 공통 `LillyClothes_EquipmentBase`에서 `recipeMaker.recipeUsers`를 전용 작업대로 지정해 연결합니다. 아이템마다 별도 `RecipeDef` XML을 만들 필요가 없습니다.
+- 폰의 자동 재봉 작업 연결은 `Patches/WorkGivers/DoBillsMakeApparel.xml`에서 바닐라 `DoBillsMakeApparel`의 `fixedBillGiverDefs`에 전용 작업대를 추가해 처리합니다. 이 WorkGiver의 작업 유형은 `Tailoring`입니다. `recipeUsers`는 Bills에서 레시피를 허용하는 설정이고, `fixedBillGiverDefs`는 해당 작업자가 폰의 작업으로 처리할 작업대를 지정하는 별도 연결입니다.
 - 그래픽 경로는 `Things/Building/Production/LillyClothes_TailoringBench`이며 해당 텍스처는 별도 제작이 필요합니다.
 
 

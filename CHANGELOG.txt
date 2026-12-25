@@ -1,3 +1,7 @@
+v0.182.161
+- [수정] 전용 재봉 작업대를 바닐라 DoBillsMakeApparel의 fixedBillGiverDefs에 등록해 Tailoring 작업 유형의 폰이 자동 작업 대상으로 인식하도록 연결
+- [문서] 작업대의 recipeUsers와 WorkGiverDef 연결을 구분해 README 및 프로젝트 작업 가이드 갱신
+
 v0.182.159
 - [삭제] 핑크 꽃무늬 티어드 로리타 드레스(PinkFloralTieredLolitaDress) Def·텍스처·미리보기·문서 언급 제거, 창작마당 프리뷰 182종 13장·About Preview 아이콘 격자 193개로 재배치
 - [삭제] 진홍 구름 케이프(CrimsonCloudCape) Def·텍스처·미리보기·문서 언급 제거, 창작마당 프리뷰 183종·About Preview 아이콘 격자 194개로 재배치

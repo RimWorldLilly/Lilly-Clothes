@@ -12,4 +12,4 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 의상 제작은 기본적으로 연구 선행 조건과 제작 기술 레벨 제한을 두지 않습니다. 사용자가 명시적으로 요청한 경우에만 개별 의상에 제한을 추가합니다.
 
 
-전용 수동 재봉 작업대 Def `LillyClothes_TailoringBench`가 추가되었습니다. 모든 의상과 헤드웨어는 공통 `LillyClothes_EquipmentBase`의 자동 제작법을 상속하며, `recipeMaker.recipeUsers`를 이 작업대로 지정해 `Make_<defName>` 제작법이 전용 작업대의 Bills 목록에 표시됩니다. 모드 옵션에서 Lilly-Clothes 또는 모든 모드의 일반 의상을 착용한 폰의 기본 몸체 렌더링을 숨길 수 있습니다.
+전용 수동 재봉 작업대 Def `LillyClothes_TailoringBench`가 추가되었습니다. 모든 의상과 헤드웨어는 공통 `LillyClothes_EquipmentBase`의 자동 제작법을 상속하며, `recipeMaker.recipeUsers`로 Bills 목록에 표시됩니다. 또한 `Patches/WorkGivers/DoBillsMakeApparel.xml`에서 바닐라 `DoBillsMakeApparel`의 `fixedBillGiverDefs`에 전용 작업대를 등록해 `Tailoring` 작업 유형이 활성화된 폰이 자동으로 재봉 작업을 수행할 수 있도록 합니다. 모드 옵션에서 Lilly-Clothes 또는 모든 모드의 일반 의상을 착용한 폰의 기본 몸체 렌더링을 숨길 수 있습니다.

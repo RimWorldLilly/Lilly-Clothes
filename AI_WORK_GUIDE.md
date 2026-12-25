@@ -45,7 +45,7 @@
 - 방향별 텍스처 파일 구성과 실제 파일명 규칙
 - 상의·하의·전신 의상의 구분과 자체 레이어 세분화
 - 제작 재료, 제작 작업대, 가격 및 아이템 필수 속성
-- 전용 작업대 연결은 개별 RecipeDef가 아니라 EquipmentBase의 recipeMaker.recipeUsers 상속으로 관리
+- 전용 작업대는 레시피 허용 목록(`ThingDef.recipeMaker.recipeUsers` 또는 명시적 `RecipeDef.recipeUsers`)과 폰의 자동 작업 연결(`WorkGiverDef.workType`·`fixedBillGiverDefs`)을 모두 조사·설정한다. Bills UI가 표시되는 것만으로 WorkType 작업 스케줄 연결이 완료된 것으로 간주하지 않는다.
 - C# 코드 또는 외부 프레임워크의 필요 여부
 
 이 항목을 AI가 임의로 확정하지 않는다. 근거가 충분한 기술적 세부사항은 조사 후 제안하고, 콘텐츠·밸런스 결정은 사용자 확정 사항으로 관리한다.
@@ -73,7 +73,7 @@
 
 ## 4. 프로젝트 파일과 구조
 
-현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`, `Defs/Apparel/Apparel_Layers.xml`, `Defs/Hair/Hair_Base.xml`, `Defs/Buildings/Building_LillyClothes.xml`이다. 실제 헤어스타일 제작 지침은 `.agents/skills/rimworld-hairstyle-art/SKILL.md`에 둔다. 구체 의상 Def와 텍스처는 `Defs/Apparel/` 및 `Textures/Apparel/` 아래에 있으며, 한국어·영어 번역은 `Languages/`에 있다. 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`의 Harmony 패치로 구현되어 있고 프로젝트는 `Source/LillyClothes.csproj`, 루트 `Build.bat`, `.github/workflows/build.yml`을 사용한다. 게임 내 착용 및 Bills UI 테스트는 별도 실행이 필요하다.
+현재 실제 Def 기반 구조는 `Defs/Apparel/Apparel_Base.xml`, `Defs/Apparel/Apparel_Layers.xml`, `Defs/Hair/Hair_Base.xml`, `Defs/Buildings/Building_LillyClothes.xml`이며, `Patches/WorkGivers/DoBillsMakeApparel.xml`은 전용 작업대를 바닐라 재봉 WorkGiver에 연결한다. 실제 헤어스타일 제작 지침은 `.agents/skills/rimworld-hairstyle-art/SKILL.md`에 둔다. 구체 의상 Def와 텍스처는 `Defs/Apparel/` 및 `Textures/Apparel/` 아래에 있으며, 한국어·영어 번역은 `Languages/`에 있다. 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`의 Harmony 패치로 구현되어 있고 프로젝트는 `Source/LillyClothes.csproj`, 루트 `Build.bat`, `.github/workflows/build.yml`을 사용한다. 게임 내 착용 및 Bills UI 테스트는 별도 실행이 필요하다.
 
 2026-12-24 참고 이미지 기반 의상 8종(버건디 체크 리본 케이프 코트, 흑백 메이드 로리타, 핑크 꽃무늬 와이드 슬리브, 블랙 세일러, 버건디 마녀, 핑크 퍼 케이프 코트, 블루 로즈 메이드, 화이트 블루 리본)과 헤드웨어 2종(버건디 빅 리본, 버건디 마녀 모자)을 `Defs/Apparel/General/`·`Textures/Apparel/General/<Item>/`에 추가하고 의상별 미리보기와 창작마당 프리뷰 3장을 갱신했다. 제작법은 의상마다 2x2 시트(아이콘·남·북·동) 1장을 생성해 단색 배경을 제거하고 기준 몸체 좌표에 정렬하는 방식이었다.
 같은 날 참고 이미지 12장을 기준으로 의상 12종(검정 레이스 케이프 로리타 드레스, 흑백 캣 메이드 드레스, 하늘색 눈꽃 퍼 케이프 드레스, 크림 퍼 리본 케이프 코트, 연보라 고양이 퍼 케이프 코트, 클래식 메이드 롱드레스, 블랙 핑크 밀리터리 드레스, 버건디 트위드 퍼 케이프 드레스, 버건디 화이트 로리타 드레스, 화이트 블라우스 체크 스커트 세트, 핑크 베어 퍼 코트, 네이비 크림 프린스 드레스)과 헤드웨어 3종(고양이귀 메이드 헤드드레스, 메이드 헤드드레스, 핑크 곰귀 후드)을 같은 방식으로 추가했다. 곰귀 후드는 머리 장식이라 코트와 분리한 별도 헤드웨어 아이템으로 구현했다.
@@ -282,6 +282,7 @@
 - 사용자 지정 재료 구성은 기존 고정 재료와 Stuff 요구사항을 단순히 추가하는 기능이 아니라 기존 재료 요구사항 전체를 대체한다. Stuff 카테고리 목록이 비어 있거나 Stuff 사용이 꺼지면 Stuff 재료가 요구되지 않는다. 고정 재료 목록도 비어 있으면 무재료 제작법이 된다.
 - 고정 재료 선택 UI는 2열 구조다. 왼쪽에서 ThingDef 재료를 검색하고 ThingCategoryDef·ModContentPack 필터로 좁힌 뒤 여러 항목을 일괄 추가한다. 오른쪽은 저장된 고정 재료와 개별 수량 입력·삭제·전체 비우기를 제공한다. 기존 저장 데이터의 defName과 수량을 그대로 보존한다.
 - 레시피 등록 탭은 현재 모드의 의류·헤드웨어를 96×96 Def 아이콘 타일 그리드로 표시하고, 각 타일에서 등록 여부를 개별 변경한다. DisabledRecipeApparelDefNames에는 제외할 defName만 저장한다. 신규 의상 Def는 기본 등록되며, 선택 해제한 아이템의 자동 RecipeDef.recipeUsers만 비워 전용 작업대에서 숨긴다. 선택 복구 시 원본 RecipeMakerProperties.recipeUsers를 다시 복사한다.
+- 전용 작업대의 자동 재봉 연결은 `Patches/WorkGivers/DoBillsMakeApparel.xml`이 담당한다. 바닐라 `DoBillsMakeApparel`의 `workType`은 `Tailoring`이며 `fixedBillGiverDefs`에 `LillyClothes_TailoringBench`를 추가한다. `recipeMaker.recipeUsers`는 Bills의 레시피 사용 가능 여부만 처리하므로 자동 폰 작업을 위해 두 연결을 모두 유지한다.
 - 스탯 설정의 카테고리·모드 필터 목록은 각 항목의 Rect 높이 32px, 행 간격 34px를 사용한다. Widgets.Label의 내부 여백으로 글자가 잘리지 않도록 항목 높이를 유지한다.
 - 제작 결과 수량·작업량·재료 구성을 각 자식 Def에 적용한 뒤 RecipeDefGenerator.SetIngredients로 자동 생성 레시피를 갱신하고, 작업대의 allRecipesCached를 초기화한다.
 - 이미 ResolveReferences가 끝난 RecipeDef를 런타임에 수정할 때는 SetIngredients 및 defaultIngredientFilter 갱신 후 RecipeDef.ResolveReferences()를 다시 호출한다. 특히 maker의 defaultIngredientFilter가 null이면 ResolveReferences가 fixedIngredientFilter에서 기본 필터를 재구성하므로 null 상태로 두지 않는다.

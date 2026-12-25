@@ -113,6 +113,7 @@ When the side-view body reference is tilted, the clothing must follow the same d
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`).
 - A 1×1 manual tailoring bench that does not require electricity.
 - Automatically generated recipes for all apparel and headwear are routed to this workbench by `recipeMaker.recipeUsers` in the shared `LillyClothes_EquipmentBase`. Separate per-item `RecipeDef` XML files are not required.
+- Pawn work scheduling is connected separately by `Patches/WorkGivers/DoBillsMakeApparel.xml`, which adds this bench to the vanilla `DoBillsMakeApparel` WorkGiver's `fixedBillGiverDefs`. That WorkGiver belongs to the `Tailoring` work type. `recipeUsers` controls recipe availability at the bench; `fixedBillGiverDefs` makes the bench a target for the pawn's tailoring job.
 - Its graphic path is `Things/Building/Production/LillyClothes_TailoringBench`; the texture must be created separately.
 
 
