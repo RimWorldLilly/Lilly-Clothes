@@ -25,13 +25,6 @@ public sealed class ApparelPresetEditorWindow : Window
         ApplyTargets
     }
 
-    private sealed class PickerGroup
-    {
-        public string Key;
-        public string Label;
-        public List<Def> Definitions = new();
-    }
-
     private sealed class TagGroup
     {
         public string Key;
@@ -74,7 +67,6 @@ public sealed class ApparelPresetEditorWindow : Window
     private string commonStatPresetName = string.Empty;
     private string backupName = "기본 설정";
     private string selectedBackup;
-    private bool presetApplyQueued;
 
     private const float TileSize = 106f;
     private const float TileGap = 5f;
@@ -1412,13 +1404,8 @@ public sealed class ApparelPresetEditorWindow : Window
             : "선택 프리셋: " + preset.Name
                 + " · 이 프리셋 적용대상 " + settings.PresetTargetAssignments.Count(item => item.PresetId == preset.Id) + "개");
         Rect apply = new(rect.xMax - 180f, rect.y, 180f, rect.height);
-        if (presetApplyQueued) GUI.color = Color.gray;
-        if (Widgets.ButtonText(apply, presetApplyQueued ? "적용 대기 중..." : "저장 및 Def 적용")
-            && !presetApplyQueued)
-        {
+        if (Widgets.ButtonText(apply, "저장 및 Def 적용"))
             ApplyAllPresets();
-        }
-        GUI.color = Color.white;
     }
 
     private void ApplyAllPresets()
