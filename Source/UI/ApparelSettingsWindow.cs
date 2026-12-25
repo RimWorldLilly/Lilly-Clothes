@@ -391,9 +391,10 @@ public sealed class ApparelSettingsWindow : Window
             Mathf.Max(0f, rect.width - 8f), Mathf.Max(0f, rect.height - 33f));
         List<StatCategoryDef> categories = GetAvailableStatCategories();
         bool hasUncategorized = GetAvailableStats().Any(stat => stat.category == null);
-        const float entryHeight = 32f;
-        const float entrySpacing = 34f;
         int rowCount = 1 + categories.Count + (hasUncategorized ? 1 : 0);
+        float entrySpacing = GetAdaptiveMaterialRowSpacing(
+            scrollRect.height, rowCount, 42f, 60f);
+        float entryHeight = entrySpacing - 2f;
         Rect viewRect = new(0f, 0f, Mathf.Max(0f, scrollRect.width - 16f),
             Mathf.Max(scrollRect.height, rowCount * entrySpacing));
         Widgets.BeginScrollView(scrollRect, ref statCategoryScroll, viewRect);
@@ -446,9 +447,10 @@ public sealed class ApparelSettingsWindow : Window
             Mathf.Max(0f, rect.width - 8f), Mathf.Max(0f, rect.height - 33f));
         List<ModContentPack> mods = GetAvailableStatMods();
         bool hasUnknownMod = GetAvailableStats().Any(stat => stat.modContentPack == null);
-        const float entryHeight = 32f;
-        const float entrySpacing = 34f;
         int rowCount = 1 + mods.Count + (hasUnknownMod ? 1 : 0);
+        float entrySpacing = GetAdaptiveMaterialRowSpacing(
+            scrollRect.height, rowCount, 42f, 60f);
+        float entryHeight = entrySpacing - 2f;
         Rect viewRect = new(0f, 0f, Mathf.Max(0f, scrollRect.width - 16f),
             Mathf.Max(scrollRect.height, rowCount * entrySpacing));
         Widgets.BeginScrollView(scrollRect, ref statModScroll, viewRect);
@@ -1063,8 +1065,9 @@ public sealed class ApparelSettingsWindow : Window
         Rect listRect = new(rect.x + 6f, headerY + 25f, rect.width - 12f,
             Mathf.Max(0f, rect.yMax - headerY - 31f));
         List<ThingDef> visibleMaterials = GetFilteredAvailableMaterials();
-        const float rowHeight = 28f;
-        const float rowSpacing = 30f;
+        float rowSpacing = GetAdaptiveMaterialRowSpacing(
+            listRect.height, visibleMaterials.Count, 38f, 54f);
+        float rowHeight = rowSpacing - 2f;
         Rect viewRect = new(0f, 0f, Mathf.Max(0f, listRect.width - 16f),
             Mathf.Max(listRect.height, visibleMaterials.Count * rowSpacing));
         Widgets.BeginScrollView(listRect, ref materialCandidateScroll, viewRect);
@@ -1145,6 +1148,18 @@ public sealed class ApparelSettingsWindow : Window
         }
 
         Widgets.EndScrollView();
+    }
+
+    private static float GetAdaptiveMaterialRowSpacing(
+        float viewportHeight, int rowCount, float minimumSpacing, float maximumSpacing)
+    {
+        if (rowCount <= 0)
+        {
+            return minimumSpacing;
+        }
+
+        float availableSpacing = viewportHeight / rowCount;
+        return Mathf.Clamp(availableSpacing, minimumSpacing, maximumSpacing);
     }
 
     private void SelectMaterialCategory(string categoryKey)
