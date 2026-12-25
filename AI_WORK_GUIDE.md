@@ -282,6 +282,7 @@
 - 사용자 지정 재료 구성은 기존 고정 재료와 Stuff 요구사항을 단순히 추가하는 기능이 아니라 기존 재료 요구사항 전체를 대체한다. Stuff 카테고리 목록이 비어 있거나 Stuff 사용이 꺼지면 Stuff 재료가 요구되지 않는다. 고정 재료 목록도 비어 있으면 무재료 제작법이 된다.
 - 레시피 등록 탭은 DisabledRecipeApparelDefNames에 제외할 defName만 저장한다. 신규 의상 Def는 기본 등록되며, 선택 해제한 아이템의 자동 RecipeDef.recipeUsers만 비워 전용 작업대에서 숨긴다. 선택 복구 시 원본 RecipeMakerProperties.recipeUsers를 다시 복사한다.
 - 제작 결과 수량·작업량·재료 구성을 각 자식 Def에 적용한 뒤 RecipeDefGenerator.SetIngredients로 자동 생성 레시피를 갱신하고, 작업대의 allRecipesCached를 초기화한다.
+- 이미 ResolveReferences가 끝난 RecipeDef를 런타임에 수정할 때는 SetIngredients 및 defaultIngredientFilter 갱신 후 RecipeDef.ResolveReferences()를 다시 호출한다. 특히 maker의 defaultIngredientFilter가 null이면 ResolveReferences가 fixedIngredientFilter에서 기본 필터를 재구성하므로 null 상태로 두지 않는다.
 - 스탯 UI는 StatCategoryDef 목록, 정의 모드(ModContentPack) 목록, StatDef 편집의 3열 구조다. 카테고리와 모드 필터는 독립적으로 적용되며 검색 조건과 교집합으로 스탯 목록을 만든다.
 - 상단 창 전환은 RimWorld 기본 TabDrawer/TabRecord를 사용한다. UI는 Source/UI/ApparelSettingsWindow.cs에서 제작 설정·레시피 등록·스탯 설정 탭을 제공한다.
 - 스탯은 Stat Base (ThingDef.statBases), Factor (전용 DefModExtension 및 StatWorker.GetValueUnfinalized Harmony postfix), Offset (ThingDef.equippedStatOffsets)로 구분한다. 모든 항목은 기본 비활성화다.

@@ -1,3 +1,6 @@
+v0.184.150
+- [수정] 자동 생성 의상 레시피의 재료 필터 갱신 후 RecipeDef 참조를 다시 해석해 null defaultIngredientFilter로 인한 작업 지시서 처리 실패 수정
+
 v0.184.149
 - [수정] 스탯 편집 표의 Base / Factor / Offset 헤더가 화면 원점에 그려져 보이지 않던 좌표 오류 수정
 

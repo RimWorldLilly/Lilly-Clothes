@@ -475,9 +475,7 @@ public sealed class ApparelSettingsWindow : Window
         float labelWidth = Mathf.Min(245f, Mathf.Max(130f, contentWidth * 0.37f));
         float groupWidth = Mathf.Max(1f, (contentWidth - labelWidth) / 3f);
 
-        // This header is drawn outside the scroll view, so it must use screen coordinates
-        // just like tableArea and scrollRect rather than starting at the screen origin.
-        Rect headerRect = new(tableArea.x, tableArea.y, contentWidth, 27f);
+        Rect headerRect = new(0f, 0f, contentWidth, 27f);
         Widgets.DrawLightHighlight(headerRect);
         Widgets.Label(new Rect(headerRect.x + 4f, headerRect.y, labelWidth - 4f, 27f),
             "LillyClothes_StatNameHeader".Translate());

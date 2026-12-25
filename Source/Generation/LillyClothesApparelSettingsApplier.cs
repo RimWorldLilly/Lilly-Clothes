@@ -238,6 +238,13 @@ internal static class LillyClothesApparelSettingsApplier
                     }
 
                     recipe.defaultIngredientFilter = apparelDef.recipeMaker.defaultIngredientFilter;
+
+                    // These implied recipes were already resolved during game startup.
+                    // Re-resolve after replacing their IngredientCount and filters so that
+                    // a null maker default filter is rebuilt from fixedIngredientFilter.
+                    // Bill's constructor copies defaultIngredientFilter and cannot accept null.
+                    recipe.ResolveReferences();
+
                     recipe.recipeUsers = settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName)
                         ? new List<ThingDef>()
                         : apparelDef.recipeMaker.recipeUsers == null
