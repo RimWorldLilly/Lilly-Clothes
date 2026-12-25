@@ -612,7 +612,7 @@ public sealed class ApparelPresetEditorWindow : Window
         ThingDef comparison = string.IsNullOrWhiteSpace(comparisonDefName)
             ? null : DefDatabase<ThingDef>.GetNamedSilentFail(comparisonDefName);
         Widgets.Label(new Rect(138f, y, rect.width - 140f, 25f),
-            comparison == null ? "비교 Def 없음" : "비교: " + comparison.LabelCap + " [" + comparison.defName + "]");
+            comparison == null ? "비교 Def 없음" : "비교: " + comparison.LabelCap.ToString() + " [" + comparison.defName + "]");
         y += 30f;
 
         float toolsWidth = 94f;
@@ -1069,9 +1069,9 @@ public sealed class ApparelPresetEditorWindow : Window
         const float gap = 4f;
         float defWidth = Mathf.Max(150f, rect.width * 0.30f);
         float labelWidth = Mathf.Max(130f, rect.width * 0.28f);
-        Rect defName = new(0f, y, defWidth, 24f);
-        customLayerDefName = Widgets.TextField(defName, customLayerDefName ?? string.Empty);
-        Rect label = new(defName.xMax + gap, y, labelWidth, 24f);
+        Rect defNameRect = new(0f, y, defWidth, 24f);
+        customLayerDefName = Widgets.TextField(defNameRect, customLayerDefName ?? string.Empty);
+        Rect label = new(defNameRect.xMax + gap, y, labelWidth, 24f);
         customLayerLabel = Widgets.TextField(label, customLayerLabel ?? string.Empty);
         Rect order = new(label.xMax + gap, y, 65f, 24f);
         customLayerDrawOrder = Widgets.TextField(order, customLayerDrawOrder ?? "0");

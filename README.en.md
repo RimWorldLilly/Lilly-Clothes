@@ -42,7 +42,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 
 The **Apparel Preset Manager** in Mod Settings edits existing apparel ThingDefs owned by Lilly-Clothes. It does not create or clone apparel Defs. HairDef hairstyles and apparel from other mods are excluded from the target list.
 
-- **Preset management**: Add, rename, and delete categories; create, rename, duplicate, and delete presets; and choose the default preset.
+- **Preset management**: Add, rename, and delete categories; create, rename, describe, duplicate, and delete presets; and choose the default preset. Preset descriptions are searchable in the list.
 - **Apply Targets**: Browse Lilly-Clothes apparel Defs as icon tiles, search, multi-select, and assign the current preset to selected items. Newly loaded apparel is assigned to the default preset automatically.
 - **General settings**: Configure descriptions, label suffixes, and stack limits per preset. DefName prefixes and equipment generation are omitted because this editor modifies existing Defs directly.
 - **Stats**: Set each StatDef's Base, Factor, and Offset independently to Keep Original, Set Value, or Remove Original. Optionally clear all original stats before applying explicit values. Supports a comparison Def, common stat templates, and stat copy/paste.

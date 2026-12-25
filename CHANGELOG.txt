@@ -1,5 +1,5 @@
 v0.185.188
-- [추가/프리셋] 단일 공통 의상 설정을 분류·프리셋 기반 편집기로 확장. 기본 프리셋, 프리셋 추가·복제·이름 변경·삭제 및 기본 프리셋 지정 지원
+- [추가/프리셋] 단일 공통 의상 설정을 분류·프리셋 기반 편집기로 확장. 기본 프리셋, 프리셋 추가·복제·이름·설명 편집·삭제 및 기본 프리셋 지정 지원
 - [추가/적용대상] Lilly-Clothes가 소유한 Apparel ThingDef만 검색·다중 선택해 프리셋을 연결하고, 선택된 기존 Def를 직접 수정하도록 변경. 신규 복제 Def 생성은 하지 않음
 - [추가/Def 속성] description, label 접미사, stackLimit, ThingCategory, Trade Tags, Apparel Tags, BodyPartGroupDef, ApparelLayerDef, 제작 재료·Stuff, 제작 수량·작업량 및 레시피 제작대 설정 지원
 - [추가/저장고 분류] `LillyClothes_PresetCategory`를 vanilla Apparel 아래에 추가하고, 기본 분류 유지·선택 분류 교체·Lilly-Clothes 전용 분류 중 선택 가능

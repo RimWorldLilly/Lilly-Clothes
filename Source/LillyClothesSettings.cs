@@ -387,6 +387,7 @@ public sealed class LillyClothesSettings : ModSettings
         return new LillyClothesApparelPreset(item.CategoryId, item.Name, item.IsDefault)
         {
             Id = item.Id,
+            Description = item.Description,
             OverrideDescription = item.OverrideDescription,
             CustomDescription = item.CustomDescription,
             AppendLabelSuffix = item.AppendLabelSuffix,

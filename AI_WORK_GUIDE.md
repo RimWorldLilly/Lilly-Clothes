@@ -290,7 +290,8 @@
 
 ### 프리셋 필드 및 적용 의미
 
-- General: description 재정의, label 접미사 추가, stackLimit 설정. DefName 변경/접두사는 복제 전용이므로 지원하지 않는다.
+- Preset metadata: 프리셋 이름과 설명을 저장하며 설명은 프리셋 목록 검색 조건에 포함한다. 프리셋 복제와 General 탭 복사에도 설명을 유지한다.
+- General: 실제 의류 Def의 description 재정의, label 접미사 추가, stackLimit 설정. DefName 변경/접두사는 복제 전용이므로 지원하지 않는다.
 - Stats: `statBases` / Lilly-Clothes StatFactor DefModExtension / `equippedStatOffsets`를 StatDef별 KeepOriginal / SetValue / RemoveOriginal로 설정한다. ClearOriginalStats가 켜지면 원본 Base/Factor/Offset을 모두 제거하고 각 열의 SetValue만 다시 적용한다.
 - ThingCategory: 원본 ThingCategory 유지, 선택한 `ThingCategoryDef` 목록으로 교체, 또는 `LillyClothes_PresetCategory` 전용 카테고리 사용을 지원한다. 전용 카테고리는 `Defs/ThingCategoryDefs/LillyClothes_PresetCategory.xml`에서 vanilla `Apparel` 아래에 정의하며 계층은 `물건 > 의류 > Lilly-Clothes`다. `UseLillyClothesPresetCategory`가 활성화되면 선택 목록 교체보다 우선한다.
 - Trade Tags: `ThingDef.tradeTags`를 원본 유지 후 선택 값 추가하거나, 선택 값으로 교체한다.
