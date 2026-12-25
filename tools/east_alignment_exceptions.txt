@@ -32,4 +32,8 @@ SkySailorDress # 사용자 통과
 RedCardiganPlaidSkirtSet # 사용자 통과
 PurpleMaidLongDress # 사용자 통과
 PinkCheckIdolDress # 사용자 통과
+WhiteCoatBrownRibbon # 사용자 통과
+BlackWhiteHalterMaidDress # 사용자 통과
+NavyBeretSailorDress # 사용자 통과
+GothicNunLolitaDress # 사용자 통과
 
