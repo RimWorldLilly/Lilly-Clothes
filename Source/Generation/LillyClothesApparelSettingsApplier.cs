@@ -734,7 +734,7 @@ internal static class LillyClothesApparelSettingsApplier
         public readonly List<DefModExtension> ModExtensions;
         public readonly int RecipeProductCount;
         public readonly int RecipeWorkAmount;
-        public readonly List<ThingDef> RecipeUsers => recipeUsers;
+        public List<ThingDef> RecipeUsers => recipeUsers;
 
         public string Label => label;
 
