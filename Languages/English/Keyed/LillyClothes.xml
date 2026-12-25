@@ -4,4 +4,40 @@
   <LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>Hides only the default pawn body when a regular Lilly-Clothes apparel item is worn. Headwear alone does not hide the body.</LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>
   <LillyClothes_HideBaseBodyForAllApparel>Apply to apparel from all mods</LillyClothes_HideBaseBodyForAllApparel>
   <LillyClothes_HideBaseBodyForAllApparel_Description>When enabled, regular apparel from other mods also hides the base body. Headwear and eyewear layers alone do not trigger this option.</LillyClothes_HideBaseBodyForAllApparel_Description>
+  <LillyClothes_OpenApparelSettings>Shared apparel crafting and stat settings</LillyClothes_OpenApparelSettings>
+  <LillyClothes_ApparelSettingsTitle>Shared Apparel Settings</LillyClothes_ApparelSettingsTitle>
+  <LillyClothes_CraftingTab>Crafting</LillyClothes_CraftingTab>
+  <LillyClothes_StatsTab>Stats</LillyClothes_StatsTab>
+  <LillyClothes_ApplySettings>Save and Apply</LillyClothes_ApplySettings>
+  <LillyClothes_SettingsApplied>Shared settings applied: {0} apparel Defs, {1} implied recipes</LillyClothes_SettingsApplied>
+  <LillyClothes_NoApparelUpdated>No Lilly-Clothes apparel Defs were found to update.</LillyClothes_NoApparelUpdated>
+  <LillyClothes_NoAvailableMaterials>No available materials were found.</LillyClothes_NoAvailableMaterials>
+  <LillyClothes_ProductQuantityHeader>Product and Work Amount</LillyClothes_ProductQuantityHeader>
+  <LillyClothes_UseCustomProductCount>Set the number of products made per bill</LillyClothes_UseCustomProductCount>
+  <LillyClothes_ProductCount>Product count</LillyClothes_ProductCount>
+  <LillyClothes_ProductCountInherited>Use the current default (1 item).</LillyClothes_ProductCountInherited>
+  <LillyClothes_UseCustomWorkAmount>Set crafting work amount</LillyClothes_UseCustomWorkAmount>
+  <LillyClothes_WorkAmount>Work amount</LillyClothes_WorkAmount>
+  <LillyClothes_FixedCostHeader>Additional Fixed Ingredients</LillyClothes_FixedCostHeader>
+  <LillyClothes_UseCustomCost>Use a custom fixed ingredient list</LillyClothes_UseCustomCost>
+  <LillyClothes_FixedCostDescription>These ingredients are added separately from the Stuff material.</LillyClothes_FixedCostDescription>
+  <LillyClothes_KeepOriginalCost>Keep the fixed ingredient settings from each apparel Def.</LillyClothes_KeepOriginalCost>
+  <LillyClothes_AddMaterial>Add material</LillyClothes_AddMaterial>
+  <LillyClothes_StuffSettingsHeader>Stuff Material</LillyClothes_StuffSettingsHeader>
+  <LillyClothes_UseCustomStuffCount>Set required Stuff amount</LillyClothes_UseCustomStuffCount>
+  <LillyClothes_StuffCount>Stuff count</LillyClothes_StuffCount>
+  <LillyClothes_UseCustomStuffCategories>Set allowed Stuff categories</LillyClothes_UseCustomStuffCategories>
+  <LillyClothes_SelectAllStuffCategories>Select all</LillyClothes_SelectAllStuffCategories>
+  <LillyClothes_ClearStuffCategories>Clear all</LillyClothes_ClearStuffCategories>
+  <LillyClothes_StatsDescription>Stat Base changes the apparel item itself. Factor and Offset affect a pawn while wearing the apparel. Only checked entries are changed.</LillyClothes_StatsDescription>
+  <LillyClothes_SearchLabel>Search:</LillyClothes_SearchLabel>
+  <LillyClothes_StatCount>{0} visible / {1} total</LillyClothes_StatCount>
+  <LillyClothes_StatNameHeader>StatDef</LillyClothes_StatNameHeader>
+  <LillyClothes_StatBaseHeader>Base</LillyClothes_StatBaseHeader>
+  <LillyClothes_StatFactorHeader>Factor</LillyClothes_StatFactorHeader>
+  <LillyClothes_StatOffsetHeader>Offset</LillyClothes_StatOffsetHeader>
+  <LillyClothes_StatBaseTooltip>Sets the statBases value on the apparel ThingDef.</LillyClothes_StatBaseTooltip>
+  <LillyClothes_StatFactorTooltip>Multiplier applied to the corresponding pawn stat while wearing this apparel. Factors from multiple Lilly-Clothes items are multiplied together.</LillyClothes_StatFactorTooltip>
+  <LillyClothes_StatOffsetTooltip>Sets the equippedStatOffsets value applied to the pawn while wearing this apparel.</LillyClothes_StatOffsetTooltip>
+  <LillyClothes_MaterialCountTooltip>Required ingredient count. Enter an integer greater than zero.</LillyClothes_MaterialCountTooltip>
 </LanguageData>

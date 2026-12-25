@@ -268,3 +268,14 @@
 - `LillyClothes_ClothingBase`는 머리부터 발까지 Core의 유효한 인체 BodyPartGroupDef 전체를 포함한다: `FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`.
 - `MiddleFingers`는 RimWorld 1.7 Core의 `BodyPartGroups.xml`에서 확인되지 않아 제거한다.
 - 개별 의상 Def의 bodyPartGroups 자식 목록은 XML 상속 시 부모 목록에 추가되므로, 부모 커버리지를 줄이는 재정의가 필요하면 `Inherit="False"`를 명시해야 한다.
+
+
+## 13. 공통 의상 제작 및 스탯 설정 (2026-12-25)
+
+- 제작·스탯 옵션은 개별 의상별 설정이 아니라 LillyClothes_EquipmentBase를 상속하는 이 모드의 모든 ThingDef 의류에 공통 적용한다. 헤드웨어는 Apparel ThingDef이므로 포함하고 HairDef 헤어스타일은 제외한다.
+- 설정 데이터는 Source/LillyClothesSettings.cs와 Source/Settings/의 ApparelCostSetting, ApparelStatValueSetting에 둔다.
+- Def 및 자동 생성 레시피 적용은 Source/Generation/LillyClothesApparelSettingsApplier.cs에서 수행한다. 기본 Def 값 스냅샷을 유지해 사용자 설정을 끄면 기존 XML Def 값으로 복원한다.
+- 제작 결과 수량은 RecipeMakerProperties.productCount에 반영하고, 제작량·추가 고정 재료·Stuff 수량·Stuff 카테고리를 각 자식 Def에 적용한 뒤 RecipeDefGenerator.SetIngredients로 자동 생성 레시피 재료를 갱신한다. 작업대 레시피 캐시도 초기화한다.
+- 스탯은 Stat Base (ThingDef.statBases), Factor (전용 DefModExtension 및 StatWorker.GetValueUnfinalized Harmony postfix), Offset (ThingDef.equippedStatOffsets)로 구분한다. 모든 항목은 기본 비활성화다.
+- UI는 Source/UI/ApparelSettingsWindow.cs의 제작/스탯 탭에서 공통 설정만 편집한다. 변경 후 저장 및 적용 버튼으로 현재 게임의 의류 Def와 자동 생성 레시피에 반영한다.
+- Stat Factor와 Offset은 사용자가 켠 경우 착용 폰의 능력치를 바꾸므로 기본 비활성화 정책을 유지한다. 프로젝트의 외형 꾸미기 목적과 README의 설명을 함께 갱신한다.

@@ -8,13 +8,13 @@
     <li>1.7</li>
   </supportedVersions>
   <description>[한국어]
-Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다. 의상은 폰의 외형을 꾸미는 용도로 제공되며, 내구도와 아이템에 필수적인 값 외에는 전투·이동·환경 성능 보너스를 부여하지 않습니다.
+Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다. 의상은 폰의 외형을 꾸미는 용도로 제공되며, 내구도와 아이템에 필수적인 값 외에는 기본적으로 전투·이동·환경 성능 보너스를 부여하지 않으며, 모드 옵션에서 공통 스탯을 선택적으로 설정할 수 있습니다.
 
 [English]
-Lilly-Clothes is a modern women's apparel and visual-customization mod for RimWorld 1.7. Clothing is intended for appearance customization and does not grant combat, movement, environmental, or other performance bonuses beyond durability and essential item data.
+Lilly-Clothes is a modern women's apparel and visual-customization mod for RimWorld 1.7. Clothing is intended for appearance customization and has no additional combat, movement, environmental, or other performance bonuses by default; optional shared stat overrides can be enabled in Mod Settings.
 
 [설명서]
 한국어: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/README.ko.md
 English: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/README.en.md</description>
-  <modVersion IgnoreIfNoMatchingField="True">0.101.131</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.102.134</modVersion>
 </ModMetaData>
