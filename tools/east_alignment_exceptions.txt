@@ -48,4 +48,21 @@ PinkFurCapeCoat # 사용자 통과
 BurgundyBlackFurCapeCoat # 사용자 통과
 Lilly_Dress # 사용자 통과
 RedRoseLolitaDress # 사용자 통과
-
+NavyZigzagCorsetGown # 사용자 통과
+BlackLolitaWhiteLaceDress # 사용자 통과
+WhiteNavySailorDress # 사용자 통과
+NavyHeartSailorDress # 사용자 통과
+WineBowLolitaDress # 사용자 통과
+BlackBigRibbonDress # 사용자 통과
+BlackButterflyOffShoulderDress # 사용자 통과, 재작업 필요
+CreamSailorCoat # 사용자 통과
+BlackWhiteCatMaidDress # 사용자 통과
+PinkFoxMaidDress # 사용자 통과
+HarajukuLolitaDress # 사용자 통과
+CreamFurBowCapeCoat # 사용자 통과
+PinkRibbonCoatDress # 사용자 통과
+PinkFloralWideSleeveDress # 사용자 통과
+WhiteBlousePlaidSkirtSet # 사용자 통과
+WhiteLaceBlouseSkirtSet # 사용자 통과
+WhitePinkFlowerOffShoulderDress # 사용자 통과
+PinkJacketSailorUniform # 사용자 통과
