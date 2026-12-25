@@ -276,30 +276,64 @@ public sealed class ApparelSettingsWindow : Window
         }
 
         Rect scrollRect = listRect.ContractedBy(6f);
-        const float rowHeight = 29f;
-        Rect viewRect = new(0f, 0f, Mathf.Max(0f, scrollRect.width - 18f),
-            Mathf.Max(scrollRect.height, visibleApparel.Count * rowHeight));
+        const float preferredTileWidth = 128f;
+        const float tileHeight = 132f;
+        const float tileGap = 6f;
+        float availableWidth = Mathf.Max(0f, scrollRect.width - 16f);
+        int columnCount = Mathf.Max(1,
+            Mathf.FloorToInt((availableWidth + tileGap) / (preferredTileWidth + tileGap)));
+        float tileWidth = Mathf.Max(preferredTileWidth,
+            (availableWidth - (columnCount - 1) * tileGap) / columnCount);
+        int rowCount = (visibleApparel.Count + columnCount - 1) / columnCount;
+        float viewHeight = Mathf.Max(scrollRect.height,
+            rowCount * tileHeight + Mathf.Max(0, rowCount - 1) * tileGap);
+        Rect viewRect = new(0f, 0f, availableWidth, viewHeight);
         Widgets.BeginScrollView(scrollRect, ref recipeScroll, viewRect);
 
-        float y = 0f;
-        foreach (ThingDef apparelDef in visibleApparel)
+        for (int i = 0; i < visibleApparel.Count; i++)
         {
-            bool selected = !settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName);
-            Rect row = new(0f, y, viewRect.width, 26f);
-            Widgets.CheckboxLabeled(row,
-                apparelDef.LabelCap + " [" + apparelDef.defName + "]", ref selected);
+            ThingDef apparelDef = visibleApparel[i];
+            int column = i % columnCount;
+            int row = i / columnCount;
+            Rect tileRect = new(
+                column * (tileWidth + tileGap),
+                row * (tileHeight + tileGap),
+                tileWidth,
+                tileHeight);
 
+            bool selected = !settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName);
+            Widgets.DrawMenuSection(tileRect);
             if (selected)
+            {
+                Widgets.DrawLightHighlight(tileRect);
+            }
+
+            Rect iconRect = new(
+                tileRect.x + (tileRect.width - 96f) * 0.5f,
+                tileRect.y + 4f,
+                96f,
+                96f);
+            Widgets.DefIcon(iconRect, apparelDef, null, 1f, null, true);
+
+            Rect checkRect = new(
+                tileRect.x + 4f,
+                tileRect.y + 100f,
+                tileRect.width - 8f,
+                28f);
+            bool wasSelected = selected;
+            Widgets.CheckboxLabeled(checkRect, apparelDef.LabelCap, ref selected);
+
+            if (selected && !wasSelected)
             {
                 settings.DisabledRecipeApparelDefNames.RemoveAll(name => name == apparelDef.defName);
             }
-            else if (!settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName))
+            else if (!selected && wasSelected
+                && !settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName))
             {
                 settings.DisabledRecipeApparelDefNames.Add(apparelDef.defName);
             }
 
-            TooltipHandler.TipRegion(row, apparelDef.defName);
-            y += rowHeight;
+            TooltipHandler.TipRegion(tileRect, apparelDef.LabelCap + "\n" + apparelDef.defName);
         }
 
         Widgets.EndScrollView();
@@ -357,13 +391,15 @@ public sealed class ApparelSettingsWindow : Window
             Mathf.Max(0f, rect.width - 8f), Mathf.Max(0f, rect.height - 33f));
         List<StatCategoryDef> categories = GetAvailableStatCategories();
         bool hasUncategorized = GetAvailableStats().Any(stat => stat.category == null);
+        const float entryHeight = 32f;
+        const float entrySpacing = 34f;
         int rowCount = 1 + categories.Count + (hasUncategorized ? 1 : 0);
         Rect viewRect = new(0f, 0f, Mathf.Max(0f, scrollRect.width - 16f),
-            Mathf.Max(scrollRect.height, rowCount * 27f));
+            Mathf.Max(scrollRect.height, rowCount * entrySpacing));
         Widgets.BeginScrollView(scrollRect, ref statCategoryScroll, viewRect);
 
         float y = 0f;
-        if (DrawFilterEntry(new Rect(0f, y, viewRect.width, 25f),
+        if (DrawFilterEntry(new Rect(0f, y, viewRect.width, entryHeight),
             "LillyClothes_AllCategories".Translate() + " (" +
             CountStatsForCategory(AllFilterKey) + ")",
             selectedStatCategory == AllFilterKey))
@@ -371,18 +407,18 @@ public sealed class ApparelSettingsWindow : Window
             selectedStatCategory = AllFilterKey;
             statScroll = Vector2.zero;
         }
-        y += 27f;
+        y += entrySpacing;
 
         foreach (StatCategoryDef category in categories)
         {
             bool selected = selectedStatCategory == category.defName;
             string label = category.LabelCap + " (" + CountStatsForCategory(category.defName) + ")";
-            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, 25f), label, selected))
+            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, entryHeight), label, selected))
             {
                 selectedStatCategory = category.defName;
                 statScroll = Vector2.zero;
             }
-            y += 27f;
+            y += entrySpacing;
         }
 
         if (hasUncategorized)
@@ -390,7 +426,7 @@ public sealed class ApparelSettingsWindow : Window
             bool selected = selectedStatCategory == UncategorizedFilterKey;
             string label = "LillyClothes_Uncategorized".Translate() + " (" +
                 CountStatsForCategory(UncategorizedFilterKey) + ")";
-            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, 25f), label, selected))
+            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, entryHeight), label, selected))
             {
                 selectedStatCategory = UncategorizedFilterKey;
                 statScroll = Vector2.zero;
@@ -410,14 +446,16 @@ public sealed class ApparelSettingsWindow : Window
             Mathf.Max(0f, rect.width - 8f), Mathf.Max(0f, rect.height - 33f));
         List<ModContentPack> mods = GetAvailableStatMods();
         bool hasUnknownMod = GetAvailableStats().Any(stat => stat.modContentPack == null);
+        const float entryHeight = 32f;
+        const float entrySpacing = 34f;
         int rowCount = 1 + mods.Count + (hasUnknownMod ? 1 : 0);
         Rect viewRect = new(0f, 0f, Mathf.Max(0f, scrollRect.width - 16f),
-            Mathf.Max(scrollRect.height, rowCount * 27f));
+            Mathf.Max(scrollRect.height, rowCount * entrySpacing));
         Widgets.BeginScrollView(scrollRect, ref statModScroll, viewRect);
 
         float y = 0f;
         bool allSelected = selectedStatMod == null && !selectedUnknownStatMod;
-        if (DrawFilterEntry(new Rect(0f, y, viewRect.width, 25f),
+        if (DrawFilterEntry(new Rect(0f, y, viewRect.width, entryHeight),
             "LillyClothes_AllMods".Translate() + " (" + CountStatsForAllMods() + ")",
             allSelected))
         {
@@ -425,19 +463,19 @@ public sealed class ApparelSettingsWindow : Window
             selectedUnknownStatMod = false;
             statScroll = Vector2.zero;
         }
-        y += 27f;
+        y += entrySpacing;
 
         foreach (ModContentPack modContentPack in mods)
         {
             bool selected = selectedStatMod == modContentPack && !selectedUnknownStatMod;
             string label = modContentPack.Name + " (" + CountStatsForMod(modContentPack) + ")";
-            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, 25f), label, selected))
+            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, entryHeight), label, selected))
             {
                 selectedStatMod = modContentPack;
                 selectedUnknownStatMod = false;
                 statScroll = Vector2.zero;
             }
-            y += 27f;
+            y += entrySpacing;
         }
 
         if (hasUnknownMod)
@@ -445,7 +483,7 @@ public sealed class ApparelSettingsWindow : Window
             bool selected = selectedUnknownStatMod;
             string label = "LillyClothes_UnknownMod".Translate() + " (" +
                 CountStatsForUnknownMod() + ")";
-            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, 25f), label, selected))
+            if (DrawFilterEntry(new Rect(0f, y, viewRect.width, entryHeight), label, selected))
             {
                 selectedStatMod = null;
                 selectedUnknownStatMod = true;

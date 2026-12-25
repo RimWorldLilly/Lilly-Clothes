@@ -281,7 +281,8 @@
 - Def 및 자동 생성 레시피 적용은 Source/Generation/LillyClothesApparelSettingsApplier.cs에서 수행한다. 기본 Def 값 스냅샷을 유지해 사용자 지정 설정을 끄면 기존 XML Def 값으로 복원한다.
 - 사용자 지정 재료 구성은 기존 고정 재료와 Stuff 요구사항을 단순히 추가하는 기능이 아니라 기존 재료 요구사항 전체를 대체한다. Stuff 카테고리 목록이 비어 있거나 Stuff 사용이 꺼지면 Stuff 재료가 요구되지 않는다. 고정 재료 목록도 비어 있으면 무재료 제작법이 된다.
 - 고정 재료 선택 UI는 2열 구조다. 왼쪽에서 ThingDef 재료를 검색하고 ThingCategoryDef·ModContentPack 필터로 좁힌 뒤 여러 항목을 일괄 추가한다. 오른쪽은 저장된 고정 재료와 개별 수량 입력·삭제·전체 비우기를 제공한다. 기존 저장 데이터의 defName과 수량을 그대로 보존한다.
-- 레시피 등록 탭은 DisabledRecipeApparelDefNames에 제외할 defName만 저장한다. 신규 의상 Def는 기본 등록되며, 선택 해제한 아이템의 자동 RecipeDef.recipeUsers만 비워 전용 작업대에서 숨긴다. 선택 복구 시 원본 RecipeMakerProperties.recipeUsers를 다시 복사한다.
+- 레시피 등록 탭은 현재 모드의 의류·헤드웨어를 96×96 Def 아이콘 타일 그리드로 표시하고, 각 타일에서 등록 여부를 개별 변경한다. DisabledRecipeApparelDefNames에는 제외할 defName만 저장한다. 신규 의상 Def는 기본 등록되며, 선택 해제한 아이템의 자동 RecipeDef.recipeUsers만 비워 전용 작업대에서 숨긴다. 선택 복구 시 원본 RecipeMakerProperties.recipeUsers를 다시 복사한다.
+- 스탯 설정의 카테고리·모드 필터 목록은 각 항목의 Rect 높이 32px, 행 간격 34px를 사용한다. Widgets.Label의 내부 여백으로 글자가 잘리지 않도록 항목 높이를 유지한다.
 - 제작 결과 수량·작업량·재료 구성을 각 자식 Def에 적용한 뒤 RecipeDefGenerator.SetIngredients로 자동 생성 레시피를 갱신하고, 작업대의 allRecipesCached를 초기화한다.
 - 이미 ResolveReferences가 끝난 RecipeDef를 런타임에 수정할 때는 SetIngredients 및 defaultIngredientFilter 갱신 후 RecipeDef.ResolveReferences()를 다시 호출한다. 특히 maker의 defaultIngredientFilter가 null이면 ResolveReferences가 fixedIngredientFilter에서 기본 필터를 재구성하므로 null 상태로 두지 않는다.
 - 스탯 UI는 StatCategoryDef 목록, 정의 모드(ModContentPack) 목록, StatDef 편집의 3열 구조다. 카테고리와 모드 필터는 독립적으로 적용되며 검색 조건과 교집합으로 스탯 목록을 만든다.
