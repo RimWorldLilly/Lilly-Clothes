@@ -1,3 +1,6 @@
+v0.183.181
+[수정] About.xml에 Mod Settings 아이콘 리소스 키 Lilly_64 등록
+
 v0.183.179
 - [추가/UI] 모드 옵션 메인 화면에 현재 게임의 Lilly-Clothes 의상·헤드웨어 자동 제작 레시피 전체를 전용 재봉 작업대에 즉시 등록하는 버튼 추가
 - [추가/런타임] 현재 모드의 개별 제외 목록을 해제하고 recipeMaker.recipeUsers 및 생성된 RecipeDef를 갱신, 작업대 레시피 캐시를 무효화하며 설정 저장
