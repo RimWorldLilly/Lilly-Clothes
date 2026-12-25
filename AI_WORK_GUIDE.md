@@ -277,23 +277,56 @@
 - 개별 의상 Def의 bodyPartGroups 자식 목록은 XML 상속 시 부모 목록에 추가되므로, 부모 커버리지를 줄이는 재정의가 필요하면 `Inherit="False"`를 명시해야 한다.
 
 
-## 13. 공통 의상 제작 및 스탯 설정 (2026-12-25)
+## 13. 의류 Def 프리셋 및 적용대상 설정 (2026-12-25)
 
-- LillyClothes_EquipmentBase의 statBases에는 `<Beauty>0</Beauty>`를 지정한다. 바닥에 놓인 의상·헤드웨어가 방의 환경 미관을 낮추지 않도록 공통 부모에서 관리하며 개별 자식 Def마다 중복 설정하지 않는다.
-- 제작·스탯 옵션은 개별 의상별 설정이 아니라 LillyClothes_EquipmentBase를 상속하는 현재 모드의 모든 ThingDef 의류에 공통 적용한다. 헤드웨어는 Apparel ThingDef이므로 포함하고 HairDef 헤어스타일은 제외한다.
-- 설정 데이터는 Source/LillyClothesSettings.cs와 Source/Settings/의 ApparelCostSetting, ApparelStatValueSetting에 둔다.
-- Def 및 자동 생성 레시피 적용은 Source/Generation/LillyClothesApparelSettingsApplier.cs에서 수행한다. 기본 Def 값 스냅샷을 유지해 사용자 지정 설정을 끄면 기존 XML Def 값으로 복원한다.
-- 사용자 지정 재료 구성은 기존 고정 재료와 Stuff 요구사항을 단순히 추가하는 기능이 아니라 기존 재료 요구사항 전체를 대체한다. Stuff 카테고리 목록이 비어 있거나 Stuff 사용이 꺼지면 Stuff 재료가 요구되지 않는다. 고정 재료 목록도 비어 있으면 무재료 제작법이 된다.
-- 고정 재료 선택 UI는 3열 고정 구조다. 왼쪽 열은 ThingCategoryDef 카테고리, 가운데 열은 ModContentPack 출처 모드, 오른쪽 열은 두 필터에 일치하는 ThingDef 재료 항목이다. 재료 목록은 선택된 항목도 숨기지 않으며, 각 행의 체크박스로 고정 재료 등록·해제를 즉시 처리하고 같은 행의 수량 입력으로 Count를 편집한다. 카테고리 변경 시 모드 필터는 전체로 초기화한다. 기존 저장 데이터의 defName과 Count는 유지한다. 각 열의 행 간격은 해당 뷰포트 높이와 필터 결과 개수에 따라 적응적으로 계산한다. 결과가 적으면 행 자체를 세로로 확장해 하단 빈 공간을 줄이고, 결과가 많으면 최소 행 높이를 유지하면서 스크롤한다. 카테고리·모드 행과 재료 행의 최소/최대 간격은 `GetAdaptiveMaterialRowSpacing` 호출값으로 관리한다. 재료 카테고리 열은 `ThingCategoryDef.parent` 계층을 따라 부모·자식 트리로 표시하고, 기본은 펼친 상태로 시작하되 부모별 접힘 상태를 창 안에서 유지한다. 부모를 선택하면 `ThingCategoryDef.ContainedInThisOrDescendant(ThingDef)`를 사용해 하위 카테고리 재료까지 포함한다. 계층 깊이는 들여쓰기로 표시하고, 확장 화살표와 항목 선택 영역은 서로 겹치지 않게 분리한다.
-- 레시피 등록 탭은 현재 모드의 의류·헤드웨어를 96×96 Def 아이콘 타일 그리드로 표시하고, 각 타일에서 등록 여부를 개별 변경한다. DisabledRecipeApparelDefNames에는 제외할 defName만 저장한다. 신규 의상 Def는 기본 등록되며, 선택 해제한 아이템의 자동 RecipeDef.recipeUsers만 비워 전용 작업대에서 숨긴다. 선택 복구 시 원본 RecipeMakerProperties.recipeUsers를 다시 복사한다. 모드 옵션 메인 화면의 전체 등록 버튼은 `LillyClothesApparelSettingsApplier.RegisterAllApparelRecipes`를 호출한다. 현재 `ModContentPack` 소속의 의류 ThingDef만 검색하고, 같은 모드의 `LillyClothes_TailoringBench`가 실제 로드되었는지 확인한 뒤 현재 항목들의 제외 defName만 해제한다. 각 `recipeMaker.recipeUsers`에 전용 작업대를 추가하고 생성된 `Make_<defName>` 및 Bulk 레시피를 `UpdateImpliedRecipes`로 갱신한 다음 모든 작업대의 `allRecipesCached`를 비운다. 재료·작업량·스탯은 재적용하지 않으며, `WriteSettings`로 제외 목록을 저장한다. 사용자 메시지에는 실제 갱신된 RecipeDef 수를 표시한다.
-- 전용 작업대의 자동 재봉 연결은 `Patches/WorkGivers/DoBillsMakeApparel.xml`이 담당한다. 바닐라 `DoBillsMakeApparel`의 `workType`은 `Tailoring`이며 `fixedBillGiverDefs`에 `LillyClothes_TailoringBench`를 추가한다. `recipeMaker.recipeUsers`는 Bills의 레시피 사용 가능 여부만 처리하므로 자동 폰 작업을 위해 두 연결을 모두 유지한다.
-- 스탯 설정의 카테고리·모드 필터 목록은 각 항목의 Rect 높이 32px, 행 간격 34px를 사용한다. Widgets.Label의 내부 여백으로 글자가 잘리지 않도록 항목 높이를 유지한다.
-- 제작 결과 수량·작업량·재료 구성을 각 자식 Def에 적용한 뒤 RecipeDefGenerator.SetIngredients로 자동 생성 레시피를 갱신하고, 작업대의 allRecipesCached를 초기화한다.
-- 이미 ResolveReferences가 끝난 RecipeDef를 런타임에 수정할 때는 SetIngredients 및 defaultIngredientFilter 갱신 후 RecipeDef.ResolveReferences()를 다시 호출한다. 특히 maker의 defaultIngredientFilter가 null이면 ResolveReferences가 fixedIngredientFilter에서 기본 필터를 재구성하므로 null 상태로 두지 않는다.
-- 스탯 UI는 StatCategoryDef 목록, 정의 모드(ModContentPack) 목록, StatDef 편집의 3열 구조다. 카테고리와 모드 필터는 독립적으로 적용되며 검색 조건과 교집합으로 스탯 목록을 만든다.
-- 상단 창 전환은 RimWorld 기본 TabDrawer/TabRecord를 사용한다. UI는 Source/UI/ApparelSettingsWindow.cs에서 제작 설정·레시피 등록·스탯 설정 탭을 제공한다.
-- 스탯은 Stat Base (ThingDef.statBases), Factor (전용 DefModExtension 및 StatWorker.GetValueUnfinalized Harmony postfix), Offset (ThingDef.equippedStatOffsets)로 구분한다. 모든 항목은 기본 비활성화다.
-- Stat Factor와 Offset은 사용자가 켠 경우 착용 폰의 능력치를 바꾸므로 기본 비활성화 정책을 유지한다. 프로젝트의 외형 꾸미기 목적과 README의 설명을 함께 갱신한다.
+### 적용 범위 및 구조
+
+- 프리셋 편집 UI는 `Source/UI/ApparelPresetEditorWindow.cs`다. 기존 단일 공통 설정 UI `Source/UI/ApparelSettingsWindow.cs`는 호환을 위해 파일을 유지하지만 Mod Settings에서 새 프리셋 편집 창을 연다.
+- 프리셋 모델과 목록·탭·공통 스탯 템플릿은 `Source/Settings/LillyClothesApparelPreset.cs` (또는 같은 namespace의 모델 파일) 및 `Source/LillyClothesSettings.cs`에 둔다. 프리셋 원본 복원과 Def 적용은 `Source/Generation/LillyClothesApparelSettingsApplier.cs`가 담당한다.
+- 적용대상은 `ThingDef.apparel != null`이고 `ThingDef.modContentPack == LillyClothesMod.ContentPack`인 현재 Lilly-Clothes Def만 포함한다. 헤어스타일 `HairDef`, 타 모드의 의류 및 별도 복제 Def는 절대로 대상에 넣지 않는다.
+- 이 기능은 기존 ThingDef를 직접 수정한다. 새로운 ThingDef를 생성하거나 DefName을 바꾸거나 의류를 복제하지 않는다. 복제 모드에서 쓰던 DefName 접두사는 이 UI에서 제외한다.
+- 현재 의류별 프리셋 연결은 `PresetTargetAssignments`에 DefName/프리셋 ID로 저장한다. 신규 Lilly-Clothes apparel은 기본 프리셋에 자동 연결된다. 적용대상 선택 목록 템플릿은 `OptionListPresets`의 `ApplyTargets` 형식을 사용한다.
+- 기존 공유 제작·재료·스탯 옵션은 `PresetSystemInitialized`가 false인 최초 마이그레이션 때 기본 프리셋으로 한 번 이관한다. 이후에는 프리셋별 값만 적용하며 기존 글로벌 옵션을 다시 덮어쓰지 않는다.
+
+### 프리셋 필드 및 적용 의미
+
+- General: description 재정의, label 접미사 추가, stackLimit 설정. DefName 변경/접두사는 복제 전용이므로 지원하지 않는다.
+- Stats: `statBases` / Lilly-Clothes StatFactor DefModExtension / `equippedStatOffsets`를 StatDef별 KeepOriginal / SetValue / RemoveOriginal로 설정한다. ClearOriginalStats가 켜지면 원본 Base/Factor/Offset을 모두 제거하고 각 열의 SetValue만 다시 적용한다.
+- ThingCategory: 원본 ThingCategory 유지, 선택한 `ThingCategoryDef` 목록으로 교체, 또는 `LillyClothes_PresetCategory` 전용 카테고리 사용을 지원한다. 전용 카테고리는 `Defs/ThingCategoryDefs/LillyClothes_PresetCategory.xml`에서 vanilla `Apparel` 아래에 정의하며 계층은 `물건 > 의류 > Lilly-Clothes`다. `UseLillyClothesPresetCategory`가 활성화되면 선택 목록 교체보다 우선한다.
+- Trade Tags: `ThingDef.tradeTags`를 원본 유지 후 선택 값 추가하거나, 선택 값으로 교체한다.
+- Crafting Materials: `costList`, `costListForDifficulty`, `costStuffCount`, `stuffCategories`, `stuffCategorySummary`를 스냅샷/복원한다. 커스텀 고정 재료 목록이 빈 경우 고정 재료를 제거한다. Stuff 사용/수량/StuffCategory는 독립 선택한다.
+- Crafting Options: `recipeMaker.productCount` 및 `workAmount`를 설정한다. 원본 recipeMaker가 없는 ThingDef에 새 제작법을 임의 생성하지 않는다.
+- Recipe Worktables: `recipeMaker.recipeUsers`를 KeepOriginal / Add / Replace / None으로 설정한다. 기존 `DisabledRecipeApparelDefNames` 개별 레시피 제외는 별도 기능으로 유지하며 RecipeDef.recipeUsers와 작업대 캐시를 계속 갱신한다.
+- Apparel Tags: `apparel.tags`를 유지+추가 또는 교체한다.
+- Body Parts: `apparel.bodyPartGroups`를 선택 BodyPartGroupDef로 교체한다. 명시적으로 빈 목록을 고른 경우 빈 목록도 적용한다.
+- Apparel Layers: `apparel.layers`를 유효 DefName 목록으로 교체한다. 유효한 ApparelLayerDef가 하나도 없으면 빈 레이어로 바꾸지 말고 원본 레이어를 유지한다.
+- Custom Apparel Layers: 사용자 입력의 DefName·label·drawOrder를 설정에 저장하고, `LillyClothesCustomApparelLayerManager`가 게임 초기/적용 시점에 DefDatabase에 동적 등록한다. 기존 DefName 충돌 시 원본 Def를 수정하지 않고 등록을 거부한다. shortHash는 현재 DefDatabase에서 미사용 값을 찾아 할당한다. 설정에서 삭제한 런타임 Def는 현 세션의 DefDatabase에서 안전하게 제거하지 않으므로 실제 제거는 게임 재시작 후 반영된다.
+- Layer drawOrder override: `LillyClothesApparelLayerDrawOrderExtension`에 대상 마지막 레이어와 drawOrder를 저장하고, `PawnApparelTrackerDrawOrderPatch`가 기존 정렬 후 안정 정렬을 적용한다. 전역 ApparelLayerDef.drawOrder는 바꾸지 않는다.
+
+### 스냅샷·복원·적용 수명주기
+
+- `LillyClothesApparelSettingsApplier.Apply`는 모드 소속 Apparel ThingDef 목록을 구하고, 각 Def의 최초 원본 상태를 `ApparelDefSnapshot`에 보관한다. 매 적용마다 먼저 원본 상태를 복원한 다음 해당 Def에 할당된 프리셋을 적용한다.
+- 스냅샷은 label, description, stackLimit, tradeTags, thingCategories, apparel.tags, bodyPartGroups, layers, recipeUsers, costList 및 난이도 비용, Stuff 설정, comps, statBases, equippedStatOffsets, modExtensions의 Lilly-Clothes 사용자 확장, recipeMaker 수량·작업량을 보관한다.
+- 적용 과정에서 원본 modExtensions 중 Lilly-Clothes의 StatFactor/레이어 정렬 확장만 별도 복제·교체하고, 다른 모드 확장은 보존한다. 컴포넌트 색상 설정은 CompColorable만 제거하고 나머지 comps를 보존한다.
+- recipeMaker의 `useIngredientsForColor=false`는 원래 Lilly-Clothes 정책이므로 프리셋 적용 후에도 유지한다. 제작 재료와 색상 전달 제어는 분리한다.
+- 레시피 갱신은 기존 `UpdateImpliedRecipes`에서 수행하고, 필터 재구성 후 `ResolveReferences()`와 작업대 `allRecipesCached` 무효화를 유지한다.
+- Def 적용 로그는 `EnableGeneralLogs`가 켜진 경우에만 정상 Message를 출력한다. 오류 및 누락된 Def 참조 경고는 계속 기록한다.
+
+### 프리셋 UI, 템플릿 및 백업
+
+- 좌측 패널은 접이식 프리셋 분류와 프리셋 관리, 오른쪽은 현재 프리셋의 편집 탭이다. 탭 상태, 목록 선택, 검색, 스크롤 위치를 독립적으로 유지한다.
+- 각 편집 탭의 저장/불러오기/복사/붙여넣기는 해당 탭 필드만 처리한다. 목록 템플릿은 목록 유형별로 분리하고 다른 유형에 붙여넣지 않는다.
+- 공통 스탯 템플릿은 Base/Factor/Offset 모드 및 값과 ClearOriginalStats를 포함한다.
+- 전체 백업 파일은 `Config/LillyClothes/`에 저장하며 `LillyClothesSettings` 전체를 직렬화한다. 복원은 기존 Settings 객체를 복사 갱신한 뒤 저장 및 현재 게임 Def 적용을 수행한다.
+- 모드 옵션의 전체 레시피 등록 기능과 개별 레시피 등록 탭은 기존 동작을 보존한다. 프리셋 레시피 작업대와 개별 등록 제외 목록이 서로 덮어쓰지 않게 한다.
+
+### 검증 시 주의
+
+- 적용대상 탭에는 현재 `Lilly.Clothes` ContentPack 소유 ThingDef만 표시되는지 검사한다.
+- 동일 Def에 프리셋 A → B → 기본 프리셋을 순서대로 적용해 A/B의 설정 값이 누적되지 않고 원본 값으로 정확히 복귀하는지 확인한다.
+- Trade/Apparel Tags의 replace/add 모드, ThingCategory·BodyPartGroups·Layers 빈 목록 동작, RecipeUserMode 4종, Stuff 및 고정 재료 빈 목록, Stats 3모드, custom layer 충돌/shortHash, drawOrder 정렬을 확인한다.
+- 백업 저장 후 설정을 변경하고 복원했을 때 프리셋, target assignments, 템플릿, layer definition 및 글로벌 모드 옵션이 모두 복원되는지 검사한다.
+- 빌드 검증과 게임 내 UI/착용 테스트는 별도로 기록한다. 실제 게임에서 확인하지 않은 동작을 테스트 완료로 보고하지 않는다.
 
 ## 14. 2026-12-25 확정 작업 규칙 (이전 내용과 충돌 시 이 절 우선)
 

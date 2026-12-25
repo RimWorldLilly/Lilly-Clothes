@@ -8,51 +8,53 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>[한국어]
-Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
-
-고딕, 로리타, 세일러, 메이드, 한복, 교복, 코트와 드레스 등 다양한 디자인의 의상과 헤드웨어, 그리고 11종의 긴 머리 및 묶음머리 헤어스타일을 제공합니다. 의상과 헤어스타일을 조합해 정착민의 외형을 다양하게 꾸밀 수 있습니다.
+  <description><![CDATA[
+[한국어]
+Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 꾸미기 모드입니다. 고딕, 로리타, 세일러, 메이드, 한복, 교복, 코트와 드레스 등 다양한 의상과 11종의 HairDef 헤어스타일을 추가합니다.
 
 주요 기능:
+• 전기가 필요 없는 1×1 전용 수동 재봉 작업대 및 자동 재봉 작업 연결
+• 의류 프리셋 관리: Lilly-Clothes 소유 의류 Def를 직접 수정하며 복제 Def를 생성하지 않습니다. 적용대상 검색·다중 선택 및 프리셋 연결 지원
+• 프리셋별 설명·라벨·중첩 수, ThingCategory, Trade/Apparel Tags, Body Parts, Apparel Layers, 제작 재료·Stuff, 결과 수량·작업량 및 레시피 제작대 설정
+• Base / Factor / Offset 스탯별 유지·지정·제거, 비교 Def 및 공통 스탯 템플릿
+• 커스텀 ApparelLayerDef와 프리셋별 레이어 표시 우선순위, 탭·목록 템플릿, 전체 XML 설정 백업/복원
+• 의상별 레시피 등록·해제, 현재 모드 레시피 전체 등록, 기본 몸체 숨김 옵션
+• Stuff 색상 전달 차단, CompColorable 설정, 바닥 아이템 Beauty 0
 
-• 다양한 의상과 헤드웨어: 여러 디자인과 스타일의 의상 및 머리 장식품을 추가합니다.
-• 실제 헤어스타일: HairDef 기반의 11종 헤어스타일을 제공합니다. 폰의 헤어 색상을 사용하며, 의상과 별도로 선택할 수 있습니다.
-• 전용 수동 재봉 작업대: 전기가 필요 없는 1×1 재봉 작업대를 제공합니다. 의상과 헤드웨어의 제작법이 작업대에 자동 등록되며, 재봉 작업을 지정한 폰이 자동으로 작업할 수 있습니다.
-• 제작 설정: 모드 옵션에서 제작 결과 수량과 작업량을 조절할 수 있습니다.
-• 재료 설정: 기본 재료 구성을 유지하거나 사용자 지정 재료로 대체할 수 있습니다. Stuff 재료의 종류와 수량, 고정 재료 및 개별 수량을 설정할 수 있으며, 재료가 필요 없는 제작도 지원합니다.
-• 의상 색상 보존: Stuff 재료는 제작에 사용하면서도 원본 의상 텍스처 색상을 유지합니다. 수동 색상 변경 기능은 모드 옵션에서 선택할 수 있습니다.
-• 레시피 관리: 의상별로 재봉 작업대에 등록할 제작법을 선택할 수 있습니다. 모드 옵션의 일괄 등록 버튼으로 현재 게임에 로드된 모든 Lilly-Clothes 의상·헤드웨어 레시피를 전용 재봉 작업대에 즉시 추가할 수도 있습니다. 사용하지 않을 의상은 개별적으로 제작 목록에서 제외할 수 있습니다.
-• 스탯 설정: 공통 의상 스탯의 Base, Factor, Offset을 선택적으로 설정할 수 있습니다. 기본값은 비활성화이며, 사용자가 원하는 스탯만 적용할 수 있습니다.
-• 몸체 그래픽 설정: Lilly-Clothes 의상을 착용했을 때 폰의 기본 몸체 그래픽을 숨길 수 있습니다. 선택적으로 다른 모드의 일반 의상에도 적용할 수 있습니다.
-• 바닥 아이템 미관: 의상과 헤드웨어의 Beauty를 0으로 설정해 바닥에 놓여도 방의 환경 미관을 낮추지 않습니다.
-
-이 모드는 장비의 전투 성능보다 폰의 외형 꾸미기에 중점을 둡니다. 기본 설정에서는 방어력, 이동 속도, 단열, 독성 저항 등 전투·이동·생존 관련 성능 보너스를 제공하지 않습니다. 연구 선행 조건이나 제작 기술 레벨 제한도 기본적으로 사용하지 않습니다.
+기본값은 외형 꾸미기에 중점을 두며 전투·이동·생존 성능 보너스를 추가하지 않습니다. 스탯 오버라이드는 사용자가 지정한 경우에만 적용됩니다.
 
 [English]
-Lilly-Clothes is a modern women's apparel and visual-customization mod for RimWorld 1.7.
-
-It adds a variety of clothing styles, including Gothic, Lolita, Sailor, Maid, Hanbok, uniforms, coats, and dresses, along with headwear and 11 long or tied hairstyles. Combine clothing and hairstyles to customize the appearance of your colonists.
+Lilly-Clothes is a modern women's apparel, headwear, and visual-customization mod for RimWorld 1.7. It adds Gothic, Lolita, Sailor, Maid, Hanbok, uniform, coat, and dress styles, plus 11 HairDef hairstyles.
 
 Features:
+• A dedicated manual 1×1 tailoring bench with automatic Tailoring work integration
+• Presets that directly modify Lilly-Clothes apparel Defs without creating cloned ThingDefs; searchable, multi-select apply targets
+• Per-preset descriptions, labels, stack limits, ThingCategories, Trade/Apparel Tags, body parts, apparel layers, materials, Stuff, product counts, work amounts, and recipe worktables
+• Base / Factor / Offset stat operations, comparison Defs, and common stat templates
+• Runtime custom ApparelLayerDefs, preset-specific layer draw order, tab/list templates, and full XML backup/restore
+• Individual and bulk recipe registration, base-body hiding, Stuff color-transfer prevention, CompColorable control, and Beauty 0 for dropped apparel
 
-• Apparel and Headwear: Adds a wide selection of clothing designs and decorative headwear.
-• Custom Hairstyles: Includes 11 HairDef-based hairstyles that use the pawn's hair color and can be selected independently of apparel.
-• Dedicated Manual Tailoring Bench: Adds a 1×1 tailoring bench that requires no electricity. Apparel and headwear recipes are automatically registered, and pawns assigned to Tailoring can work at the bench.
-• Crafting Settings: Adjust the number of products crafted and the required work amount through Mod Settings.
-• Material Configuration: Keep the original material requirements or replace them with a custom composition. Configure Stuff categories, Stuff counts, fixed materials, and individual material quantities. Material-free crafting is also supported.
-• Apparel Color Preservation: Stuff remains available as a crafting material without tinting the authored apparel texture. Manual recoloring can be enabled or disabled in Mod Options.
-• Recipe Management: Choose which apparel recipes are available at the tailoring bench. A Mod Options button can immediately register every currently loaded Lilly-Clothes apparel and headwear recipe at the dedicated bench. Individual apparel items can still be excluded from the crafting list.
-• Apparel Stat Settings: Optionally configure shared apparel stats using Base, Factor, and Offset values. All stat overrides are disabled by default.
-• Body Graphics Settings: Hide the pawn's default body graphics when wearing Lilly-Clothes apparel. This option can also be extended to ordinary apparel from other mods.
-• Ground Item Beauty: Apparel and headwear have Beauty set to 0, so dropped clothing does not reduce room beauty.
+The default focus is visual customization, with no combat, movement, or survival bonuses. Stat overrides apply only when explicitly configured.
 
-This mod focuses on visual customization rather than equipment performance. By default, clothing provides no additional combat, movement, or survival bonuses such as armor, movement speed, insulation, or toxic resistance. Research prerequisites and crafting skill requirements are not imposed by default.
+[저작권 및 라이선스]
+프로젝트 작성자: Lilly
+프로젝트 라이선스: 미지정(저장소에 LICENSE 파일 없음)
+기능 설계 참고: Lilly Equipment Def Preset Creator
+원본 작성자: Lilly
+원본 라이선스: 미지정(원본 저장소에 LICENSE 파일 없음)
+
+[Copyright & License]
+Project author: Lilly
+Project license: Unspecified (no LICENSE file is present in this repository).
+Feature design reference: Lilly Equipment Def Preset Creator
+Original author: Lilly
+Original license: Unspecified (no LICENSE file is present in the reference repository).
 
 More details:
 한국어 설명서: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/README.ko.md
 English documentation: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/README.en.md
 
 Source code:
-https://github.com/RimWorldLilly/Lilly-Clothes</description>
-  <modVersion IgnoreIfNoMatchingField="True">0.184.186</modVersion>
+https://github.com/RimWorldLilly/Lilly-Clothes]]></description>
+  <modVersion IgnoreIfNoMatchingField="True">0.185.188</modVersion>
 </ModMetaData>

@@ -10,6 +10,13 @@ public sealed class LillyClothesMod : Mod
     public const string PackageId = "Lilly.Clothes";
     public static LillyClothesMod Instance { get; private set; }
     public static LillyClothesSettings Settings { get; private set; }
+    public ModContentPack ContentPack => Content;
+
+    public void RestoreSettings(LillyClothesSettings source)
+    {
+        Settings.CopyFrom(source);
+        WriteSettings();
+    }
 
     public LillyClothesMod(ModContentPack content) : base(content)
     {
@@ -54,7 +61,13 @@ public sealed class LillyClothesMod : Mod
             "LillyClothes_RemoveCompColorable".Translate(),
             ref Settings.RemoveCompColorable);
         listing.Label("LillyClothes_RemoveCompColorable_Description".Translate());
+        bool previousGeneralLogs = Settings.EnableGeneralLogs;
+        listing.CheckboxLabeled(
+            "LillyClothes_EnableGeneralLogs".Translate(),
+            ref Settings.EnableGeneralLogs);
         listing.End();
+        if (previousGeneralLogs != Settings.EnableGeneralLogs)
+            WriteSettings();
 
         if (removeCompColorableBefore != Settings.RemoveCompColorable)
         {

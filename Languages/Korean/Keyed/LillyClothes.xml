@@ -11,7 +11,6 @@
   <LillyClothes_RegisterAllCurrentModRecipesTooltip>현재 실행 중인 게임에서 Lilly-Clothes의 모든 의상·헤드웨어 제작법을 전용 재봉 작업대에 즉시 등록합니다. 개별적으로 해제했던 레시피도 모두 다시 등록됩니다.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
   <LillyClothes_AllCurrentModRecipesRegistered>현재 게임의 Lilly-Clothes 재봉 작업대에 레시피 {0}개를 등록했습니다.</LillyClothes_AllCurrentModRecipesRegistered>
   <LillyClothes_NoCurrentModRecipesFound>등록할 Lilly-Clothes 자동 제작 레시피를 찾지 못했습니다. 전용 작업대와 의상 Def를 확인하세요.</LillyClothes_NoCurrentModRecipesFound>
-  <LillyClothes_OpenApparelSettings>공통 의상 제작 및 스탯 설정</LillyClothes_OpenApparelSettings>
   <LillyClothes_ApparelSettingsTitle>공통 의상 설정</LillyClothes_ApparelSettingsTitle>
   <LillyClothes_CraftingTab>제작 설정</LillyClothes_CraftingTab>
   <LillyClothes_RecipeRegistrationTab>레시피 등록</LillyClothes_RecipeRegistrationTab>
@@ -74,4 +73,6 @@
   <LillyClothes_StatOffsetTooltip>체크한 스탯에 Offset을 적용합니다.</LillyClothes_StatOffsetTooltip>
   <LillyClothes_StatValueTooltip>체크한 스탯에 적용할 수치입니다.</LillyClothes_StatValueTooltip>
   <LillyClothes_SettingsAppliedPlural>공통 설정 적용 완료: 의류 {0}개, 자동 제작 레시피 {1}개</LillyClothes_SettingsAppliedPlural>
+  <LillyClothes_OpenApparelSettings>의류 프리셋 관리</LillyClothes_OpenApparelSettings>
+  <LillyClothes_EnableGeneralLogs>일반 로그 출력</LillyClothes_EnableGeneralLogs>
 </LanguageData>

@@ -42,6 +42,17 @@ public sealed class LillyClothesSettings : ModSettings
     private bool stuffCategoryDefaultsInitialized;
     private bool statDefaultsInitialized;
 
+    public List<LillyClothesApparelPresetCategory> PresetCategories = new();
+    public List<LillyClothesApparelPreset> ApparelPresets = new();
+    public List<LillyClothesPresetTargetAssignment> PresetTargetAssignments = new();
+    public List<LillyClothesOptionListPreset> OptionListPresets = new();
+    public List<LillyClothesPresetTabTemplate> PresetTabTemplates = new();
+    public List<LillyClothesCommonStatPreset> CommonStatPresets = new();
+    public List<LillyClothesCustomApparelLayerDefinition> CustomApparelLayers = new();
+    public string DefaultPresetId;
+    public bool PresetSystemInitialized;
+    public bool EnableGeneralLogs;
+
     public override void ExposeData()
     {
         base.ExposeData();
@@ -76,6 +87,17 @@ public sealed class LillyClothesSettings : ModSettings
         Scribe_Values.Look(ref customCostDefaultsInitialized, "customCostDefaultsInitialized", false);
         Scribe_Values.Look(ref stuffCategoryDefaultsInitialized, "stuffCategoryDefaultsInitialized", false);
         Scribe_Values.Look(ref statDefaultsInitialized, "statDefaultsInitialized", false);
+
+        Scribe_Collections.Look(ref PresetCategories, "presetCategories", LookMode.Deep);
+        Scribe_Collections.Look(ref ApparelPresets, "apparelPresets", LookMode.Deep);
+        Scribe_Collections.Look(ref PresetTargetAssignments, "presetTargetAssignments", LookMode.Deep);
+        Scribe_Collections.Look(ref OptionListPresets, "optionListPresets", LookMode.Deep);
+        Scribe_Collections.Look(ref PresetTabTemplates, "presetTabTemplates", LookMode.Deep);
+        Scribe_Collections.Look(ref CommonStatPresets, "commonStatPresets", LookMode.Deep);
+        Scribe_Collections.Look(ref CustomApparelLayers, "customApparelLayers", LookMode.Deep);
+        Scribe_Values.Look(ref DefaultPresetId, "defaultPresetId");
+        Scribe_Values.Look(ref PresetSystemInitialized, "presetSystemInitialized", false);
+        Scribe_Values.Look(ref EnableGeneralLogs, "enableGeneralLogs", false);
     }
 
     public void EnsureDefaults()
@@ -123,6 +145,285 @@ public sealed class LillyClothesSettings : ModSettings
             EnsureStatEntries(StatFactorSettings, 1f);
             EnsureStatEntries(StatOffsetSettings, 0f);
         }
+
+        EnsurePresetDefaults();
+    }
+
+    private void EnsurePresetDefaults()
+    {
+        PresetCategories ??= new List<LillyClothesApparelPresetCategory>();
+        ApparelPresets ??= new List<LillyClothesApparelPreset>();
+        PresetTargetAssignments ??= new List<LillyClothesPresetTargetAssignment>();
+        OptionListPresets ??= new List<LillyClothesOptionListPreset>();
+        PresetTabTemplates ??= new List<LillyClothesPresetTabTemplate>();
+        CommonStatPresets ??= new List<LillyClothesCommonStatPreset>();
+        CustomApparelLayers ??= new List<LillyClothesCustomApparelLayerDefinition>();
+
+        PresetCategories.RemoveAll(item => item == null);
+        foreach (LillyClothesApparelPresetCategory category in PresetCategories)
+            category.EnsureDefaults();
+        if (PresetCategories.Count == 0)
+            PresetCategories.Add(new LillyClothesApparelPresetCategory("기본"));
+
+        bool createdDefault = false;
+        LillyClothesApparelPreset defaultPreset =
+            ApparelPresets.FirstOrDefault(item => item != null && item.IsDefault);
+        if (defaultPreset == null && !string.IsNullOrWhiteSpace(DefaultPresetId))
+            defaultPreset = ApparelPresets.FirstOrDefault(item => item != null && item.Id == DefaultPresetId);
+
+        if (defaultPreset == null)
+        {
+            defaultPreset = new LillyClothesApparelPreset(
+                PresetCategories[0].Id, "기본 프리셋", true);
+            ApparelPresets.Insert(0, defaultPreset);
+            createdDefault = true;
+        }
+
+        DefaultPresetId = defaultPreset.Id;
+        defaultPreset.IsDefault = true;
+        defaultPreset.CategoryId = PresetCategories.Any(item => item.Id == defaultPreset.CategoryId)
+            ? defaultPreset.CategoryId
+            : PresetCategories[0].Id;
+
+        if (!PresetSystemInitialized)
+        {
+            // Preserve the existing shared settings as the initial default preset.
+            defaultPreset.UseCustomProductCount = UseCustomProductCount;
+            defaultPreset.CustomProductCount = CustomProductCount;
+            defaultPreset.UseCustomWorkAmount = UseCustomWorkAmount;
+            defaultPreset.CustomWorkAmount = CustomWorkAmount;
+            defaultPreset.UseCustomCost = UseCustomCost;
+            defaultPreset.CustomCostMaterials = CustomCostMaterials
+                .Select(item => item == null ? null : new ApparelCostSetting(item.ThingDefName, item.Count))
+                .Where(item => item != null).ToList();
+            defaultPreset.UseStuffIngredient = UseStuffIngredient;
+            defaultPreset.CustomCostStuffCount = CustomCostStuffCount;
+            defaultPreset.CustomStuffCategoryDefNames = new List<string>(CustomStuffCategoryDefNames);
+            defaultPreset.StatBaseSettings = ConvertLegacyStats(StatBaseSettings);
+            defaultPreset.StatFactorSettings = ConvertLegacyStats(StatFactorSettings);
+            defaultPreset.StatOffsetSettings = ConvertLegacyStats(StatOffsetSettings);
+            PresetSystemInitialized = true;
+        }
+
+        ApparelPresets.RemoveAll(item => item == null);
+        foreach (LillyClothesApparelPreset preset in ApparelPresets)
+        {
+            preset.EnsureDefaults();
+            if (!PresetCategories.Any(category => category.Id == preset.CategoryId))
+                preset.CategoryId = PresetCategories[0].Id;
+            if (!ReferenceEquals(preset, defaultPreset))
+                preset.IsDefault = false;
+        }
+        if (createdDefault && !ApparelPresets.Contains(defaultPreset))
+            ApparelPresets.Insert(0, defaultPreset);
+
+        PresetTargetAssignments.RemoveAll(item => item == null
+            || string.IsNullOrWhiteSpace(item.ApparelDefName)
+            || string.IsNullOrWhiteSpace(item.PresetId)
+            || !ApparelPresets.Any(preset => preset.Id == item.PresetId));
+        PresetTargetAssignments = PresetTargetAssignments
+            .GroupBy(item => item.ApparelDefName, StringComparer.Ordinal)
+            .Select(group => group.Last()).ToList();
+
+        OptionListPresets.RemoveAll(item => item == null || string.IsNullOrWhiteSpace(item.ListType));
+        foreach (LillyClothesOptionListPreset item in OptionListPresets) item.EnsureDefaults();
+        PresetTabTemplates.RemoveAll(item => item == null || item.Snapshot == null
+            || string.IsNullOrWhiteSpace(item.TabType));
+        foreach (LillyClothesPresetTabTemplate item in PresetTabTemplates) item.EnsureDefaults();
+        CommonStatPresets.RemoveAll(item => item == null);
+        foreach (LillyClothesCommonStatPreset item in CommonStatPresets) item.EnsureDefaults();
+        CustomApparelLayers.RemoveAll(item => item == null);
+        foreach (LillyClothesCustomApparelLayerDefinition item in CustomApparelLayers)
+            item.EnsureDefaults();
+        CustomApparelLayers = CustomApparelLayers
+            .Where(item => !string.IsNullOrWhiteSpace(item.DefName))
+            .GroupBy(item => item.DefName, StringComparer.Ordinal)
+            .Select(group => group.First()).ToList();
+    }
+
+    private static List<ApparelPresetStatSetting> ConvertLegacyStats(
+        IEnumerable<ApparelStatValueSetting> source)
+    {
+        return (source ?? Enumerable.Empty<ApparelStatValueSetting>())
+            .Where(item => item != null && !string.IsNullOrWhiteSpace(item.StatDefName))
+            .Select(item => new ApparelPresetStatSetting(item.StatDefName, item.Value)
+            {
+                Mode = item.Enabled
+                    ? LillyClothesPresetStatMode.SetValue
+                    : LillyClothesPresetStatMode.KeepOriginal
+            }).ToList();
+    }
+
+    public LillyClothesApparelPreset GetDefaultPreset()
+    {
+        return ApparelPresets?.FirstOrDefault(item => item != null && item.Id == DefaultPresetId)
+            ?? ApparelPresets?.FirstOrDefault(item => item != null);
+    }
+
+    public LillyClothesApparelPreset GetPresetFor(ThingDef apparelDef)
+    {
+        if (apparelDef == null) return GetDefaultPreset();
+        LillyClothesPresetTargetAssignment assignment = PresetTargetAssignments
+            .LastOrDefault(item => item.ApparelDefName == apparelDef.defName);
+        return ApparelPresets.FirstOrDefault(item => assignment != null && item.Id == assignment.PresetId)
+            ?? GetDefaultPreset();
+    }
+
+    public string GetAssignedPresetId(string apparelDefName)
+    {
+        LillyClothesPresetTargetAssignment assignment = PresetTargetAssignments
+            .LastOrDefault(item => item.ApparelDefName == apparelDefName);
+        return assignment?.PresetId ?? DefaultPresetId;
+    }
+
+    public void AssignTarget(string apparelDefName, string presetId)
+    {
+        if (string.IsNullOrWhiteSpace(apparelDefName)
+            || !ApparelPresets.Any(item => item.Id == presetId))
+            return;
+        PresetTargetAssignments.RemoveAll(item => item.ApparelDefName == apparelDefName);
+        PresetTargetAssignments.Add(new LillyClothesPresetTargetAssignment(apparelDefName, presetId));
+    }
+
+    public void EnsureTargetAssignments(ModContentPack content)
+    {
+        if (content == null) return;
+        LillyClothesApparelPreset defaultPreset = GetDefaultPreset();
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+        {
+            if (def == null || def.apparel == null || def.modContentPack != content)
+                continue;
+            if (!PresetTargetAssignments.Any(item => item.ApparelDefName == def.defName))
+                AssignTarget(def.defName, defaultPreset.Id);
+        }
+    }
+
+    public void CopyFrom(LillyClothesSettings source)
+    {
+        if (source == null) throw new ArgumentNullException(nameof(source));
+        HideBaseBodyWhenWearingLillyClothes = source.HideBaseBodyWhenWearingLillyClothes;
+        HideBaseBodyForAllApparel = source.HideBaseBodyForAllApparel;
+        RemoveCompColorable = source.RemoveCompColorable;
+        UseCustomProductCount = source.UseCustomProductCount;
+        CustomProductCount = source.CustomProductCount;
+        UseCustomWorkAmount = source.UseCustomWorkAmount;
+        CustomWorkAmount = source.CustomWorkAmount;
+        UseCustomCost = source.UseCustomCost;
+        CustomCostMaterials = (source.CustomCostMaterials ?? new List<ApparelCostSetting>())
+            .Where(item => item != null)
+            .Select(item => new ApparelCostSetting(item.ThingDefName, item.Count)).ToList();
+        UseStuffIngredient = source.UseStuffIngredient;
+        CustomCostStuffCount = source.CustomCostStuffCount;
+        CustomStuffCategoryDefNames = new List<string>(source.CustomStuffCategoryDefNames ?? new List<string>());
+        DisabledRecipeApparelDefNames = new List<string>(source.DisabledRecipeApparelDefNames ?? new List<string>());
+        UseCustomCostStuffCount = source.UseCustomCostStuffCount;
+        UseCustomStuffCategories = source.UseCustomStuffCategories;
+        StatBaseSettings = CloneLegacyStats(source.StatBaseSettings);
+        StatFactorSettings = CloneLegacyStats(source.StatFactorSettings);
+        StatOffsetSettings = CloneLegacyStats(source.StatOffsetSettings);
+        PresetCategories = source.PresetCategories.Select(item => new LillyClothesApparelPresetCategory
+        {
+            Id = item.Id, Name = item.Name
+        }).ToList();
+        ApparelPresets = source.ApparelPresets.Select(ClonePresetData).ToList();
+        PresetTargetAssignments = source.PresetTargetAssignments.Select(item =>
+            new LillyClothesPresetTargetAssignment(item.ApparelDefName, item.PresetId)).ToList();
+        OptionListPresets = source.OptionListPresets.Select(item => new LillyClothesOptionListPreset
+        {
+            Id = item.Id, ListType = item.ListType, Name = item.Name,
+            Values = new List<string>(item.Values ?? new List<string>())
+        }).ToList();
+        PresetTabTemplates = source.PresetTabTemplates.Select(item => new LillyClothesPresetTabTemplate
+        {
+            Id = item.Id, TabType = item.TabType, Name = item.Name,
+            Snapshot = ClonePresetData(item.Snapshot)
+        }).ToList();
+        CommonStatPresets = source.CommonStatPresets.Select(item => new LillyClothesCommonStatPreset
+        {
+            Id = item.Id, Name = item.Name, ClearOriginalStats = item.ClearOriginalStats,
+            StatBases = ClonePresetStats(item.StatBases),
+            StatFactors = ClonePresetStats(item.StatFactors),
+            StatOffsets = ClonePresetStats(item.StatOffsets)
+        }).ToList();
+        CustomApparelLayers = source.CustomApparelLayers.Select(item =>
+            new LillyClothesCustomApparelLayerDefinition
+            {
+                DefName = item.DefName, Label = item.Label, DrawOrder = item.DrawOrder
+            }).ToList();
+        DefaultPresetId = source.DefaultPresetId;
+        PresetSystemInitialized = source.PresetSystemInitialized;
+        EnableGeneralLogs = source.EnableGeneralLogs;
+        EnsureDefaults();
+    }
+
+    private static List<ApparelStatValueSetting> CloneLegacyStats(
+        IEnumerable<ApparelStatValueSetting> source)
+    {
+        return (source ?? Enumerable.Empty<ApparelStatValueSetting>())
+            .Where(item => item != null)
+            .Select(item => new ApparelStatValueSetting(item.StatDefName, item.Value)
+            {
+                Enabled = item.Enabled
+            }).ToList();
+    }
+
+    private static List<ApparelPresetStatSetting> ClonePresetStats(
+        IEnumerable<ApparelPresetStatSetting> source)
+    {
+        return (source ?? Enumerable.Empty<ApparelPresetStatSetting>())
+            .Where(item => item != null)
+            .Select(item => new ApparelPresetStatSetting(item.StatDefName, item.Value)
+            {
+                Mode = item.Mode
+            }).ToList();
+    }
+
+    private static LillyClothesApparelPreset ClonePresetData(LillyClothesApparelPreset item)
+    {
+        if (item == null) return null;
+        return new LillyClothesApparelPreset(item.CategoryId, item.Name, item.IsDefault)
+        {
+            Id = item.Id,
+            OverrideDescription = item.OverrideDescription,
+            CustomDescription = item.CustomDescription,
+            AppendLabelSuffix = item.AppendLabelSuffix,
+            LabelSuffix = item.LabelSuffix,
+            OverrideStackLimit = item.OverrideStackLimit,
+            StackLimit = item.StackLimit,
+            UseCustomProductCount = item.UseCustomProductCount,
+            CustomProductCount = item.CustomProductCount,
+            UseCustomWorkAmount = item.UseCustomWorkAmount,
+            CustomWorkAmount = item.CustomWorkAmount,
+            UseCustomCost = item.UseCustomCost,
+            CustomCostMaterials = (item.CustomCostMaterials ?? new List<ApparelCostSetting>())
+                .Where(entry => entry != null)
+                .Select(entry => new ApparelCostSetting(entry.ThingDefName, entry.Count)).ToList(),
+            UseStuffIngredient = item.UseStuffIngredient,
+            CustomCostStuffCount = item.CustomCostStuffCount,
+            CustomStuffCategoryDefNames = new List<string>(item.CustomStuffCategoryDefNames ?? new List<string>()),
+            OverrideThingCategories = item.OverrideThingCategories,
+            UseLillyClothesPresetCategory = item.UseLillyClothesPresetCategory,
+            ThingCategoryDefNames = new List<string>(item.ThingCategoryDefNames ?? new List<string>()),
+            ReplaceTradeTags = item.ReplaceTradeTags,
+            TradeTags = new List<string>(item.TradeTags ?? new List<string>()),
+            ReplaceApparelTags = item.ReplaceApparelTags,
+            ApparelTags = new List<string>(item.ApparelTags ?? new List<string>()),
+            ReplaceBodyPartGroups = item.ReplaceBodyPartGroups,
+            BodyPartGroupDefNames = new List<string>(item.BodyPartGroupDefNames ?? new List<string>()),
+            ReplaceApparelLayers = item.ReplaceApparelLayers,
+            ApparelLayerDefNames = new List<string>(item.ApparelLayerDefNames ?? new List<string>()),
+            ManualApparelLayerDrawOrderOverrides = (item.ManualApparelLayerDrawOrderOverrides
+                ?? new List<LillyClothesApparelLayerDrawOrderOverride>())
+                .Where(entry => entry != null)
+                .Select(entry => new LillyClothesApparelLayerDrawOrderOverride(
+                    entry.ApparelLayerDefName, entry.DrawOrder)).ToList(),
+            RecipeUserMode = item.RecipeUserMode,
+            RecipeUserDefNames = new List<string>(item.RecipeUserDefNames ?? new List<string>()),
+            ClearOriginalStats = item.ClearOriginalStats,
+            StatBaseSettings = ClonePresetStats(item.StatBaseSettings),
+            StatFactorSettings = ClonePresetStats(item.StatFactorSettings),
+            StatOffsetSettings = ClonePresetStats(item.StatOffsetSettings)
+        };
     }
 
     private static void EnsureStatEntries(List<ApparelStatValueSetting> entries, float defaultValue)

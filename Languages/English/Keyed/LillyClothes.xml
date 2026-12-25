@@ -11,7 +11,6 @@
   <LillyClothes_RegisterAllCurrentModRecipesTooltip>Immediately registers every Lilly-Clothes apparel and headwear recipe at its dedicated tailoring bench in the currently running game. Recipes individually disabled in the detailed settings are included again.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
   <LillyClothes_AllCurrentModRecipesRegistered>Registered {0} Lilly-Clothes recipes at the tailoring bench in the current game.</LillyClothes_AllCurrentModRecipesRegistered>
   <LillyClothes_NoCurrentModRecipesFound>No automatically generated Lilly-Clothes recipes were found. Check the dedicated workbench and apparel Defs.</LillyClothes_NoCurrentModRecipesFound>
-  <LillyClothes_OpenApparelSettings>Shared apparel crafting and stat settings</LillyClothes_OpenApparelSettings>
   <LillyClothes_ApparelSettingsTitle>Shared Apparel Settings</LillyClothes_ApparelSettingsTitle>
   <LillyClothes_CraftingTab>Crafting</LillyClothes_CraftingTab>
   <LillyClothes_RecipeRegistrationTab>Recipe Registration</LillyClothes_RecipeRegistrationTab>
@@ -74,4 +73,6 @@
   <LillyClothes_StatOffsetTooltip>Applies an offset to the selected stat.</LillyClothes_StatOffsetTooltip>
   <LillyClothes_StatValueTooltip>Value applied to the selected stat.</LillyClothes_StatValueTooltip>
   <LillyClothes_SettingsAppliedPlural>Shared settings applied: {0} apparel Defs, {1} implied recipes</LillyClothes_SettingsAppliedPlural>
+  <LillyClothes_OpenApparelSettings>Apparel Preset Manager</LillyClothes_OpenApparelSettings>
+  <LillyClothes_EnableGeneralLogs>Enable general logs</LillyClothes_EnableGeneralLogs>
 </LanguageData>
