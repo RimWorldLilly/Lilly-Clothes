@@ -1,3 +1,8 @@
+v0.182.167
+- [수정] LillyClothes_EquipmentBase에 CompColorable과 흰색 ColorGenerator_Options를 추가하고, Graphic_Multi의 Cutout 셰이더 및 흰색 그래픽 색상을 지정해 바닥·착용 렌더링에서 텍스처 색조가 불필요하게 착색되지 않도록 수정
+- [문서] 의상 색상 생성·공통 셰이더 설정과 하위 Def 재정의 주의사항을 한국어·영어 README 및 AI 작업 가이드에 반영
+- [버전] main 누적 커밋 수 167개에 맞춰 PATCH 버전 갱신
+
 v0.182.166
 - [문서] About 설명을 한국어·영어로 확장해 의상·헤드웨어·헤어스타일, 전용 재봉 작업대, 제작·재료·레시피·스탯·몸체 그래픽 설정 및 Beauty 0 기능을 안내
 - [문서] README의 헤어스타일 개발 상태를 실제 포함된 HairDef 11종 및 텍스처와 일치하도록 한국어·영어 문서 수정

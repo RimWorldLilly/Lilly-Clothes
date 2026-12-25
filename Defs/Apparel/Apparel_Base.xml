@@ -3,6 +3,12 @@
   <!-- Lilly-Clothes의 모든 의류형 장비가 공유하는 최상위 추상 Def. -->
   <ThingDef Name="LillyClothes_EquipmentBase" ParentName="ApparelMakeableBase" Abstract="True">
     <useHitPoints>true</useHitPoints>
+    <!-- Keep the authored apparel texture neutral; do not inherit material color tint. -->
+    <comps>
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+    </comps>
     <!-- 공통 제작 기본값: 필요한 개별 아이템은 자식 Def에서 재정의 가능 -->
     <costStuffCount>45</costStuffCount>
     <stuffCategories>
@@ -17,7 +23,17 @@
     </statBases>
     <graphicData>
       <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <color>(1,1,1,1)</color>
     </graphicData>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>RGBA(1,1,1,1)</only>
+        </li>
+      </options>
+    </colorGenerator>
 
     <!-- Automatically generated apparel recipes are available only at the dedicated manual tailoring bench. -->
     <recipeMaker>
