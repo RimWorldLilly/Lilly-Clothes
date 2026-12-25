@@ -40,6 +40,8 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 
 ## Shared apparel crafting and stat settings
 
+- **Ground-item beauty**: The shared `LillyClothes_EquipmentBase` sets `Beauty=0`, so dropped apparel and headwear do not reduce room beauty.
+
 The **Shared Apparel Settings** window in Mod Settings applies to all apparel ThingDefs in the current mod that inherit `LillyClothes_EquipmentBase`. Headwear is included because it is also apparel; HairDef hairstyles are excluded.
 
 - **Product count and work amount**: Set the output count and work amount used by automatically generated apparel recipes.

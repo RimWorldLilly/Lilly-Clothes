@@ -9,6 +9,8 @@
       <li>Fabric</li>
     </stuffCategories>
     <statBases>
+      <!-- Ground apparel should not reduce room beauty. -->
+      <Beauty>0</Beauty>
       <MaxHitPoints>10000</MaxHitPoints>
       <WorkToMake>1000</WorkToMake>
       <Mass>0.5</Mass>

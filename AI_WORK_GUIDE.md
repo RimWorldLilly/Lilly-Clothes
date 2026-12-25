@@ -276,6 +276,7 @@
 
 ## 13. 공통 의상 제작 및 스탯 설정 (2026-12-25)
 
+- LillyClothes_EquipmentBase의 statBases에는 `<Beauty>0</Beauty>`를 지정한다. 바닥에 놓인 의상·헤드웨어가 방의 환경 미관을 낮추지 않도록 공통 부모에서 관리하며 개별 자식 Def마다 중복 설정하지 않는다.
 - 제작·스탯 옵션은 개별 의상별 설정이 아니라 LillyClothes_EquipmentBase를 상속하는 현재 모드의 모든 ThingDef 의류에 공통 적용한다. 헤드웨어는 Apparel ThingDef이므로 포함하고 HairDef 헤어스타일은 제외한다.
 - 설정 데이터는 Source/LillyClothesSettings.cs와 Source/Settings/의 ApparelCostSetting, ApparelStatValueSetting에 둔다.
 - Def 및 자동 생성 레시피 적용은 Source/Generation/LillyClothesApparelSettingsApplier.cs에서 수행한다. 기본 Def 값 스냅샷을 유지해 사용자 지정 설정을 끄면 기존 XML Def 값으로 복원한다.

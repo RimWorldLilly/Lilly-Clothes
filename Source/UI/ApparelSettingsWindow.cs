@@ -870,6 +870,30 @@ public sealed class ApparelSettingsWindow : Window
         return availableMaterials;
     }
 
+    private List<ThingCategoryDef> GetAvailableMaterialCategories()
+    {
+        availableMaterialCategories ??= GetAvailableMaterials()
+            .Where(material => material.thingCategories != null)
+            .SelectMany(material => material.thingCategories)
+            .Where(category => category != null)
+            .Distinct()
+            .OrderBy(category => category.label ?? category.defName, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(category => category.defName, StringComparer.Ordinal)
+            .ToList();
+        return availableMaterialCategories;
+    }
+
+    private List<ModContentPack> GetAvailableMaterialMods()
+    {
+        availableMaterialMods ??= GetAvailableMaterials()
+            .Where(material => material.modContentPack != null)
+            .Select(material => material.modContentPack)
+            .Distinct()
+            .OrderBy(content => content.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return availableMaterialMods;
+    }
+
     private void DrawFixedMaterialSelector(float width, ref float y)
     {
         const float panelHeight = 292f;
