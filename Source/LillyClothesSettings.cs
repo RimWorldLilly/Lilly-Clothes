@@ -16,13 +16,20 @@ public sealed class LillyClothesSettings : ModSettings
     public bool UseCustomWorkAmount;
     public int CustomWorkAmount = 1000;
 
+    // When enabled, this complete material composition replaces the original
+    // material requirements from every apparel Def in the mod.
     public bool UseCustomCost;
     public List<ApparelCostSetting> CustomCostMaterials = new();
-
-    public bool UseCustomCostStuffCount;
+    public bool UseStuffIngredient = true;
     public int CustomCostStuffCount = 45;
-    public bool UseCustomStuffCategories;
     public List<string> CustomStuffCategoryDefNames = new();
+
+    // Store only excluded apparel Defs. Newly added apparel is registered by default.
+    public List<string> DisabledRecipeApparelDefNames = new();
+
+    // Legacy settings keys are retained so older settings files continue to load.
+    public bool UseCustomCostStuffCount;
+    public bool UseCustomStuffCategories;
 
     public List<ApparelStatValueSetting> StatBaseSettings = new();
     public List<ApparelStatValueSetting> StatFactorSettings = new();
@@ -48,12 +55,15 @@ public sealed class LillyClothesSettings : ModSettings
 
         Scribe_Values.Look(ref UseCustomCost, "useCustomCost", false);
         Scribe_Collections.Look(ref CustomCostMaterials, "customCostMaterials", LookMode.Deep);
-
-        Scribe_Values.Look(ref UseCustomCostStuffCount, "useCustomCostStuffCount", false);
+        Scribe_Values.Look(ref UseStuffIngredient, "useStuffIngredient", true);
         Scribe_Values.Look(ref CustomCostStuffCount, "customCostStuffCount", 45);
-        Scribe_Values.Look(ref UseCustomStuffCategories, "useCustomStuffCategories", false);
         Scribe_Collections.Look(ref CustomStuffCategoryDefNames,
             "customStuffCategoryDefNames", LookMode.Value);
+        Scribe_Collections.Look(ref DisabledRecipeApparelDefNames,
+            "disabledRecipeApparelDefNames", LookMode.Value);
+
+        Scribe_Values.Look(ref UseCustomCostStuffCount, "useCustomCostStuffCount", false);
+        Scribe_Values.Look(ref UseCustomStuffCategories, "useCustomStuffCategories", false);
 
         Scribe_Collections.Look(ref StatBaseSettings, "statBaseSettings", LookMode.Deep);
         Scribe_Collections.Look(ref StatFactorSettings, "statFactorSettings", LookMode.Deep);
@@ -72,18 +82,14 @@ public sealed class LillyClothesSettings : ModSettings
 
         CustomCostMaterials ??= new List<ApparelCostSetting>();
         CustomStuffCategoryDefNames ??= new List<string>();
+        DisabledRecipeApparelDefNames ??= new List<string>();
         StatBaseSettings ??= new List<ApparelStatValueSetting>();
         StatFactorSettings ??= new List<ApparelStatValueSetting>();
         StatOffsetSettings ??= new List<ApparelStatValueSetting>();
 
-        if (!customCostDefaultsInitialized && DefDatabase<ThingDef>.GetNamedSilentFail("Cloth") != null)
-        {
-            if (CustomCostMaterials.Count == 0)
-            {
-                CustomCostMaterials.Add(new ApparelCostSetting("Cloth", 1));
-            }
-            customCostDefaultsInitialized = true;
-        }
+        // The fixed-material list intentionally starts empty. Existing saved entries
+        // are preserved, but no Cloth ingredient is silently seeded as an extra cost.
+        customCostDefaultsInitialized = true;
 
         if (!stuffCategoryDefaultsInitialized
             && DefDatabase<StuffCategoryDef>.GetNamedSilentFail("Fabric") != null)
@@ -98,6 +104,7 @@ public sealed class LillyClothesSettings : ModSettings
         CustomCostMaterials.RemoveAll(entry => entry == null
             || string.IsNullOrWhiteSpace(entry.ThingDefName) || entry.Count <= 0);
         RemoveEmptyDuplicates(CustomStuffCategoryDefNames);
+        RemoveEmptyDuplicates(DisabledRecipeApparelDefNames);
 
         if (!statDefaultsInitialized && DefDatabase<StatDef>.AllDefsListForReading.Count > 0)
         {

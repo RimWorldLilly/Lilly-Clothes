@@ -7,6 +7,7 @@
   <LillyClothes_OpenApparelSettings>Shared apparel crafting and stat settings</LillyClothes_OpenApparelSettings>
   <LillyClothes_ApparelSettingsTitle>Shared Apparel Settings</LillyClothes_ApparelSettingsTitle>
   <LillyClothes_CraftingTab>Crafting</LillyClothes_CraftingTab>
+  <LillyClothes_RecipeRegistrationTab>Recipe Registration</LillyClothes_RecipeRegistrationTab>
   <LillyClothes_StatsTab>Stats</LillyClothes_StatsTab>
   <LillyClothes_ApplySettings>Save and Apply</LillyClothes_ApplySettings>
   <LillyClothes_SettingsApplied>Shared settings applied: {0} apparel Defs, {1} implied recipes</LillyClothes_SettingsApplied>
@@ -15,21 +16,34 @@
   <LillyClothes_ProductQuantityHeader>Product and Work Amount</LillyClothes_ProductQuantityHeader>
   <LillyClothes_UseCustomProductCount>Set the number of products made per bill</LillyClothes_UseCustomProductCount>
   <LillyClothes_ProductCount>Product count</LillyClothes_ProductCount>
-  <LillyClothes_ProductCountInherited>Use the current default (1 item).</LillyClothes_ProductCountInherited>
+  <LillyClothes_ProductCountInherited>Use the default (1 item).</LillyClothes_ProductCountInherited>
   <LillyClothes_UseCustomWorkAmount>Set crafting work amount</LillyClothes_UseCustomWorkAmount>
   <LillyClothes_WorkAmount>Work amount</LillyClothes_WorkAmount>
-  <LillyClothes_FixedCostHeader>Additional Fixed Ingredients</LillyClothes_FixedCostHeader>
-  <LillyClothes_UseCustomCost>Use a custom fixed ingredient list</LillyClothes_UseCustomCost>
-  <LillyClothes_FixedCostDescription>These ingredients are added separately from the Stuff material.</LillyClothes_FixedCostDescription>
-  <LillyClothes_KeepOriginalCost>Keep the fixed ingredient settings from each apparel Def.</LillyClothes_KeepOriginalCost>
-  <LillyClothes_AddMaterial>Add material</LillyClothes_AddMaterial>
-  <LillyClothes_StuffSettingsHeader>Stuff Material</LillyClothes_StuffSettingsHeader>
-  <LillyClothes_UseCustomStuffCount>Set required Stuff amount</LillyClothes_UseCustomStuffCount>
+  <LillyClothes_MaterialCompositionHeader>Material Composition</LillyClothes_MaterialCompositionHeader>
+  <LillyClothes_UseCustomCost>Use custom material composition (replaces existing requirements)</LillyClothes_UseCustomCost>
+  <LillyClothes_MaterialCompositionDescription>The settings below replace the complete material requirements inherited by each apparel Def. Stuff and fixed ingredients are configured separately.</LillyClothes_MaterialCompositionDescription>
+  <LillyClothes_KeepOriginalCost>When custom composition is disabled, each apparel Def keeps its original material requirements.</LillyClothes_KeepOriginalCost>
+  <LillyClothes_UseStuffIngredient>Require Stuff</LillyClothes_UseStuffIngredient>
   <LillyClothes_StuffCount>Stuff count</LillyClothes_StuffCount>
-  <LillyClothes_UseCustomStuffCategories>Set allowed Stuff categories</LillyClothes_UseCustomStuffCategories>
+  <LillyClothes_StuffCategoriesHeader>Allowed Stuff categories</LillyClothes_StuffCategoriesHeader>
   <LillyClothes_SelectAllStuffCategories>Select all</LillyClothes_SelectAllStuffCategories>
   <LillyClothes_ClearStuffCategories>Clear all</LillyClothes_ClearStuffCategories>
+  <LillyClothes_FixedMaterialsHeader>Fixed ingredient list</LillyClothes_FixedMaterialsHeader>
+  <LillyClothes_AddMaterial>Add fixed ingredient</LillyClothes_AddMaterial>
+  <LillyClothes_NoMaterialRequirements>Turn off Stuff and leave the fixed ingredient list empty to make the recipe require no materials. Clearing all Stuff categories also removes the Stuff requirement.</LillyClothes_NoMaterialRequirements>
+  <LillyClothes_RecipeRegistrationDescription>Select which current Lilly-Clothes apparel and headwear should have a bill on the tailoring bench. Newly added apparel is included by default.</LillyClothes_RecipeRegistrationDescription>
+  <LillyClothes_RecipeRegistrationCount>{0} registered / {1} total</LillyClothes_RecipeRegistrationCount>
+  <LillyClothes_SelectAllRecipes>Register all</LillyClothes_SelectAllRecipes>
+  <LillyClothes_ClearAllRecipes>Unregister all</LillyClothes_ClearAllRecipes>
+  <LillyClothes_NoRecipeApparel>No Lilly-Clothes apparel with an automatically generated recipe was found.</LillyClothes_NoRecipeApparel>
   <LillyClothes_StatsDescription>Stat Base changes the apparel item itself. Factor and Offset affect a pawn while wearing the apparel. Only checked entries are changed.</LillyClothes_StatsDescription>
+  <LillyClothes_StatCategoryColumn>StatCategory</LillyClothes_StatCategoryColumn>
+  <LillyClothes_StatModColumn>Mod</LillyClothes_StatModColumn>
+  <LillyClothes_StatEditorColumn>Stat Editor</LillyClothes_StatEditorColumn>
+  <LillyClothes_AllCategories>All categories</LillyClothes_AllCategories>
+  <LillyClothes_Uncategorized>Uncategorized</LillyClothes_Uncategorized>
+  <LillyClothes_AllMods>All mods</LillyClothes_AllMods>
+  <LillyClothes_UnknownMod>Unknown source</LillyClothes_UnknownMod>
   <LillyClothes_SearchLabel>Search:</LillyClothes_SearchLabel>
   <LillyClothes_StatCount>{0} visible / {1} total</LillyClothes_StatCount>
   <LillyClothes_StatNameHeader>StatDef</LillyClothes_StatNameHeader>
@@ -38,6 +52,6 @@
   <LillyClothes_StatOffsetHeader>Offset</LillyClothes_StatOffsetHeader>
   <LillyClothes_StatBaseTooltip>Sets the statBases value on the apparel ThingDef.</LillyClothes_StatBaseTooltip>
   <LillyClothes_StatFactorTooltip>Multiplier applied to the corresponding pawn stat while wearing this apparel. Factors from multiple Lilly-Clothes items are multiplied together.</LillyClothes_StatFactorTooltip>
-  <LillyClothes_StatOffsetTooltip>Sets the equippedStatOffsets value applied to the pawn while wearing this apparel.</LillyClothes_StatOffsetTooltip>
+  <LillyClothes_StatOffsetTooltip>Sets the equippedStatOffsets value applied to the pawn while wearing the apparel.</LillyClothes_StatOffsetTooltip>
   <LillyClothes_MaterialCountTooltip>Required ingredient count. Enter an integer greater than zero.</LillyClothes_MaterialCountTooltip>
 </LanguageData>

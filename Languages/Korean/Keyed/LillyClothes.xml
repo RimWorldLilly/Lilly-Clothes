@@ -7,6 +7,7 @@
   <LillyClothes_OpenApparelSettings>공통 의상 제작 및 스탯 설정</LillyClothes_OpenApparelSettings>
   <LillyClothes_ApparelSettingsTitle>공통 의상 설정</LillyClothes_ApparelSettingsTitle>
   <LillyClothes_CraftingTab>제작 설정</LillyClothes_CraftingTab>
+  <LillyClothes_RecipeRegistrationTab>레시피 등록</LillyClothes_RecipeRegistrationTab>
   <LillyClothes_StatsTab>스탯 설정</LillyClothes_StatsTab>
   <LillyClothes_ApplySettings>저장 및 적용</LillyClothes_ApplySettings>
   <LillyClothes_SettingsApplied>공통 설정 적용 완료: 의류 {0}개, 자동 제작 레시피 {1}개</LillyClothes_SettingsApplied>
@@ -18,18 +19,31 @@
   <LillyClothes_ProductCountInherited>기본값(1개)을 사용합니다.</LillyClothes_ProductCountInherited>
   <LillyClothes_UseCustomWorkAmount>제작 작업량 직접 설정</LillyClothes_UseCustomWorkAmount>
   <LillyClothes_WorkAmount>작업량</LillyClothes_WorkAmount>
-  <LillyClothes_FixedCostHeader>추가 고정 재료</LillyClothes_FixedCostHeader>
-  <LillyClothes_UseCustomCost>고정 재료 목록 직접 설정</LillyClothes_UseCustomCost>
-  <LillyClothes_FixedCostDescription>선택한 재료는 Stuff 재료와 별도로 제작 재료에 추가됩니다.</LillyClothes_FixedCostDescription>
-  <LillyClothes_KeepOriginalCost>기존 의상 Def의 고정 재료 설정을 유지합니다.</LillyClothes_KeepOriginalCost>
-  <LillyClothes_AddMaterial>재료 추가</LillyClothes_AddMaterial>
-  <LillyClothes_StuffSettingsHeader>Stuff 재료</LillyClothes_StuffSettingsHeader>
-  <LillyClothes_UseCustomStuffCount>Stuff 필요량 직접 설정</LillyClothes_UseCustomStuffCount>
+  <LillyClothes_MaterialCompositionHeader>제작 재료 구성</LillyClothes_MaterialCompositionHeader>
+  <LillyClothes_UseCustomCost>사용자 지정 재료 구성을 사용합니다. 기존 재료 설정 전체를 대체합니다.</LillyClothes_UseCustomCost>
+  <LillyClothes_MaterialCompositionDescription>아래 항목이 각 의상 Def의 기존 재료 요구사항 전체를 대체합니다. Stuff와 고정 재료는 서로 별도로 설정합니다.</LillyClothes_MaterialCompositionDescription>
+  <LillyClothes_KeepOriginalCost>사용자 지정 구성을 끄면 각 의상의 기존 Def 재료 설정을 그대로 사용합니다.</LillyClothes_KeepOriginalCost>
+  <LillyClothes_UseStuffIngredient>Stuff 재료 사용</LillyClothes_UseStuffIngredient>
   <LillyClothes_StuffCount>Stuff 수량</LillyClothes_StuffCount>
-  <LillyClothes_UseCustomStuffCategories>허용 Stuff 카테고리 직접 설정</LillyClothes_UseCustomStuffCategories>
+  <LillyClothes_StuffCategoriesHeader>허용 Stuff 카테고리</LillyClothes_StuffCategoriesHeader>
   <LillyClothes_SelectAllStuffCategories>전체 선택</LillyClothes_SelectAllStuffCategories>
   <LillyClothes_ClearStuffCategories>전체 해제</LillyClothes_ClearStuffCategories>
+  <LillyClothes_FixedMaterialsHeader>고정 재료 목록</LillyClothes_FixedMaterialsHeader>
+  <LillyClothes_AddMaterial>고정 재료 추가</LillyClothes_AddMaterial>
+  <LillyClothes_NoMaterialRequirements>Stuff 사용을 끄고 고정 재료 목록을 비우면 재료 없이 제작합니다. Stuff 카테고리를 모두 해제해도 Stuff 재료는 요구되지 않습니다.</LillyClothes_NoMaterialRequirements>
+  <LillyClothes_RecipeRegistrationDescription>현재 Lilly-Clothes 모드가 제공하는 의류·헤드웨어 중 재봉 작업대에 제작법을 등록할 항목을 선택합니다. 새 의류는 기본적으로 등록됩니다.</LillyClothes_RecipeRegistrationDescription>
+  <LillyClothes_RecipeRegistrationCount>등록 {0}개 / 전체 {1}개</LillyClothes_RecipeRegistrationCount>
+  <LillyClothes_SelectAllRecipes>전체 등록</LillyClothes_SelectAllRecipes>
+  <LillyClothes_ClearAllRecipes>전체 해제</LillyClothes_ClearAllRecipes>
+  <LillyClothes_NoRecipeApparel>자동 생성 제작법이 있는 Lilly-Clothes 의류가 없습니다.</LillyClothes_NoRecipeApparel>
   <LillyClothes_StatsDescription>Stat Base는 의류 아이템 자체 값, Factor와 Offset은 착용 중인 폰의 스탯에 적용됩니다. 체크한 항목만 변경됩니다.</LillyClothes_StatsDescription>
+  <LillyClothes_StatCategoryColumn>StatCategory</LillyClothes_StatCategoryColumn>
+  <LillyClothes_StatModColumn>모드</LillyClothes_StatModColumn>
+  <LillyClothes_StatEditorColumn>스탯 편집</LillyClothes_StatEditorColumn>
+  <LillyClothes_AllCategories>전체 카테고리</LillyClothes_AllCategories>
+  <LillyClothes_Uncategorized>미분류</LillyClothes_Uncategorized>
+  <LillyClothes_AllMods>전체 모드</LillyClothes_AllMods>
+  <LillyClothes_UnknownMod>출처 모드 없음</LillyClothes_UnknownMod>
   <LillyClothes_SearchLabel>검색 :</LillyClothes_SearchLabel>
   <LillyClothes_StatCount>{0}개 표시 / 전체 {1}개</LillyClothes_StatCount>
   <LillyClothes_StatNameHeader>StatDef</LillyClothes_StatNameHeader>

@@ -53,7 +53,7 @@ internal static class LillyClothesApparelSettingsApplier
             }
         }
 
-        updatedRecipeCount = UpdateImpliedRecipes(apparelDefs);
+        updatedRecipeCount = UpdateImpliedRecipes(apparelDefs, settings);
         if (updatedApparelCount > 0)
         {
             RefreshWorkTableRecipeCaches();
@@ -100,47 +100,35 @@ internal static class LillyClothesApparelSettingsApplier
                 costs.Add(new ThingDefCountClass(material, entry.Count));
             }
 
-            if (settings.CustomCostMaterials.Count > 0 && costs.Count == 0)
-            {
-                Log.Warning("[Lilly-Clothes] 유효한 제작 재료가 없어 기존 재료를 유지합니다: " + def.defName);
-            }
-            else
-            {
-                def.costList = costs;
-                def.costListForDifficulty = null;
-            }
-        }
+            // The selected list is the complete fixed-material configuration.
+            // An empty list intentionally removes all inherited fixed ingredients.
+            def.costList = costs;
+            def.costListForDifficulty = null;
 
-        if (settings.UseCustomCostStuffCount)
-        {
-            int count = Math.Max(0, settings.CustomCostStuffCount);
-            def.costStuffCount = count;
-            if (def.costListForDifficulty != null)
-            {
-                def.costListForDifficulty.costStuffCount = count;
-            }
-        }
-
-        if (settings.UseCustomStuffCategories)
-        {
             List<StuffCategoryDef> categories = new();
-            foreach (string defName in settings.CustomStuffCategoryDefNames)
+            if (settings.UseStuffIngredient && settings.CustomCostStuffCount > 0)
             {
-                StuffCategoryDef category = DefDatabase<StuffCategoryDef>.GetNamedSilentFail(defName);
-                if (category != null && !categories.Contains(category))
+                foreach (string defName in settings.CustomStuffCategoryDefNames)
                 {
-                    categories.Add(category);
+                    StuffCategoryDef category = DefDatabase<StuffCategoryDef>.GetNamedSilentFail(defName);
+                    if (category != null && !categories.Contains(category))
+                    {
+                        categories.Add(category);
+                    }
+                    else if (category == null)
+                    {
+                        Log.Warning("[Lilly-Clothes] Stuff 카테고리를 찾지 못했습니다: " + defName
+                            + " (" + def.defName + ")");
+                    }
                 }
             }
 
-            if (settings.CustomStuffCategoryDefNames.Count > 0 && categories.Count == 0)
-            {
-                Log.Warning("[Lilly-Clothes] 유효한 Stuff 카테고리가 없어 기존 카테고리를 유지합니다: "
-                    + def.defName);
-                return;
-            }
-
+            // RimWorld 1.7 determines MadeFromStuff from stuffCategories.
+            // An empty category list deliberately disables the Stuff ingredient.
             def.stuffCategories = categories;
+            def.costStuffCount = settings.UseStuffIngredient
+                ? Math.Max(0, settings.CustomCostStuffCount)
+                : 0;
             def.stuffCategorySummary = null;
         }
     }
@@ -210,7 +198,7 @@ internal static class LillyClothesApparelSettingsApplier
         }
     }
 
-    private static int UpdateImpliedRecipes(List<ThingDef> apparelDefs)
+    private static int UpdateImpliedRecipes(List<ThingDef> apparelDefs, LillyClothesSettings settings)
     {
         int updatedCount = 0;
         foreach (ThingDef apparelDef in apparelDefs)
@@ -250,6 +238,11 @@ internal static class LillyClothesApparelSettingsApplier
                     }
 
                     recipe.defaultIngredientFilter = apparelDef.recipeMaker.defaultIngredientFilter;
+                    recipe.recipeUsers = settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName)
+                        ? new List<ThingDef>()
+                        : apparelDef.recipeMaker.recipeUsers == null
+                            ? null
+                            : new List<ThingDef>(apparelDef.recipeMaker.recipeUsers);
                     if (RecipePremultipliedSmallIngredients != null)
                     {
                         RecipePremultipliedSmallIngredients.SetValue(recipe, null);

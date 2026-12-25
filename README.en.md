@@ -39,19 +39,15 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 
 ## Shared apparel crafting and stat settings
 
-The **Shared apparel crafting and stat settings** window in Mod Settings applies one common configuration to every Lilly-Clothes apparel ThingDef that inherits LillyClothes_EquipmentBase. There are no per-item profiles. Headwear is included because it is also apparel; HairDef hairstyles are excluded.
+The **Shared Apparel Settings** window in Mod Settings applies to all apparel ThingDefs in the current mod that inherit `LillyClothes_EquipmentBase`. Headwear is included because it is also apparel; HairDef hairstyles are excluded.
 
-- **Product count**: Sets how many items one crafting bill produces. The default remains one.
-- **Work amount**: Overrides the work amount used by automatically generated apparel recipes.
-- **Additional fixed ingredients**: Adds one or more ThingDef materials, such as cloth, leather, or metal, with individual counts. These are separate from Stuff ingredients.
-- **Stuff count and categories**: Sets the required Stuff quantity and allowed Stuff categories. When disabled, the existing shared defaults (Fabric, 45 units) remain unchanged.
-- **Stat Base**: Sets StatDef values on the apparel ThingDefs themselves.
-- **Stat Factor**: Sets a multiplier for the corresponding pawn stat while wearing Lilly-Clothes apparel. Factors from multiple Lilly-Clothes items are multiplied together.
-- **Stat Offset**: Sets equippedStatOffsets applied to the pawn while wearing the apparel.
+- **Product count and work amount**: Set the output count and work amount used by automatically generated apparel recipes.
+- **Material composition**: When enabled, the configured requirements replace the complete original material requirements on each apparel Def. Stuff usage, allowed Stuff categories, Stuff count, and fixed ingredients are configured independently.
+- **Recipes without materials**: Turn off Stuff and leave the fixed ingredient list empty. Clearing every Stuff category also removes the Stuff requirement.
+- **Recipe registration**: Choose which current apparel and headwear Defs should appear as bills on the dedicated tailoring bench. All current items are registered by default, and newly added apparel is included automatically.
+- **Stat settings**: Filter StatDefs by StatCategory and source mod, then edit Base / Factor / Offset. Base applies to the apparel ThingDef; Factor and Offset affect a pawn while wearing the item.
 
-All custom options are disabled by default, preserving the existing recipes and appearance-focused balance. After changing settings, press **Save and Apply** to update Lilly-Clothes apparel Defs and their implied crafting recipes in the current game. Unchecked settings retain the original Def values.
-
-Stat Factor and Stat Offset can change a wearer's pawn stats. They remain disabled unless explicitly enabled by the user.
+After changing settings, press **Save and Apply** to update the apparel Defs and implied recipes in the current game and refresh worktable recipe caches. Disabling the custom material composition restores each apparel Def's original material requirements. Stat entries remain disabled by default.
 
 ## Abstract Def hierarchy and actual hairstyles
 
