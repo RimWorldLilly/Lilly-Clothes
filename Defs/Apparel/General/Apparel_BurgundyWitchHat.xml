@@ -3,7 +3,7 @@
   <!-- BurgundyWitchHat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_BurgundyWitchHat</defName>
-    <label>버건디 마녀 모자</label>
+    <label>burgundy witch hat</label>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyWitchHat/BurgundyWitchHat</texPath>

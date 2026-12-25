@@ -3,7 +3,7 @@
   <!-- Cat Kimono Maid Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CatKimonoMaidDress</defName>
-    <label>고양이 기모노 메이드 드레스</label>
+    <label>cat kimono maid dress</label>
 
     <graphicData>
       <texPath>Apparel/General/CatKimonoMaidDress/CatKimonoMaidDress</texPath>

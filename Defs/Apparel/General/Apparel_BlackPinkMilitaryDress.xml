@@ -3,7 +3,7 @@
   <!-- BlackPinkMilitaryDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackPinkMilitaryDress</defName>
-    <label>블랙 핑크 밀리터리 드레스</label>
+    <label>black pink military dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlackPinkMilitaryDress/BlackPinkMilitaryDress</texPath>

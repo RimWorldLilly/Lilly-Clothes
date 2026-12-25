@@ -3,7 +3,7 @@
   <!-- Marie Gothic Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_MarieGothicDress</defName>
-    <label>마리 고딕 드레스</label>
+    <label>marie gothic dress</label>
     <graphicData>
       <texPath>Apparel/Gothic/MarieGothicDress/MarieGothicDress</texPath>
     </graphicData>

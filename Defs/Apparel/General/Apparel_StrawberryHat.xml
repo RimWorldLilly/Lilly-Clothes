@@ -3,7 +3,7 @@
   <!-- StrawberryHat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_StrawberryHat</defName>
-    <label>딸기 모자</label>
+    <label>strawberry hat</label>
 
     <graphicData>
       <texPath>Apparel/General/StrawberryHat/StrawberryHat</texPath>

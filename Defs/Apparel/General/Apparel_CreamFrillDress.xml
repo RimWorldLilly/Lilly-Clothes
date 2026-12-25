@@ -3,7 +3,7 @@
   <!-- Cream Frill Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CreamFrillDress</defName>
-    <label>크림 프릴 원피스</label>
+    <label>cream frill dress</label>
 
     <graphicData>
       <texPath>Apparel/General/CreamFrillDress/CreamFrillDress</texPath>

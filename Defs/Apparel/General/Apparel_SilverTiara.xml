@@ -3,7 +3,7 @@
   <!-- SilverTiara: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_SilverTiara</defName>
-    <label>은색 티아라</label>
+    <label>silver tiara</label>
 
     <graphicData>
       <texPath>Apparel/General/SilverTiara/SilverTiara</texPath>

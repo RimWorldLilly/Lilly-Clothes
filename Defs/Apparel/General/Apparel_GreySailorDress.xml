@@ -3,7 +3,7 @@
   <!-- GreySailorDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_GreySailorDress</defName>
-    <label>그레이 세일러 드레스</label>
+    <label>grey sailor dress</label>
     <graphicData>
       <texPath>Apparel/General/GreySailorDress/GreySailorDress</texPath>
     </graphicData>

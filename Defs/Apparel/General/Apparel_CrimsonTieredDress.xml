@@ -3,7 +3,7 @@
   <!-- CrimsonTieredDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CrimsonTieredDress</defName>
-    <label>진홍 티어드 드레스</label>
+    <label>crimson tiered dress</label>
 
     <graphicData>
       <texPath>Apparel/General/CrimsonTieredDress/CrimsonTieredDress</texPath>

@@ -3,7 +3,7 @@
   <!-- ChristmasPlaidDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_ChristmasPlaidDress</defName>
-    <label>크리스마스 체크 드레스</label>
+    <label>christmas plaid dress</label>
 
     <graphicData>
       <texPath>Apparel/General/ChristmasPlaidDress/ChristmasPlaidDress</texPath>

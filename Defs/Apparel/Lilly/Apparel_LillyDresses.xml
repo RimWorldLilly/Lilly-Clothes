@@ -2,7 +2,7 @@
 <Defs>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_Lilly_BlueDress</defName>
-    <label>릴리 블루 드레스</label>
+    <label>lilly blue dress</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueDress</texPath>
     </graphicData>
@@ -12,7 +12,7 @@
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_Lilly_BlueDress2Variant</defName>
-    <label>릴리 블루 드레스 2</label>
+    <label>lilly blue dress 2</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueDress2</texPath>
     </graphicData>
@@ -22,7 +22,7 @@
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_Lilly_RedDress</defName>
-    <label>릴리 레드 드레스</label>
+    <label>lilly red dress</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedDress</texPath>
     </graphicData>
@@ -32,7 +32,7 @@
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_Lilly_RedDress2Variant</defName>
-    <label>릴리 레드 드레스 2</label>
+    <label>lilly red dress 2</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedDress2</texPath>
     </graphicData>
@@ -42,7 +42,7 @@
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_Lilly_GreenDress</defName>
-    <label>릴리 그린 드레스</label>
+    <label>lilly green dress</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_GreenDress</texPath>
     </graphicData>
@@ -52,7 +52,7 @@
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_Lilly_Dress</defName>
-    <label>릴리 드레스</label>
+    <label>lilly dress</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_Dress</texPath>
     </graphicData>

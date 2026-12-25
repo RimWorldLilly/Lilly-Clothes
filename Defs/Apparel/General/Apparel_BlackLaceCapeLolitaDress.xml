@@ -3,7 +3,7 @@
   <!-- BlackLaceCapeLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackLaceCapeLolitaDress</defName>
-    <label>검정 레이스 케이프 로리타 드레스</label>
+    <label>black lace cape lolita dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlackLaceCapeLolitaDress/BlackLaceCapeLolitaDress</texPath>

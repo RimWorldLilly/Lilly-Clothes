@@ -3,7 +3,7 @@
   <!-- LavenderCatFurCapeCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_LavenderCatFurCapeCoat</defName>
-    <label>연보라 고양이 퍼 케이프 코트</label>
+    <label>lavender cat fur cape coat</label>
     <graphicData>
       <texPath>Apparel/General/LavenderCatFurCapeCoat/LavenderCatFurCapeCoat</texPath>
     </graphicData>

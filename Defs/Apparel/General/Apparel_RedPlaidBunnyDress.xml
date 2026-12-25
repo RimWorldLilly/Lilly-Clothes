@@ -3,7 +3,7 @@
   <!-- RedPlaidBunnyDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_RedPlaidBunnyDress</defName>
-    <label>레드 체크 토끼 드레스</label>
+    <label>red plaid bunny dress</label>
 
     <graphicData>
       <texPath>Apparel/General/RedPlaidBunnyDress/RedPlaidBunnyDress</texPath>

@@ -3,7 +3,7 @@
   <!-- WhiteSnowBeret: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_WhiteSnowBeret</defName>
-    <label>화이트 눈꽃 베레</label>
+    <label>white snow beret</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteSnowBeret/WhiteSnowBeret</texPath>

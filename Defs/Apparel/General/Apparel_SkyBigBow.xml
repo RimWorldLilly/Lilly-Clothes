@@ -2,7 +2,7 @@
 <Defs>
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_SkyBigBow</defName>
-    <label>하늘 빅 리본</label>
+    <label>sky big bow</label>
     <graphicData>
       <texPath>Apparel/General/SkyBigBow/SkyBigBow</texPath>
     </graphicData>

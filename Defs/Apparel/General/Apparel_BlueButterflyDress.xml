@@ -3,7 +3,7 @@
   <!-- BlueButterflyDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlueButterflyDress</defName>
-    <label>블루 나비 드레스</label>
+    <label>blue butterfly dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlueButterflyDress/BlueButterflyDress</texPath>

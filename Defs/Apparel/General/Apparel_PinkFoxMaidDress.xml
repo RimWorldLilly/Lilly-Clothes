@@ -3,7 +3,7 @@
   <!-- PinkFoxMaidDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkFoxMaidDress</defName>
-    <label>핑크 여우 메이드 드레스</label>
+    <label>pink fox maid dress</label>
     <graphicData>
       <texPath>Apparel/General/PinkFoxMaidDress/PinkFoxMaidDress</texPath>
     </graphicData>

@@ -3,7 +3,7 @@
   <!-- WhiteRedCatSailorUniform: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteRedCatSailorUniform</defName>
-    <label>백적 고양이 세일러 교복</label>
+    <label>white red cat sailor uniform</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteRedCatSailorUniform/WhiteRedCatSailorUniform</texPath>

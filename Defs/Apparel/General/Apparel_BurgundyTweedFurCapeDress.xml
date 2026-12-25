@@ -3,7 +3,7 @@
   <!-- BurgundyTweedFurCapeDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyTweedFurCapeDress</defName>
-    <label>버건디 트위드 퍼 케이프 드레스</label>
+    <label>burgundy tweed fur cape dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyTweedFurCapeDress/BurgundyTweedFurCapeDress</texPath>

@@ -3,7 +3,7 @@
   <!-- WhiteWeddingDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteWeddingDress</defName>
-    <label>화이트 웨딩드레스</label>
+    <label>white wedding dress</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteWeddingDress/WhiteWeddingDress</texPath>

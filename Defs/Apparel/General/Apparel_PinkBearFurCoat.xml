@@ -3,7 +3,7 @@
   <!-- PinkBearFurCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkBearFurCoat</defName>
-    <label>핑크 베어 퍼 코트</label>
+    <label>pink bear fur coat</label>
     <graphicData>
       <texPath>Apparel/General/PinkBearFurCoat/PinkBearFurCoat</texPath>
     </graphicData>

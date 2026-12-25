@@ -3,7 +3,7 @@
   <!-- BurgundyBigBow: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_BurgundyBigBow</defName>
-    <label>버건디 빅 리본</label>
+    <label>burgundy big bow</label>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyBigBow/BurgundyBigBow</texPath>

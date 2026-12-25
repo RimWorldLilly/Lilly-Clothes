@@ -3,7 +3,7 @@
   <!-- BurgundyRabbitScarfCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyRabbitScarfCoat</defName>
-    <label>버건디 토끼 목도리 코트</label>
+    <label>burgundy rabbit scarf coat</label>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyRabbitScarfCoat/BurgundyRabbitScarfCoat</texPath>

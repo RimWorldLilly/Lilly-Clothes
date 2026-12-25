@@ -3,7 +3,7 @@
   <!-- BlackDragonQipaoDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackDragonQipaoDress</defName>
-    <label>검정 용 자수 치파오</label>
+    <label>black dragon qipao dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlackDragonQipaoDress/BlackDragonQipaoDress</texPath>

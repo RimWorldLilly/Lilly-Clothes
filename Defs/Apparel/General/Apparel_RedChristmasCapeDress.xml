@@ -2,7 +2,7 @@
 <Defs>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_RedChristmasCapeDress</defName>
-    <label>적 크리스마스 케이프 드레스</label>
+    <label>red christmas cape dress</label>
     <graphicData>
       <texPath>Apparel/General/RedChristmasCapeDress/RedChristmasCapeDress</texPath>
     </graphicData>

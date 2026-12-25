@@ -3,7 +3,7 @@
   <!-- NavyCreamPrinceDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_NavyCreamPrinceDress</defName>
-    <label>네이비 크림 프린스 드레스</label>
+    <label>navy cream prince dress</label>
     <graphicData>
       <texPath>Apparel/General/NavyCreamPrinceDress/NavyCreamPrinceDress</texPath>
     </graphicData>

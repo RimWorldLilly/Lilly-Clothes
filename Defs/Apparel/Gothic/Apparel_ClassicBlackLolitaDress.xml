@@ -3,7 +3,7 @@
   <!-- ClassicBlackLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_ClassicBlackLolitaDress</defName>
-    <label>클래식 블랙 로리타 드레스</label>
+    <label>classic black lolita dress</label>
 
     <graphicData>
       <texPath>Apparel/Gothic/ClassicBlackLolitaDress/ClassicBlackLolitaDress</texPath>

@@ -3,7 +3,7 @@
   <!-- BeigeFurCapeCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BeigeFurCapeCoat</defName>
-    <label>베이지 퍼 케이프 코트</label>
+    <label>beige fur cape coat</label>
 
     <graphicData>
       <texPath>Apparel/General/BeigeFurCapeCoat/BeigeFurCapeCoat</texPath>

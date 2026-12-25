@@ -3,7 +3,7 @@
   <!-- MaidHeaddress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_MaidHeaddress</defName>
-    <label>메이드 헤드드레스</label>
+    <label>maid headdress</label>
     <graphicData>
       <texPath>Apparel/General/MaidHeaddress/MaidHeaddress</texPath>
     </graphicData>

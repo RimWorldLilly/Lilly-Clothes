@@ -2,7 +2,7 @@
 <Defs>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkJacketPlaidSkirtUniform</defName>
-    <label>핑크 자켓 체크 스커트 교복</label>
+    <label>pink jacket plaid skirt uniform</label>
     <graphicData>
       <texPath>Apparel/General/PinkJacketPlaidSkirtUniform/PinkJacketPlaidSkirtUniform</texPath>
     </graphicData>

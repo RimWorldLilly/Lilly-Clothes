@@ -3,7 +3,7 @@
   <!-- BurgundyPlaidBowCapeCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyPlaidBowCapeCoat</defName>
-    <label>버건디 체크 리본 케이프 코트</label>
+    <label>burgundy plaid bow cape coat</label>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyPlaidBowCapeCoat/BurgundyPlaidBowCapeCoat</texPath>

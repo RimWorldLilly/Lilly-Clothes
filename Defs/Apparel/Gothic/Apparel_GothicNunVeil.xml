@@ -3,7 +3,7 @@
   <!-- Gothic Nun Veil: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_GothicNunVeil</defName>
-    <label>고딕 수녀 베일</label>
+    <label>gothic nun veil</label>
     <graphicData>
       <texPath>Apparel/Gothic/GothicNunVeil/GothicNunVeil</texPath>
     </graphicData>

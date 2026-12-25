@@ -3,7 +3,7 @@
   <!-- Santa Cape Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SantaCapeDress</defName>
-    <label>산타 케이프 드레스</label>
+    <label>santa cape dress</label>
 
     <graphicData>
       <texPath>Apparel/General/SantaCapeDress/SantaCapeDress</texPath>

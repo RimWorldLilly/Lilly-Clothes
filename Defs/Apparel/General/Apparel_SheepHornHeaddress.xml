@@ -3,7 +3,7 @@
   <!-- SheepHornHeaddress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_SheepHornHeaddress</defName>
-    <label>양뿔 헤드드레스</label>
+    <label>sheep horn headdress</label>
 
     <graphicData>
       <texPath>Apparel/General/SheepHornHeaddress/SheepHornHeaddress</texPath>

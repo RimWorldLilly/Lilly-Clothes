@@ -3,7 +3,7 @@
   <!-- WhiteBlueSheepDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteBlueSheepDress</defName>
-    <label>백청 양 드레스</label>
+    <label>white blue sheep dress</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteBlueSheepDress/WhiteBlueSheepDress</texPath>

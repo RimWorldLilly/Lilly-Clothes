@@ -3,7 +3,7 @@
   <!-- WhiteMarineHat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_WhiteMarineHat</defName>
-    <label>화이트 마린 모자</label>
+    <label>white marine hat</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteMarineHat/WhiteMarineHat</texPath>

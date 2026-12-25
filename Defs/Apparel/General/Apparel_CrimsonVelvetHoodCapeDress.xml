@@ -3,7 +3,7 @@
   <!-- CrimsonVelvetHoodCapeDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CrimsonVelvetHoodCapeDress</defName>
-    <label>진홍 벨벳 후드 케이프 드레스</label>
+    <label>crimson velvet hood cape dress</label>
 
     <graphicData>
       <texPath>Apparel/General/CrimsonVelvetHoodCapeDress/CrimsonVelvetHoodCapeDress</texPath>

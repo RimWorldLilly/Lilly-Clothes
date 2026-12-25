@@ -36,4 +36,16 @@ WhiteCoatBrownRibbon # 사용자 통과
 BlackWhiteHalterMaidDress # 사용자 통과
 NavyBeretSailorDress # 사용자 통과
 GothicNunLolitaDress # 사용자 통과
+RedWhiteFrillDress # 사용자 통과
+BlackCreamGothicLolitaDress # 사용자 통과
+BlackWhiteFrillDress # 사용자 통과
+RedPlaidBunnyDress # 사용자 통과
+PinkPlaidSailorCollarDress # 사용자 통과
+BlackWhiteMaidLolitaDress # 사용자 통과
+SkyBlueSnowFurCapeDress # 사용자 통과
+CrimsonVelvetHoodCapeDress # 사용자 통과
+PinkFurCapeCoat # 사용자 통과
+BurgundyBlackFurCapeCoat # 사용자 통과
+Lilly_Dress # 사용자 통과
+RedRoseLolitaDress # 사용자 통과
 

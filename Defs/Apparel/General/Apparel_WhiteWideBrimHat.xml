@@ -3,7 +3,7 @@
   <!-- WhiteWideBrimHat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_WhiteWideBrimHat</defName>
-    <label>화이트 와이드 챙 모자</label>
+    <label>white wide-brim hat</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteWideBrimHat/WhiteWideBrimHat</texPath>

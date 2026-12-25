@@ -3,7 +3,7 @@
   <!-- SkyBlueSnowFurCoatSet: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SkyBlueSnowFurCoatSet</defName>
-    <label>하늘색 눈꽃 퍼 코트 세트</label>
+    <label>sky-blue snow fur coat set</label>
 
     <graphicData>
       <texPath>Apparel/General/SkyBlueSnowFurCoatSet/SkyBlueSnowFurCoatSet</texPath>

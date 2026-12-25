@@ -3,7 +3,7 @@
   <!-- CatEarBeret: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_CatEarBeret</defName>
-    <label>고양이귀 베레</label>
+    <label>cat-ear beret</label>
 
     <graphicData>
       <texPath>Apparel/General/CatEarBeret/CatEarBeret</texPath>

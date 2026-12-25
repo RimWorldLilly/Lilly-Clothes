@@ -3,7 +3,7 @@
   <!-- BlueNurseDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlueNurseDress</defName>
-    <label>블루 간호사 드레스</label>
+    <label>blue nurse dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlueNurseDress/BlueNurseDress</texPath>

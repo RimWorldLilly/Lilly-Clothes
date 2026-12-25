@@ -3,7 +3,7 @@
   <!-- SweetPinkLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SweetPinkLolitaDress</defName>
-    <label>스위트 핑크 로리타 드레스</label>
+    <label>sweet pink lolita dress</label>
 
     <graphicData>
       <texPath>Apparel/Harajuku/SweetPinkLolitaDress/SweetPinkLolitaDress</texPath>

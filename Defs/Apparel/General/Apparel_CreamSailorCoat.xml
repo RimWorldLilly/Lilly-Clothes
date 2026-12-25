@@ -3,7 +3,7 @@
   <!-- CreamSailorCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CreamSailorCoat</defName>
-    <label>크림 세일러 코트</label>
+    <label>cream sailor coat</label>
 
     <graphicData>
       <texPath>Apparel/General/CreamSailorCoat/CreamSailorCoat</texPath>

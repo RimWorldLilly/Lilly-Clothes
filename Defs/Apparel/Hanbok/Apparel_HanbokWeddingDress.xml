@@ -3,7 +3,7 @@
   <!-- Hanbok Wedding Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_HanbokWeddingDress</defName>
-    <label>한복 웨딩 드레스</label>
+    <label>hanbok wedding dress</label>
     <graphicData>
       <texPath>Apparel/Hanbok/HanbokWeddingDress/HanbokWeddingDress</texPath>
     </graphicData>

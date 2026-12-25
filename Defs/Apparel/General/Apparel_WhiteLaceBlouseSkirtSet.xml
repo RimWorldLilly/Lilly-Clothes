@@ -3,7 +3,7 @@
   <!-- WhiteLaceBlouseSkirtSet: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteLaceBlouseSkirtSet</defName>
-    <label>화이트 레이스 블라우스 스커트 세트</label>
+    <label>white lace blouse skirt set</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteLaceBlouseSkirtSet/WhiteLaceBlouseSkirtSet</texPath>

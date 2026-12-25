@@ -3,7 +3,7 @@
   <!-- ClassicMaidLongDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_ClassicMaidLongDress</defName>
-    <label>클래식 메이드 롱드레스</label>
+    <label>classic maid long dress</label>
 
     <graphicData>
       <texPath>Apparel/General/ClassicMaidLongDress/ClassicMaidLongDress</texPath>

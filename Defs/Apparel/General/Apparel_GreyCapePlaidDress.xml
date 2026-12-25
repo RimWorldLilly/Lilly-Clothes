@@ -3,7 +3,7 @@
   <!-- GreyCapePlaidDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_GreyCapePlaidDress</defName>
-    <label>그레이 케이프 체크 드레스</label>
+    <label>grey cape plaid dress</label>
     <graphicData>
       <texPath>Apparel/General/GreyCapePlaidDress/GreyCapePlaidDress</texPath>
     </graphicData>

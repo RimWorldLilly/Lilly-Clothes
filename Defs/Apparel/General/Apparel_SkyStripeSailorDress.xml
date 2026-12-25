@@ -3,7 +3,7 @@
   <!-- SkyStripeSailorDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SkyStripeSailorDress</defName>
-    <label>하늘 줄무늬 세일러 원피스</label>
+    <label>sky stripe sailor dress</label>
 
     <graphicData>
       <texPath>Apparel/General/SkyStripeSailorDress/SkyStripeSailorDress</texPath>

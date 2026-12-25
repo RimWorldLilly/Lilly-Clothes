@@ -3,7 +3,7 @@
   <!-- BurgundyWhiteLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyWhiteLolitaDress</defName>
-    <label>버건디 화이트 로리타 드레스</label>
+    <label>burgundy white lolita dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyWhiteLolitaDress/BurgundyWhiteLolitaDress</texPath>

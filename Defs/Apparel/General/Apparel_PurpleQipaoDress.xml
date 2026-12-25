@@ -3,7 +3,7 @@
   <!-- PurpleQipaoDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PurpleQipaoDress</defName>
-    <label>퍼플 치파오 드레스</label>
+    <label>purple qipao dress</label>
     <graphicData>
       <texPath>Apparel/General/PurpleQipaoDress/PurpleQipaoDress</texPath>
     </graphicData>

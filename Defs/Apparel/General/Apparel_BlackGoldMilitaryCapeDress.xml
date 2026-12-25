@@ -3,7 +3,7 @@
   <!-- BlackGoldMilitaryCapeDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackGoldMilitaryCapeDress</defName>
-    <label>블랙 골드 밀리터리 케이프 드레스</label>
+    <label>black gold military cape dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlackGoldMilitaryCapeDress/BlackGoldMilitaryCapeDress</texPath>

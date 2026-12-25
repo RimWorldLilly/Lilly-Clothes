@@ -3,7 +3,7 @@
   <!-- PinkStrawberryLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkStrawberryLolitaDress</defName>
-    <label>핑크 딸기 로리타 드레스</label>
+    <label>pink strawberry lolita dress</label>
     <graphicData>
       <texPath>Apparel/General/PinkStrawberryLolitaDress/PinkStrawberryLolitaDress</texPath>
     </graphicData>

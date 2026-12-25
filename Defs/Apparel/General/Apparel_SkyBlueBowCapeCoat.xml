@@ -3,7 +3,7 @@
   <!-- SkyBlueBowCapeCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SkyBlueBowCapeCoat</defName>
-    <label>하늘색 리본 케이프 코트</label>
+    <label>sky-blue bow cape coat</label>
 
     <graphicData>
       <texPath>Apparel/General/SkyBlueBowCapeCoat/SkyBlueBowCapeCoat</texPath>

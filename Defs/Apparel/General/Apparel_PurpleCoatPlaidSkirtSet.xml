@@ -3,7 +3,7 @@
   <!-- PurpleCoatPlaidSkirtSet: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PurpleCoatPlaidSkirtSet</defName>
-    <label>보라 코트 체크 스커트 세트</label>
+    <label>purple coat plaid skirt set</label>
     <graphicData>
       <texPath>Apparel/General/PurpleCoatPlaidSkirtSet/PurpleCoatPlaidSkirtSet</texPath>
     </graphicData>

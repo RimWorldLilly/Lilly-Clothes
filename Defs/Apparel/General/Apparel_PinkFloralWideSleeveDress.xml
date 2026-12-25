@@ -3,7 +3,7 @@
   <!-- PinkFloralWideSleeveDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkFloralWideSleeveDress</defName>
-    <label>핑크 꽃무늬 와이드 슬리브 드레스</label>
+    <label>pink floral wide-sleeve dress</label>
     <graphicData>
       <texPath>Apparel/General/PinkFloralWideSleeveDress/PinkFloralWideSleeveDress</texPath>
     </graphicData>

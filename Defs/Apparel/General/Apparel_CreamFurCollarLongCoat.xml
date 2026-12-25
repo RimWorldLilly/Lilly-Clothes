@@ -3,7 +3,7 @@
   <!-- CreamFurCollarLongCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CreamFurCollarLongCoat</defName>
-    <label>크림 퍼 칼라 롱코트</label>
+    <label>cream fur collar long coat</label>
 
     <graphicData>
       <texPath>Apparel/General/CreamFurCollarLongCoat/CreamFurCollarLongCoat</texPath>

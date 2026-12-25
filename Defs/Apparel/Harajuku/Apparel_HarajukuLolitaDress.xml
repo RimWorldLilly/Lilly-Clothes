@@ -3,7 +3,7 @@
   <!-- Harajuku Lolita Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_HarajukuLolitaDress</defName>
-    <label>하라주쿠 로리타 드레스</label>
+    <label>harajuku lolita dress</label>
     <graphicData>
       <texPath>Apparel/Harajuku/LolitaDress/HarajukuLolitaDress</texPath>
     </graphicData>

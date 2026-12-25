@@ -3,7 +3,7 @@
   <!-- WhiteRedPianoCoatSet: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteRedPianoCoatSet</defName>
-    <label>백적 피아노 코트 세트</label>
+    <label>white red piano coat set</label>
 
     <graphicData>
       <texPath>Apparel/General/WhiteRedPianoCoatSet/WhiteRedPianoCoatSet</texPath>

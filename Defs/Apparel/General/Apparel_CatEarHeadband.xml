@@ -2,7 +2,7 @@
 <Defs>
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_CatEarHeadband</defName>
-    <label>고양이귀 헤드밴드</label>
+    <label>cat-ear headband</label>
     <graphicData>
       <texPath>Apparel/General/CatEarHeadband/CatEarHeadband</texPath>
     </graphicData>

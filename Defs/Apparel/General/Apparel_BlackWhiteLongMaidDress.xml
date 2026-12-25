@@ -3,7 +3,7 @@
   <!-- BlackWhiteLongMaidDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackWhiteLongMaidDress</defName>
-    <label>흑백 롱 메이드 드레스</label>
+    <label>black white long maid dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlackWhiteLongMaidDress/BlackWhiteLongMaidDress</texPath>

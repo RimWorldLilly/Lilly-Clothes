@@ -3,7 +3,7 @@
   <!-- PinkBearEarHood: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_PinkBearEarHood</defName>
-    <label>핑크 곰귀 후드</label>
+    <label>pink bear-ear hood</label>
     <graphicData>
       <texPath>Apparel/General/PinkBearEarHood/PinkBearEarHood</texPath>
     </graphicData>

@@ -3,7 +3,7 @@
   <!-- CreamFurBowCapeCoat: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CreamFurBowCapeCoat</defName>
-    <label>크림 퍼 리본 케이프 코트</label>
+    <label>cream fur bow cape coat</label>
 
     <graphicData>
       <texPath>Apparel/General/CreamFurBowCapeCoat/CreamFurBowCapeCoat</texPath>

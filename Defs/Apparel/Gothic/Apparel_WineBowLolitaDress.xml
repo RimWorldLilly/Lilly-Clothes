@@ -3,7 +3,7 @@
   <!-- WineBowLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WineBowLolitaDress</defName>
-    <label>와인 리본 로리타 드레스</label>
+    <label>wine bow lolita dress</label>
 
     <graphicData>
       <texPath>Apparel/Gothic/WineBowLolitaDress/WineBowLolitaDress</texPath>

@@ -3,7 +3,7 @@
   <!-- PinkFoxEarHeaddress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_PinkFoxEarHeaddress</defName>
-    <label>핑크 여우귀 헤드드레스</label>
+    <label>pink fox-ear headdress</label>
     <graphicData>
       <texPath>Apparel/General/PinkFoxEarHeaddress/PinkFoxEarHeaddress</texPath>
     </graphicData>

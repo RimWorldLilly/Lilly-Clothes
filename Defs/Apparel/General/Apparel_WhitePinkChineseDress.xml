@@ -3,7 +3,7 @@
   <!-- WhitePinkChineseDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhitePinkChineseDress</defName>
-    <label>백핑크 중화풍 드레스</label>
+    <label>white pink chinese dress</label>
 
     <graphicData>
       <texPath>Apparel/General/WhitePinkChineseDress/WhitePinkChineseDress</texPath>

@@ -3,7 +3,7 @@
   <!-- BlackButterflyOffShoulderDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackButterflyOffShoulderDress</defName>
-    <label>검정 나비 오프숄더 드레스</label>
+    <label>black butterfly off-shoulder dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BlackButterflyOffShoulderDress/BlackButterflyOffShoulderDress</texPath>

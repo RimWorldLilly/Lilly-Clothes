@@ -3,7 +3,7 @@
   <!-- Gothic Nun Lolita Dress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_GothicNunLolitaDress</defName>
-    <label>고딕 수녀 로리타 드레스</label>
+    <label>gothic nun lolita dress</label>
     <graphicData>
       <texPath>Apparel/Gothic/GothicNunLolitaDress/GothicNunLolitaDress</texPath>
     </graphicData>

@@ -3,7 +3,7 @@
   <!-- LavenderSailorLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_LavenderSailorLolitaDress</defName>
-    <label>연보라 세일러 로리타 드레스</label>
+    <label>lavender sailor lolita dress</label>
     <graphicData>
       <texPath>Apparel/General/LavenderSailorLolitaDress/LavenderSailorLolitaDress</texPath>
     </graphicData>

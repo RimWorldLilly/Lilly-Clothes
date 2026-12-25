@@ -3,7 +3,7 @@
   <!-- RedWhiteFrillDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_RedWhiteFrillDress</defName>
-    <label>레드 화이트 프릴 드레스</label>
+    <label>red white frill dress</label>
 
     <graphicData>
       <texPath>Apparel/General/RedWhiteFrillDress/RedWhiteFrillDress</texPath>

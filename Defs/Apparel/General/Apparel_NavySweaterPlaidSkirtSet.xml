@@ -3,7 +3,7 @@
   <!-- NavySweaterPlaidSkirtSet: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_NavySweaterPlaidSkirtSet</defName>
-    <label>네이비 스웨터 체크 스커트 세트</label>
+    <label>navy sweater plaid skirt set</label>
     <graphicData>
       <texPath>Apparel/General/NavySweaterPlaidSkirtSet/NavySweaterPlaidSkirtSet</texPath>
     </graphicData>

@@ -3,7 +3,7 @@
   <!-- CatEarMaidHeaddress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_CatEarMaidHeaddress</defName>
-    <label>고양이귀 메이드 헤드드레스</label>
+    <label>cat-ear maid headdress</label>
 
     <graphicData>
       <texPath>Apparel/General/CatEarMaidHeaddress/CatEarMaidHeaddress</texPath>

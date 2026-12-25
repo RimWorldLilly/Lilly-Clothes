@@ -3,7 +3,7 @@
   <!-- GreyPlaidBeret: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_GreyPlaidBeret</defName>
-    <label>그레이 체크 베레</label>
+    <label>grey plaid beret</label>
     <graphicData>
       <texPath>Apparel/General/GreyPlaidBeret/GreyPlaidBeret</texPath>
     </graphicData>

@@ -3,7 +3,7 @@
   <!-- PinkFrillDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkFrillDress</defName>
-    <label>핑크 프릴 드레스</label>
+    <label>pink frill dress</label>
     <graphicData>
       <texPath>Apparel/General/PinkFrillDress/PinkFrillDress</texPath>
     </graphicData>

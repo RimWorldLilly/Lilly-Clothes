@@ -3,7 +3,7 @@
   <!-- BrownPlaidDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BrownPlaidDress</defName>
-    <label>브라운 체크 드레스</label>
+    <label>brown plaid dress</label>
 
     <graphicData>
       <texPath>Apparel/General/BrownPlaidDress/BrownPlaidDress</texPath>

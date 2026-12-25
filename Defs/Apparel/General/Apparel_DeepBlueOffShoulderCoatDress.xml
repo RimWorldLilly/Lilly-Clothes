@@ -3,7 +3,7 @@
   <!-- DeepBlueOffShoulderCoatDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_DeepBlueOffShoulderCoatDress</defName>
-    <label>진파랑 오프숄더 코트 드레스</label>
+    <label>deep blue off-shoulder coat dress</label>
     <graphicData>
       <texPath>Apparel/General/DeepBlueOffShoulderCoatDress/DeepBlueOffShoulderCoatDress</texPath>
     </graphicData>

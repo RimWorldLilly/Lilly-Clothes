@@ -3,7 +3,7 @@
   <!-- RedRoseLolitaDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_RedRoseLolitaDress</defName>
-    <label>레드 로즈 로리타 드레스</label>
+    <label>red rose lolita dress</label>
 
     <graphicData>
       <texPath>Apparel/General/RedRoseLolitaDress/RedRoseLolitaDress</texPath>

@@ -3,7 +3,7 @@
   <!-- WineCapeDress: cosmetic apparel for female pawns. -->
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WineCapeDress</defName>
-    <label>와인 케이프 드레스</label>
+    <label>wine cape dress</label>
 
     <graphicData>
       <texPath>Apparel/General/WineCapeDress/WineCapeDress</texPath>
