@@ -64,6 +64,65 @@ internal static class LillyClothesApparelSettingsApplier
         return updatedApparelCount;
     }
 
+    public static int RegisterAllApparelRecipes(
+        LillyClothesSettings settings,
+        ModContentPack content)
+    {
+        if (settings == null || content == null)
+        {
+            return 0;
+        }
+
+        settings.EnsureDefaults();
+
+        ThingDef workbench = DefDatabase<ThingDef>.GetNamedSilentFail(
+            "LillyClothes_TailoringBench");
+        if (workbench == null || workbench.modContentPack != content)
+        {
+            Log.Error("[Lilly-Clothes] 현재 모드의 전용 재봉 작업대를 찾지 못해 전체 레시피 등록을 취소했습니다.");
+            return 0;
+        }
+
+        List<ThingDef> apparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
+            .Where(def => def != null
+                && def.apparel != null
+                && def.recipeMaker != null
+                && def.modContentPack == content)
+            .ToList();
+        if (apparelDefs.Count == 0)
+        {
+            return 0;
+        }
+
+        HashSet<string> currentApparelDefNames = new(
+            apparelDefs.Select(def => def.defName),
+            StringComparer.Ordinal);
+        settings.DisabledRecipeApparelDefNames.RemoveAll(
+            defName => currentApparelDefNames.Contains(defName));
+
+        foreach (ThingDef apparelDef in apparelDefs)
+        {
+            List<ThingDef> recipeUsers = apparelDef.recipeMaker.recipeUsers == null
+                ? new List<ThingDef>()
+                : new List<ThingDef>(apparelDef.recipeMaker.recipeUsers);
+            if (!recipeUsers.Contains(workbench))
+            {
+                recipeUsers.Add(workbench);
+                apparelDef.recipeMaker.recipeUsers = recipeUsers;
+            }
+        }
+
+        int updatedRecipeCount = UpdateImpliedRecipes(apparelDefs, settings);
+        if (updatedRecipeCount > 0)
+        {
+            RefreshWorkTableRecipeCaches();
+            Log.Message("[Lilly-Clothes] 현재 게임의 전용 재봉 작업대에 전체 의상 레시피를 등록했습니다: "
+                + updatedRecipeCount + "개");
+        }
+
+        return updatedRecipeCount;
+    }
+
     private static void ApplyCraftingSettings(
         ThingDef def,
         ApparelDefSnapshot original,

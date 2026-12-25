@@ -19,7 +19,7 @@ Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모�
 • 전용 수동 재봉 작업대: 전기가 필요 없는 1×1 재봉 작업대를 제공합니다. 의상과 헤드웨어의 제작법이 작업대에 자동 등록되며, 재봉 작업을 지정한 폰이 자동으로 작업할 수 있습니다.
 • 제작 설정: 모드 옵션에서 제작 결과 수량과 작업량을 조절할 수 있습니다.
 • 재료 설정: 기본 재료 구성을 유지하거나 사용자 지정 재료로 대체할 수 있습니다. Stuff 재료의 종류와 수량, 고정 재료 및 개별 수량을 설정할 수 있으며, 재료가 필요 없는 제작도 지원합니다.
-• 레시피 관리: 의상별로 재봉 작업대에 등록할 제작법을 선택할 수 있습니다. 사용하지 않을 의상은 개별적으로 제작 목록에서 제외할 수 있습니다.
+• 레시피 관리: 의상별로 재봉 작업대에 등록할 제작법을 선택할 수 있습니다. 모드 옵션의 일괄 등록 버튼으로 현재 게임에 로드된 모든 Lilly-Clothes 의상·헤드웨어 레시피를 전용 재봉 작업대에 즉시 추가할 수도 있습니다. 사용하지 않을 의상은 개별적으로 제작 목록에서 제외할 수 있습니다.
 • 스탯 설정: 공통 의상 스탯의 Base, Factor, Offset을 선택적으로 설정할 수 있습니다. 기본값은 비활성화이며, 사용자가 원하는 스탯만 적용할 수 있습니다.
 • 몸체 그래픽 설정: Lilly-Clothes 의상을 착용했을 때 폰의 기본 몸체 그래픽을 숨길 수 있습니다. 선택적으로 다른 모드의 일반 의상에도 적용할 수 있습니다.
 • 바닥 아이템 미관: 의상과 헤드웨어의 Beauty를 0으로 설정해 바닥에 놓여도 방의 환경 미관을 낮추지 않습니다.
@@ -38,7 +38,7 @@ Features:
 • Dedicated Manual Tailoring Bench: Adds a 1×1 tailoring bench that requires no electricity. Apparel and headwear recipes are automatically registered, and pawns assigned to Tailoring can work at the bench.
 • Crafting Settings: Adjust the number of products crafted and the required work amount through Mod Settings.
 • Material Configuration: Keep the original material requirements or replace them with a custom composition. Configure Stuff categories, Stuff counts, fixed materials, and individual material quantities. Material-free crafting is also supported.
-• Recipe Management: Choose which apparel recipes are available at the tailoring bench. Individual apparel items can be excluded from the crafting list.
+• Recipe Management: Choose which apparel recipes are available at the tailoring bench. A Mod Options button can immediately register every currently loaded Lilly-Clothes apparel and headwear recipe at the dedicated bench. Individual apparel items can still be excluded from the crafting list.
 • Apparel Stat Settings: Optionally configure shared apparel stats using Base, Factor, and Offset values. All stat overrides are disabled by default.
 • Body Graphics Settings: Hide the pawn's default body graphics when wearing Lilly-Clothes apparel. This option can also be extended to ordinary apparel from other mods.
 • Ground Item Beauty: Apparel and headwear have Beauty set to 0, so dropped clothing does not reduce room beauty.
@@ -51,5 +51,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/
 
 Source code:
 https://github.com/RimWorldLilly/Lilly-Clothes</description>
-  <modVersion IgnoreIfNoMatchingField="True">0.182.177</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.183.179</modVersion>
 </ModMetaData>

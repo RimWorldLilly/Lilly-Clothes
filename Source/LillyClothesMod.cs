@@ -1,5 +1,6 @@
 using System.Reflection;
 using HarmonyLib;
+using RimWorld;
 using Verse;
 
 namespace Lilly.Clothes;
@@ -29,8 +30,16 @@ public sealed class LillyClothesMod : Mod
 
     public override void DoSettingsWindowContents(UnityEngine.Rect inRect)
     {
+        const float actionButtonHeight = 28f;
+        const float actionButtonGap = 6f;
+        float reservedHeight = actionButtonHeight * 2f + actionButtonGap + 4f;
+
         var listing = new Listing_Standard();
-        listing.Begin(inRect);
+        listing.Begin(new UnityEngine.Rect(
+            inRect.x,
+            inRect.y,
+            inRect.width,
+            UnityEngine.Mathf.Max(0f, inRect.height - reservedHeight)));
         listing.CheckboxLabeled(
             "LillyClothes_HideBaseBodyWhenWearingLillyClothes".Translate(),
             ref Settings.HideBaseBodyWhenWearingLillyClothes);
@@ -41,14 +50,53 @@ public sealed class LillyClothesMod : Mod
         listing.Label("LillyClothes_HideBaseBodyForAllApparel_Description".Translate());
         listing.End();
 
-        UnityEngine.Rect buttonRect = new(
+        UnityEngine.Rect registerAllRect = new(
             inRect.x,
-            inRect.yMax - 34f,
+            inRect.yMax - reservedHeight + 2f,
             inRect.width,
-            28f);
-        if (Widgets.ButtonText(buttonRect, "LillyClothes_OpenApparelSettings".Translate()))
+            actionButtonHeight);
+        TooltipHandler.TipRegion(
+            registerAllRect,
+            "LillyClothes_RegisterAllCurrentModRecipesTooltip".Translate());
+        if (Widgets.ButtonText(
+            registerAllRect,
+            "LillyClothes_RegisterAllCurrentModRecipes".Translate()))
+        {
+            RegisterAllCurrentModRecipes();
+        }
+
+        UnityEngine.Rect settingsButtonRect = new(
+            inRect.x,
+            registerAllRect.yMax + actionButtonGap,
+            inRect.width,
+            actionButtonHeight);
+        if (Widgets.ButtonText(
+            settingsButtonRect,
+            "LillyClothes_OpenApparelSettings".Translate()))
         {
             Find.WindowStack.Add(new ApparelSettingsWindow(this));
+        }
+    }
+
+    private void RegisterAllCurrentModRecipes()
+    {
+        int updatedRecipeCount =
+            LillyClothesApparelSettingsApplier.RegisterAllApparelRecipes(Settings, Content);
+        WriteSettings();
+
+        if (updatedRecipeCount > 0)
+        {
+            Messages.Message(
+                "LillyClothes_AllCurrentModRecipesRegistered".Translate(updatedRecipeCount),
+                MessageTypeDefOf.PositiveEvent,
+                false);
+        }
+        else
+        {
+            Messages.Message(
+                "LillyClothes_NoCurrentModRecipesFound".Translate(),
+                MessageTypeDefOf.RejectInput,
+                false);
         }
     }
 }
