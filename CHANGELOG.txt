@@ -1,3 +1,8 @@
+v0.183.184
+- [수정/프리뷰] 의상·헤드웨어 184종과 헤어 11종 기준으로 About 워크샵 프리뷰 8장(가로 9×세로 3)과 Preview.png 재생성, 삭제된 BlueWhiteDress 제외
+- [문서] 개별 프리뷰 576×288, 측면 제작 팁(Naked_Thin_east_rf.png), 정후면 폭·목 묻힘·전후측 일관성 등 최신 작업 규칙을 AI_WORK_GUIDE와 apparel-art 스킬에 반영
+- [버전] main 누적 커밋 수 184개(이번 커밋 포함)에 맞춰 PATCH 갱신
+
 v0.183.181
 [수정] About.xml에 Mod Settings 아이콘 리소스 키 Lilly_64 등록
 
