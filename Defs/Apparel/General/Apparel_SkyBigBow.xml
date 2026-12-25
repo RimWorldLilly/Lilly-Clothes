@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SkyBigBow</defName>
+    <label>하늘 빅 리본</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBigBow/SkyBigBow</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBigBow/SkyBigBow</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>
