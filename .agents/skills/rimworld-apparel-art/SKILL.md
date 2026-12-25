@@ -224,7 +224,7 @@ Textures/Apparel/<Category>/<Set>/<ItemName>_<BodyType>_south.png
 - `<ItemName>`은 단일 의상 아이템을 구분하는 공통 파일명 stem이다.
 - 아이콘 기본 파일은 `<ItemName>.png`이며 `graphicData.texPath`가 참조한다.
 - 방향 접미사는 `_east`, `_north`, `_south`를 사용한다. 서쪽 그래픽이 별도 파일을 요구하는지는 RimWorld 1.7 그래픽 클래스의 실제 동작을 확인한다.
-- 일반 의상은 초기 제작 범위에서 `Female` 체형만 지원한다. 필요한 경우 파일명은 `<ItemName>_Female_<Direction>.png` 형식을 사용하며, `Male`, `Fat`, `Hulk` 등 다른 성별·체형 변형은 사용자가 범위를 넓히기 전까지 제작하지 않는다.
+- 일반 의상은 초기 제작 범위에서 `Thin` 체형만 지원한다. 필요한 경우 파일명은 `<ItemName>_Thin_<Direction>.png` 형식을 사용하며, `Male`, `Fat`, `Hulk`, `Female` 등 다른 성별·체형 변형은 사용자가 범위를 넓히기 전까지 제작하지 않는다.
 - 모자·헤드기어 등 머리 장식품은 초기 단계에서 성별·체형별 변형을 만들지 않는다. 방향별 그래픽만 준비하고 `<ItemName>_east.png`, `<ItemName>_north.png`, `<ItemName>_south.png` 규칙을 사용한다. 아이콘 `<ItemName>.png`는 별도로 반드시 준비한다.
 - Def XML은 `Apparel_<ItemName>.xml` 형태를 기본으로 하고 Defs/와 Textures/의 Category/Set 경로를 대응시킨다.
 - 기존 LillyDress의 실제 파일에는 오래된 명명 방식도 섞여 있다. 새 모드에서는 위 패턴을 일관되게 적용하고, 이전 모드의 불규칙한 파일명을 그대로 복사하지 않는다.
@@ -237,7 +237,7 @@ Textures/Apparel/Modern/Office/OfficeBlouse01.png
 Textures/Apparel/Modern/Office/OfficeBlouse01_east.png
 Textures/Apparel/Modern/Office/OfficeBlouse01_north.png
 Textures/Apparel/Modern/Office/OfficeBlouse01_south.png
-Textures/Apparel/Modern/Office/OfficeBlouse01_Female_east.png
+Textures/Apparel/Modern/Office/OfficeBlouse01_Thin_east.png
 ```
 
 ### 검증

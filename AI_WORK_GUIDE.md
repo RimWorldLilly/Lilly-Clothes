@@ -194,10 +194,10 @@
 - 기본 아이콘 파일은 `<ItemName>.png`이며, `graphicData.texPath`가 이 기본 파일을 참조한다.
 - 착용 그래픽은 `apparel.wornGraphicPath`로 연결한다. 기존 LillyDress의 대표 Def에서는 `graphicData.texPath`와 `wornGraphicPath`가 같은 파일명 stem을 사용한다.
 - 방향별 착용 파일은 `<ItemName>_east.png`, `<ItemName>_north.png`, `<ItemName>_south.png` 패턴을 사용한다.
-- 일반 의상은 초기 단계에서 `Female`만 지원한다. 필요한 체형별 파일은 `<ItemName>_Female_<Direction>.png` 형식으로 만든다. `Male`, `Fat`, `Hulk`, `Thin` 등 다른 변형은 사용자가 지원 범위를 확장하기 전까지 만들지 않는다.
+- 일반 의상은 초기 단계에서 `Thin`만 지원한다. 필요한 체형별 파일은 `<ItemName>_Thin_<Direction>.png` 형식으로 만든다. `Male`, `Fat`, `Hulk`, `Female` 등 다른 변형은 사용자가 지원 범위를 확장하기 전까지 만들지 않는다.
 - 모자·헤드기어 등 머리 장식품은 성별·체형별 파일을 만들지 않고 `_east`, `_north`, `_south` 방향별 그래픽만 준비한다. 기본 `<ItemName>.png` 인벤토리 아이콘은 별도 필수다.
 - Def 파일은 `Apparel_<ItemName>.xml`을 기본으로 하고, Defs와 Textures 경로는 `<Category>/<Set>` 구조를 대응시킨다.
-- 예시: `Defs/Apparel/Modern/Office/Apparel_OfficeBlouse01.xml`, `Textures/Apparel/Modern/Office/OfficeBlouse01.png`, `OfficeBlouse01_east.png`, `OfficeBlouse01_Female_north.png`.
+- 예시: `Defs/Apparel/Modern/Office/Apparel_OfficeBlouse01.xml`, `Textures/Apparel/Modern/Office/OfficeBlouse01.png`, `OfficeBlouse01_east.png`, `OfficeBlouse01_Thin_north.png`.
 - 별도 구도의 아이콘 파일을 둘 경우에는 `graphicData.texPath`가 실제 아이콘 경로를 명시적으로 가리켜야 한다. 기존 패턴에 없는 `_Icon` 접미사나 자동 탐색 동작을 임의로 가정하지 않는다.
 - 아이콘·방향·체형별 PNG도 각각 가로·세로 192px 제한을 지킨다.
 - 파일명 stem, 접미사, 대소문자 및 XML 경로가 모두 일치하는지 검사한다. 파일이 존재한다는 사실만으로 게임에서 자동 연결된다고 가정하지 않는다.

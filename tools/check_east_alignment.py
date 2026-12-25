@@ -3,7 +3,7 @@
 """
 Lilly-Clothes 측면(east) 정렬 검사.
 
-기준 체형(docs/body-reference/Naked_Female_east.png)의 알파 마스크와
+기준 체형(docs/body-reference/Naked_Thin_east.png)의 알파 마스크와
 각 의상 east 텍스처의 알파 마스크를 128x128 좌표로 정규화해 겹쳐 본다.
 
 지표
@@ -311,7 +311,7 @@ def inspect(cloth_path, body_rows, body_area, body_cx, body_cy,
     if overfit:
         reasons.append("오버핏(초과율 %.1f%%)" % excess)
 
-    name = cloth_path.name.replace("_Female_east.png", "")
+    name = cloth_path.name.replace("_Thin_east.png", "")
     exception_note = (exceptions or {}).get(name)
     original_level = level
     if exception_note is not None:
@@ -464,7 +464,7 @@ def main(argv=None):
 
     root = Path(args.root)
     body_path = Path(args.body) if args.body else \
-        root / "docs" / "body-reference" / "Naked_Female_east.png"
+        root / "docs" / "body-reference" / "Naked_Thin_east.png"
     apparel_dir = Path(args.apparel_dir) if args.apparel_dir else \
         root / "Textures" / "Apparel"
     out_md = Path(args.out_md) if args.out_md else \
@@ -490,7 +490,7 @@ def main(argv=None):
     upper_area = mask_area(upper_rows)
     lower_area = mask_area(lower_rows)
 
-    targets = sorted(apparel_dir.rglob("*_Female_east.png"))
+    targets = sorted(apparel_dir.rglob("*_Thin_east.png"))
     results = []
     errors = []
     for path in targets:
