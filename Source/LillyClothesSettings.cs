@@ -185,8 +185,11 @@ public sealed class LillyClothesSettings : ModSettings
             ? defaultPreset.CategoryId
             : PresetCategories[0].Id;
 
-        if (!PresetSystemInitialized)
+        if (!PresetSystemInitialized
+            && DefDatabase<StatDef>.AllDefsListForReading.Count > 0)
         {
+            // Wait until StatDefs are loaded before migrating the old shared settings.
+            // The mod constructor can run before DefDatabase initialization.
             // Preserve the existing shared settings as the initial default preset.
             defaultPreset.UseCustomProductCount = UseCustomProductCount;
             defaultPreset.CustomProductCount = CustomProductCount;
