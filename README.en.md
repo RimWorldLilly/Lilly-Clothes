@@ -59,7 +59,7 @@ After changing settings, press **Save and Apply** to update the apparel Defs and
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
 - Concrete wearable items inherit one of the apparel category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
-- Only the shared hairstyle base is included at this stage; individual hairstyle Defs and their textures have not yet been added.
+- Eleven individual HairDefs and their directional textures are included: long straight, long wave, twin-tail, ponytail, hime cut, long curl, side-parted long hair, half-up long hair, low twin-tail, curled side ponytail, and twin-bun curls. Each hairstyle is tinted with the pawn's hair color and can be selected independently of apparel.
 
 ## Actual hairstyle files and texture rules
 
