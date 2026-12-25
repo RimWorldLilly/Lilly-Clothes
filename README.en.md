@@ -52,6 +52,15 @@ The **Shared Apparel Settings** window in Mod Settings applies to all apparel Th
 
 After changing settings, press **Save and Apply** to update the apparel Defs and implied recipes in the current game and refresh worktable recipe caches. Disabling the custom material composition restores each apparel Def's original material requirements. Stat entries remain disabled by default.
 
+## Apparel color and ground rendering
+
+Apparel and headwear textures contain their finished color design. The shared `LillyClothes_EquipmentBase` therefore uses a neutral white tint so material colors are not multiplied into the authored artwork.
+
+- The shared Def includes `CompColorable` and fixes the only `ColorGenerator_Options` choice to white (RGBA 1,1,1,1).
+- Shared `graphicData` uses `Graphic_Multi` with the `Cutout` shader and a white graphic color.
+- These settings preserve the authored texture colors in both ground-item and worn rendering. Do not remove or override the shared neutral color settings without a deliberate visual requirement.
+- Only apparel intentionally designed to inherit Stuff or dye tint should override these defaults, and both ground and worn rendering must be checked.
+
 ## Abstract Def hierarchy and actual hairstyles
 
 - `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Fabric costs, durability, and work amount, and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
