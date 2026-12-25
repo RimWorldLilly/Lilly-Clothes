@@ -66,3 +66,9 @@ WhiteBlousePlaidSkirtSet # 사용자 통과
 WhiteLaceBlouseSkirtSet # 사용자 통과
 WhitePinkFlowerOffShoulderDress # 사용자 통과
 PinkJacketSailorUniform # 사용자 통과
+BlackDragonQipaoDress # 사용자 통과
+PinkStrawberryLolitaDress # 사용자 통과
+WhiteHoodieDress # 사용자 통과
+DeepBlueOffShoulderCoatDress # 사용자 통과
+SweetPinkLolitaDress # 사용자 통과
+CreamFrillDress # 사용자 통과
