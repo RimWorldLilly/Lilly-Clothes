@@ -35,6 +35,7 @@ public sealed class ApparelSettingsWindow : Window
     private string recipeSearch = string.Empty;
     private string materialSearch = string.Empty;
     private string selectedMaterialCategory = AllFilterKey;
+    private readonly HashSet<string> collapsedMaterialCategoryDefNames = new(StringComparer.Ordinal);
     private ModContentPack selectedMaterialMod;
     private bool selectedUnknownMaterialMod;
     private string selectedStatCategory = AllFilterKey;
@@ -872,15 +873,93 @@ public sealed class ApparelSettingsWindow : Window
 
     private List<ThingCategoryDef> GetAvailableMaterialCategories()
     {
-        availableMaterialCategories ??= GetAvailableMaterials()
-            .Where(material => material.thingCategories != null)
-            .SelectMany(material => material.thingCategories)
-            .Where(category => category != null)
-            .Distinct()
+        if (availableMaterialCategories != null)
+        {
+            return availableMaterialCategories;
+        }
+
+        HashSet<ThingCategoryDef> categories = new();
+        foreach (ThingDef material in GetAvailableMaterials())
+        {
+            if (material.thingCategories == null)
+            {
+                continue;
+            }
+
+            foreach (ThingCategoryDef materialCategory in material.thingCategories)
+            {
+                for (ThingCategoryDef category = materialCategory;
+                    category != null;
+                    category = category.parent)
+                {
+                    categories.Add(category);
+                }
+            }
+        }
+
+        availableMaterialCategories = categories
             .OrderBy(category => category.label ?? category.defName, StringComparer.OrdinalIgnoreCase)
             .ThenBy(category => category.defName, StringComparer.Ordinal)
             .ToList();
         return availableMaterialCategories;
+    }
+
+    private List<(ThingCategoryDef Category, int Depth, bool HasChildren, bool Expanded)>
+        GetVisibleMaterialCategoryRows()
+    {
+        List<ThingCategoryDef> categories = GetAvailableMaterialCategories();
+        List<(ThingCategoryDef Category, int Depth, bool HasChildren, bool Expanded)> rows = new();
+        HashSet<ThingCategoryDef> visited = new();
+
+        void AddChildren(ThingCategoryDef parent, int depth)
+        {
+            foreach (ThingCategoryDef category in categories
+                .Where(candidate => candidate.parent == parent)
+                .OrderBy(candidate => candidate.label ?? candidate.defName, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(candidate => candidate.defName, StringComparer.Ordinal))
+            {
+                if (!visited.Add(category))
+                {
+                    continue;
+                }
+
+                bool hasChildren = categories.Any(candidate => candidate.parent == category);
+                bool expanded = hasChildren
+                    && !collapsedMaterialCategoryDefNames.Contains(category.defName);
+                rows.Add((category, depth, hasChildren, expanded));
+
+                if (expanded)
+                {
+                    AddChildren(category, depth + 1);
+                }
+            }
+        }
+
+        AddChildren(null, 0);
+
+        // Keep any category visible even if a third-party Def has an incomplete parent chain.
+        foreach (ThingCategoryDef category in categories
+            .Where(candidate => !visited.Contains(candidate))
+            .OrderBy(candidate => candidate.label ?? candidate.defName, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(candidate => candidate.defName, StringComparer.Ordinal))
+        {
+            if (!visited.Add(category))
+            {
+                continue;
+            }
+
+            bool hasChildren = categories.Any(candidate => candidate.parent == category);
+            bool expanded = hasChildren
+                && !collapsedMaterialCategoryDefNames.Contains(category.defName);
+            rows.Add((category, 0, hasChildren, expanded));
+
+            if (expanded)
+            {
+                AddChildren(category, 1);
+            }
+        }
+
+        return rows;
     }
 
     private List<ModContentPack> GetAvailableMaterialMods()
@@ -921,10 +1000,11 @@ public sealed class ApparelSettingsWindow : Window
 
         Rect scrollRect = new(rect.x + 4f, rect.y + 29f,
             Mathf.Max(0f, rect.width - 8f), Mathf.Max(0f, rect.height - 33f));
-        List<ThingCategoryDef> categories = GetAvailableMaterialCategories();
+        List<(ThingCategoryDef Category, int Depth, bool HasChildren, bool Expanded)> categoryRows =
+            GetVisibleMaterialCategoryRows();
         bool hasUncategorized = GetAvailableMaterials().Any(material =>
             material.thingCategories == null || material.thingCategories.Count == 0);
-        int rowCount = 1 + categories.Count + (hasUncategorized ? 1 : 0);
+        int rowCount = 1 + categoryRows.Count + (hasUncategorized ? 1 : 0);
         float entrySpacing = GetAdaptiveMaterialRowSpacing(
             scrollRect.height, rowCount, 42f, 60f);
         float entryHeight = entrySpacing - 2f;
@@ -942,15 +1022,35 @@ public sealed class ApparelSettingsWindow : Window
         }
         rowY += entrySpacing;
 
-        foreach (ThingCategoryDef category in categories)
+        foreach ((ThingCategoryDef category, int depth, bool hasChildren, bool expanded) in categoryRows)
         {
             bool selected = selectedMaterialCategory == category.defName;
             string label = category.LabelCap + " (" +
                 CountMaterialsForCategory(category.defName) + ")";
-            if (DrawFilterEntry(new Rect(0f, rowY, viewRect.width, entryHeight), label, selected))
+            bool expansionClicked;
+            bool categoryClicked = DrawMaterialCategoryEntry(
+                new Rect(0f, rowY, viewRect.width, entryHeight),
+                label, selected, depth, hasChildren, expanded, out expansionClicked);
+
+            if (expansionClicked)
+            {
+                if (expanded)
+                {
+                    collapsedMaterialCategoryDefNames.Add(category.defName);
+                }
+                else
+                {
+                    collapsedMaterialCategoryDefNames.Remove(category.defName);
+                }
+
+                break;
+            }
+
+            if (categoryClicked)
             {
                 SelectMaterialCategory(category.defName);
             }
+
             rowY += entrySpacing;
         }
 
@@ -966,6 +1066,40 @@ public sealed class ApparelSettingsWindow : Window
         }
 
         Widgets.EndScrollView();
+    }
+
+    private static bool DrawMaterialCategoryEntry(
+        Rect rect,
+        string label,
+        bool selected,
+        int depth,
+        bool hasChildren,
+        bool expanded,
+        out bool expansionClicked)
+    {
+        if (selected)
+        {
+            Widgets.DrawRectFast(rect, new Color(0.30f, 0.43f, 0.60f, 0.35f));
+        }
+        else if (Mouse.IsOver(rect))
+        {
+            Widgets.DrawRectFast(rect, new Color(0.50f, 0.50f, 0.50f, 0.14f));
+        }
+
+        expansionClicked = false;
+        float x = rect.x + 4f + depth * 13f;
+        if (hasChildren)
+        {
+            Rect expanderRect = new(x, rect.y, 18f, rect.height);
+            Widgets.Label(expanderRect, expanded ? "▼" : "▶");
+            expansionClicked = Widgets.ButtonInvisible(expanderRect, false);
+            x += 19f;
+        }
+
+        Rect labelRect = new(x, rect.y, Mathf.Max(0f, rect.xMax - x - 2f), rect.height);
+        bool clicked = Widgets.ButtonInvisible(labelRect, false);
+        Widgets.Label(labelRect.ContractedBy(5f), label);
+        return clicked;
     }
 
     private void DrawMaterialModPanel(Rect rect)
@@ -1190,7 +1324,7 @@ public sealed class ApparelSettingsWindow : Window
         return materials.ToList();
     }
 
-    private static bool MatchesMaterialCategory(ThingDef material, string categoryKey)
+    private bool MatchesMaterialCategory(ThingDef material, string categoryKey)
     {
         if (categoryKey == AllFilterKey)
         {
@@ -1202,9 +1336,10 @@ public sealed class ApparelSettingsWindow : Window
             return material.thingCategories == null || material.thingCategories.Count == 0;
         }
 
-        return material.thingCategories != null
-            && material.thingCategories.Any(category =>
-                category != null && category.defName == categoryKey);
+        ThingCategoryDef selectedCategory = GetAvailableMaterialCategories()
+            .FirstOrDefault(category => category.defName == categoryKey);
+        return selectedCategory != null
+            && selectedCategory.ContainedInThisOrDescendant(material);
     }
 
     private bool MatchesSelectedMaterialMod(ThingDef material)
