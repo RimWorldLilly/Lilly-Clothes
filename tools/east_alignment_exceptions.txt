@@ -1,0 +1,12 @@
+# 측면 정렬 검사 예외 목록
+# 한 줄에 항목 이름 하나. # 뒤에 사유를 적을 수 있다.
+# 목록에 있는 항목은 FAIL/WARN 판정에서 제외되고 보고서에 "보정 완료/예외"로 표시된다.
+# 보정 완료 표시는 사용자가 통과시킨 것만 등록한다.
+RedWhiteChineseMaidDress # 사용자 통과
+NavySailorLongDress # 사용자 통과
+WhiteBlueFrillJacket # 사용자 통과
+WhiteSailorLongDress # 사용자 통과
+WhiteBlueSchoolUniform # 사용자 통과
+WhiteRedShrineDress # 사용자 통과
+WhiteBlackOffShoulderMaidDress # 사용자 통과
+RedFurCoat # 사용자 통과
