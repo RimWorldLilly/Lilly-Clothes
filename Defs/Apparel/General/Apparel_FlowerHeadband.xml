@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_FlowerHeadband</defName>
+    <label>꽃 머리띠</label>
+    <graphicData>
+      <texPath>Apparel/General/FlowerHeadband/FlowerHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/FlowerHeadband/FlowerHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>
