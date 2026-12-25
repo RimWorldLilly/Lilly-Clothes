@@ -11,7 +11,7 @@
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
-    <defName>Lilly_Lilly_BlueDress2</defName>
+    <defName>Lilly_Lilly_BlueDress2Variant</defName>
     <label>릴리 블루 드레스 2</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueDress2</texPath>
@@ -31,7 +31,7 @@
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
-    <defName>Lilly_Lilly_RedDress2</defName>
+    <defName>Lilly_Lilly_RedDress2Variant</defName>
     <label>릴리 레드 드레스 2</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedDress2</texPath>

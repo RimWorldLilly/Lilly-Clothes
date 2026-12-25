@@ -11,7 +11,7 @@
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_HeadwearBase">
-    <defName>Lilly_Lilly_BlueHeadDress2</defName>
+    <defName>Lilly_Lilly_BlueHeadDress2Variant</defName>
     <label>릴리 블루 헤드드레스 2</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress2</texPath>
@@ -31,7 +31,7 @@
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_HeadwearBase">
-    <defName>Lilly_Lilly_RedHeadDress2</defName>
+    <defName>Lilly_Lilly_RedHeadDress2Variant</defName>
     <label>릴리 레드 헤드드레스 2</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress2</texPath>
@@ -41,7 +41,7 @@
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_HeadwearBase">
-    <defName>Lilly_Lilly_RedHeadDress3</defName>
+    <defName>Lilly_Lilly_RedHeadDress3Variant</defName>
     <label>릴리 레드 헤드드레스 3</label>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress3</texPath>
