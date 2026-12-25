@@ -10,3 +10,26 @@ WhiteBlueSchoolUniform # 사용자 통과
 WhiteRedShrineDress # 사용자 통과
 WhiteBlackOffShoulderMaidDress # 사용자 통과
 RedFurCoat # 사용자 통과
+ClassicMaidLongDress # 사용자 통과
+NavyWhiteAcademyUniform # 사용자 통과
+WhiteBlackNunMaidDress # 사용자 통과
+SkyCheckSailorDress # 사용자 통과
+RedChristmasCapeDress # 사용자 통과
+BurgundyPlaidBowCapeCoat # 사용자 통과
+BlueNurseDress # 사용자 통과
+BlackWhiteLongMaidDress # 사용자 통과
+PurpleKimonoLolitaDress # 사용자 통과
+WhitePurpleIdolUniform # 사용자 통과
+BlackPinkGothicDress # 사용자 통과
+BlackWhiteCorsetMaidDress # 사용자 통과
+CrimsonTieredDress # 사용자 통과
+PinkFrillDress # 사용자 통과
+SkyFurHoodCoat # 사용자 통과
+BlackPinkMilitaryDress # 사용자 통과
+PinkCheckSailorDress # 사용자 통과
+MarieGothicDress # 사용자 통과
+SkySailorDress # 사용자 통과
+RedCardiganPlaidSkirtSet # 사용자 통과
+PurpleMaidLongDress # 사용자 통과
+PinkCheckIdolDress # 사용자 통과
+

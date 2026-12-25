@@ -1,3 +1,7 @@
+v0.182.156
+- [삭제] 핑크 꽃무늬 티어드 로리타 드레스(PinkFloralTieredLolitaDress) Def·텍스처·미리보기·문서 언급 제거, 창작마당 프리뷰 182종 13장·About Preview 아이콘 격자 193개로 재배치
+- [삭제] 진홍 구름 케이프(CrimsonCloudCape) Def·텍스처·미리보기·문서 언급 제거, 창작마당 프리뷰 183종·About Preview 아이콘 격자 194개로 재배치
+
 v0.184.150
 - [수정] 자동 생성 의상 레시피의 재료 필터 갱신 후 RecipeDef 참조를 다시 해석해 null defaultIngredientFilter로 인한 작업 지시서 처리 실패 수정
 
