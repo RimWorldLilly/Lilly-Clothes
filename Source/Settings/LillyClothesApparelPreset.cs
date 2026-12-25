@@ -25,6 +25,7 @@ public sealed class LillyClothesApparelPreset : IExposable
 {
     public string Id;
     public string Name = "새 프리셋";
+    public string Description = string.Empty;
     public string CategoryId;
     public bool IsDefault;
 
@@ -82,6 +83,7 @@ public sealed class LillyClothesApparelPreset : IExposable
     {
         if (string.IsNullOrWhiteSpace(Id)) Id = Guid.NewGuid().ToString("N");
         if (string.IsNullOrWhiteSpace(Name)) Name = "새 프리셋";
+        Description ??= string.Empty;
         CategoryId ??= string.Empty;
         CustomDescription ??= string.Empty;
         LabelSuffix ??= string.Empty;
@@ -148,6 +150,7 @@ public sealed class LillyClothesApparelPreset : IExposable
     {
         Scribe_Values.Look(ref Id, "id");
         Scribe_Values.Look(ref Name, "name", "새 프리셋");
+        Scribe_Values.Look(ref Description, "description", string.Empty);
         Scribe_Values.Look(ref CategoryId, "categoryId");
         Scribe_Values.Look(ref IsDefault, "isDefault", false);
         Scribe_Values.Look(ref OverrideDescription, "overrideDescription", false);

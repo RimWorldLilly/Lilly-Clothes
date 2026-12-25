@@ -315,7 +315,8 @@ public sealed class ApparelPresetEditorWindow : Window
                     Rect nameRect = new(presetRect.x + 5f, presetRect.y + 2f,
                         presetRect.width - 10f, 19f);
                     Widgets.Label(nameRect, (preset.IsDefault ? "★ " : string.Empty) + preset.Name);
-                    int assigned = settings.PresetTargetAssignments.Count(item => item.PresetId == preset.Id);
+                    int assigned = GetOwnApparelDefs().Count(def =>
+                settings.GetAssignedPresetId(def.defName) == preset.Id);
                     Rect summary = new(presetRect.x + 5f, presetRect.y + 21f,
                         presetRect.width - 10f, 18f);
                     Widgets.Label(summary, "적용대상 " + assigned + "개");
@@ -1402,7 +1403,8 @@ public sealed class ApparelPresetEditorWindow : Window
         Widgets.Label(status, preset == null
             ? "선택된 프리셋 없음"
             : "선택 프리셋: " + preset.Name
-                + " · 이 프리셋 적용대상 " + settings.PresetTargetAssignments.Count(item => item.PresetId == preset.Id) + "개");
+                + " · 이 프리셋 적용대상 " + GetOwnApparelDefs().Count(def =>
+                    settings.GetAssignedPresetId(def.defName) == preset.Id) + "개");
         Rect apply = new(rect.xMax - 180f, rect.y, 180f, rect.height);
         if (Widgets.ButtonText(apply, "저장 및 Def 적용"))
             ApplyAllPresets();

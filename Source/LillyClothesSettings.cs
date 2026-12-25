@@ -285,20 +285,28 @@ public sealed class LillyClothesSettings : ModSettings
             || !ApparelPresets.Any(item => item.Id == presetId))
             return;
         PresetTargetAssignments.RemoveAll(item => item.ApparelDefName == apparelDefName);
-        PresetTargetAssignments.Add(new LillyClothesPresetTargetAssignment(apparelDefName, presetId));
+        // The default preset is the implicit fallback; only non-default choices need explicit bindings.
+        if (presetId != DefaultPresetId)
+            PresetTargetAssignments.Add(new LillyClothesPresetTargetAssignment(apparelDefName, presetId));
     }
 
     public void EnsureTargetAssignments(ModContentPack content)
     {
         if (content == null) return;
         LillyClothesApparelPreset defaultPreset = GetDefaultPreset();
-        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
-        {
-            if (def == null || def.apparel == null || def.modContentPack != content)
-                continue;
-            if (!PresetTargetAssignments.Any(item => item.ApparelDefName == def.defName))
-                AssignTarget(def.defName, defaultPreset.Id);
-        }
+        if (defaultPreset == null) return;
+
+        var validOwnDefNames = new HashSet<string>(
+            DefDatabase<ThingDef>.AllDefsListForReading
+                .Where(def => def != null && def.apparel != null && def.modContentPack == content)
+                .Select(def => def.defName),
+            StringComparer.Ordinal);
+
+        // Keep only explicit non-default assignments to current Lilly-Clothes apparel.
+        // Unassigned apparel always resolves through GetPresetFor() to the current default.
+        PresetTargetAssignments.RemoveAll(item =>
+            !validOwnDefNames.Contains(item.ApparelDefName)
+            || item.PresetId == defaultPreset.Id);
     }
 
     public void CopyFrom(LillyClothesSettings source)
