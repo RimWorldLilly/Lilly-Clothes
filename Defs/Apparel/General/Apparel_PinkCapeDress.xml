@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkCapeDress</defName>
     <label>핑크 케이프 원피스</label>
-    <description>줄무늬 리본 타이와 후면 큰 리본, 레이스 밑단이 있는 핑크 케이프 원피스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/PinkCapeDress/PinkCapeDress</texPath>
     </graphicData>

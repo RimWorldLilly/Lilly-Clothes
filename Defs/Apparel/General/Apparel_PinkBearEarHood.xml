@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_PinkBearEarHood</defName>
     <label>핑크 곰귀 후드</label>
-    <description>흰 퍼 트림과 리본이 달린 핑크 곰귀 후드입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/PinkBearEarHood/PinkBearEarHood</texPath>
     </graphicData>

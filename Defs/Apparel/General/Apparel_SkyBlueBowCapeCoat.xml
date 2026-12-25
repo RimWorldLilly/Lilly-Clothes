@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SkyBlueBowCapeCoat</defName>
     <label>하늘색 리본 케이프 코트</label>
-    <description>검정 테두리와 큰 리본이 있는 하늘색 케이프 코트 원피스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/SkyBlueBowCapeCoat/SkyBlueBowCapeCoat</texPath>

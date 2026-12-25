@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_DeepBlueOffShoulderCoatDress</defName>
     <label>진파랑 오프숄더 코트 드레스</label>
-    <description>오프숄더 와이드 칼라와 리본, 은색 더블버튼, 검정 프릴 밑단이 있는 진파랑 코트 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/DeepBlueOffShoulderCoatDress/DeepBlueOffShoulderCoatDress</texPath>
     </graphicData>

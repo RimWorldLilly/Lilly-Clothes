@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyWitchDress</defName>
     <label>버건디 마녀 드레스</label>
-    <description>흰 앞치마와 폼폼 장식이 달린 버건디 마녀풍 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyWitchDress/BurgundyWitchDress</texPath>

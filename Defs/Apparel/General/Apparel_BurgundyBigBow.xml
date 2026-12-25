@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_BurgundyBigBow</defName>
     <label>버건디 빅 리본</label>
-    <description>머리 위에 얹는 큰 버건디 리본입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyBigBow/BurgundyBigBow</texPath>

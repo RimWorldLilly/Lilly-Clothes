@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_WhiteBeret</defName>
     <label>흰 베레모</label>
-    <description>금 단추가 달린 흰 베레모입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhiteBeret/WhiteBeret</texPath>

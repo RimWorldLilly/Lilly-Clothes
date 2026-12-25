@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyRabbitScarfCoat</defName>
     <label>버건디 토끼 목도리 코트</label>
-    <description>흰 토끼 목도리와 레이스 스커트가 있는 버건디 코트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyRabbitScarfCoat/BurgundyRabbitScarfCoat</texPath>

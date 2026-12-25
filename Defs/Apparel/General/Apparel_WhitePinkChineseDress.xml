@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhitePinkChineseDress</defName>
     <label>백핑크 중화풍 드레스</label>
-    <description>붉은 매듭 장식과 메달리온 무늬, 긴 핑크 자락이 있는 백핑크 중화풍 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhitePinkChineseDress/WhitePinkChineseDress</texPath>

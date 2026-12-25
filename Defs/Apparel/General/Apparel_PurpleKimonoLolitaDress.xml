@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PurpleKimonoLolitaDress</defName>
     <label>보라 기모노 로리타 드레스</label>
-    <description>기모노 크로스오버와 큰 보라 허리 리본, 꽃무늬 패널, 진보라 티어드 스커트가 있는 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/PurpleKimonoLolitaDress/PurpleKimonoLolitaDress</texPath>
     </graphicData>

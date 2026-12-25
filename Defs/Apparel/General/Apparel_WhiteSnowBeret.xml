@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_WhiteSnowBeret</defName>
     <label>화이트 눈꽃 베레</label>
-    <description>파란 눈꽃 장식이 달린 흰 베레입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhiteSnowBeret/WhiteSnowBeret</texPath>

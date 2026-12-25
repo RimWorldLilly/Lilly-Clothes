@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteBlueRibbonDress</defName>
     <label>화이트 블루 리본 드레스</label>
-    <description>파란 끈 장식과 검정 줄무늬 스커트가 있는 백청 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhiteBlueRibbonDress/WhiteBlueRibbonDress</texPath>

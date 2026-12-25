@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CrimsonTieredDress</defName>
     <label>진홍 티어드 드레스</label>
-    <description>앞이 짧고 뒤가 긴 티어드 프릴과 후면 큰 흰 리본이 있는 진홍 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/CrimsonTieredDress/CrimsonTieredDress</texPath>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_MaidHeaddress</defName>
     <label>메이드 헤드드레스</label>
-    <description>흰 프릴이 달린 클래식 메이드 헤드드레스입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/MaidHeaddress/MaidHeaddress</texPath>
     </graphicData>

@@ -3,7 +3,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_Lilly_BlueHeadDress</defName>
     <label>릴리 블루 헤드드레스</label>
-    <description>릴리 블루 헤드드레스입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress</texPath>
     </graphicData>
@@ -14,7 +13,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_Lilly_BlueHeadDress2</defName>
     <label>릴리 블루 헤드드레스 2</label>
-    <description>릴리 블루 헤드드레스 2입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress2</texPath>
     </graphicData>
@@ -25,7 +23,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_Lilly_RedHeadDress</defName>
     <label>릴리 레드 헤드드레스</label>
-    <description>릴리 레드 헤드드레스입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress</texPath>
     </graphicData>
@@ -36,7 +33,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_Lilly_RedHeadDress2</defName>
     <label>릴리 레드 헤드드레스 2</label>
-    <description>릴리 레드 헤드드레스 2입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress2</texPath>
     </graphicData>
@@ -47,7 +43,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_Lilly_RedHeadDress3</defName>
     <label>릴리 레드 헤드드레스 3</label>
-    <description>릴리 레드 헤드드레스 3입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress3</texPath>
     </graphicData>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CreamFurCollarLongCoat</defName>
     <label>크림 퍼 칼라 롱코트</label>
-    <description>풍성한 흰 퍼 칼라와 더블버튼, 개더 플레어 스커트가 있는 크림 롱코트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/CreamFurCollarLongCoat/CreamFurCollarLongCoat</texPath>

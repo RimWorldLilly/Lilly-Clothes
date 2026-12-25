@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_NavySweaterPlaidSkirtSet</defName>
     <label>네이비 스웨터 체크 스커트 세트</label>
-    <description>남색 오버핏 스웨터와 회색 체크 스커트, 체크 머플러 세트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/NavySweaterPlaidSkirtSet/NavySweaterPlaidSkirtSet</texPath>
     </graphicData>

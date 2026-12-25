@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_SkyBlueSnowFurCoatSet</defName>
     <label>하늘색 눈꽃 퍼 코트 세트</label>
-    <description>흰 퍼 트림과 눈꽃 무늬, 코르셋과 벨트가 있는 하늘색 퍼 코트 세트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/SkyBlueSnowFurCoatSet/SkyBlueSnowFurCoatSet</texPath>

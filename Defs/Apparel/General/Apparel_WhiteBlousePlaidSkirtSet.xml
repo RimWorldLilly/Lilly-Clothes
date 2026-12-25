@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteBlousePlaidSkirtSet</defName>
     <label>화이트 블라우스 체크 스커트 세트</label>
-    <description>남색 큰 리본 타이가 달린 흰 블라우스와 회색 체크 프릴 스커트 세트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhiteBlousePlaidSkirtSet/WhiteBlousePlaidSkirtSet</texPath>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_LavenderCatFurCapeCoat</defName>
     <label>연보라 고양이 퍼 케이프 코트</label>
-    <description>흰 퍼 칼라와 밑단, 리본과 고양이 자수가 있는 연보라 케이프 코트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/LavenderCatFurCapeCoat/LavenderCatFurCapeCoat</texPath>
     </graphicData>

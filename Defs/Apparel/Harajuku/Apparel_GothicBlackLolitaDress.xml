@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_GothicBlackLolitaDress</defName>
     <label>고딕 블랙 로리타 드레스</label>
-    <description>검은 프릴과 레이스, 와인색 리본 장식이 돋보이는 고딕 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Harajuku/GothicBlackLolitaDress/GothicBlackLolitaDress</texPath>
     </graphicData>

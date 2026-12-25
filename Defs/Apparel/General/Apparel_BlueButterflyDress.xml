@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlueButterflyDress</defName>
     <label>블루 나비 드레스</label>
-    <description>청록 나비 무늬와 해골 장식 칼라, 나비날개 자락이 있는 파란 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BlueButterflyDress/BlueButterflyDress</texPath>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_PinkFloralTieredLolitaDress</defName>
     <label>핑크 꽃무늬 티어드 로리타 드레스</label>
-    <description>큰 연핑크 리본과 층층이 레이스 프릴 스커트가 있는 꽃무늬 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/PinkFloralTieredLolitaDress/PinkFloralTieredLolitaDress</texPath>
     </graphicData>

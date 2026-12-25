@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_GothicNunLolitaDress</defName>
     <label>고딕 수녀 로리타 드레스</label>
-    <description>흰 레이스와 십자가 장식, 넓은 종 모양 소매가 특징인 고딕 수녀풍 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Gothic/GothicNunLolitaDress/GothicNunLolitaDress</texPath>
     </graphicData>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_ClassicMaidLongDress</defName>
     <label>클래식 메이드 롱드레스</label>
-    <description>큰 흰 에이프런과 프릴 어깨, 검정 밑단 프릴이 있는 정통 메이드 롱드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/ClassicMaidLongDress/ClassicMaidLongDress</texPath>

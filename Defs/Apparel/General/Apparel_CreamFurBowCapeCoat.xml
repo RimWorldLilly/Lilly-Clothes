@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CreamFurBowCapeCoat</defName>
     <label>크림 퍼 리본 케이프 코트</label>
-    <description>리본과 폼폼, 흰 퍼 트림이 있는 크림색 케이프 코트와 꽃무늬 프릴 스커트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/CreamFurBowCapeCoat/CreamFurBowCapeCoat</texPath>

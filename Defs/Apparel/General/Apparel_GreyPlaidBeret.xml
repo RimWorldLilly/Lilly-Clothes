@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_GreyPlaidBeret</defName>
     <label>그레이 체크 베레</label>
-    <description>남색 리본과 작은 왕관 장식이 달린 회색 체크 베레입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/General/GreyPlaidBeret/GreyPlaidBeret</texPath>
     </graphicData>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_GothicNunVeil</defName>
     <label>고딕 수녀 베일</label>
-    <description>흰 레이스 테두리와 리본 장식이 달린 검은 수녀풍 베일입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Gothic/GothicNunVeil/GothicNunVeil</texPath>
     </graphicData>

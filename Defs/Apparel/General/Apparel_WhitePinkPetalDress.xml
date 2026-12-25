@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhitePinkPetalDress</defName>
     <label>백핑크 꽃잎 드레스</label>
-    <description>청록 가슴 패널과 금테, 파란 리본, 뒤로 길게 늘어지는 핑크 꽃잎 자락이 있는 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhitePinkPetalDress/WhitePinkPetalDress</texPath>

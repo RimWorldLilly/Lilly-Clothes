@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_WhiteMarineHat</defName>
     <label>화이트 마린 모자</label>
-    <description>하늘색 밴드와 뒤 리본테일이 달린 흰 마린 모자입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhiteMarineHat/WhiteMarineHat</texPath>

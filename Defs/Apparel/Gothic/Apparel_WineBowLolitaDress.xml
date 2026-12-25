@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WineBowLolitaDress</defName>
     <label>와인 리본 로리타 드레스</label>
-    <description>커다란 와인색 가슴 리본과 검은 종 모양 소매 블라우스가 특징인 고딕 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/Gothic/WineBowLolitaDress/WineBowLolitaDress</texPath>

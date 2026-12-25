@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyWhiteLolitaDress</defName>
     <label>버건디 화이트 로리타 드레스</label>
-    <description>길게 늘어지는 흰 리본 끈과 물결 밑단이 있는 버건디 로리타 원피스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyWhiteLolitaDress/BurgundyWhiteLolitaDress</texPath>

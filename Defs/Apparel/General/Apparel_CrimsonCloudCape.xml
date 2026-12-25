@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_CrimsonCloudCape</defName>
     <label>진홍 구름 케이프</label>
-    <description>은색 구름 무늬와 금색 테두리, 큰 칼라가 있는 진홍 케이프입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/CrimsonCloudCape/CrimsonCloudCape</texPath>

@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackLaceCapeLolitaDress</defName>
     <label>검정 레이스 케이프 로리타 드레스</label>
-    <description>흰 레이스 케이프 칼라와 검정·연보라 리본, 티어드 프릴이 있는 검정 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BlackLaceCapeLolitaDress/BlackLaceCapeLolitaDress</texPath>

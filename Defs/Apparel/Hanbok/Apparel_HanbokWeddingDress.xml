@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_HanbokWeddingDress</defName>
     <label>한복 웨딩 드레스</label>
-    <description>검은 저고리와 꽃 자수, 풍성한 아이보리 치마가 어우러진 현대식 한복 웨딩 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Hanbok/HanbokWeddingDress/HanbokWeddingDress</texPath>
     </graphicData>

@@ -20,20 +20,20 @@
     </graphicData>
     <castEdgeShadows>true</castEdgeShadows>
     <staticSunShadowHeight>0.20</staticSunShadowHeight>
-    <costStuffCount>75</costStuffCount>
+    <costStuffCount>1</costStuffCount>
     <stuffCategories>
-      <li>Metallic</li>
+      <!-- <li>Metallic</li> -->
       <li>Woody</li>
     </stuffCategories>
     <statBases>
-      <WorkToBuild>2000</WorkToBuild>
-      <MaxHitPoints>180</MaxHitPoints>
-      <Flammability>1.0</Flammability>
+      <WorkToBuild>1000</WorkToBuild>
+      <MaxHitPoints>10000</MaxHitPoints>
+      <!-- <Flammability>1.0</Flammability> -->
     </statBases>
     <size>(1,1)</size>
     <designationCategory>Production</designationCategory>
     <passability>PassThroughOnly</passability>
-    <pathCost>70</pathCost>
+    <pathCost>0</pathCost>
     <hasInteractionCell>true</hasInteractionCell>
     <interactionCellOffset>(0,0,-1)</interactionCellOffset>
     <surfaceType>Item</surfaceType>

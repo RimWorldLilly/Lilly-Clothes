@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_ChristmasPlaidDress</defName>
     <label>크리스마스 체크 드레스</label>
-    <description>흰 퍼 트림 케이프와 검정 리본, 토끼 주머니와 폼폼 장식이 있는 빨강·초록 체크 크리스마스 원피스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/ChristmasPlaidDress/ChristmasPlaidDress</texPath>

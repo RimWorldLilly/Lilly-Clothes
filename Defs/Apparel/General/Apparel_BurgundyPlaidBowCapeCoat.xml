@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BurgundyPlaidBowCapeCoat</defName>
     <label>버건디 체크 리본 케이프 코트</label>
-    <description>큰 체크 리본과 흰 프릴 스커트 밑단이 달린 버건디 케이프 코트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/BurgundyPlaidBowCapeCoat/BurgundyPlaidBowCapeCoat</texPath>

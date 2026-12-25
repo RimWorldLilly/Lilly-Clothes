@@ -4,7 +4,6 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhiteRedPianoCoatSet</defName>
     <label>백적 피아노 코트 세트</label>
-    <description>적색 트림 백색 코트와 체크 원피스, 빨간 리본, 피아노 건반 밑단 밴드가 있는 세트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
 
     <graphicData>
       <texPath>Apparel/General/WhiteRedPianoCoatSet/WhiteRedPianoCoatSet</texPath>
