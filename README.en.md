@@ -43,7 +43,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 The **Shared Apparel Settings** window in Mod Settings applies to all apparel ThingDefs in the current mod that inherit `LillyClothes_EquipmentBase`. Headwear is included because it is also apparel; HairDef hairstyles are excluded.
 
 - **Product count and work amount**: Set the output count and work amount used by automatically generated apparel recipes.
-- **Material composition**: When enabled, the configured requirements replace the complete original material requirements on each apparel Def. Stuff usage, allowed Stuff categories, Stuff count, and fixed ingredients are configured independently.
+- **Material composition**: When enabled, the configured requirements replace the complete original material requirements on each apparel Def. Stuff usage, allowed Stuff categories, Stuff count, and fixed ingredients are configured independently. Search and filter available fixed materials by category or source mod on the left, add multiple choices at once, then edit each amount or remove entries directly on the right.
 - **Recipes without materials**: Turn off Stuff and leave the fixed ingredient list empty. Clearing every Stuff category also removes the Stuff requirement.
 - **Recipe registration**: Choose which current apparel and headwear Defs should appear as bills on the dedicated tailoring bench. All current items are registered by default, and newly added apparel is included automatically.
 - **Stat settings**: Filter StatDefs by StatCategory and source mod, then edit Base / Factor / Offset. Base applies to the apparel ThingDef; Factor and Offset affect a pawn while wearing the item.
