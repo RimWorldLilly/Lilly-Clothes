@@ -29,7 +29,17 @@
   <LillyClothes_SelectAllStuffCategories>Select all</LillyClothes_SelectAllStuffCategories>
   <LillyClothes_ClearStuffCategories>Clear all</LillyClothes_ClearStuffCategories>
   <LillyClothes_FixedMaterialsHeader>Fixed ingredient list</LillyClothes_FixedMaterialsHeader>
-  <LillyClothes_AddMaterial>Add fixed ingredient</LillyClothes_AddMaterial>
+  <LillyClothes_AvailableMaterials>Available materials</LillyClothes_AvailableMaterials>
+  <LillyClothes_SelectedFixedMaterials>Selected fixed materials</LillyClothes_SelectedFixedMaterials>
+  <LillyClothes_AllMaterialCategories>All categories</LillyClothes_AllMaterialCategories>
+  <LillyClothes_UncategorizedMaterial>Uncategorized</LillyClothes_UncategorizedMaterial>
+  <LillyClothes_AllMaterialMods>All mods</LillyClothes_AllMaterialMods>
+  <LillyClothes_UnknownMaterialMod>Unknown source mod</LillyClothes_UnknownMaterialMod>
+  <LillyClothes_AddSelectedMaterials>Add selected ({0})</LillyClothes_AddSelectedMaterials>
+  <LillyClothes_ClearFixedMaterials>Clear all</LillyClothes_ClearFixedMaterials>
+  <LillyClothes_MaterialKindCount>{0} selected</LillyClothes_MaterialKindCount>
+  <LillyClothes_NoMatchingMaterials>No materials match the current filters.</LillyClothes_NoMatchingMaterials>
+  <LillyClothes_NoFixedMaterials>No fixed materials selected. Choose materials from the left panel.</LillyClothes_NoFixedMaterials>
   <LillyClothes_NoMaterialRequirements>Turn off Stuff and leave the fixed ingredient list empty to make the recipe require no materials. Clearing all Stuff categories also removes the Stuff requirement.</LillyClothes_NoMaterialRequirements>
   <LillyClothes_RecipeRegistrationDescription>Select which current Lilly-Clothes apparel and headwear should have a bill on the tailoring bench. Newly added apparel is included by default.</LillyClothes_RecipeRegistrationDescription>
   <LillyClothes_RecipeRegistrationCount>{0} registered / {1} total</LillyClothes_RecipeRegistrationCount>

@@ -29,7 +29,17 @@
   <LillyClothes_SelectAllStuffCategories>전체 선택</LillyClothes_SelectAllStuffCategories>
   <LillyClothes_ClearStuffCategories>전체 해제</LillyClothes_ClearStuffCategories>
   <LillyClothes_FixedMaterialsHeader>고정 재료 목록</LillyClothes_FixedMaterialsHeader>
-  <LillyClothes_AddMaterial>고정 재료 추가</LillyClothes_AddMaterial>
+  <LillyClothes_AvailableMaterials>사용 가능한 재료</LillyClothes_AvailableMaterials>
+  <LillyClothes_SelectedFixedMaterials>선택된 고정 재료</LillyClothes_SelectedFixedMaterials>
+  <LillyClothes_AllMaterialCategories>전체 카테고리</LillyClothes_AllMaterialCategories>
+  <LillyClothes_UncategorizedMaterial>미분류 카테고리</LillyClothes_UncategorizedMaterial>
+  <LillyClothes_AllMaterialMods>전체 모드</LillyClothes_AllMaterialMods>
+  <LillyClothes_UnknownMaterialMod>출처 모드 없음</LillyClothes_UnknownMaterialMod>
+  <LillyClothes_AddSelectedMaterials>선택 항목 추가 ({0})</LillyClothes_AddSelectedMaterials>
+  <LillyClothes_ClearFixedMaterials>전체 비우기</LillyClothes_ClearFixedMaterials>
+  <LillyClothes_MaterialKindCount>{0}종 선택됨</LillyClothes_MaterialKindCount>
+  <LillyClothes_NoMatchingMaterials>조건에 맞는 재료가 없습니다.</LillyClothes_NoMatchingMaterials>
+  <LillyClothes_NoFixedMaterials>선택된 고정 재료가 없습니다. 왼쪽에서 재료를 선택하세요.</LillyClothes_NoFixedMaterials>
   <LillyClothes_NoMaterialRequirements>Stuff 사용을 끄고 고정 재료 목록을 비우면 재료 없이 제작합니다. Stuff 카테고리를 모두 해제해도 Stuff 재료는 요구되지 않습니다.</LillyClothes_NoMaterialRequirements>
   <LillyClothes_RecipeRegistrationDescription>현재 Lilly-Clothes 모드가 제공하는 의류·헤드웨어 중 재봉 작업대에 제작법을 등록할 항목을 선택합니다. 새 의류는 기본적으로 등록됩니다.</LillyClothes_RecipeRegistrationDescription>
   <LillyClothes_RecipeRegistrationCount>등록 {0}개 / 전체 {1}개</LillyClothes_RecipeRegistrationCount>

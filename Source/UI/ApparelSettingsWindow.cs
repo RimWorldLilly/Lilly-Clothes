@@ -24,12 +24,19 @@ public sealed class ApparelSettingsWindow : Window
     private readonly LillyClothesSettings settings;
     private SettingsTab selectedTab;
     private Vector2 craftingScroll;
+    private Vector2 materialCandidateScroll;
+    private Vector2 selectedMaterialScroll;
     private Vector2 recipeScroll;
     private Vector2 statCategoryScroll;
     private Vector2 statModScroll;
     private Vector2 statScroll;
     private string statSearch = string.Empty;
     private string recipeSearch = string.Empty;
+    private string materialSearch = string.Empty;
+    private string selectedMaterialCategory = AllFilterKey;
+    private ModContentPack selectedMaterialMod;
+    private bool selectedUnknownMaterialMod;
+    private readonly HashSet<string> pendingMaterialDefNames = new(StringComparer.Ordinal);
     private string selectedStatCategory = AllFilterKey;
     private ModContentPack selectedStatMod;
     private bool selectedUnknownStatMod;
@@ -39,6 +46,8 @@ public sealed class ApparelSettingsWindow : Window
     private readonly Dictionary<string, string> materialCountBuffers = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> statValueBuffers = new(StringComparer.Ordinal);
     private List<ThingDef> availableMaterials;
+    private List<ThingCategoryDef> availableMaterialCategories;
+    private List<ModContentPack> availableMaterialMods;
     private List<StuffCategoryDef> availableStuffCategories;
     private List<StatDef> availableStats;
     private List<StatCategoryDef> availableStatCategories;
@@ -115,9 +124,8 @@ public sealed class ApparelSettingsWindow : Window
     private void DrawCraftingTab(Rect rect)
     {
         float contentWidth = Mathf.Max(0f, rect.width - 18f);
-        float estimatedHeight = 420f
-            + settings.CustomCostMaterials.Count * 32f
-            + GetAvailableStuffCategories().Count * 25f;
+        float estimatedHeight = 520f
+            + (settings.UseStuffIngredient ? GetAvailableStuffCategories().Count * 25f : 0f);
         Rect viewRect = new(0f, 0f, contentWidth, Mathf.Max(rect.height, estimatedHeight));
 
         Widgets.BeginScrollView(rect, ref craftingScroll, viewRect);
@@ -207,22 +215,7 @@ public sealed class ApparelSettingsWindow : Window
 
             DrawDivider(viewRect.width, ref y);
             DrawSettingHeader(viewRect.width, ref y, "LillyClothes_FixedMaterialsHeader");
-
-            for (int i = 0; i < settings.CustomCostMaterials.Count; i++)
-            {
-                ApparelCostSetting entry = settings.CustomCostMaterials[i];
-                if (entry != null)
-                {
-                    DrawCostEntry(viewRect.width, ref y, entry);
-                }
-            }
-
-            if (Widgets.ButtonText(new Rect(0f, y, 150f, 27f),
-                "LillyClothes_AddMaterial".Translate()))
-            {
-                ShowCostMaterialMenu(null);
-            }
-            y += 32f;
+            DrawFixedMaterialSelector(viewRect.width, ref y);
 
             bool hasStuffRequirement = settings.UseStuffIngredient
                 && settings.CustomCostStuffCount > 0
@@ -579,20 +572,19 @@ public sealed class ApparelSettingsWindow : Window
     {
         ThingDef material = DefDatabase<ThingDef>.GetNamedSilentFail(entry.ThingDefName);
         string label = material != null
-            ? material.LabelCap + " [" + material.defName + "]"
+            ? material.LabelCap
             : "Unknown material [" + entry.ThingDefName + "]";
 
-        float removeWidth = 30f;
-        float countWidth = 80f;
-        float materialWidth = Mathf.Max(120f, width - removeWidth - countWidth - 12f);
+        float removeWidth = 28f;
+        float countWidth = 72f;
+        float materialWidth = Mathf.Max(80f, width - removeWidth - countWidth - 12f);
         Rect materialRect = new(0f, y, materialWidth, 26f);
         Rect countRect = new(materialRect.xMax + 4f, y, countWidth, 26f);
         Rect removeRect = new(countRect.xMax + 4f, y, removeWidth, 26f);
 
-        if (Widgets.ButtonText(materialRect, label))
-        {
-            ShowCostMaterialMenu(entry);
-        }
+        Widgets.Label(materialRect, label);
+        TooltipHandler.TipRegion(materialRect,
+            entry.ThingDefName + (material == null ? string.Empty : "\n" + material.LabelCap));
 
         string key = entry.ThingDefName;
         if (!materialCountBuffers.TryGetValue(key, out string buffer))
@@ -840,44 +832,307 @@ public sealed class ApparelSettingsWindow : Window
         return availableMaterials;
     }
 
-    private void ShowCostMaterialMenu(ApparelCostSetting editingEntry)
+    private void DrawFixedMaterialSelector(float width, ref float y)
     {
-        List<ThingDef> choices = GetAvailableMaterials()
-            .Where(material => !settings.CustomCostMaterials.Any(entry => entry != null
-                && entry != editingEntry && entry.ThingDefName == material.defName))
-            .ToList();
+        const float panelHeight = 292f;
+        const float gap = 8f;
+        float availableWidth = Mathf.Max(0f, width - gap);
+        float leftWidth = availableWidth * 0.56f;
+        float rightWidth = availableWidth - leftWidth;
 
-        List<FloatMenuOption> options = choices.Select(material =>
-            new FloatMenuOption(material.LabelCap + " [" + material.defName + "]",
-                () => SetCostMaterial(editingEntry, material))).ToList();
+        Rect availableRect = new(0f, y, leftWidth, panelHeight);
+        Rect selectedRect = new(leftWidth + gap, y, rightWidth, panelHeight);
+        DrawAvailableMaterialPanel(availableRect);
+        DrawSelectedMaterialPanel(selectedRect);
+        y += panelHeight + 8f;
+    }
 
-        if (options.Count == 0)
+    private void DrawAvailableMaterialPanel(Rect rect)
+    {
+        Widgets.DrawMenuSection(rect);
+        Widgets.Label(new Rect(rect.x + 7f, rect.y + 4f, rect.width - 14f, 22f),
+            "LillyClothes_AvailableMaterials".Translate());
+
+        float searchY = rect.y + 29f;
+        Widgets.Label(new Rect(rect.x + 7f, searchY, 48f, 24f),
+            "LillyClothes_SearchLabel".Translate());
+        Rect searchRect = new(rect.x + 58f, searchY, Mathf.Max(80f, rect.width - 65f), 24f);
+        GUI.SetNextControlName("LillyClothes_MaterialSearch");
+        materialSearch = Widgets.TextField(searchRect, materialSearch);
+
+        float filterY = searchY + 28f;
+        float filterGap = 5f;
+        float filterWidth = (rect.width - 18f - filterGap) / 2f;
+        Rect categoryFilterRect = new(rect.x + 7f, filterY, filterWidth, 25f);
+        Rect modFilterRect = new(categoryFilterRect.xMax + filterGap, filterY, filterWidth, 25f);
+        if (Widgets.ButtonText(categoryFilterRect, GetMaterialCategoryFilterLabel()))
         {
-            Messages.Message("LillyClothes_NoAvailableMaterials".Translate(),
-                MessageTypeDefOf.RejectInput, false);
-            return;
+            ShowMaterialCategoryMenu();
+        }
+        if (Widgets.ButtonText(modFilterRect, GetMaterialModFilterLabel()))
+        {
+            ShowMaterialModMenu();
+        }
+
+        Rect addRect = new(rect.x + 7f, rect.yMax - 32f, rect.width - 14f, 25f);
+        Rect listRect = new(rect.x + 6f, filterY + 29f, rect.width - 12f,
+            Mathf.Max(0f, addRect.y - filterY - 33f));
+
+        List<ThingDef> visibleMaterials = GetFilteredAvailableMaterials();
+        Rect viewRect = new(0f, 0f, Mathf.Max(0f, listRect.width - 16f),
+            Mathf.Max(listRect.height, visibleMaterials.Count * 27f));
+        Widgets.BeginScrollView(listRect, ref materialCandidateScroll, viewRect);
+
+        float rowY = 0f;
+        if (visibleMaterials.Count == 0)
+        {
+            Widgets.Label(new Rect(5f, rowY, viewRect.width - 10f, 25f),
+                "LillyClothes_NoMatchingMaterials".Translate());
+        }
+        else
+        {
+            foreach (ThingDef material in visibleMaterials)
+            {
+                bool selected = pendingMaterialDefNames.Contains(material.defName);
+                Rect checkboxRect = new(0f, rowY, Mathf.Max(60f, viewRect.width - 116f), 25f);
+                Widgets.CheckboxLabeled(checkboxRect, material.LabelCap, ref selected);
+                if (selected)
+                {
+                    pendingMaterialDefNames.Add(material.defName);
+                }
+                else
+                {
+                    pendingMaterialDefNames.Remove(material.defName);
+                }
+
+                string sourceName = material.modContentPack?.Name ?? "LillyClothes_UnknownMaterialMod".Translate();
+                Rect sourceRect = new(checkboxRect.xMax + 2f, rowY, 112f, 25f);
+                Color previousColor = GUI.color;
+                GUI.color = new Color(0.72f, 0.72f, 0.72f, 1f);
+                Widgets.Label(sourceRect, sourceName);
+                GUI.color = previousColor;
+
+                TooltipHandler.TipRegion(new Rect(0f, rowY, viewRect.width, 25f),
+                    material.defName + "\n" + sourceName);
+                rowY += 27f;
+            }
+        }
+
+        Widgets.EndScrollView();
+
+        if (Widgets.ButtonText(addRect,
+            "LillyClothes_AddSelectedMaterials".Translate(pendingMaterialDefNames.Count)))
+        {
+            if (pendingMaterialDefNames.Count > 0)
+            {
+                HashSet<string> existing = new(settings.CustomCostMaterials
+                    .Where(entry => entry != null)
+                    .Select(entry => entry.ThingDefName), StringComparer.Ordinal);
+
+                foreach (string defName in pendingMaterialDefNames.OrderBy(name => name, StringComparer.Ordinal))
+                {
+                    if (existing.Add(defName))
+                    {
+                        settings.CustomCostMaterials.Add(new ApparelCostSetting(defName, 1));
+                    }
+                }
+
+                pendingMaterialDefNames.Clear();
+                materialCountBuffers.Clear();
+            }
+        }
+    }
+
+    private void DrawSelectedMaterialPanel(Rect rect)
+    {
+        Widgets.DrawMenuSection(rect);
+        Widgets.Label(new Rect(rect.x + 7f, rect.y + 4f, rect.width - 112f, 22f),
+            "LillyClothes_SelectedFixedMaterials".Translate());
+        Widgets.Label(new Rect(rect.x + 7f, rect.y + 25f, rect.width - 112f, 18f),
+            "LillyClothes_MaterialKindCount".Translate(settings.CustomCostMaterials.Count));
+
+        Rect clearRect = new(rect.xMax - 91f, rect.y + 5f, 84f, 25f);
+        if (Widgets.ButtonText(clearRect, "LillyClothes_ClearFixedMaterials".Translate()))
+        {
+            settings.CustomCostMaterials.Clear();
+            materialCountBuffers.Clear();
+            GUI.FocusControl(null);
+        }
+
+        Rect listRect = new(rect.x + 6f, rect.y + 48f, rect.width - 12f,
+            Mathf.Max(0f, rect.height - 54f));
+        List<ApparelCostSetting> entries = settings.CustomCostMaterials
+            .Where(entry => entry != null)
+            .ToList();
+        Rect viewRect = new(0f, 0f, Mathf.Max(0f, listRect.width - 16f),
+            Mathf.Max(listRect.height, entries.Count * 30f));
+        Widgets.BeginScrollView(listRect, ref selectedMaterialScroll, viewRect);
+
+        float rowY = 0f;
+        if (entries.Count == 0)
+        {
+            Widgets.Label(new Rect(5f, rowY, viewRect.width - 10f, 42f),
+                "LillyClothes_NoFixedMaterials".Translate());
+        }
+        else
+        {
+            foreach (ApparelCostSetting entry in entries)
+            {
+                if (settings.CustomCostMaterials.Contains(entry))
+                {
+                    DrawCostEntry(viewRect.width, ref rowY, entry);
+                }
+            }
+        }
+
+        Widgets.EndScrollView();
+    }
+
+    private List<ThingDef> GetFilteredAvailableMaterials()
+    {
+        HashSet<string> selectedNames = new(settings.CustomCostMaterials
+            .Where(entry => entry != null)
+            .Select(entry => entry.ThingDefName), StringComparer.Ordinal);
+
+        IEnumerable<ThingDef> materials = GetAvailableMaterials()
+            .Where(material => !selectedNames.Contains(material.defName));
+
+        if (!string.IsNullOrWhiteSpace(materialSearch))
+        {
+            materials = materials.Where(material =>
+                (material.label ?? material.defName).IndexOf(
+                    materialSearch, StringComparison.OrdinalIgnoreCase) >= 0
+                || material.defName.IndexOf(materialSearch, StringComparison.OrdinalIgnoreCase) >= 0
+                || (material.modContentPack?.Name ?? string.Empty).IndexOf(
+                    materialSearch, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        if (selectedMaterialCategory == UncategorizedFilterKey)
+        {
+            materials = materials.Where(material =>
+                material.thingCategories == null || material.thingCategories.Count == 0);
+        }
+        else if (selectedMaterialCategory != AllFilterKey)
+        {
+            materials = materials.Where(material => material.thingCategories != null
+                && material.thingCategories.Any(category =>
+                    category != null && category.defName == selectedMaterialCategory));
+        }
+
+        if (selectedUnknownMaterialMod)
+        {
+            materials = materials.Where(material => material.modContentPack == null);
+        }
+        else if (selectedMaterialMod != null)
+        {
+            materials = materials.Where(material => material.modContentPack == selectedMaterialMod);
+        }
+
+        return materials.ToList();
+    }
+
+    private List<ThingCategoryDef> GetAvailableMaterialCategories()
+    {
+        availableMaterialCategories ??= GetAvailableMaterials()
+            .Where(material => material.thingCategories != null)
+            .SelectMany(material => material.thingCategories)
+            .Where(category => category != null)
+            .Distinct()
+            .OrderBy(category => category.label ?? category.defName, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(category => category.defName, StringComparer.Ordinal)
+            .ToList();
+        return availableMaterialCategories;
+    }
+
+    private List<ModContentPack> GetAvailableMaterialMods()
+    {
+        availableMaterialMods ??= GetAvailableMaterials()
+            .Where(material => material.modContentPack != null)
+            .Select(material => material.modContentPack)
+            .Distinct()
+            .OrderBy(content => content.Name, StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        return availableMaterialMods;
+    }
+
+    private string GetMaterialCategoryFilterLabel()
+    {
+        if (selectedMaterialCategory == AllFilterKey)
+        {
+            return "LillyClothes_AllMaterialCategories".Translate();
+        }
+        if (selectedMaterialCategory == UncategorizedFilterKey)
+        {
+            return "LillyClothes_UncategorizedMaterial".Translate();
+        }
+
+        ThingCategoryDef category = DefDatabase<ThingCategoryDef>.GetNamedSilentFail(selectedMaterialCategory);
+        return category?.LabelCap ?? selectedMaterialCategory;
+    }
+
+    private string GetMaterialModFilterLabel()
+    {
+        if (selectedUnknownMaterialMod)
+        {
+            return "LillyClothes_UnknownMaterialMod".Translate();
+        }
+        return selectedMaterialMod?.Name ?? "LillyClothes_AllMaterialMods".Translate();
+    }
+
+    private void ShowMaterialCategoryMenu()
+    {
+        List<FloatMenuOption> options = new()
+        {
+            new FloatMenuOption("LillyClothes_AllMaterialCategories".Translate(),
+                () => selectedMaterialCategory = AllFilterKey)
+        };
+
+        foreach (ThingCategoryDef category in GetAvailableMaterialCategories())
+        {
+            options.Add(new FloatMenuOption(category.LabelCap,
+                () => selectedMaterialCategory = category.defName));
+        }
+
+        if (GetAvailableMaterials().Any(material =>
+            material.thingCategories == null || material.thingCategories.Count == 0))
+        {
+            options.Add(new FloatMenuOption("LillyClothes_UncategorizedMaterial".Translate(),
+                () => selectedMaterialCategory = UncategorizedFilterKey));
         }
 
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
-    private void SetCostMaterial(ApparelCostSetting editingEntry, ThingDef material)
+    private void ShowMaterialModMenu()
     {
-        if (material == null)
+        List<FloatMenuOption> options = new()
         {
-            return;
+            new FloatMenuOption("LillyClothes_AllMaterialMods".Translate(), () =>
+            {
+                selectedMaterialMod = null;
+                selectedUnknownMaterialMod = false;
+            })
+        };
+
+        foreach (ModContentPack content in GetAvailableMaterialMods())
+        {
+            options.Add(new FloatMenuOption(content.Name, () =>
+            {
+                selectedMaterialMod = content;
+                selectedUnknownMaterialMod = false;
+            }));
         }
 
-        if (editingEntry == null)
+        if (GetAvailableMaterials().Any(material => material.modContentPack == null))
         {
-            settings.CustomCostMaterials.Add(new ApparelCostSetting(material.defName, 1));
+            options.Add(new FloatMenuOption("LillyClothes_UnknownMaterialMod".Translate(), () =>
+            {
+                selectedMaterialMod = null;
+                selectedUnknownMaterialMod = true;
+            }));
         }
-        else
-        {
-            string previousName = editingEntry.ThingDefName;
-            editingEntry.ThingDefName = material.defName;
-            materialCountBuffers.Remove(previousName);
-        }
+
+        Find.WindowStack.Add(new FloatMenu(options));
     }
 
     private void ApplySettings()
