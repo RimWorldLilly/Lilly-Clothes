@@ -1,3 +1,11 @@
+v0.102.135
+- [추가] 공통 LillyClothes_EquipmentBase를 상속하는 모든 의류·헤드웨어의 제작 결과 수량, 작업량, 고정 재료, Stuff 수량 및 카테고리를 모드 옵션에서 일괄 설정
+- [추가] 기존 의류 스탯 복제기 방식의 Stat Base / Factor / Offset 공통 설정과 저장·적용 UI 추가 (기본 비활성화)
+- [수정] 모드 설정 static 참조 및 RecipeMakerProperties.workAmount 정수 타입에 맞춰 빌드 오류 수정
+- [문서] 공통 설정 적용 범위, 기본값 및 착용 스탯 영향 설명을 한국어·영어 README와 AI 작업 가이드에 반영
+
+----------------------------------------
+
 v0.101.131
 - [수정] 숫자로 끝나 ThingDef 검증 오류를 일으키던 Lilly 드레스 2종과 헤드웨어 3종의 defName에 Variant 접미사를 추가하고 기존 텍스처 경로는 유지
 - [문서] ThingDef defName이 숫자로 끝나지 않도록 명명 규칙 추가

@@ -4,7 +4,7 @@ A modern women's apparel and visual-customization mod for RimWorld 1.7.
 
 ## Project goal
 
-The goal is visual customization of pawns through modern women's clothing, not gameplay power. Apparel uses project-specific wear-layer definitions. Aside from durability and values essential to an item, clothing must not grant combat, movement, environmental, or other performance bonuses.
+The goal is visual customization of pawns through modern women's clothing, not gameplay power. Apparel uses project-specific wear-layer definitions. Optional shared Stat Base, Factor, and Offset settings are available in Mod Settings, but are disabled by default; clothing grants no additional performance bonuses unless the user explicitly enables those settings.
 
 ## Pawn body and head reference
 
@@ -35,6 +35,22 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - The Christmas Plaid Dress and Wine Sailor Dress, which previously had textures only, now have Defs so they can be crafted and worn, and their back textures were redrawn instead of copying the front. The Wine Sailor Dress side texture was also redrawn.
 - Seven more outfits were added next (Crimson Velvet Hood Cape Dress, Red Hood Gothic Dress, White-Red Piano Coat Set, Purple Kimono Lolita Dress, Black-White Long Maid Dress, White-Red Cat Sailor Uniform, and Black Butterfly Off-Shoulder Dress) plus one separate headwear item (White Wide-Brim Hat).
 - Nine actual hairstyles were added (long straight, long wavy, twin tails, ponytail, hime cut, long curly, side-part long, half-up long, and low twin tails). All reach chest length and are HairDef-based, tinted by pawn hair color.
+
+## Shared apparel crafting and stat settings
+
+The **Shared apparel crafting and stat settings** window in Mod Settings applies one common configuration to every Lilly-Clothes apparel ThingDef that inherits LillyClothes_EquipmentBase. There are no per-item profiles. Headwear is included because it is also apparel; HairDef hairstyles are excluded.
+
+- **Product count**: Sets how many items one crafting bill produces. The default remains one.
+- **Work amount**: Overrides the work amount used by automatically generated apparel recipes.
+- **Additional fixed ingredients**: Adds one or more ThingDef materials, such as cloth, leather, or metal, with individual counts. These are separate from Stuff ingredients.
+- **Stuff count and categories**: Sets the required Stuff quantity and allowed Stuff categories. When disabled, the existing shared defaults (Fabric, 45 units) remain unchanged.
+- **Stat Base**: Sets StatDef values on the apparel ThingDefs themselves.
+- **Stat Factor**: Sets a multiplier for the corresponding pawn stat while wearing Lilly-Clothes apparel. Factors from multiple Lilly-Clothes items are multiplied together.
+- **Stat Offset**: Sets equippedStatOffsets applied to the pawn while wearing the apparel.
+
+All custom options are disabled by default, preserving the existing recipes and appearance-focused balance. After changing settings, press **Save and Apply** to update Lilly-Clothes apparel Defs and their implied crafting recipes in the current game. Unchecked settings retain the original Def values.
+
+Stat Factor and Stat Offset can change a wearer's pawn stats. They remain disabled unless explicitly enabled by the user.
 
 ## Abstract Def hierarchy and actual hairstyles
 
@@ -67,7 +83,7 @@ Every item must include an inventory icon and worn graphics. Initial regular app
 ## Cosmetic and image rules
 
 - Do not add movement-speed, armor, insulation, toxic/vacuum resistance, work-speed, carrying-capacity, mood, or other performance bonuses.
-- Keep only durability and the item data required for normal game handling; avoid unnecessary stat overrides.
+- Keep only durability and the item data required for normal game handling by default. Optional shared stat overrides are disabled unless the user explicitly enables them.
 - Final apparel PNG canvas dimensions must each be 192 pixels or less.
 - Use uniquely named project-owned apparel layers and verify their in-game draw order and co-wear behavior.
 
