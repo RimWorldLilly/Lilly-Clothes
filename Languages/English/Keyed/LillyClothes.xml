@@ -29,7 +29,11 @@
   <LillyClothes_SelectAllStuffCategories>Select all</LillyClothes_SelectAllStuffCategories>
   <LillyClothes_ClearStuffCategories>Clear all</LillyClothes_ClearStuffCategories>
   <LillyClothes_FixedMaterialsHeader>Fixed ingredient list</LillyClothes_FixedMaterialsHeader>
+  <LillyClothes_MaterialCategoryColumn>Material categories</LillyClothes_MaterialCategoryColumn>
+  <LillyClothes_MaterialModColumn>Source mods</LillyClothes_MaterialModColumn>
   <LillyClothes_AvailableMaterials>Available materials</LillyClothes_AvailableMaterials>
+  <LillyClothes_MaterialNameHeader>Material</LillyClothes_MaterialNameHeader>
+  <LillyClothes_MaterialQuantityHeader>Count</LillyClothes_MaterialQuantityHeader>
   <LillyClothes_SelectedFixedMaterials>Selected fixed materials</LillyClothes_SelectedFixedMaterials>
   <LillyClothes_AllMaterialCategories>All categories</LillyClothes_AllMaterialCategories>
   <LillyClothes_UncategorizedMaterial>Uncategorized</LillyClothes_UncategorizedMaterial>

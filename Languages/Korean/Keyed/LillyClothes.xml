@@ -29,7 +29,11 @@
   <LillyClothes_SelectAllStuffCategories>전체 선택</LillyClothes_SelectAllStuffCategories>
   <LillyClothes_ClearStuffCategories>전체 해제</LillyClothes_ClearStuffCategories>
   <LillyClothes_FixedMaterialsHeader>고정 재료 목록</LillyClothes_FixedMaterialsHeader>
+  <LillyClothes_MaterialCategoryColumn>재료 카테고리</LillyClothes_MaterialCategoryColumn>
+  <LillyClothes_MaterialModColumn>모드 목록</LillyClothes_MaterialModColumn>
   <LillyClothes_AvailableMaterials>사용 가능한 재료</LillyClothes_AvailableMaterials>
+  <LillyClothes_MaterialNameHeader>재료</LillyClothes_MaterialNameHeader>
+  <LillyClothes_MaterialQuantityHeader>수량</LillyClothes_MaterialQuantityHeader>
   <LillyClothes_SelectedFixedMaterials>선택된 고정 재료</LillyClothes_SelectedFixedMaterials>
   <LillyClothes_AllMaterialCategories>전체 카테고리</LillyClothes_AllMaterialCategories>
   <LillyClothes_UncategorizedMaterial>미분류 카테고리</LillyClothes_UncategorizedMaterial>

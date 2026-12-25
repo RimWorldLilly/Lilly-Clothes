@@ -280,7 +280,7 @@
 - 설정 데이터는 Source/LillyClothesSettings.cs와 Source/Settings/의 ApparelCostSetting, ApparelStatValueSetting에 둔다.
 - Def 및 자동 생성 레시피 적용은 Source/Generation/LillyClothesApparelSettingsApplier.cs에서 수행한다. 기본 Def 값 스냅샷을 유지해 사용자 지정 설정을 끄면 기존 XML Def 값으로 복원한다.
 - 사용자 지정 재료 구성은 기존 고정 재료와 Stuff 요구사항을 단순히 추가하는 기능이 아니라 기존 재료 요구사항 전체를 대체한다. Stuff 카테고리 목록이 비어 있거나 Stuff 사용이 꺼지면 Stuff 재료가 요구되지 않는다. 고정 재료 목록도 비어 있으면 무재료 제작법이 된다.
-- 고정 재료 선택 UI는 2열 구조다. 왼쪽에서 ThingDef 재료를 검색하고 ThingCategoryDef·ModContentPack 필터로 좁힌 뒤 여러 항목을 일괄 추가한다. 오른쪽은 저장된 고정 재료와 개별 수량 입력·삭제·전체 비우기를 제공한다. 기존 저장 데이터의 defName과 수량을 그대로 보존한다.
+- 고정 재료 선택 UI는 3열 고정 구조다. 왼쪽 열은 ThingCategoryDef 카테고리, 가운데 열은 ModContentPack 출처 모드, 오른쪽 열은 두 필터에 일치하는 ThingDef 재료 항목이다. 재료 목록은 선택된 항목도 숨기지 않으며, 각 행의 체크박스로 고정 재료 등록·해제를 즉시 처리하고 같은 행의 수량 입력으로 Count를 편집한다. 카테고리 변경 시 모드 필터는 전체로 초기화한다. 기존 저장 데이터의 defName과 Count는 유지한다.
 - 레시피 등록 탭은 현재 모드의 의류·헤드웨어를 96×96 Def 아이콘 타일 그리드로 표시하고, 각 타일에서 등록 여부를 개별 변경한다. DisabledRecipeApparelDefNames에는 제외할 defName만 저장한다. 신규 의상 Def는 기본 등록되며, 선택 해제한 아이템의 자동 RecipeDef.recipeUsers만 비워 전용 작업대에서 숨긴다. 선택 복구 시 원본 RecipeMakerProperties.recipeUsers를 다시 복사한다.
 - 전용 작업대의 자동 재봉 연결은 `Patches/WorkGivers/DoBillsMakeApparel.xml`이 담당한다. 바닐라 `DoBillsMakeApparel`의 `workType`은 `Tailoring`이며 `fixedBillGiverDefs`에 `LillyClothes_TailoringBench`를 추가한다. `recipeMaker.recipeUsers`는 Bills의 레시피 사용 가능 여부만 처리하므로 자동 폰 작업을 위해 두 연결을 모두 유지한다.
 - 스탯 설정의 카테고리·모드 필터 목록은 각 항목의 Rect 높이 32px, 행 간격 34px를 사용한다. Widgets.Label의 내부 여백으로 글자가 잘리지 않도록 항목 높이를 유지한다.
