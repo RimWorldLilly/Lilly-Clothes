@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BlackButterflyOffShoulderDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackButterflyOffShoulderDress</defName>
+    <label>검정 나비 오프숄더 드레스</label>
+    <description>오프숄더 러플과 흰 드레이프 새시, 밑단 나비 장식이 있는 검정 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackButterflyOffShoulderDress/BlackButterflyOffShoulderDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackButterflyOffShoulderDress/BlackButterflyOffShoulderDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

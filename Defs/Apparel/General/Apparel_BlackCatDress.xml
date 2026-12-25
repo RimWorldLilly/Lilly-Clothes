@@ -8,25 +8,9 @@
 
     <graphicData>
       <texPath>Apparel/General/BlackCatDress/BlackCatDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
 
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
-    </statBases>
-
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/General/BlackCatDress/BlackCatDress</wornGraphicPath>
     </apparel></ThingDef>
 </Defs>

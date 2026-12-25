@@ -8,17 +8,9 @@
 
     <graphicData>
       <texPath>Apparel/General/CreamFrillDress/CreamFrillDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
 
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/General/CreamFrillDress/CreamFrillDress</wornGraphicPath>
     </apparel></ThingDef>
 </Defs>

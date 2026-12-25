@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- PonytailHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_PonytailHair</defName>
+    <label>ponytail</label>
+    <texPath>Hair/General/PonytailHair/PonytailHair</texPath>
+  </HairDef>
+</Defs>

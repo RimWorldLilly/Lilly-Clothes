@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BlackWhiteLongMaidDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteLongMaidDress</defName>
+    <label>흑백 롱 메이드 드레스</label>
+    <description>검정 보디스와 코르셋 레이싱, 큰 흰 프릴 앞치마, 검정 러플 밑단이 있는 롱 메이드 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteLongMaidDress/BlackWhiteLongMaidDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteLongMaidDress/BlackWhiteLongMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

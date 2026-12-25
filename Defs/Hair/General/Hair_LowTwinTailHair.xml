@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- LowTwinTailHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LowTwinTailHair</defName>
+    <label>low twin tails</label>
+    <texPath>Hair/General/LowTwinTailHair/LowTwinTailHair</texPath>
+  </HairDef>
+</Defs>

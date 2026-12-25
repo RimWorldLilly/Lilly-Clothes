@@ -5,28 +5,11 @@
     <defName>Lilly_PinkBearFurCoat</defName>
     <label>핑크 베어 퍼 코트</label>
     <description>폼폼 리본과 흰 퍼 밑단이 있는 핑크 퍼 코트입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
-
     <graphicData>
       <texPath>Apparel/General/PinkBearFurCoat/PinkBearFurCoat</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-
-    <costStuffCount>45</costStuffCount>
-    <stuffCategories>
-      <li>Fabric</li>
-    </stuffCategories>
-
-    <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
-      <Mass>0.5</Mass>
-    </statBases>
-
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/General/PinkBearFurCoat/PinkBearFurCoat</wornGraphicPath>
-    </apparel></ThingDef>
+    </apparel>
+  </ThingDef>
 </Defs>

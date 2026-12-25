@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- WineSailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineSailorDress</defName>
+    <label>와인 세일러 드레스</label>
+    <description>금색 트림이 있는 흰 세일러 칼라와 와인색 리본, 금색 밑단 라인이 있는 짙은 와인색 롱 원피스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+
+    <graphicData>
+      <texPath>Apparel/General/WineSailorDress/WineSailorDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WineSailorDress/WineSailorDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

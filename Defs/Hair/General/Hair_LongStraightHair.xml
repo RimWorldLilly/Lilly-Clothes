@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- LongStraightHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongStraightHair</defName>
+    <label>long straight hair</label>
+    <texPath>Hair/General/LongStraightHair/LongStraightHair</texPath>
+  </HairDef>
+</Defs>

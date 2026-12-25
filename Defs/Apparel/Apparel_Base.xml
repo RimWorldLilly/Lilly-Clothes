@@ -9,9 +9,13 @@
       <li>Fabric</li>
     </stuffCategories>
     <statBases>
-      <MaxHitPoints>100</MaxHitPoints>
-      <WorkToMake>2400</WorkToMake>
+      <MaxHitPoints>10000</MaxHitPoints>
+      <WorkToMake>1000</WorkToMake>
+      <Mass>0.5</Mass>
     </statBases>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
 
     <!-- Automatically generated apparel recipes are available only at the dedicated manual tailoring bench. -->
     <recipeMaker>

@@ -6,16 +6,8 @@
     <description>릴리 블루 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Lilly/Lilly_BlueDress</wornGraphicPath>
     </apparel>
   </ThingDef>
@@ -25,16 +17,8 @@
     <description>릴리 블루 드레스 2입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueDress2</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Lilly/Lilly_BlueDress2</wornGraphicPath>
     </apparel>
   </ThingDef>
@@ -44,16 +28,8 @@
     <description>릴리 레드 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedDress</wornGraphicPath>
     </apparel>
   </ThingDef>
@@ -63,16 +39,8 @@
     <description>릴리 레드 드레스 2입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedDress2</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedDress2</wornGraphicPath>
     </apparel>
   </ThingDef>
@@ -82,16 +50,8 @@
     <description>릴리 그린 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_GreenDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Lilly/Lilly_GreenDress</wornGraphicPath>
     </apparel>
   </ThingDef>
@@ -101,16 +61,8 @@
     <description>릴리 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_Dress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Lilly/Lilly_Dress</wornGraphicPath>
     </apparel>
   </ThingDef>

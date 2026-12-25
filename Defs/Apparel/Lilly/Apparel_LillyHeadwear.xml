@@ -6,11 +6,7 @@
     <description>릴리 블루 헤드드레스입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_BlueHeadDress</wornGraphicPath>
     </apparel>
@@ -21,11 +17,7 @@
     <description>릴리 블루 헤드드레스 2입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_BlueHeadDress2</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_BlueHeadDress2</wornGraphicPath>
     </apparel>
@@ -36,11 +28,7 @@
     <description>릴리 레드 헤드드레스입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress</wornGraphicPath>
     </apparel>
@@ -51,11 +39,7 @@
     <description>릴리 레드 헤드드레스 2입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress2</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress2</wornGraphicPath>
     </apparel>
@@ -66,11 +50,7 @@
     <description>릴리 레드 헤드드레스 3입니다. 외형 꾸미기용 머리 장식품으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <graphicData>
       <texPath>Apparel/Lilly/Lilly_RedHeadDress3</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
     <apparel>
       <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress3</wornGraphicPath>
     </apparel>

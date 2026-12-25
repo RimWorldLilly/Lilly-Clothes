@@ -8,17 +8,9 @@
 
     <graphicData>
       <texPath>Apparel/Harajuku/SweetPinkLolitaDress/SweetPinkLolitaDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
 
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Harajuku/SweetPinkLolitaDress/SweetPinkLolitaDress</wornGraphicPath>
     </apparel></ThingDef>
 </Defs>

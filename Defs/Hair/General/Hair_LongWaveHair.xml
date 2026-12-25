@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- LongWaveHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongWaveHair</defName>
+    <label>long wavy hair</label>
+    <texPath>Hair/General/LongWaveHair/LongWaveHair</texPath>
+  </HairDef>
+</Defs>

@@ -5,20 +5,11 @@
     <defName>Lilly_HarajukuLolitaDress</defName>
     <label>하라주쿠 로리타 드레스</label>
     <description>프릴과 리본 장식이 풍성한 하라주쿠 스타일의 로리타 드레스입니다. 외형 꾸미기용 의상으로 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
-
     <graphicData>
       <texPath>Apparel/Harajuku/LolitaDress/HarajukuLolitaDress</texPath>
-      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
-    <statBases>
-      <Mass>0.5</Mass>
-    </statBases>
-
     <apparel>
-      <bodyPartGroups>
-        <li>Torso</li>
-        <li>Legs</li>
-      </bodyPartGroups>
       <wornGraphicPath>Apparel/Harajuku/LolitaDress/HarajukuLolitaDress</wornGraphicPath>
-    </apparel></ThingDef>
+    </apparel>
+  </ThingDef>
 </Defs>
