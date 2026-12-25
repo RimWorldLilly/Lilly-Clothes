@@ -4,6 +4,7 @@
   <author>Lilly</author>
   <packageId>Lilly.Clothes</packageId>
   <url>https://github.com/RimWorldLilly/Lilly-Clothes</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -51,5 +52,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/
 
 Source code:
 https://github.com/RimWorldLilly/Lilly-Clothes</description>
-  <modVersion IgnoreIfNoMatchingField="True">0.183.179</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.183.181</modVersion>
 </ModMetaData>
