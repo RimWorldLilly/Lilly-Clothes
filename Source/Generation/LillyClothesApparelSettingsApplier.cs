@@ -306,7 +306,7 @@ internal static class LillyClothesApparelSettingsApplier
         public readonly List<StatModifier> StatBases;
         public readonly List<StatModifier> EquippedStatOffsets;
         public readonly int RecipeProductCount;
-        public readonly float RecipeWorkAmount;
+        public readonly int RecipeWorkAmount;
 
         public ApparelDefSnapshot(ThingDef def)
         {
@@ -320,7 +320,7 @@ internal static class LillyClothesApparelSettingsApplier
             StatBases = CloneStatModifiers(def.statBases);
             EquippedStatOffsets = CloneStatModifiers(def.equippedStatOffsets);
             RecipeProductCount = def.recipeMaker?.productCount ?? 1;
-            RecipeWorkAmount = def.recipeMaker?.workAmount ?? -1f;
+            RecipeWorkAmount = def.recipeMaker?.workAmount ?? -1;
         }
 
         public void Restore(ThingDef def)

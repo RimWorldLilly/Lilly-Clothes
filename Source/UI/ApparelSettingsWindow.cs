@@ -34,7 +34,7 @@ public sealed class ApparelSettingsWindow : Window
     public ApparelSettingsWindow(LillyClothesMod mod)
     {
         this.mod = mod;
-        settings = mod.Settings;
+        settings = LillyClothesMod.Settings;
         settings.EnsureDefaults();
 
         forcePause = false;
