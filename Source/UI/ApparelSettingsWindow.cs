@@ -937,9 +937,10 @@ public sealed class ApparelSettingsWindow : Window
 
         AddChildren(null, 0);
 
-        // Keep any category visible even if a third-party Def has an incomplete parent chain.
+        // Keep orphaned categories visible, but do not re-add children hidden by a collapsed parent.
         foreach (ThingCategoryDef category in categories
-            .Where(candidate => !visited.Contains(candidate))
+            .Where(candidate => !visited.Contains(candidate)
+                && (candidate.parent == null || !categories.Contains(candidate.parent)))
             .OrderBy(candidate => candidate.label ?? candidate.defName, StringComparer.OrdinalIgnoreCase)
             .ThenBy(candidate => candidate.defName, StringComparer.Ordinal))
         {
@@ -1091,8 +1092,8 @@ public sealed class ApparelSettingsWindow : Window
         if (hasChildren)
         {
             Rect expanderRect = new(x, rect.y, 18f, rect.height);
-            Widgets.Label(expanderRect, expanded ? "▼" : "▶");
             expansionClicked = Widgets.ButtonInvisible(expanderRect, false);
+            Widgets.Label(expanderRect, expanded ? "▼" : "▶");
             x += 19f;
         }
 
