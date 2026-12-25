@@ -34,7 +34,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Eleven more outfits were added next (White-Pink Petal Dress, Deep Blue Off-Shoulder Coat Dress, Pink Strawberry Lolita Dress, Lavender Sailor Lolita Dress, Black-Gold Military Cape Dress, Black-White Corset Maid Dress, Sky Stripe Sailor Dress, Sky-Blue Snow Fur Coat Set, Purple Coat Plaid Skirt Set, Blue Butterfly Dress, and White-Pink Chinese Dress) plus three separate headwear items (Strawberry Hat, White Marine Hat, and White Snow Beret).
 - The Christmas Plaid Dress and Wine Sailor Dress, which previously had textures only, now have Defs so they can be crafted and worn, and their back textures were redrawn instead of copying the front. The Wine Sailor Dress side texture was also redrawn.
 - Seven more outfits were added next (Crimson Velvet Hood Cape Dress, Red Hood Gothic Dress, White-Red Piano Coat Set, Purple Kimono Lolita Dress, Black-White Long Maid Dress, White-Red Cat Sailor Uniform, and Black Butterfly Off-Shoulder Dress) plus one separate headwear item (White Wide-Brim Hat).
-- Ten actual hairstyles were added (long straight, long wavy, twin tails, ponytail, twin braids, hime cut, long curly, side-part long, half-up long, and low twin tails). All reach chest length and are HairDef-based, tinted by pawn hair color.
+- Nine actual hairstyles were added (long straight, long wavy, twin tails, ponytail, hime cut, long curly, side-part long, half-up long, and low twin tails). All reach chest length and are HairDef-based, tinted by pawn hair color.
 
 ## Abstract Def hierarchy and actual hairstyles
 

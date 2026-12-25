@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- TwinBraidHair: chest-length hairstyle, tinted by pawn hair color. -->
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_TwinBraidHair</defName>
-    <label>twin braids</label>
-    <texPath>Hair/General/TwinBraidHair/TwinBraidHair</texPath>
-  </HairDef>
-</Defs>
