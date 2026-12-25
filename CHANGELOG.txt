@@ -1,3 +1,10 @@
+v0.184.186
+- [추가/모드 옵션] 원본 의상 색상 유지를 위한 CompColorable 제거 옵션 추가. 기본값은 켜짐이며, 끄면 수동 색상 변경 컴포넌트를 유지
+- [수정/제작 색상] RimWorld 1.7 recipeMaker.useIngredientsForColor=false를 적용해 Stuff 제작 재료와 게임 효과는 유지하면서 재료 색상만 결과 의상에 전달되지 않도록 수정
+- [수정/런타임] Def 컴포넌트 원본 목록을 스냅샷으로 보관하고 CompColorable만 선택적으로 제거·복원하도록 변경. 다른 상속 컴포넌트는 보존
+- [문서/번역] Stuff 색상 전달과 CompColorable의 역할을 구분해 한국어·영어 README, AI 작업 가이드 및 UI 번역 갱신
+- [버전] 기능 추가로 MINOR를 184로 올리고, 코드 커밋과 자동 DLL 커밋을 포함한 누적 커밋 수 186에 맞춰 PATCH 갱신
+
 v0.183.184
 - [수정/프리뷰] 의상·헤드웨어 184종과 헤어 11종 기준으로 About 워크샵 프리뷰 8장(가로 9×세로 3)과 Preview.png 재생성, 삭제된 BlueWhiteDress 제외
 - [문서] 개별 프리뷰 576×288, 측면 제작 팁(Naked_Thin_east_rf.png), 정후면 폭·목 묻힘·전후측 일관성 등 최신 작업 규칙을 AI_WORK_GUIDE와 apparel-art 스킬에 반영

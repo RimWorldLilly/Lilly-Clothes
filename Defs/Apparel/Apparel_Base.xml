@@ -37,6 +37,8 @@
 
     <!-- Automatically generated apparel recipes are available only at the dedicated manual tailoring bench. -->
     <recipeMaker>
+      <!-- Stuff remains a required ingredient, but its color must not tint the authored apparel texture. -->
+      <useIngredientsForColor>false</useIngredientsForColor>
       <recipeUsers Inherit="False">
         <li>LillyClothes_TailoringBench</li>
       </recipeUsers>

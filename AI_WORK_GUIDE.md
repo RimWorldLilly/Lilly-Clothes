@@ -87,7 +87,9 @@
 ## 5. ThingDef 및 HairDef 상속 구조
 
 - `LillyClothes_EquipmentBase`는 `ApparelMakeableBase`를 부모로 하는 모든 의류형 장비의 공통 추상 Def다. Fabric 재료 수량 45, 최대 내구도 10000, 제작 작업량 1000, Mass 0.5, graphicClass Graphic_Multi를 공통 설정하며 전투·이동·환경 성능 보너스를 추가하지 않는다.
-- 공통 색상/렌더링도 이 부모 Def에서 관리한다. 원본 텍스처 색상을 유지하도록 `CompColorable`을 포함하고, `ColorGenerator_Options`의 단일 선택지를 RGBA(1,1,1,1)로 고정한다. `graphicData`는 `Graphic_Multi`, `Cutout`, 흰색 `color`를 공통 설정한다. Stuff 색조를 의도하지 않는 의상·헤드웨어의 구체 Def에 이 항목을 중복 작성하거나 다른 색으로 재정의하지 않는다.
+- 공통 색상/렌더링도 이 부모 Def에서 관리한다. `recipeMaker.useIngredientsForColor=false`를 지정해 Stuff 요구사항은 유지하면서 재료 색상이 제작 결과에 전달되지 않도록 한다. RimWorld 1.7의 `RecipeMakerProperties.useIngredientsForColor` 기본값은 true이며 `RecipeDefGenerator`가 자동 생성 `RecipeDef`로 값을 복사하므로, `UpdateImpliedRecipes`에서도 해당 값을 동기화한다.
+- `CompColorable`은 Stuff 색상 전달을 막는 기능이 아니라 아이템의 수동 색상 변경을 제공하는 별도 컴포넌트다. 모드 옵션 `RemoveCompColorable`은 기본 true이며, 활성화되면 `LillyClothesApparelSettingsApplier`가 원본 `ThingDef.comps` 목록을 복원한 뒤 `CompColorable`만 제거한다. 비활성화하면 원래 컴포넌트 목록을 그대로 유지한다. 다른 컴포넌트를 보존해야 하므로 `comps Inherit="False"`로 전체 목록을 비우지 않는다. 옵션은 새 아이템에 즉시 적용되고, 기존 아이템은 세이브를 다시 불러올 때 현재 Def의 컴포넌트 구성으로 초기화된다.
+- `ColorGenerator_Options`의 단일 선택지는 RGBA(1,1,1,1)로 고정하고 `graphicData`는 `Graphic_Multi`, `Cutout`, 흰색 `color`를 공통 설정한다. 이 설정은 완성형 PNG에 추가 그래픽 틴트가 적용되지 않게 한다. 구체 Def에서 중복 작성하거나 다른 색으로 재정의하지 않는다.
 - **공통 항목은 하위 Def에 작성하지 않는다.** costStuffCount, stuffCategories, statBases(MaxHitPoints·WorkToMake·Mass), graphicClass·shaderType·graphicData color, colorGenerator, comps의 공통 색상 컴포넌트, recipeMaker, bodyPartGroups, layers, shellRenderedBehindHead, description(의상은 ClothingBase, 헤드웨어는 HeadwearBase의 공통 설명)은 베이스(EquipmentBase/ClothingBase/HeadwearBase/HairBase)에서만 관리한다. 구체 Def에는 defName, label, texPath, apparel/wornGraphicPath만 쓴다. 아이템별로 정말 다른 값이 필요할 때만 예외로 재정의하고 그 이유를 남긴다.
 - RimWorld 1.7은 `ThingDef.recipeMaker`에서 `Make_<defName>` 형식의 제작법을 자동 생성한다. 공통 Def의 `recipeMaker.recipeUsers Inherit="False"`는 `LillyClothes_TailoringBench`만 지정하므로 의상과 헤드웨어의 자동 제작법은 모두 전용 작업대에만 표시된다. 새 의상을 추가할 때 별도 RecipeDef를 중복 작성하지 말고 이 상속을 유지한다.
 - `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `Overhead`다.

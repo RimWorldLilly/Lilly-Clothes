@@ -48,7 +48,24 @@ public sealed class LillyClothesMod : Mod
             "LillyClothes_HideBaseBodyForAllApparel".Translate(),
             ref Settings.HideBaseBodyForAllApparel);
         listing.Label("LillyClothes_HideBaseBodyForAllApparel_Description".Translate());
+
+        bool removeCompColorableBefore = Settings.RemoveCompColorable;
+        listing.CheckboxLabeled(
+            "LillyClothes_RemoveCompColorable".Translate(),
+            ref Settings.RemoveCompColorable);
+        listing.Label("LillyClothes_RemoveCompColorable_Description".Translate());
         listing.End();
+
+        if (removeCompColorableBefore != Settings.RemoveCompColorable)
+        {
+            WriteSettings();
+            int updatedRecipes;
+            LillyClothesApparelSettingsApplier.Apply(Settings, Content, out updatedRecipes);
+            Messages.Message(
+                "LillyClothes_ApparelColorSettingApplied".Translate(),
+                MessageTypeDefOf.PositiveEvent,
+                false);
+        }
 
         UnityEngine.Rect registerAllRect = new(
             inRect.x,

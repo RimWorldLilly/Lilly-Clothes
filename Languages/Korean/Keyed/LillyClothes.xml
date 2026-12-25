@@ -4,6 +4,9 @@
   <LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>Lilly-Clothes 일반 의상을 착용했을 때 폰의 기본 몸체만 숨깁니다. 모자나 머리 장식품만 착용한 경우에는 숨기지 않습니다.</LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>
   <LillyClothes_HideBaseBodyForAllApparel>모든 모드의 의상에 적용</LillyClothes_HideBaseBodyForAllApparel>
   <LillyClothes_HideBaseBodyForAllApparel_Description>켜면 다른 모드의 일반 의상을 착용해도 기본 몸체를 숨깁니다. 모자와 안경 등 머리 장식 레이어만 착용한 경우에는 적용하지 않습니다.</LillyClothes_HideBaseBodyForAllApparel_Description>
+  <LillyClothes_RemoveCompColorable>원본 의상 색상 유지 (CompColorable 제거)</LillyClothes_RemoveCompColorable>
+  <LillyClothes_RemoveCompColorable_Description>기본값은 켜짐입니다. 켜면 Lilly-Clothes 의상·헤드웨어에서 수동 색상 변경 컴포넌트를 제거합니다. 꺼도 Stuff 재료의 색상은 제작 결과에 전달되지 않습니다. 새 아이템에 즉시 적용되며 기존 아이템은 저장한 게임을 다시 불러온 뒤 현재 설정으로 구성됩니다.</LillyClothes_RemoveCompColorable_Description>
+  <LillyClothes_ApparelColorSettingApplied>의상 색상 설정을 저장하고 새 아이템에 적용했습니다. 기존 아이템은 저장한 게임을 다시 불러온 뒤 현재 설정으로 구성됩니다.</LillyClothes_ApparelColorSettingApplied>
   <LillyClothes_RegisterAllCurrentModRecipes>현재 모드 레시피 전체를 재봉 작업대에 등록</LillyClothes_RegisterAllCurrentModRecipes>
   <LillyClothes_RegisterAllCurrentModRecipesTooltip>현재 실행 중인 게임에서 Lilly-Clothes의 모든 의상·헤드웨어 제작법을 전용 재봉 작업대에 즉시 등록합니다. 개별적으로 해제했던 레시피도 모두 다시 등록됩니다.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
   <LillyClothes_AllCurrentModRecipesRegistered>현재 게임의 Lilly-Clothes 재봉 작업대에 레시피 {0}개를 등록했습니다.</LillyClothes_AllCurrentModRecipesRegistered>

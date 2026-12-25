@@ -54,12 +54,12 @@ After changing settings, press **Save and Apply** to update the apparel Defs and
 
 ## Apparel color and ground rendering
 
-Apparel and headwear textures contain their finished color design. The shared `LillyClothes_EquipmentBase` therefore uses a neutral white tint so material colors are not multiplied into the authored artwork.
+Apparel and headwear PNGs contain their finished colors and shading. Stuff remains a crafting ingredient, but its color must not overwrite the authored apparel artwork. Ingredient color transfer and manual recoloring are controlled separately.
 
-- The shared Def includes `CompColorable` and fixes the only `ColorGenerator_Options` choice to white (RGBA 1,1,1,1).
-- Shared `graphicData` uses `Graphic_Multi` with the `Cutout` shader and a white graphic color.
-- These settings preserve the authored texture colors in both ground-item and worn rendering. Do not remove or override the shared neutral color settings without a deliberate visual requirement.
-- Only apparel intentionally designed to inherit Stuff or dye tint should override these defaults, and both ground and worn rendering must be checked.
+- **Prevent Stuff color transfer**: The shared `recipeMaker` sets `useIngredientsForColor=false`. RimWorld 1.7 copies this value to the automatically generated `RecipeDef`, preventing ingredient colors from being transferred to crafted products. Stuff requirements, allowed categories, and Stuff gameplay effects remain unchanged.
+- **Manual recoloring option**: The Mod Options setting **Preserve authored apparel colors (remove CompColorable)** is enabled by default. When enabled, it removes only `CompColorable` from Lilly-Clothes apparel and headwear, disabling manual recoloring. Turn it off to retain `CompColorable` and allow item recoloring. This option is independent of the Stuff ingredient color-transfer setting.
+- **Neutral graphic tint**: The only `ColorGenerator_Options` choice is white (RGBA 1,1,1,1), and shared `graphicData` uses a white color with `Graphic_Multi` / `Cutout`. This prevents additional tinting of the finished PNG artwork.
+- The option applies immediately to newly created items. Existing items use the current component setup after the saved game is loaded again. Check both ground-item and worn rendering.
 
 ## Abstract Def hierarchy and actual hairstyles
 

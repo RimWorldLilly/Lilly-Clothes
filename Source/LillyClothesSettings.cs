@@ -11,6 +11,9 @@ public sealed class LillyClothesSettings : ModSettings
     public bool HideBaseBodyWhenWearingLillyClothes;
     public bool HideBaseBodyForAllApparel;
 
+    // Remove manual recoloring support from authored-color apparel by default.
+    public bool RemoveCompColorable = true;
+
     public bool UseCustomProductCount;
     public int CustomProductCount = 1;
     public bool UseCustomWorkAmount;
@@ -47,6 +50,7 @@ public sealed class LillyClothesSettings : ModSettings
             "hideBaseBodyWhenWearingLillyClothes", false);
         Scribe_Values.Look(ref HideBaseBodyForAllApparel,
             "hideBaseBodyForAllApparel", false);
+        Scribe_Values.Look(ref RemoveCompColorable, "removeCompColorable", true);
 
         Scribe_Values.Look(ref UseCustomProductCount, "useCustomProductCount", false);
         Scribe_Values.Look(ref CustomProductCount, "customProductCount", 1);

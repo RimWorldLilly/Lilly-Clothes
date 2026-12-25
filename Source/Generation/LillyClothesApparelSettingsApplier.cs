@@ -43,6 +43,7 @@ internal static class LillyClothesApparelSettingsApplier
                 }
 
                 snapshot.Restore(def);
+                ApplyColorComponentSettings(def, settings);
                 ApplyCraftingSettings(def, snapshot, settings);
                 ApplyStatSettings(def, snapshot, settings);
                 updatedApparelCount++;
@@ -123,6 +124,20 @@ internal static class LillyClothesApparelSettingsApplier
         return updatedRecipeCount;
     }
 
+    private static void ApplyColorComponentSettings(
+        ThingDef def,
+        LillyClothesSettings settings)
+    {
+        if (!settings.RemoveCompColorable || def.comps == null)
+        {
+            return;
+        }
+
+        // Preserve every other inherited component; remove only CompColorable and subclasses.
+        def.comps.RemoveAll(comp => comp?.compClass != null
+            && typeof(CompColorable).IsAssignableFrom(comp.compClass));
+    }
+
     private static void ApplyCraftingSettings(
         ThingDef def,
         ApparelDefSnapshot original,
@@ -130,6 +145,8 @@ internal static class LillyClothesApparelSettingsApplier
     {
         if (def.recipeMaker != null)
         {
+            // Keep Stuff requirements but do not transfer ingredient colors to the product.
+            def.recipeMaker.useIngredientsForColor = false;
             def.recipeMaker.productCount = settings.UseCustomProductCount
                 ? Math.Max(1, settings.CustomProductCount)
                 : original.RecipeProductCount;
@@ -289,6 +306,7 @@ internal static class LillyClothesApparelSettingsApplier
                     recipe.fixedIngredientFilter = new ThingFilter();
                     recipe.productHasIngredientStuff = false;
                     RecipeDefGenerator.SetIngredients(recipe, apparelDef, adjustedCount);
+                    recipe.useIngredientsForColor = apparelDef.recipeMaker.useIngredientsForColor;
                     recipe.regenerateOnDifficultyChange = apparelDef.costListForDifficulty != null;
                     recipe.workAmount = apparelDef.recipeMaker.workAmount * adjustedCount;
                     if (adjustedCount != 1 && recipe.workAmount < 0f)
@@ -361,6 +379,7 @@ internal static class LillyClothesApparelSettingsApplier
         private readonly int costStuffCount;
         private readonly List<StuffCategoryDef> stuffCategories;
         private readonly string stuffCategorySummary;
+        private readonly List<CompProperties> comps;
 
         public readonly List<StatModifier> StatBases;
         public readonly List<StatModifier> EquippedStatOffsets;
@@ -376,6 +395,7 @@ internal static class LillyClothesApparelSettingsApplier
                 ? new List<StuffCategoryDef>()
                 : new List<StuffCategoryDef>(def.stuffCategories);
             stuffCategorySummary = def.stuffCategorySummary;
+            comps = def.comps == null ? null : new List<CompProperties>(def.comps);
             StatBases = CloneStatModifiers(def.statBases);
             EquippedStatOffsets = CloneStatModifiers(def.equippedStatOffsets);
             RecipeProductCount = def.recipeMaker?.productCount ?? 1;
@@ -389,6 +409,7 @@ internal static class LillyClothesApparelSettingsApplier
             def.costStuffCount = costStuffCount;
             def.stuffCategories = new List<StuffCategoryDef>(stuffCategories);
             def.stuffCategorySummary = stuffCategorySummary;
+            def.comps = comps == null ? null : new List<CompProperties>(comps);
             if (def.recipeMaker != null)
             {
                 def.recipeMaker.productCount = RecipeProductCount;
