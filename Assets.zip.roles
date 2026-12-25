@@ -114,10 +114,6 @@ Textures/Apparel/General/BlueRoseMaidDress/BlueRoseMaidDress.png.dds.split image
 Textures/Apparel/General/BlueRoseMaidDress/BlueRoseMaidDress_Thin_east.png.dds.split image:Default
 Textures/Apparel/General/BlueRoseMaidDress/BlueRoseMaidDress_Thin_north.png.dds.split image:Default
 Textures/Apparel/General/BlueRoseMaidDress/BlueRoseMaidDress_Thin_south.png.dds.split image:Default
-Textures/Apparel/General/BlueWhiteDress/BlueWhiteDress.png.dds.split image:Default
-Textures/Apparel/General/BlueWhiteDress/BlueWhiteDress_Thin_east.png.dds.split image:Default
-Textures/Apparel/General/BlueWhiteDress/BlueWhiteDress_Thin_north.png.dds.split image:Default
-Textures/Apparel/General/BlueWhiteDress/BlueWhiteDress_Thin_south.png.dds.split image:Default
 Textures/Apparel/General/BlueWhiteStarDress/BlueWhiteStarDress.png.dds.split image:Default
 Textures/Apparel/General/BlueWhiteStarDress/BlueWhiteStarDress_Thin_east.png.dds.split image:Default
 Textures/Apparel/General/BlueWhiteStarDress/BlueWhiteStarDress_Thin_north.png.dds.split image:Default
@@ -130,6 +126,10 @@ Textures/Apparel/General/BurgundyBigBow/BurgundyBigBow.png.dds.split image:Defau
 Textures/Apparel/General/BurgundyBigBow/BurgundyBigBow_east.png.dds.split image:Default
 Textures/Apparel/General/BurgundyBigBow/BurgundyBigBow_north.png.dds.split image:Default
 Textures/Apparel/General/BurgundyBigBow/BurgundyBigBow_south.png.dds.split image:Default
+Textures/Apparel/General/BurgundyBlackFurCapeCoat/BurgundyBlackFurCapeCoat.png.dds.split image:Default
+Textures/Apparel/General/BurgundyBlackFurCapeCoat/BurgundyBlackFurCapeCoat_Thin_east.png.dds.split image:Default
+Textures/Apparel/General/BurgundyBlackFurCapeCoat/BurgundyBlackFurCapeCoat_Thin_north.png.dds.split image:Default
+Textures/Apparel/General/BurgundyBlackFurCapeCoat/BurgundyBlackFurCapeCoat_Thin_south.png.dds.split image:Default
 Textures/Apparel/General/BurgundyPlaidBowCapeCoat/BurgundyPlaidBowCapeCoat.png.dds.split image:Default
 Textures/Apparel/General/BurgundyPlaidBowCapeCoat/BurgundyPlaidBowCapeCoat_Thin_east.png.dds.split image:Default
 Textures/Apparel/General/BurgundyPlaidBowCapeCoat/BurgundyPlaidBowCapeCoat_Thin_north.png.dds.split image:Default
@@ -306,6 +306,10 @@ Textures/Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform.png.dds
 Textures/Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform_Thin_east.png.dds.split image:Default
 Textures/Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform_Thin_north.png.dds.split image:Default
 Textures/Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform_Thin_south.png.dds.split image:Default
+Textures/Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown.png.dds.split image:Default
+Textures/Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown_Thin_east.png.dds.split image:Default
+Textures/Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown_Thin_north.png.dds.split image:Default
+Textures/Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown_Thin_south.png.dds.split image:Default
 Textures/Apparel/General/NunVeil/NunVeil.png.dds.split image:Default
 Textures/Apparel/General/NunVeil/NunVeil_east.png.dds.split image:Default
 Textures/Apparel/General/NunVeil/NunVeil_north.png.dds.split image:Default
@@ -386,6 +390,10 @@ Textures/Apparel/General/PinkJacketSailorUniform/PinkJacketSailorUniform.png.dds
 Textures/Apparel/General/PinkJacketSailorUniform/PinkJacketSailorUniform_Thin_east.png.dds.split image:Default
 Textures/Apparel/General/PinkJacketSailorUniform/PinkJacketSailorUniform_Thin_north.png.dds.split image:Default
 Textures/Apparel/General/PinkJacketSailorUniform/PinkJacketSailorUniform_Thin_south.png.dds.split image:Default
+Textures/Apparel/General/PinkPlaidSailorCollarDress/PinkPlaidSailorCollarDress.png.dds.split image:Default
+Textures/Apparel/General/PinkPlaidSailorCollarDress/PinkPlaidSailorCollarDress_Thin_east.png.dds.split image:Default
+Textures/Apparel/General/PinkPlaidSailorCollarDress/PinkPlaidSailorCollarDress_Thin_north.png.dds.split image:Default
+Textures/Apparel/General/PinkPlaidSailorCollarDress/PinkPlaidSailorCollarDress_Thin_south.png.dds.split image:Default
 Textures/Apparel/General/PinkRibbonCoatDress/PinkRibbonCoatDress.png.dds.split image:Default
 Textures/Apparel/General/PinkRibbonCoatDress/PinkRibbonCoatDress_Thin_east.png.dds.split image:Default
 Textures/Apparel/General/PinkRibbonCoatDress/PinkRibbonCoatDress_Thin_north.png.dds.split image:Default
