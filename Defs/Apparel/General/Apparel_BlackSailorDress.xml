@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BlackSailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorDress</defName>
+    <label>black sailor dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackSailorDress/BlackSailorDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSailorDress/BlackSailorDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

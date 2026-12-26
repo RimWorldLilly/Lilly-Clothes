@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- LongWaveSideLockHair: long wavy hair with bangs and side locks, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongWaveSideLockHair</defName>
+    <label>long wavy side-lock hair</label>
+    <texPath>Hair/General/LongWaveSideLockHair/LongWaveSideLockHair</texPath>
+  </HairDef>
+</Defs>

@@ -124,6 +124,14 @@ DIRS = ["south", "north", "east"]
 DIR_LABEL = {"south": "정면", "north": "후면", "east": "측면"}
 KIND_LABEL = {"clothing": "옷", "headwear": "모자", "hair": "헤어"}
 GHOST = 0.25
+# 머리 배치 (2026-12-26 공식 기준): Thin BodyTypeDef headOffset
+# (0.09, 0.34), 메시 1.5 기준 128 캔버스에서 위로 29px
+# (0.34*128/1.5), east 오른쪽 8px (0.09*128/1.5). 머리 배율 1.0.
+# 헤어·헤드웨어·샘플 헤어도 같은 위치로 맞춘다. 실제 PNG에는
+# 이 오프셋을 미리 적용하지 않는다 (엔진이 런타임에 더한다).
+HEAD_SCALE = 1.0
+HEAD_RISE = 29  # 128 기준
+HEAD_EAST_SHIFT = 8  # east 오른쪽 이동 (128 기준)
 BG = (52, 55, 66, 255)
 # 유사 판정 기본값: 해시 거리 비율이 기준 이내면 비슷한 항목으로 본다.
 # 0 = 완전 동일, 1 = 전혀 다름. O 설정창에서 바꿔
@@ -1343,8 +1351,8 @@ class Composer:
         """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선).
 
         sample_hair=True면 Matriarch 샘플 헤어를 화면 합성에만 얹는다
-        (옷 위 / 모자 아래). hair_visible=False면 샘플 헤어를 숨기고,
-        헤어 항목이면 후보 헤어 자체를 숨긴다.
+        (옷 위 / 모자 아래). hair_visible=False면 샘플 헤어만 숨기고,
+        헤어 항목의 후보 헤어는 항상 표시한다.
         hair_opacity는 샘플 헤어와 헤어 항목에, body_opacity는
         몸/얼굴 기준 png에 곱해진다. 아래 절반은 기존 반투명
         GHOST에 body_opacity가 추가로 곱해진다. 저장 프리뷰는
@@ -1362,8 +1370,21 @@ class Composer:
             body = body.resize((s, s), Image.LANCZOS)
             head = head.resize((s, s), Image.LANCZOS)
         y = round(52 * s / 128)          # 몸통 y
-        hy = y - round(40 * s / 128)     # 머리 y (=12 at 128)
+        hy = y - round(HEAD_RISE * s / 128)  # 머리 y
         item_y = hy if item.kind in ("hair", "headwear") else y
+        # 머리·헤어·헤드웨어는 HEAD_SCALE 배율로 캔버스 중심 기준 확대
+        def head_scaled(img):
+            ns = round(s * HEAD_SCALE)
+            return img.resize((ns, ns), Image.LANCZOS), -round((ns - s) / 2)
+        head, hx = head_scaled(head)
+        if direction == "east":
+            hx += round(HEAD_EAST_SHIFT * s / 128)
+        if item.kind in ("hair", "headwear"):
+            cloth, cx = head_scaled(cloth)
+            if direction == "east":
+                cx += round(HEAD_EAST_SHIFT * s / 128)
+        else:
+            cx = 0
         # 샘플 헤어는 헤어 텍스처와 같은 자리(머리 y)에, 캔버스 너비에
         # 맞춰 축소해 얹는다 (Matriarch 원본 256x256).
         sample = None
@@ -1372,31 +1393,39 @@ class Composer:
             if sample is not None and sample.width != s:
                 sample = sample.resize((s, s), Image.LANCZOS)
             if sample is not None:
+                sample, _sx = head_scaled(sample)
+            if sample is not None:
                 sample = with_opacity(sample, hair_opacity)
-        show_item = hair_visible or item.kind != "hair"
+        show_item = True   # 헤어 항목도 토글과 무관하게 항상 표시
         panel = Image.new("RGBA", (s, int(s * 1.5)), (0, 0, 0, 0))
         if bottom:  # 아이템 뒤, 몸/머리 앞 반투명
             if sample is not None and item.kind == "headwear":
-                panel.alpha_composite(sample, (0, hy))   # 모자 아래
+                panel.alpha_composite(sample, (hx, hy + hx))   # 모자 아래
             if show_item:
-                panel.alpha_composite(cloth, (0, item_y))
+                panel.alpha_composite(cloth, (cx, item_y + cx))
             if sample is not None and item.kind != "headwear":
-                panel.alpha_composite(sample, (0, hy))   # 옷 위
+                panel.alpha_composite(sample, (hx, hy + hx))   # 옷 위
             panel.alpha_composite(
                 ghost(body, GHOST * body_opacity), (0, y))
             panel.alpha_composite(
-                ghost(head, GHOST * body_opacity), (0, hy))
-        else:       # 몸/머리 뒤 불투명, 아이템 앞 불투명
+                ghost(head, GHOST * body_opacity), (hx, hy + hx))
+        else:       # 위: 몸 뒤, 옷, 머리 앞 (헤어/모자는 아이템 앞)
             panel.alpha_composite(with_opacity(body, body_opacity),
                                   (0, y))
-            panel.alpha_composite(with_opacity(head, body_opacity),
-                                  (0, hy))
-            if sample is not None and item.kind == "headwear":
-                panel.alpha_composite(sample, (0, hy))   # 모자 아래
-            if show_item:
-                panel.alpha_composite(cloth, (0, item_y))
+            if item.kind == "clothing":
+                if show_item:
+                    panel.alpha_composite(cloth, (cx, item_y + cx))
+                panel.alpha_composite(with_opacity(head, body_opacity),
+                                      (hx, hy + hx))   # 머리 옷 앞
+            else:
+                panel.alpha_composite(with_opacity(head, body_opacity),
+                                      (hx, hy + hx))
+                if sample is not None and item.kind == "headwear":
+                    panel.alpha_composite(sample, (hx, hy + hx))
+                if show_item:
+                    panel.alpha_composite(cloth, (cx, item_y + cx))
             if sample is not None and item.kind != "headwear":
-                panel.alpha_composite(sample, (0, hy))   # 옷 위
+                panel.alpha_composite(sample, (hx, hy + hx))   # 옷 위
         resize = Image.NEAREST if s == 128 else Image.LANCZOS
         return panel.resize((192, 288), resize)
 
@@ -1434,6 +1463,140 @@ class Composer:
         self.compose(item, None).convert("RGB").save(out, optimize=True)
         return out
 
+
+
+def audit_all(root, write_previews=True):
+    """본 폴더+bak 전체 옷/장비/헤어 검사 + 프리뷰 재생성.
+
+    새 표준 전체 반영 (2026-12-26):
+    - 옷: 방향·아이콘 256, 윗단 y96~104(목장식 y88까지), 밑단
+      미니 y200~216·보통 y224~232·롱 y240~248, south 폭 108~128
+      (케이프·넓은 치마 144까지), 중심 x128, 전 방향 밑단 일치.
+    - 헤어: 256 정사각(세로 긴 캔버스 금지), 회색조, 경계 닿음,
+      돔 윗단 y45~75, 중심 x128.
+    - 장비: 방향 파일 존재, south=north 동일 금지.
+    머리 배치는 Thin headOffset 공식(위 29px·east 오른쪽 8px).
+    보고서는 tools/audit_report.txt에 남긴다.
+    """
+    import hashlib
+    roots = [root]
+    bak = root.parent / (root.name + " bak")
+    if bak.is_dir():
+        roots.append(bak)
+    composer = Composer(root)
+    lines = []
+    totals = {"items": 0, "previews": 0, "issues": 0}
+    by_kind = {}
+    for r in roots:
+        for item in discover_items(r):
+            totals["items"] += 1
+            by_kind[item.kind] = by_kind.get(item.kind, 0) + 1
+            issues = []
+            hashes = {}
+            hems = {}
+            for d in DIRS:
+                path = item.tex_path(d)
+                if not path.exists():
+                    issues.append(f"{d} 없음")
+                    continue
+                data = path.read_bytes()
+                hashes[d] = hashlib.md5(data).hexdigest()
+                img = Image.open(path).convert("RGBA")
+                bb = img.getchannel("A").getbbox()
+                if bb is None:
+                    issues.append(f"{d} 빈 텍스처")
+                    continue
+                scale = 256 / img.width if img.width else 1
+                top, hem = bb[1] * scale, bb[3] * scale
+                width = (bb[2] - bb[0]) * scale
+                center = (bb[0] + bb[2]) / 2 * scale
+                hems[d] = hem
+                if item.kind == "clothing":
+                    if img.size != (256, 256):
+                        issues.append(
+                            f"{d} 해상도 {img.width}x{img.height} (256x256 아님)")
+                    if top < 88:
+                        issues.append(f"{d} 윗단 y{top:.0f} 머리쪽으로 높음")
+                    elif top < 96:
+                        issues.append(
+                            f"{d} 윗단 y{top:.0f} 표준(96~104)보다 높음"
+                            f" (목장식이면 허용)")
+                    elif top > 112:
+                        issues.append(f"{d} 윗단 y{top:.0f} 표준보다 낮음")
+                    if hem > 252:
+                        issues.append(f"{d} 밑단 y{hem:.0f} 너무 김")
+                    elif hem < 192:
+                        issues.append(f"{d} 밑단 y{hem:.0f} 너무 짧음")
+                    if d in ("south", "north"):
+                        if width > 144:
+                            issues.append(f"{d} 폭 {width:.0f} 넓음")
+                        elif width > 128:
+                            issues.append(
+                                f"{d} 폭 {width:.0f} 표준(108~128) 초과"
+                                f" (케이프·넓은 치마면 허용)")
+                        elif width < 96:
+                            issues.append(f"{d} 폭 {width:.0f} 좁음")
+                        if abs(center - 128) > 8:
+                            issues.append(f"{d} 중심 x{center:.0f} 치우침")
+                elif item.kind == "hair":
+                    if img.size != (256, 256):
+                        issues.append(
+                            f"{d} 캔버스 {img.width}x{img.height}"
+                            f" (256 정사각 아님)")
+                    if bb[0] <= 0 or bb[2] >= img.width or bb[1] <= 0 \
+                            or bb[3] >= img.height:
+                        issues.append(f"{d} 캔버스 경계 닿음")
+                    if top < 40:
+                        issues.append(f"{d} 돔 윗단 y{top:.0f} 머리보다 높음")
+                    elif top > 80:
+                        issues.append(f"{d} 돔 윗단 y{top:.0f} 너무 낮음")
+                    if d in ("south", "north") and abs(center - 128) > 10:
+                        issues.append(f"{d} 중심 x{center:.0f} 치우침")
+                    small = img.resize((32, 32))
+                    px = [c for c in small.getdata() if c[3] > 128]
+                    if px:
+                        sat = sum(max(c[:3]) - min(c[:3]) for c in px) / len(px)
+                        if sat > 18:
+                            issues.append(f"{d} 회색조 아님(채도 {sat:.0f})")
+            if item.kind == "clothing":
+                icon = item.texdir / f"{item.name}.png"
+                if not icon.exists():
+                    issues.append("아이콘 없음")
+                else:
+                    with Image.open(icon) as im:
+                        if im.size != (256, 256):
+                            issues.append(
+                                f"아이콘 해상도 {im.width}x{im.height}"
+                                f" (256x256 아님)")
+                if len(hems) == 3 and max(hems.values()) - min(hems.values()) > 16:
+                    issues.append(
+                        "방향별 밑단 불일치 "
+                        + "/".join(f"{d} y{hems[d]:.0f}" for d in DIRS))
+            if hashes.get("south") and hashes.get("south") == hashes.get("north"):
+                issues.append("south=north 동일 파일")
+            if write_previews and len(hashes) == 3:
+                try:
+                    composer.write_preview(item)
+                    totals["previews"] += 1
+                except Exception as exc:
+                    issues.append(f"프리뷰 실패 {exc}")
+            if issues:
+                totals["issues"] += 1
+                where = "bak" if r == bak else "본"
+                lines.append(f"[{where}] {item.kind}\t{item.name}\t"
+                             + "; ".join(issues))
+    header = (f"전체 {totals['items']}개 "
+              f"(옷 {by_kind.get('clothing', 0)} / 장비 {by_kind.get('headwear', 0)}"
+              f" / 헤어 {by_kind.get('hair', 0)}), "
+              f"프리뷰 재생성 {totals['previews']}개, "
+              f"문제 항목 {totals['issues']}개")
+    report = root / "tools" / "audit_report.txt"
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(header + "\n\n" + "\n".join(lines) + "\n",
+                      encoding="utf-8")
+    print(header)
+    print(f"보고서: {report}")
+    return totals
 
 def apply_edits(core, composer, item, transforms):
     changed, _backup = apply_edits_with_backup(
@@ -1908,6 +2071,39 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                              fg="#8b8fa3", font=("Malgun Gothic", 10),
                              anchor="w")
     original_name.pack(fill="x")
+    # 사이즈 조절 버튼: 선택 방향 전체/가로/세로 + 전 방향 전체
+    def adjust_size(axis, delta, all_dirs=False):
+        if state["mode"] == "judge":
+            state["mode"] = "move"
+        dirs = DIRS if all_dirs else [state["dir"]]
+        for d in dirs:
+            t = state["transforms"][d]
+            if axis in ("both", "x"):
+                t.sx = max(0.1, min(3.0, t.sx + delta))
+            if axis in ("both", "y"):
+                t.sy = max(0.1, min(3.0, t.sy + delta))
+        refresh()
+        win.focus_force()
+
+    size_button_frame = tk.Frame(win, bg="#22242c")
+    size_button_frame.pack(fill="x", padx=10, pady=(0, 2))
+    tk.Label(size_button_frame, text="사이즈(선택 방향):", bg="#22242c",
+             fg="#cfd3dc", font=("Malgun Gothic", 10)).pack(side="left")
+    for text, axis, delta, all_dirs in [
+            ("전체 -5%", "both", -0.05, False),
+            ("전체 -1%", "both", -0.01, False),
+            ("전체 +1%", "both", 0.01, False),
+            ("전체 +5%", "both", 0.05, False),
+            ("가로 -1%", "x", -0.01, False),
+            ("가로 +1%", "x", 0.01, False),
+            ("세로 -1%", "y", -0.01, False),
+            ("세로 +1%", "y", 0.01, False),
+            ("전 방향 전체 -1%", "both", -0.01, True),
+            ("전 방향 전체 +1%", "both", 0.01, True)]:
+        tk.Button(size_button_frame, text=text,
+                  font=("Malgun Gothic", 10),
+                  command=lambda a=axis, d=delta, ad=all_dirs:
+                  adjust_size(a, d, ad)).pack(side="left", padx=2)
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · D 삭제 · F 실패/편집 · "
@@ -2583,6 +2779,9 @@ def main():
                         help="제작 시간을 초 단위로 직접 기록")
     parser.add_argument("--list-creation-times", action="store_true",
                         help="기록된 제작 시간 목록 출력")
+    parser.add_argument("--audit-all", action="store_true",
+                        help="본 폴더+bak 전체 검사 + 프리뷰 재생성 "
+                             "(tools/audit_report.txt)")
     parser.add_argument("--check-similar", metavar="이름",
                         help="그 항목과 비슷한 본 폴더 기존 항목 목록 출력 "
                              "(해시 캐시도 갱신)")
@@ -2622,6 +2821,9 @@ def main():
             print(f"{name}\t{format_duration(entry.get('seconds'))}"
                   f"\t{entry.get('recorded_at', '')}")
         print(f"제작 시간 기록 {len(items)}개")
+        return 0
+    if args.audit_all:
+        audit_all(root, write_previews=True)
         return 0
     if args.migrate:
         ReviewCore(root).migrate_unpassed(assume_yes=args.yes)

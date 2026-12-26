@@ -3,27 +3,6 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
-clothing	BlackBlazerPlaidVestUniform
-clothing	BlackBlueBowMaidApronDress
-clothing	BlackBlueWitchCapeDress
-clothing	BlackBowCreamCardiganLongDress
-clothing	BlackCapeLongCoat
-clothing	BlackCoatRedPlaidSkirtSet
-clothing	BlackDressCreamLaceCardiganSet
-clothing	BlackDressWhiteCapeletSet
-clothing	BlackGlossyNavyJacketPencilDress
-clothing	BlackGlossyStraplessMaidDress
-clothing	BlackGoldGradientShawlDress
-clothing	BlackGoldMilitaryCapeDress
-clothing	BlackGreyGothicLongDress
-clothing	BlackOffShoulderBowMiniDress
-clothing	BlackOffShoulderZigzagMaidDress
-clothing	BlackPurpleCorsetFrillDress
-clothing	BlackPurpleWitchTightDress
-clothing	BlackRedBowFrillOffShoulderDress
-clothing	BlackSailorCardiganSkirtSet
-clothing	BlackSailorDress
-clothing	BlackSkyApronMaidDress
 clothing	BlackStraplessCorsetRuffleDress
 clothing	BlackTealTrimFrillMaidDress
 clothing	BlackTurtleneckSuitSet
@@ -260,7 +239,6 @@ headwear	WhiteSideBowHeadband
 headwear	WhiteSideRibbonHeadband
 headwear	WhiteSideRibbonHeaddress
 headwear	WineMaidBigBow
-hair	AhogeTwinTailLongHair
 hair	AsymmetricSideBunWaveHair
 hair	BlackPurpleGradientLongHair
 hair	BlackPurpleStreakHimeHair
@@ -285,3 +263,7 @@ hair	TwinTailHair
 hair	WavyFloorLengthHair
 clothing	AquaPinkGoldTrimRibbonDress
 clothing	AzureWhiteApronMaidDress
+clothing	BlackBlazerPlaidVestUniform
+clothing	BlackGoldMilitaryCapeDress
+clothing	BlackGreyGothicLongDress
+clothing	BlackSailorCardiganSkirtSet
