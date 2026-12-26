@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- RedHoodGothicDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_RedHoodGothicDress</defName>
+    <label>red hood gothic dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/RedHoodGothicDress/RedHoodGothicDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/RedHoodGothicDress/RedHoodGothicDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

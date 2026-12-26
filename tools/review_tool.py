@@ -50,6 +50,10 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            명령줄 --hash-size / --similar-threshold 는 그 실행에만
            저장값보다 우선한다.
            목록만 확인: --check-similar <이름>
+           중복창에서도 삭제할 수 있다: 후보 삭제(D, 확인 창) 또는
+           비슷한 기존 항목마다 붙은 삭제 버튼(확인 창). 둘 다
+           bak/tools/review_deleted/ 로 이동 보관되며 Z로 복원된다.
+           기존 항목을 지우면 About 개수와 통과 기록도 함께 빠진다.
   D        삭제 (확인 창) -> 다음 항목. 파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관
            (본 폴더 tools/review_deleted/ 에 옛 삭제본이 남아 있으면
            시작할 때 bak 쪽으로 쓸어 옮긴다)
@@ -739,22 +743,59 @@ class ReviewCore:
             self.save_state()
         return cleared
 
-    # -- D 삭제: bak에서 지우지 않고 bak/tools/review_deleted/ 로 이동 보관 (본 폴더에 넣지 않음)
+    # -- D 삭제: 지우지 않고 bak/tools/review_deleted/ 로 이동 보관
+    #    (삭제 보관은 본 폴더에 넣지 않음). bak 후보뿐 아니라 중복창에서
+    #    본 폴더 기존 항목을 삭제할 때도 같은 보관을 쓴다.
     def delete_targets(self, item):
         return self.item_targets(item)
 
+    def _remove_exception_lines(self, item):
+        """검사 예외 목록에서 항목 줄을 빼고, 복원용으로 그 줄들을 돌려준다."""
+        path = self.exception_file(item)
+        if not path.exists():
+            return []
+        kept, removed = [], []
+        for line in path.read_text(encoding="utf-8").splitlines(True):
+            stripped = line.strip()
+            name = stripped.split("#")[0].strip() \
+                if stripped and not stripped.startswith("#") else ""
+            if name == item.name:
+                removed.append(line)
+            else:
+                kept.append(line)
+        if removed:
+            path.write_text("".join(kept), encoding="utf-8")
+        return removed
+
     def delete_item(self, item):
+        source_root = Path(item.root)
+        from_main = source_root.resolve() == self.root.resolve()
         stamp = time.strftime("%Y%m%d-%H%M%S")
         bundle = self.staging / "tools" / "review_deleted" / f"{stamp}_{item.name}"
+        if bundle.exists():
+            n = 2
+            while (self.staging / "tools" / "review_deleted" /
+                   f"{stamp}_{item.name}_{n}").exists():
+                n += 1
+            bundle = self.staging / "tools" / "review_deleted" / \
+                f"{stamp}_{item.name}_{n}"
         bundle.mkdir(parents=True, exist_ok=True)
         moved = []
         for target in self.delete_targets(item):
-            rel = target.relative_to(item.root)
+            rel = target.relative_to(source_root)
             dest = bundle / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(target), str(dest))
             moved.append(str(rel))
-        injected = self.extract_injected(self.staging, {item.name})
+        injected = self.extract_injected(source_root, {item.name})
+        was_passed = item.name in self.state["passed"]
+        exception_lines = []
+        if from_main:
+            # 본 폴더 기존 항목 삭제: About 개수와 통과 기록도 함께 되돌린다
+            self._adjust_about_count(item.kind, -1)
+            if was_passed:
+                self.state["passed"].remove(item.name)
+            exception_lines = self._remove_exception_lines(item)
         if item.name in self.state["failed"]:
             self.state["failed"].remove(item.name)
         self.state["remake"] = [e for e in self.state["remake"]
@@ -764,6 +805,9 @@ class ReviewCore:
             if e["name"] != item.name]
         self.state["history"].append(
             {"action": "delete", "name": item.name, "kind": item.kind,
+             "source": "main" if from_main else "staging",
+             "was_passed": was_passed,
+             "exception_lines": exception_lines,
              "bundle": str(bundle.relative_to(self.staging)),
              "moved": moved, "injected": injected, "time": time.time()})
         self.save_state()
@@ -937,16 +981,39 @@ class ReviewCore:
         elif entry["action"] == "delete":
             # 삭제 보관은 bak/tools/review_deleted/ 기준.
             # 옛 기록(본 폴더 tools/review_deleted/)도 복원되게 둘 다 찾는다.
+            # 중복창에서 지운 본 폴더 기존 항목은 본 폴더로 되돌린다.
             bundle = self.staging / entry["bundle"]
             if not bundle.exists():
                 bundle = self.root / entry["bundle"]
+            dest_root = self.root if entry.get("source") == "main" \
+                else self.staging
             for rel in entry.get("moved", []):
                 src = bundle / rel
-                dest = self.staging / rel
+                dest = dest_root / rel
                 if src.exists() and not dest.exists():
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     shutil.move(str(src), str(dest))
-            self.insert_injected(self.staging, entry.get("injected"))
+            self.insert_injected(dest_root, entry.get("injected"))
+            if entry.get("source") == "main":
+                self._adjust_about_count(kind, +1)
+                if entry.get("was_passed") and \
+                        name not in self.state["passed"]:
+                    self.state["passed"].append(name)
+                lines = entry.get("exception_lines") or []
+                if lines:
+                    path = self.exception_file(
+                        Item(name, kind, self.root, self.root))
+                    text = path.read_text(encoding="utf-8") \
+                        if path.exists() else ""
+                    add = [ln for ln in lines if ln.strip() not in text]
+                    if add:
+                        if text and not text.endswith("\n"):
+                            text += "\n"
+                        path.write_text(
+                            text + "".join(
+                                ln if ln.endswith("\n") else ln + "\n"
+                                for ln in add),
+                            encoding="utf-8")
         self.save_state()
         self.refresh_items()
         return name
@@ -1584,19 +1651,28 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
 
     def confirm_similar(item, transforms=None):
         """반영 전 유사 비교. 비슷한 기존 항목이 있으면 프리뷰를 전부
-        보여주고 반영 여부를 묻는다. True면 반영 진행."""
+        보여주고 반영 여부를 묻는다.
+
+        반환: True 반영 진행 / False 반영 보류 /
+        "delete" 후보 자체를 삭제 (호출 쪽에서 삭제 후 다음 항목).
+        비슷한 기존 항목은 창 안에서 바로 삭제할 수 있다.
+        """
         threshold = state["settings"]["similarity_threshold"]
         results = core.similar_items(
             item, threshold, transforms,
             hash_size=state["settings"]["hash_size"])
         if not results:
             return True
-        result = {"reflect": False}
+        result = {"choice": False}
         state["similar_dialog"] = True
         dlg = tk.Toplevel(win)
         dlg.title(f"비슷한 기존 항목 {len(results)}개 - {item.name}")
         dlg.configure(bg="#22242c")
         dlg.transient(win)
+        # 중복창은 가로로 크게: 화면 너비에 맞춰 최대 1600px
+        dlg_w = min(1600, max(900, dlg.winfo_screenwidth() - 80))
+        dlg_h = min(980, max(700, dlg.winfo_screenheight() - 80))
+        dlg.geometry(f"{dlg_w}x{dlg_h}")
         photos = []
         top = tk.Frame(dlg, bg="#22242c")
         top.pack(fill="x", padx=10, pady=8)
@@ -1610,24 +1686,46 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                  font=("Malgun Gothic", 10, "bold")).pack()
         right = tk.Frame(top, bg="#22242c")
         right.pack(side="left", fill="both", expand=True, padx=(12, 0))
-        tk.Label(right, bg="#22242c", fg="#ffffff", anchor="w",
-                 justify="left", font=("Malgun Gothic", 11, "bold"),
-                 text=f"본 폴더 기존 {KIND_LABEL[item.kind]} 중 기준 "
-                      f"(해시 {state['settings']['hash_size']}, "
-                      f"거리 {threshold:.1%} 이내)으로 비슷한 "
-                      f"항목이 {len(results)}개 있어요.\n"
-                      "아래 프리뷰를 보고 반영할지 정하세요.").pack(
-                          anchor="w")
+        info_label = tk.Label(
+            right, bg="#22242c", fg="#ffffff", anchor="w",
+            justify="left", font=("Malgun Gothic", 11, "bold"))
+        info_label.pack(anchor="w")
+
+        def update_info(remaining):
+            dlg.title(f"비슷한 기존 항목 {remaining}개 - {item.name}")
+            info_label.config(
+                text=f"본 폴더 기존 {KIND_LABEL[item.kind]} 중 기준 "
+                     f"(해시 {state['settings']['hash_size']}, "
+                     f"거리 {threshold:.1%} 이내)으로 비슷한 "
+                     f"항목이 {remaining}개 있어요.\n"
+                     "아래 프리뷰를 보고 반영할지, 후보나 기존 항목을 "
+                     "삭제할지 정하세요.")
+
+        update_info(len(results))
         tk.Label(right, bg="#22242c", fg="#8b8fa3", anchor="w",
                  justify="left", font=("Malgun Gothic", 10),
                  text="유사도 = 100% - 해시 거리. Enter/S 반영 · "
-                      "Esc 반영 안 함").pack(anchor="w", pady=(4, 10))
+                      "Esc 반영 안 함 · D 후보 삭제\n"
+                      "기존 항목 삭제는 각 프리뷰 아래 버튼. "
+                      "삭제는 bak/tools/review_deleted/ 보관, Z 복원\n"
+                      "스크롤: PgDn/PgUp 페이지 · 방향키 ↑↓←→").pack(
+                          anchor="w", pady=(4, 10))
         buttons = tk.Frame(right, bg="#22242c")
         buttons.pack(anchor="w")
 
-        def choose(reflect):
-            result["reflect"] = reflect
+        def choose(choice):
+            result["choice"] = choice
             dlg.destroy()
+
+        def delete_candidate():
+            if messagebox.askokcancel(
+                    "후보 삭제 확인",
+                    f"반영 후보 {item.name} ({KIND_LABEL[item.kind]}) "
+                    "삭제할까요?\n\n"
+                    "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
+                    "이동 보관되며 Z로 복원할 수 있습니다.",
+                    parent=dlg):
+                choose("delete")
 
         tk.Button(buttons, text="그래도 반영 (Enter)",
                   font=("Malgun Gothic", 11, "bold"),
@@ -1635,16 +1733,25 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         tk.Button(buttons, text="반영 안 함 (Esc)",
                   font=("Malgun Gothic", 11),
                   command=lambda: choose(False)).pack(side="left", padx=8)
+        tk.Button(buttons, text="후보 삭제 (D)",
+                  font=("Malgun Gothic", 11), fg="#ff6b6b",
+                  command=delete_candidate).pack(side="left")
         # 비슷한 항목 프리뷰 전부 (스크롤 그리드, 유사도 높은 순)
         frame = tk.Frame(dlg, bg="#22242c")
         frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         grid_canvas = tk.Canvas(frame, bg="#22242c", highlightthickness=0,
-                                width=740, height=640)
+                                width=dlg_w - 40, height=640)
         scrollbar = tk.Scrollbar(frame, orient="vertical",
                                  command=grid_canvas.yview)
-        grid_canvas.configure(yscrollcommand=scrollbar.set)
-        grid_canvas.pack(side="left", fill="both", expand=True)
-        scrollbar.pack(side="right", fill="y")
+        hscrollbar = tk.Scrollbar(frame, orient="horizontal",
+                                  command=grid_canvas.xview)
+        grid_canvas.configure(yscrollcommand=scrollbar.set,
+                              xscrollcommand=hscrollbar.set)
+        frame.rowconfigure(0, weight=1)
+        frame.columnconfigure(0, weight=1)
+        grid_canvas.grid(row=0, column=0, sticky="nsew")
+        scrollbar.grid(row=0, column=1, sticky="ns")
+        hscrollbar.grid(row=1, column=0, sticky="ew")
         grid = tk.Frame(grid_canvas, bg="#22242c")
         grid_canvas.create_window((0, 0), window=grid, anchor="nw")
         grid.bind("<Configure>", lambda e: grid_canvas.configure(
@@ -1653,10 +1760,35 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             "<MouseWheel>",
             lambda e: grid_canvas.yview_scroll(-e.delta // 120, "units")
             if state["similar_dialog"] else None)
-        for i, (dist, other) in enumerate(results):
+        cells = []      # [(other, cell_frame), ...] 삭제 시 다시 배치
+
+        # 가로로 넓어진 창에 맞춰 열 수 계산 (셀 약 364px)
+        grid_cols = max(2, (dlg_w - 60) // 364)
+
+        def regrid_cells():
+            for i, (_other, cell) in enumerate(cells):
+                cell.grid(row=i // grid_cols, column=i % grid_cols,
+                          padx=4, pady=4, sticky="n")
+            update_info(len(cells))
+
+        def delete_existing(other, cell):
+            if not messagebox.askokcancel(
+                    "기존 항목 삭제 확인",
+                    f"본 폴더 기존 항목 {other.name} "
+                    f"({KIND_LABEL[other.kind]}) 삭제할까요?\n\n"
+                    "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
+                    "이동 보관되고 About 개수와 통과 기록도 빠집니다. "
+                    "Z로 복원할 수 있습니다.",
+                    parent=dlg):
+                return
+            core.delete_item(other)
+            cells[:] = [(o, c) for o, c in cells if c is not cell]
+            cell.destroy()
+            regrid_cells()
+
+        for dist, other in results:
             cell = tk.Frame(grid, bg="#2c2f3a")
-            cell.grid(row=i // 2, column=i % 2, padx=4, pady=4,
-                      sticky="n")
+            cells.append((other, cell))
             thumb = preview_thumb(other)
             photos.append(thumb)
             tk.Label(cell, image=thumb, bg="#2c2f3a").pack()
@@ -1664,17 +1796,34 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                      font=("Malgun Gothic", 9),
                      text=f"{other.name}\n유사도 {1 - dist:.1%} "
                           f"(거리 {dist:.1%})").pack(pady=(2, 4))
+            tk.Button(
+                cell, text="이 기존 항목 삭제",
+                font=("Malgun Gothic", 10), fg="#ff6b6b",
+                command=lambda o=other, c=cell:
+                    delete_existing(o, c)).pack(pady=(0, 6))
+        regrid_cells()
         dlg.bind("<Return>", lambda e: choose(True))
         dlg.bind("<Key-s>", lambda e: choose(True))
         dlg.bind("<Key-S>", lambda e: choose(True))
+        dlg.bind("<Key-d>", lambda e: delete_candidate())
+        dlg.bind("<Key-D>", lambda e: delete_candidate())
         dlg.bind("<Escape>", lambda e: choose(False))
+        # 스크롤 키: PgDn/PgUp 페이지, 방향키 단위 이동
+        dlg.bind("<Next>", lambda e: grid_canvas.yview_scroll(1, "pages"))
+        dlg.bind("<Prior>", lambda e: grid_canvas.yview_scroll(-1, "pages"))
+        dlg.bind("<Down>", lambda e: grid_canvas.yview_scroll(3, "units"))
+        dlg.bind("<Up>", lambda e: grid_canvas.yview_scroll(-3, "units"))
+        dlg.bind("<Right>", lambda e: grid_canvas.xview_scroll(3, "units"))
+        dlg.bind("<Left>", lambda e: grid_canvas.xview_scroll(-3, "units"))
+        dlg.bind("<Home>", lambda e: grid_canvas.yview_moveto(0))
+        dlg.bind("<End>", lambda e: grid_canvas.yview_moveto(1))
         dlg.protocol("WM_DELETE_WINDOW", lambda: choose(False))
         dlg.grab_set()
         dlg.focus_force()
         win.wait_window(dlg)
         state["similar_dialog"] = False
         grid_canvas.unbind_all("<MouseWheel>")
-        return result["reflect"]
+        return result["choice"]
 
     def on_key(event):
         if state["similar_dialog"] or state["settings_dialog"]:
@@ -1726,7 +1875,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 advance(f"{item.name} 지시 처리: {summary} "
                         f"(반영: {', '.join(DIR_LABEL[d] for d in changed)})")
             elif action == "pass":
-                if not confirm_similar(item, state["transforms"]):
+                choice = confirm_similar(item, state["transforms"])
+                if choice == "delete":
+                    core.delete_item(item)
+                    advance(f"{item.name} 중복창에서 후보 삭제")
+                    return
+                if not choice:
                     refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류")
                     return
                 changed = apply_edits(core, composer, item,
@@ -1781,7 +1935,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             return
         if state["mode"] == "judge":
             if key == "s":
-                if not confirm_similar(item):
+                choice = confirm_similar(item)
+                if choice == "delete":
+                    core.delete_item(item)
+                    advance(f"{item.name} 중복창에서 후보 삭제")
+                    return
+                if not choice:
                     refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류")
                     return
                 try:
@@ -1823,7 +1982,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             # 편집 반영(W) 후 바로 통과(S): bak -> 본 폴더 이동, 다음 항목
             # 유사 비교는 편집값을 적용한 모습으로, 파일 반영 전에 한다.
             # 보류하면 편집값과 모드를 그대로 유지한다.
-            if not confirm_similar(item, state["transforms"]):
+            choice = confirm_similar(item, state["transforms"])
+            if choice == "delete":
+                core.delete_item(item)
+                advance(f"{item.name} 중복창에서 후보 삭제")
+                return
+            if not choice:
                 refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류 "
                         "(편집값 유지)")
                 return

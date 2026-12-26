@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- RedGoldHalterQipaoLongDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_RedGoldHalterQipaoLongDress</defName>
+    <label>red gold halter qipao long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/RedGoldHalterQipaoLongDress/RedGoldHalterQipaoLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/RedGoldHalterQipaoLongDress/RedGoldHalterQipaoLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

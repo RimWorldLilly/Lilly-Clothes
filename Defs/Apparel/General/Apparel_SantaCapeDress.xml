@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Santa Cape Dress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SantaCapeDress</defName>
+    <label>santa cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SantaCapeDress/SantaCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SantaCapeDress/SantaCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

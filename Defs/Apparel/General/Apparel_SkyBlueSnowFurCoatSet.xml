@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- SkyBlueSnowFurCoatSet: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueSnowFurCoatSet</defName>
+    <label>sky-blue snow fur coat set</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueSnowFurCoatSet/SkyBlueSnowFurCoatSet</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueSnowFurCoatSet/SkyBlueSnowFurCoatSet</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
