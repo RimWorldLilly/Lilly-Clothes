@@ -339,56 +339,6 @@ internal static class LillyClothesApparelSettingsApplier
         return true;
     }
 
-    internal static int ApplyBulkRecipeBillIncludeEquippedToExistingBills(
-        LillyClothesSettings settings,
-        ModContentPack content)
-    {
-        if (settings == null || content == null || Current.Game?.Maps == null)
-            return 0;
-
-        HashSet<RecipeDef> ownedApparelRecipes = new(
-            DefDatabase<RecipeDef>.AllDefsListForReading.Where(recipe =>
-                recipe != null
-                && recipe.products != null
-                && recipe.products.Any(product =>
-                    product?.thingDef?.apparel != null
-                    && product.thingDef.modContentPack == content)));
-
-        if (ownedApparelRecipes.Count == 0)
-            return 0;
-
-        int updatedBillCount = 0;
-        foreach (Map map in Current.Game.Maps)
-        {
-            if (map?.listerBuildings == null)
-                continue;
-
-            foreach (Building_WorkTable table
-                in map.listerBuildings.AllBuildingsColonistOfClass<Building_WorkTable>())
-            {
-                List<Bill> bills = table?.BillStack?.Bills;
-                if (bills == null)
-                    continue;
-
-                for (int i = 0; i < bills.Count; i++)
-                {
-                    if (bills[i] is not Bill_Production productionBill
-                        || !ownedApparelRecipes.Contains(productionBill.recipe)
-                        || productionBill.includeEquipped == settings.BulkRecipeBillIncludeEquipped)
-                    {
-                        continue;
-                    }
-
-                    // Preserve every other per-Bill setting.
-                    productionBill.includeEquipped = settings.BulkRecipeBillIncludeEquipped;
-                    updatedBillCount++;
-                }
-            }
-        }
-
-        return updatedBillCount;
-    }
-
     internal static bool ApplyBulkRecipeBillPolicy(
         Bill_Production bill,
         LillyClothesSettings settings)

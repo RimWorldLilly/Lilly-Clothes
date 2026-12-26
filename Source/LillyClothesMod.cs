@@ -147,25 +147,12 @@ public sealed class LillyClothesMod : Mod
 
         bool equippedSettingChanged =
             previousBulkRecipeBillIncludeEquipped != Settings.BulkRecipeBillIncludeEquipped;
-        int updatedEquippedBills = equippedSettingChanged
-            ? LillyClothesApparelSettingsApplier.ApplyBulkRecipeBillIncludeEquippedToExistingBills(
-                Settings, Content)
-            : 0;
-
         if (previousGeneralLogs != Settings.EnableGeneralLogs
             || previousBulkRecipeBillMode != Settings.BulkRecipeBillMode
             || previousBulkRecipeBillCount != Settings.BulkRecipeBillCount
             || equippedSettingChanged)
         {
             WriteSettings();
-        }
-
-        if (equippedSettingChanged && Current.Game?.Maps != null)
-        {
-            Messages.Message(
-                "LillyClothes_EquippedItemSettingApplied".Translate(updatedEquippedBills),
-                MessageTypeDefOf.PositiveEvent,
-                false);
         }
 
         // Column 3: independent management tools, visually separate from both settings columns.
