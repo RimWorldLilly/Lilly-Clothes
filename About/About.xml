@@ -41,7 +41,7 @@ Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 �
 • Lilly Framework 기반 공통 의상 설정: Lilly-Clothes 소유 의류 Def를 직접 수정하며 검색·다중 선택 및 대상별 프리셋 연결 지원
 • 모드 옵션 메인 화면의 외형·로그와 Bill 설정 좌우 2열 배치, 의류별 염색 아이콘 타일 그리드
 • 기본 몸체 숨김은 몸체 렌더 노드에만 적용하고 Apparel 렌더 노드는 유지하여 착용 의상이 정상 표시됨
-• 프리셋별 설명·라벨·중첩 수, ThingCategory, Trade/Apparel Tags, Body Parts, Apparel Layers, 제작 재료·Stuff, 결과 수량·작업량 및 레시피 제작대 설정
+• 프리셋별 적용 대상 선택 상태 저장 및 탭 템플릿 저장·복원, 설명·라벨·중첩 수, ThingCategory, Trade/Apparel Tags, Body Parts, Apparel Layers, 제작 재료·Stuff, 결과 수량·작업량 및 레시피 제작대 설정
 • Base / Factor / Offset 스탯별 유지·지정·제거, 비교 Def 및 공통 스탯 템플릿
 • 커스텀 ApparelLayerDef와 프리셋별 레이어 표시 우선순위, 탭·목록 템플릿, 전체 XML 설정 백업/복원
 • 의상별 레시피 등록·해제, 건설된 각 전용 작업대의 Bill 일괄 등록과 개별 레시피 재등록(기존 Lilly-Clothes Bill 제거 후 재생성), 새 Bill의 TargetCount / RepeatCount / Forever 설정, 기존·신규 Bill의 장착품 개수 포함 동기화, 15개 초과 후에도 Bill 추가 UI 유지, 기본 몸체 숨김과 저장고 분류(의류 > Lilly-Clothes)
@@ -58,7 +58,7 @@ Recommended to use together with: https://steamcommunity.com/sharedfiles/filedet
 
 Features:
 • A dedicated manual 1×1 tailoring bench with automatic Tailoring work integration
-• Presets that directly modify Lilly-Clothes apparel Defs without creating cloned ThingDefs; searchable, multi-select apply targets
+• Presets that directly modify Lilly-Clothes apparel Defs without creating cloned ThingDefs; searchable, multi-select apply targets whose selection persists per preset and in tab templates
 • Per-preset descriptions, labels, stack limits, ThingCategories, Trade/Apparel Tags, body parts, apparel layers, materials, Stuff, product counts, work amounts, and recipe worktables
 • Base / Factor / Offset stat operations, comparison Defs, and common stat templates
 • Runtime custom ApparelLayerDefs, preset-specific layer draw order, tab/list templates, and full XML backup/restore
@@ -84,5 +84,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/
 Source code:
 https://github.com/RimWorldLilly/Lilly-Clothes]]>
   </description>
-  <modVersion IgnoreIfNoMatchingField="True">0.241.232</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.241.233</modVersion>
 </ModMetaData>
