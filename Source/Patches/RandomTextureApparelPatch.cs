@@ -73,29 +73,3 @@ internal static class RandomTextureApparelWornGraphicPatch
         return false;
     }
 }
-
-[HarmonyPatch(typeof(Thing), nameof(Thing.Graphic), MethodType.Getter)]
-internal static class RandomTextureApparelGroundGraphicPatch
-{
-    private static void Postfix(Thing __instance, ref Graphic __result)
-    {
-        if (__instance is not Apparel apparel)
-            return;
-
-        ThingDef sourceDef = apparel.TryGetComp<RandomTextureComp>()?.SelectedSourceDef;
-        if (!RandomTextureComp.IsCompatibleSource(sourceDef) || sourceDef.graphicData == null)
-            return;
-
-        string path = sourceDef.graphicData.texPath;
-        if (string.IsNullOrWhiteSpace(path))
-            path = sourceDef.apparel.wornGraphicPath;
-        if (string.IsNullOrWhiteSpace(path))
-            return;
-
-        __result = GraphicDatabase.Get<Graphic_Multi>(
-            path,
-            ShaderDatabase.Cutout,
-            sourceDef.graphicData.drawSize,
-            apparel.DrawColor);
-    }
-}
