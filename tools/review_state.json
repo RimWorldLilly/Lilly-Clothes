@@ -402,105 +402,19 @@
   "WhiteSideBowHeadband",
   "WhiteSideRibbonHeadband",
   "BlackPurpleGradientLongHair",
-  "BlackPurpleStreakHimeHair"
+  "BlackPurpleStreakHimeHair",
+  "HighPonytailCurlHair",
+  "LongCurlHair",
+  "LongLowTwinTailHair",
+  "BluePurpleGradientLongHair",
+  "SideBraidLongHair",
+  "TwinBunCurlHair",
+  "TwinTailHair",
+  "WavyFloorLengthHair",
+  "BlackGreyGothicLongDress"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "LongStraightHair",
-   "kind": "hair",
-   "time": 1798270682.3919225
-  },
-  {
-   "name": "LongWaveHair",
-   "kind": "hair",
-   "time": 1798270682.983975
-  },
-  {
-   "name": "LoopBunHimeLongHair",
-   "kind": "hair",
-   "time": 1798270684.103717
-  },
-  {
-   "name": "LoopTwinTailHair",
-   "kind": "hair",
-   "time": 1798270684.5921497
-  },
-  {
-   "name": "LowTwinTailHair",
-   "kind": "hair",
-   "time": 1798270685.2158008
-  },
-  {
-   "name": "SideBraidLongHair",
-   "kind": "hair",
-   "time": 1798270699.6399064
-  },
-  {
-   "name": "SideRoseBunWavyLongHair",
-   "kind": "hair",
-   "time": 1798270700.4167814
-  },
-  {
-   "name": "TwinBunCurlHair",
-   "kind": "hair",
-   "time": 1798270705.3199742
-  },
-  {
-   "name": "TwinTailHair",
-   "kind": "hair",
-   "time": 1798270708.1764219
-  },
-  {
-   "name": "WavyFloorLengthHair",
-   "kind": "hair",
-   "time": 1798270717.0163398
-  },
-  {
-   "name": "BlackGreyGothicLongDress",
-   "kind": "clothing",
-   "time": 1798276717.6847072
-  },
-  {
-   "name": "BlackSailorCardiganSkirtSet",
-   "kind": "clothing",
-   "time": 1798276730.56495
-  },
-  {
-   "name": "BlackBatWingGothicDress",
-   "kind": "clothing",
-   "time": 1798281159.4434357
-  },
-  {
-   "name": "BlackBlueIdolUniform",
-   "kind": "clothing",
-   "time": 1798281457.3919485
-  },
-  {
-   "name": "BlackPinkGothicDress",
-   "kind": "clothing",
-   "time": 1798281962.0104947
-  },
-  {
-   "name": "BlackPinstripeJumperDress",
-   "kind": "clothing",
-   "time": 1798282009.5739236
-  },
-  {
-   "name": "BlackWhiteCatMaidDress",
-   "kind": "clothing",
-   "time": 1798282239.4883423
-  },
-  {
-   "name": "BlackWhiteCorsetMaidDress",
-   "kind": "clothing",
-   "time": 1798282259.1930268
-  },
-  {
-   "name": "BlackWhiteLongMaidDress",
-   "kind": "clothing",
-   "time": 1798282399.3712091
-  },
   {
    "name": "BlackWhiteQipaoMaidDress",
    "kind": "clothing",
@@ -700,6 +614,16 @@
    "name": "SkyBlueFrillSummerHat",
    "kind": "headwear",
    "time": 1798299734.4606485
+  },
+  {
+   "name": "HighTwinTailLongHair",
+   "kind": "hair",
+   "time": 1798301387.8281434
+  },
+  {
+   "name": "HimeCutHair",
+   "kind": "hair",
+   "time": 1798301389.7559242
   }
  ],
  "instructions": [],
@@ -16124,6 +16048,281 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798300501.3698273
+  },
+  {
+   "action": "instruction",
+   "name": "BluePurpleGradientLongHair",
+   "kind": "hair",
+   "text": "상단 머리가 납작해",
+   "was_failed": false,
+   "time": 1798301302.3656337
+  },
+  {
+   "action": "instruction",
+   "name": "BraidTwinTailLongHair",
+   "kind": "hair",
+   "text": "상단 부분이 납작해",
+   "was_failed": false,
+   "time": 1798301336.0468516
+  },
+  {
+   "action": "instruction",
+   "name": "GradientLongStraightHair",
+   "kind": "hair",
+   "text": "뭘따라한거야?",
+   "was_failed": false,
+   "time": 1798301353.718689
+  },
+  {
+   "action": "pass",
+   "name": "HighPonytailCurlHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\HighPonytailCurlHair",
+    "docs\\previews\\hair\\HighPonytailCurlHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798301385.1847827
+  },
+  {
+   "action": "remake",
+   "name": "HighTwinTailLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798301387.8281448
+  },
+  {
+   "action": "remake",
+   "name": "HimeCutHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798301389.7559252
+  },
+  {
+   "action": "pass",
+   "name": "LongCurlHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\LongCurlHair",
+    "docs\\previews\\hair\\LongCurlHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798301406.859086
+  },
+  {
+   "action": "pass",
+   "name": "LongLowTwinTailHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\LongLowTwinTailHair",
+    "docs\\previews\\hair\\LongLowTwinTailHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798301423.209627
+  },
+  {
+   "action": "instruction",
+   "name": "LongStraightHair",
+   "kind": "hair",
+   "text": "위가 납작해",
+   "was_failed": false,
+   "time": 1798301437.4788413
+  },
+  {
+   "action": "pass",
+   "name": "BluePurpleGradientLongHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BluePurpleGradientLongHair",
+    "docs\\previews\\hair\\BluePurpleGradientLongHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798301517.4525182
+  },
+  {
+   "action": "instruction",
+   "name": "BraidTwinTailLongHair",
+   "kind": "hair",
+   "text": "완전 다시그려 사진 다시 참조해",
+   "was_failed": false,
+   "time": 1798301530.5482411
+  },
+  {
+   "action": "delete",
+   "name": "GradientLongStraightHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-011622_GradientLongStraightHair",
+   "moved": [
+    "Textures\\Hair\\General\\GradientLongStraightHair",
+    "docs\\previews\\hair\\GradientLongStraightHair.png",
+    "Defs\\Hair\\General\\Hair_GradientLongStraightHair.xml"
+   ],
+   "injected": {},
+   "time": 1798301782.7116659
+  },
+  {
+   "action": "delete",
+   "name": "LongStraightHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-011646_LongStraightHair",
+   "moved": [
+    "Textures\\Hair\\General\\LongStraightHair",
+    "docs\\previews\\hair\\LongStraightHair.png",
+    "Defs\\Hair\\General\\Hair_LongStraightHair.xml"
+   ],
+   "injected": {},
+   "time": 1798301806.2837036
+  },
+  {
+   "action": "delete",
+   "name": "BraidTwinTailLongHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-011647_BraidTwinTailLongHair",
+   "moved": [
+    "Textures\\Hair\\General\\BraidTwinTailLongHair",
+    "docs\\previews\\hair\\BraidTwinTailLongHair.png",
+    "Defs\\Hair\\General\\Hair_BraidTwinTailLongHair.xml"
+   ],
+   "injected": {},
+   "time": 1798301807.9926376
+  },
+  {
+   "action": "instruction",
+   "name": "LoopBunHimeLongHair",
+   "kind": "hair",
+   "text": "측면 이상해",
+   "was_failed": false,
+   "time": 1798303083.429947
+  },
+  {
+   "action": "delete",
+   "name": "LoopTwinTailHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-013806_LoopTwinTailHair",
+   "moved": [
+    "Textures\\Hair\\General\\LoopTwinTailHair",
+    "docs\\previews\\hair\\LoopTwinTailHair.png",
+    "Defs\\Hair\\General\\Hair_LoopTwinTailHair.xml"
+   ],
+   "injected": {},
+   "time": 1798303086.6497467
+  },
+  {
+   "action": "delete",
+   "name": "LowTwinTailHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-013809_LowTwinTailHair",
+   "moved": [
+    "Textures\\Hair\\General\\LowTwinTailHair",
+    "docs\\previews\\hair\\LowTwinTailHair.png",
+    "Defs\\Hair\\General\\Hair_LowTwinTailHair.xml"
+   ],
+   "injected": {},
+   "time": 1798303089.4890175
+  },
+  {
+   "action": "pass",
+   "name": "SideBraidLongHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\SideBraidLongHair",
+    "docs\\previews\\hair\\SideBraidLongHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798303109.0874996
+  },
+  {
+   "action": "delete",
+   "name": "SideRoseBunWavyLongHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-013844_SideRoseBunWavyLongHair",
+   "moved": [
+    "Textures\\Hair\\General\\SideRoseBunWavyLongHair",
+    "docs\\previews\\hair\\SideRoseBunWavyLongHair.png",
+    "Defs\\Hair\\General\\Hair_SideRoseBunWavyLongHair.xml"
+   ],
+   "injected": {},
+   "time": 1798303124.4737403
+  },
+  {
+   "action": "pass",
+   "name": "TwinBunCurlHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\TwinBunCurlHair",
+    "docs\\previews\\hair\\TwinBunCurlHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798303141.977537
+  },
+  {
+   "action": "pass",
+   "name": "TwinTailHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\TwinTailHair",
+    "docs\\previews\\hair\\TwinTailHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798303169.6243346
+  },
+  {
+   "action": "pass",
+   "name": "WavyFloorLengthHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\WavyFloorLengthHair",
+    "docs\\previews\\hair\\WavyFloorLengthHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798303190.5414813
+  },
+  {
+   "action": "pass",
+   "name": "BlackGreyGothicLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGreyGothicLongDress",
+    "docs\\previews\\clothing\\BlackGreyGothicLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798303198.5114224
   }
  ],
  "coord_done": [

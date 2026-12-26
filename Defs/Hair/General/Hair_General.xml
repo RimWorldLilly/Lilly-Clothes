@@ -143,4 +143,49 @@
     <label>black purple streak hime hair</label>
     <texPath>Hair/General/BlackPurpleStreakHimeHair/BlackPurpleStreakHimeHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_HighPonytailCurlHair</defName>
+    <label>high ponytail curl hair</label>
+    <texPath>Hair/General/HighPonytailCurlHair/HighPonytailCurlHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongCurlHair</defName>
+    <label>long curly hair</label>
+    <texPath>Hair/General/LongCurlHair/LongCurlHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongLowTwinTailHair</defName>
+    <label>long low twin tail hair</label>
+    <texPath>Hair/General/LongLowTwinTailHair/LongLowTwinTailHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongWaveHair</defName>
+    <label>long wavy hair</label>
+    <texPath>Hair/General/LongWaveHair/LongWaveHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BluePurpleGradientLongHair</defName>
+    <label>blue purple gradient long hair</label>
+    <texPath>Hair/General/BluePurpleGradientLongHair/BluePurpleGradientLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SideBraidLongHair</defName>
+    <label>side braid long hair</label>
+    <texPath>Hair/General/SideBraidLongHair/SideBraidLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinBunCurlHair</defName>
+    <label>twin bun curl hair</label>
+    <texPath>Hair/General/TwinBunCurlHair/TwinBunCurlHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinTailHair</defName>
+    <label>twin tails</label>
+    <texPath>Hair/General/TwinTailHair/TwinTailHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_WavyFloorLengthHair</defName>
+    <label>wavy floor-length hair</label>
+    <texPath>Hair/General/WavyFloorLengthHair/WavyFloorLengthHair</texPath>
+  </HairDef>
 </Defs>
