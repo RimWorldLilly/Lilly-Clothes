@@ -40,15 +40,9 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         foreach (ThingDef def in selected)
             CaptureOriginalColorableComponents(def);
 
-        // Retain Framework's per-apparel appearance options (including base-body hiding),
-        // but dye permission is now controlled only by Lilly-Clothes' Def allow-list.
+        // Keep the per-Def dye allow-list as a post-processing override without
+        // mutating the user's saved Framework appearance profile.
         PresetLibrary.EnsureDefaults();
-        foreach (EquipmentPresetDefinition preset in PresetLibrary.Presets)
-        {
-            if (preset?.Profile != null)
-                preset.Profile.RemoveCompColorable = false;
-        }
-
         base.ApplyTargets(selected);
 
         foreach (ThingDef def in selected)
