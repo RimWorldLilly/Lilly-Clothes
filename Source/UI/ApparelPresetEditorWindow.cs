@@ -1319,7 +1319,8 @@ public sealed class ApparelPresetEditorWindow : Window
         DrawListActions(rect.width, ref y, "ApplyTargets", selectedTargets.ToList(),
             values =>
             {
-                preset.ApplyTargetDefNames = values;
+                preset.ApplyTargetDefNames.Clear();
+                preset.ApplyTargetDefNames.AddRange(values);
                 preset.ApplyTargetSelectionInitialized = true;
                 mod.WriteSettings();
             });
