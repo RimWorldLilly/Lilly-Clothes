@@ -8,7 +8,6 @@
   "BlackBlazerPlaidSkirtUniform",
   "BlackBlazerTiePlaidSkirtUniform",
   "BlackBlueCapeCloakSet",
-  "BlackBlueIdolUniform",
   "BlackBlueSailorSuspenderDressSet",
   "BlackBunnyCorsetDress",
   "BlackBurgundyCapeSailorUniform",
@@ -33,7 +32,6 @@
   "BlackPinkSailorMaidDress",
   "BlackPinkWitchCapeCoat",
   "BlackPinstripeBlazerSet",
-  "BlackPinstripeJumperDress",
   "BlackPlaidBowBlouseSkirtSet",
   "BlackPurpleCapeDress",
   "BlackPurplePinkTieIdolDress",
@@ -62,7 +60,6 @@
   "BlackWhiteNunSailorDress",
   "BlackWhitePawMaidDress",
   "BlackWhitePlaidJumperDress",
-  "BlackWhiteQipaoMaidDress",
   "BlackWhiteRibbonMaidDress",
   "BlackWhiteRibbonSchoolUniform",
   "BlackWhiteRoseGothicLolitaDress",
@@ -91,7 +88,6 @@
   "ChristmasPlaidDress",
   "CreamBlouseBlackCorsetSkirtSet",
   "CreamBlouseBlackSkirtSet",
-  "CreamBlouseGreyPlaidSkirtSet",
   "CreamBlouseRedSkirtSet",
   "CreamCapeBlouseBlackSkirtSet",
   "CreamCardiganPlaidSkirtSet",
@@ -151,7 +147,6 @@
   "NavySailorKimonoDress",
   "NavySailorPinkTrimDress",
   "NavyWhiteCapeDress",
-  "NavyWideSleeveRobeDress",
   "OrangeBlackWitchDress",
   "PalePinkTieredBowLolitaDress",
   "PalePinkTieredLolitaDress",
@@ -179,23 +174,16 @@
   "PurpleBlackCadetDress",
   "PurpleBlackGothicLolitaDress",
   "PurpleBlackLayeredDress",
-  "PurpleCardSuitLolitaDress",
   "PurpleGradientIdolDress",
   "PurplePinkWitchDress",
   "PurpleRoseGothicDress",
   "PurpleWhiteMilitaryCoatDress",
-  "PurpleWitchCapeDress",
-  "PurpleWitchDress",
-  "RedBlackBatDress",
-  "RedBlackBowDress",
-  "RedBlackGothicLolitaDress",
   "RedBlackMilitaryCapeDress",
   "RedBlackTieredGothicDress",
   "RedCapeFrillDress",
   "RedCreamEmbroideredLongDress",
   "RedGoldHalterQipaoLongDress",
   "RedHoodedCapeJacketSet",
-  "RedHoodGothicDress",
   "RedSantaFurDress",
   "RedWhiteApronMaidDress",
   "RoyalBlueBlackLolitaDress",
@@ -219,7 +207,6 @@
   "WhiteBlackRedRibbonUniformSet",
   "WhiteBlackRibbonOffShoulderFrillDress",
   "WhiteBlackSailorCardiganSet",
-  "WhiteBlackSailorDress",
   "WhiteBlackTrimSailorDress",
   "WhiteBlouseBlackSkirtSet",
   "WhiteBlouseBlackTieredSkirtSet",
@@ -289,8 +276,6 @@
   "YellowFlowerSideHairClip",
   "BowTwoToneLongHair",
   "BraidBobHair",
-  "BraidTwinCurlLongHair",
-  "HalfUpCurlLongHair",
   "HalfUpLongHair",
   "TwinBunLongTailHair",
   "PinkFlowerHairpin",
@@ -300,7 +285,6 @@
   "TwoToneGradientLongHair",
   "GreyTieredGothicDress",
   "BeigeFurCollarLongCoat",
-  "BlackBatWingGothicDress",
   "WhiteBunnyEarPurpleBowHeadband",
   "BlackCapeLongCoat",
   "BlackBlueWitchCapeDress",
@@ -308,195 +292,17 @@
   "BlackDressWhiteCapeletSet",
   "BlackSailorDress",
   "WhiteRibbonFrillBlouseBlackPleatedSkirt",
-  "LongWaveSideLockHair"
+  "LongWaveSideLockHair",
+  "BlueApronMaidLongDress",
+  "BrownVestBurgundySkirtUniform",
+  "CreamBeltedCoatDress",
+  "CreamBlazerPleatedSkirtSet",
+  "CreamKnitBlackSkirtSet"
  ],
- "failed": [],
+ "failed": [
+  "CreamSweatshirtFrillSkirtSet"
+ ],
  "remake": [
-  {
-   "name": "BlackStraplessCorsetRuffleDress",
-   "kind": "clothing",
-   "time": 1798269828.4675758
-  },
-  {
-   "name": "BlackTealTrimFrillMaidDress",
-   "kind": "clothing",
-   "time": 1798269828.9960487
-  },
-  {
-   "name": "BlackTurtleneckSuitSet",
-   "kind": "clothing",
-   "time": 1798269829.771858
-  },
-  {
-   "name": "BlackWhiteCrisscrossTieDress",
-   "kind": "clothing",
-   "time": 1798269831.1486306
-  },
-  {
-   "name": "BlackWhiteFrillOffShoulderDress",
-   "kind": "clothing",
-   "time": 1798269831.6438665
-  },
-  {
-   "name": "BlackWhiteOffShoulderBowDress",
-   "kind": "clothing",
-   "time": 1798269832.291859
-  },
-  {
-   "name": "BlueApronMaidLongDress",
-   "kind": "clothing",
-   "time": 1798269833.060285
-  },
-  {
-   "name": "BlueSailorCollarDress",
-   "kind": "clothing",
-   "time": 1798269834.0277538
-  },
-  {
-   "name": "BlueWhiteOffShoulderIdolDress",
-   "kind": "clothing",
-   "time": 1798269834.4364016
-  },
-  {
-   "name": "BrownVestBurgundySkirtUniform",
-   "kind": "clothing",
-   "time": 1798269835.403989
-  },
-  {
-   "name": "BurgundyOffShoulderLongKimono",
-   "kind": "clothing",
-   "time": 1798269835.8356812
-  },
-  {
-   "name": "BurgundyRedPlaidUniformSet",
-   "kind": "clothing",
-   "time": 1798269836.3240077
-  },
-  {
-   "name": "ClassicBlackLolitaDress",
-   "kind": "clothing",
-   "time": 1798269836.97164
-  },
-  {
-   "name": "CreamBeltedCoatDress",
-   "kind": "clothing",
-   "time": 1798269837.5880058
-  },
-  {
-   "name": "CreamBlazerPleatedSkirtSet",
-   "kind": "clothing",
-   "time": 1798269838.7318604
-  },
-  {
-   "name": "CreamBrownLongMaidDress",
-   "kind": "clothing",
-   "time": 1798269889.8284776
-  },
-  {
-   "name": "CreamFurCollarOversizedSweaterDress",
-   "kind": "clothing",
-   "time": 1798269890.4525516
-  },
-  {
-   "name": "CreamKnitBlackSkirtSet",
-   "kind": "clothing",
-   "time": 1798269892.1886199
-  },
-  {
-   "name": "CreamRibbonSweaterSkirtSet",
-   "kind": "clothing",
-   "time": 1798269893.0207193
-  },
-  {
-   "name": "CreamSweatshirtFrillSkirtSet",
-   "kind": "clothing",
-   "time": 1798269893.5486114
-  },
-  {
-   "name": "DarkGreenLeafBikiniSarongSet",
-   "kind": "clothing",
-   "time": 1798269894.500766
-  },
-  {
-   "name": "DarkGreenWitchLongDress",
-   "kind": "clothing",
-   "time": 1798269895.3644035
-  },
-  {
-   "name": "DustyPinkFloralLongDress",
-   "kind": "clothing",
-   "time": 1798269895.8205545
-  },
-  {
-   "name": "GreyBowBeltCoat",
-   "kind": "clothing",
-   "time": 1798269903.7808728
-  },
-  {
-   "name": "GreyCapePlaidDress",
-   "kind": "clothing",
-   "time": 1798269904.3969316
-  },
-  {
-   "name": "GreyHoodieSailorDressSet",
-   "kind": "clothing",
-   "time": 1798269978.486073
-  },
-  {
-   "name": "GreyLavenderPlaidUniformSet",
-   "kind": "clothing",
-   "time": 1798269978.973761
-  },
-  {
-   "name": "GreySweaterBlackSkirtSet",
-   "kind": "clothing",
-   "time": 1798269979.8136437
-  },
-  {
-   "name": "GreyVestFrillSkirtUniform",
-   "kind": "clothing",
-   "time": 1798269988.00576
-  },
-  {
-   "name": "GreyWhiteTatteredDress",
-   "kind": "clothing",
-   "time": 1798269988.7179415
-  },
-  {
-   "name": "HanbokWeddingDress",
-   "kind": "clothing",
-   "time": 1798269990.2698827
-  },
-  {
-   "name": "IndigoOffShoulderMaidDress",
-   "kind": "clothing",
-   "time": 1798269991.1421604
-  },
-  {
-   "name": "LavenderAsymmetricRuffleTrainDress",
-   "kind": "clothing",
-   "time": 1798269992.0140152
-  },
-  {
-   "name": "LavenderBowFurCapeCoat",
-   "kind": "clothing",
-   "time": 1798269992.7418752
-  },
-  {
-   "name": "LavenderHalterMaidDress",
-   "kind": "clothing",
-   "time": 1798269993.342219
-  },
-  {
-   "name": "LavenderWhiteTieredGown",
-   "kind": "clothing",
-   "time": 1798269993.9502745
-  },
-  {
-   "name": "MintOffShoulderCardiganSkirtSet",
-   "kind": "clothing",
-   "time": 1798269994.5902188
-  },
   {
    "name": "NavyBlazerBluePlaidSkirtUniform",
    "kind": "clothing",
@@ -1631,9 +1437,141 @@
    "name": "BlackSailorCardiganSkirtSet",
    "kind": "clothing",
    "time": 1798276730.56495
+  },
+  {
+   "name": "BlackBatWingGothicDress",
+   "kind": "clothing",
+   "time": 1798281159.4434357
+  },
+  {
+   "name": "BlackBlueIdolUniform",
+   "kind": "clothing",
+   "time": 1798281457.3919485
+  },
+  {
+   "name": "BlackPinkGothicDress",
+   "kind": "clothing",
+   "time": 1798281962.0104947
+  },
+  {
+   "name": "BlackPinstripeJumperDress",
+   "kind": "clothing",
+   "time": 1798282009.5739236
+  },
+  {
+   "name": "BlackWhiteCatMaidDress",
+   "kind": "clothing",
+   "time": 1798282239.4883423
+  },
+  {
+   "name": "BlackWhiteCorsetMaidDress",
+   "kind": "clothing",
+   "time": 1798282259.1930268
+  },
+  {
+   "name": "BlackWhiteLongMaidDress",
+   "kind": "clothing",
+   "time": 1798282399.3712091
+  },
+  {
+   "name": "BlackWhiteQipaoMaidDress",
+   "kind": "clothing",
+   "time": 1798282448.067603
+  },
+  {
+   "name": "CreamBlouseGreyPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798282878.8024635
+  },
+  {
+   "name": "NavyWideSleeveRobeDress",
+   "kind": "clothing",
+   "time": 1798284170.5413022
+  },
+  {
+   "name": "PurpleCardSuitLolitaDress",
+   "kind": "clothing",
+   "time": 1798284503.6164215
+  },
+  {
+   "name": "PurpleWitchCapeDress",
+   "kind": "clothing",
+   "time": 1798284632.9710138
+  },
+  {
+   "name": "PurpleWitchDress",
+   "kind": "clothing",
+   "time": 1798284641.595312
+  },
+  {
+   "name": "RedBlackBatDress",
+   "kind": "clothing",
+   "time": 1798284644.6753461
+  },
+  {
+   "name": "RedBlackBowDress",
+   "kind": "clothing",
+   "time": 1798284648.2593648
+  },
+  {
+   "name": "RedBlackGothicLolitaDress",
+   "kind": "clothing",
+   "time": 1798284654.324569
+  },
+  {
+   "name": "RedHoodGothicDress",
+   "kind": "clothing",
+   "time": 1798284718.844915
+  },
+  {
+   "name": "WhiteLaceBlouseSkirtSet",
+   "kind": "clothing",
+   "time": 1798285222.5647578
+  },
+  {
+   "name": "BraidTwinCurlLongHair",
+   "kind": "hair",
+   "time": 1798285481.1350648
+  },
+  {
+   "name": "HalfUpCurlLongHair",
+   "kind": "hair",
+   "time": 1798285520.3288653
+  },
+  {
+   "name": "WhiteBlackSailorDress",
+   "kind": "clothing",
+   "time": 1798285744.124344
+  },
+  {
+   "name": "BlueSailorCollarDress",
+   "kind": "clothing",
+   "time": 1798285982.5270612
+  },
+  {
+   "name": "BlueWhiteOffShoulderIdolDress",
+   "kind": "clothing",
+   "time": 1798285985.2951593
+  },
+  {
+   "name": "ClassicBlackLolitaDress",
+   "kind": "clothing",
+   "time": 1798286024.2555568
+  },
+  {
+   "name": "CreamBrownLongMaidDress",
+   "kind": "clothing",
+   "time": 1798286120.9052951
   }
  ],
- "instructions": [],
+ "instructions": [
+  {
+   "name": "CreamRibbonSweaterSkirtSet",
+   "kind": "clothing",
+   "text": "측면 앞뒤 두께 작게",
+   "time": 1798286171.6899924
+  }
+ ],
  "history": [
   {
    "action": "remake",
@@ -12765,6 +12703,836 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798279107.816365
+  },
+  {
+   "action": "instruction",
+   "name": "BlackBatWingGothicDress",
+   "kind": "clothing",
+   "text": "측면 다시, 상테가 얇아",
+   "was_failed": false,
+   "time": 1798281112.1682057
+  },
+  {
+   "action": "remake",
+   "name": "BlackBatWingGothicDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798281159.4434373
+  },
+  {
+   "action": "instruction",
+   "name": "BlackBlueIdolUniform",
+   "kind": "clothing",
+   "text": "다시 만들어. 짤렸어.",
+   "was_failed": false,
+   "time": 1798281452.2578843
+  },
+  {
+   "action": "remake",
+   "name": "BlackBlueIdolUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798281457.39195
+  },
+  {
+   "action": "instruction",
+   "name": "BlackLongCapeCoatSet",
+   "kind": "clothing",
+   "text": "짤렸어 전부 다시",
+   "was_failed": false,
+   "time": 1798281933.2884996
+  },
+  {
+   "action": "remake",
+   "name": "BlackPinkGothicDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798281962.0104954
+  },
+  {
+   "action": "remake",
+   "name": "BlackPinstripeJumperDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798282009.5739245
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteCatMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798282239.4883444
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteCorsetMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798282259.1930277
+  },
+  {
+   "action": "instruction",
+   "name": "BlackWhiteFrillHemDress",
+   "kind": "clothing",
+   "text": "상체가 너무 작음",
+   "was_failed": false,
+   "time": 1798282348.0883868
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteLongMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798282399.3712103
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteQipaoMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798282448.067604
+  },
+  {
+   "action": "instruction",
+   "name": "BlackWhiteRoseGothicLolitaDress",
+   "kind": "clothing",
+   "text": "상체가 가늘어",
+   "was_failed": false,
+   "time": 1798282496.152707
+  },
+  {
+   "action": "remake",
+   "name": "CreamBlouseGreyPlaidSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798282878.8024647
+  },
+  {
+   "action": "instruction",
+   "name": "NavyGoldTrimCapeCoatDress",
+   "kind": "clothing",
+   "text": "짤렸어 다시",
+   "was_failed": false,
+   "time": 1798284058.4998546
+  },
+  {
+   "action": "remake",
+   "name": "NavyWideSleeveRobeDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284170.5413039
+  },
+  {
+   "action": "instruction",
+   "name": "PalePinkTieredBowLolitaDress",
+   "kind": "clothing",
+   "text": "어깨 숄 부분 구현해",
+   "was_failed": false,
+   "time": 1798284203.7305691
+  },
+  {
+   "action": "instruction",
+   "name": "PurpleBlackGothicLolitaDress",
+   "kind": "clothing",
+   "text": "측면 좌우 반전됨, 전체 다시",
+   "was_failed": false,
+   "time": 1798284481.097717
+  },
+  {
+   "action": "remake",
+   "name": "PurpleCardSuitLolitaDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284503.6164224
+  },
+  {
+   "action": "remake",
+   "name": "PurpleWitchCapeDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284632.971015
+  },
+  {
+   "action": "remake",
+   "name": "PurpleWitchDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284641.5953128
+  },
+  {
+   "action": "remake",
+   "name": "RedBlackBatDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284644.6753469
+  },
+  {
+   "action": "remake",
+   "name": "RedBlackBowDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284648.2593658
+  },
+  {
+   "action": "remake",
+   "name": "RedBlackGothicLolitaDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284654.3245702
+  },
+  {
+   "action": "remake",
+   "name": "RedHoodGothicDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798284718.8449159
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLaceBlouseSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798285222.5647588
+  },
+  {
+   "action": "remake",
+   "name": "BraidTwinCurlLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798285481.1350658
+  },
+  {
+   "action": "remake",
+   "name": "HalfUpCurlLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798285520.3288662
+  },
+  {
+   "action": "remake",
+   "name": "WhiteBlackSailorDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798285744.1243453
+  },
+  {
+   "action": "delete",
+   "name": "BlackStraplessCorsetRuffleDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205204_BlackStraplessCorsetRuffleDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackStraplessCorsetRuffleDress",
+    "Defs\\Apparel\\General\\Apparel_BlackStraplessCorsetRuffleDress.xml",
+    "docs\\previews\\clothing\\BlackStraplessCorsetRuffleDress.png"
+   ],
+   "injected": {},
+   "time": 1798285924.1544194
+  },
+  {
+   "action": "delete",
+   "name": "BlackTealTrimFrillMaidDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205207_BlackTealTrimFrillMaidDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackTealTrimFrillMaidDress",
+    "Defs\\Apparel\\General\\Apparel_BlackTealTrimFrillMaidDress.xml",
+    "docs\\previews\\clothing\\BlackTealTrimFrillMaidDress.png"
+   ],
+   "injected": {},
+   "time": 1798285927.155109
+  },
+  {
+   "action": "delete",
+   "name": "BlackTurtleneckSuitSet",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205208_BlackTurtleneckSuitSet",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackTurtleneckSuitSet",
+    "Defs\\Apparel\\General\\Apparel_BlackTurtleneckSuitSet.xml",
+    "docs\\previews\\clothing\\BlackTurtleneckSuitSet.png"
+   ],
+   "injected": {},
+   "time": 1798285928.258582
+  },
+  {
+   "action": "delete",
+   "name": "BlackWhiteCrisscrossTieDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205211_BlackWhiteCrisscrossTieDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteCrisscrossTieDress",
+    "Defs\\Apparel\\General\\Apparel_BlackWhiteCrisscrossTieDress.xml",
+    "docs\\previews\\clothing\\BlackWhiteCrisscrossTieDress.png"
+   ],
+   "injected": {},
+   "time": 1798285931.6442244
+  },
+  {
+   "action": "delete",
+   "name": "BlackWhiteFrillOffShoulderDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205212_BlackWhiteFrillOffShoulderDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteFrillOffShoulderDress",
+    "Defs\\Apparel\\General\\Apparel_BlackWhiteFrillOffShoulderDress.xml",
+    "docs\\previews\\clothing\\BlackWhiteFrillOffShoulderDress.png"
+   ],
+   "injected": {},
+   "time": 1798285932.79424
+  },
+  {
+   "action": "delete",
+   "name": "BlackWhiteOffShoulderBowDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205214_BlackWhiteOffShoulderBowDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteOffShoulderBowDress",
+    "Defs\\Apparel\\General\\Apparel_BlackWhiteOffShoulderBowDress.xml",
+    "docs\\previews\\clothing\\BlackWhiteOffShoulderBowDress.png"
+   ],
+   "injected": {},
+   "time": 1798285934.0735447
+  },
+  {
+   "action": "fail",
+   "name": "BlueApronMaidLongDress",
+   "kind": "clothing",
+   "time": 1798285963.262823
+  },
+  {
+   "action": "pass",
+   "name": "BlueApronMaidLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueApronMaidLongDress",
+    "Defs\\Apparel\\General\\Apparel_BlueApronMaidLongDress.xml",
+    "docs\\previews\\clothing\\BlueApronMaidLongDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798285978.5522268
+  },
+  {
+   "action": "remake",
+   "name": "BlueSailorCollarDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798285982.5270634
+  },
+  {
+   "action": "remake",
+   "name": "BlueWhiteOffShoulderIdolDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798285985.295161
+  },
+  {
+   "action": "fail",
+   "name": "BrownVestBurgundySkirtUniform",
+   "kind": "clothing",
+   "time": 1798285995.6312635
+  },
+  {
+   "action": "pass",
+   "name": "BrownVestBurgundySkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownVestBurgundySkirtUniform",
+    "Defs\\Apparel\\General\\Apparel_BrownVestBurgundySkirtUniform.xml",
+    "docs\\previews\\clothing\\BrownVestBurgundySkirtUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798285999.1220706
+  },
+  {
+   "action": "delete",
+   "name": "BurgundyOffShoulderLongKimono",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205322_BurgundyOffShoulderLongKimono",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyOffShoulderLongKimono",
+    "Defs\\Apparel\\General\\Apparel_BurgundyOffShoulderLongKimono.xml",
+    "docs\\previews\\clothing\\BurgundyOffShoulderLongKimono.png"
+   ],
+   "injected": {},
+   "time": 1798286002.5089562
+  },
+  {
+   "action": "delete",
+   "name": "BurgundyRedPlaidUniformSet",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205323_BurgundyRedPlaidUniformSet",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyRedPlaidUniformSet",
+    "Defs\\Apparel\\General\\Apparel_BurgundyRedPlaidUniformSet.xml",
+    "docs\\previews\\clothing\\BurgundyRedPlaidUniformSet.png"
+   ],
+   "injected": {},
+   "time": 1798286003.530863
+  },
+  {
+   "action": "fail",
+   "name": "ClassicBlackLolitaDress",
+   "kind": "clothing",
+   "time": 1798286012.9993224
+  },
+  {
+   "action": "remake",
+   "name": "ClassicBlackLolitaDress",
+   "kind": "clothing",
+   "was_failed": true,
+   "time": 1798286024.2555578
+  },
+  {
+   "action": "fail",
+   "name": "CreamBeltedCoatDress",
+   "kind": "clothing",
+   "time": 1798286027.0794585
+  },
+  {
+   "action": "pass",
+   "name": "CreamBeltedCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBeltedCoatDress",
+    "Defs\\Apparel\\General\\Apparel_CreamBeltedCoatDress.xml",
+    "docs\\previews\\clothing\\CreamBeltedCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798286053.588569
+  },
+  {
+   "action": "fail",
+   "name": "CreamBlazerPleatedSkirtSet",
+   "kind": "clothing",
+   "time": 1798286058.2483978
+  },
+  {
+   "action": "pass",
+   "name": "CreamBlazerPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlazerPleatedSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamBlazerPleatedSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamBlazerPleatedSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798286091.0515425
+  },
+  {
+   "action": "remake",
+   "name": "CreamBrownLongMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798286120.9052963
+  },
+  {
+   "action": "delete",
+   "name": "CreamFurCollarOversizedSweaterDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-205523_CreamFurCollarOversizedSweaterDress",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurCollarOversizedSweaterDress",
+    "Defs\\Apparel\\General\\Apparel_CreamFurCollarOversizedSweaterDress.xml",
+    "docs\\previews\\clothing\\CreamFurCollarOversizedSweaterDress.png"
+   ],
+   "injected": {},
+   "time": 1798286123.0450392
+  },
+  {
+   "action": "fail",
+   "name": "CreamKnitBlackSkirtSet",
+   "kind": "clothing",
+   "time": 1798286126.0094452
+  },
+  {
+   "action": "pass",
+   "name": "CreamKnitBlackSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamKnitBlackSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamKnitBlackSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamKnitBlackSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798286132.8591542
+  },
+  {
+   "action": "fail",
+   "name": "CreamRibbonSweaterSkirtSet",
+   "kind": "clothing",
+   "time": 1798286139.6252558
+  },
+  {
+   "action": "instruction",
+   "name": "CreamRibbonSweaterSkirtSet",
+   "kind": "clothing",
+   "text": "측면 앞뒤 두께 작게",
+   "was_failed": true,
+   "time": 1798286171.6899936
+  },
+  {
+   "action": "fail",
+   "name": "CreamSweatshirtFrillSkirtSet",
+   "kind": "clothing",
+   "time": 1798286177.9459362
   }
+ ],
+ "coord_done": [
+  "BlackBlueWitchCapeDress",
+  "BlackBunnyCorsetDress",
+  "BlackCapeCoatWhiteCollar",
+  "BlackCapeWhiteFrillDress",
+  "BlackCapeWhiteFrillSkirtSet",
+  "BlackCatCorsetMaidDress",
+  "BlackCatDress",
+  "BlackCoatRedDressSet",
+  "BlackCreamGothicLolitaDress",
+  "BlackDressCreamLaceCardiganSet",
+  "BlackDressWhiteCapeletSet",
+  "BlackFurCollarCapeCoatDress",
+  "BlackHeartJacketPlaidSkirtSet",
+  "BlackHoodedCapeDress",
+  "BlackJacketTealSkirtSet",
+  "BlackJumperWhiteCapeletDress",
+  "BlackJumperWhiteFrillBlouseDress",
+  "BlackKimonoMaidLongDress",
+  "BlackLaceCapeLolitaDress",
+  "BlackLavenderVestDress",
+  "BlackLolitaWhiteLaceDress",
+  "BlackLongSkirtWhiteBlouseSet",
+  "BlackPinkFloralCapeCoatDress",
+  "BlackPinkGothicDress",
+  "BlackPinkMilitaryDress",
+  "BlackPinkSailorMaidDress",
+  "BlackPinkWitchCapeCoat",
+  "BlackPinstripeBlazerSet",
+  "BlackPinstripeJumperDress",
+  "BlackPlaidBowBlouseSkirtSet",
+  "BlackPurpleCapeDress",
+  "BlackPurplePinkTieIdolDress",
+  "BlackRedShawlCapeDress",
+  "BlackSailorCoatDress",
+  "BlackSailorDress",
+  "BlackSkyRibbonLolitaDress",
+  "BlackTealWitchDress",
+  "BlackTieredGothicDress",
+  "BlackTurtleneckCreamSkirtSet",
+  "BlackVestBlazerPlaidSkirtUniform",
+  "BlackVestGreyTieredSkirtSet",
+  "BlackVestPlaidSkirtUniform",
+  "BlackVestWhiteTieredDress",
+  "BlackWhiteApronMaidDress",
+  "BlackWhiteAsymmetricGothicDress",
+  "BlackWhiteBowMaidDress",
+  "BlackWhiteCatMaidDress",
+  "BlackWhiteCollarDress",
+  "BlackWhiteCorsetLolitaDress",
+  "BlackWhiteCorsetMaidDress",
+  "BlackWhiteCrossMaidDress",
+  "BlackWhiteFloralSleeveDress",
+  "BlackWhiteFrillCatMaidDress",
+  "BlackWhiteFrillDress",
+  "BlackWhiteGothicFrillDress",
+  "BlackWhiteHalterMaidDress",
+  "BlackWhiteLaceCorsetDress",
+  "BlackWhiteLongMaidDress",
+  "BlackWhiteMaidLolitaDress",
+  "BlackWhiteNunDress",
+  "BlackWhiteNunSailorDress",
+  "BlackWhitePawMaidDress",
+  "BlackWhitePlaidJumperDress",
+  "BlackWhiteQipaoMaidDress",
+  "BlackWhiteRibbonMaidDress",
+  "BlackWhiteRibbonSchoolUniform",
+  "BlackWideSleeveCapeDressSet",
+  "BlueBunnyCorsetDress",
+  "BlueButterflyDress",
+  "BlueFurCollarDuffleCoat",
+  "BlueNurseDress",
+  "BlueRoseMaidDress",
+  "BlueWhiteStarDress",
+  "BrownCardiganPlaidSkirtSet",
+  "BrownCreamLolitaDress",
+  "BrownGreyJacketSkirtSet",
+  "BrownJacketPinkFrillDress",
+  "BrownPlaidCapeLolitaDress",
+  "BrownPlaidCorsetDress",
+  "BrownPlaidDress",
+  "BrownPlaidSkirtJacketSet",
+  "BrownRibbonPlaidSkirtSet",
+  "BrownWhiteCatMaidDress",
+  "BurgundyBlackFurCapeCoat",
+  "BurgundyCoatBlackFrillSkirtSet",
+  "BurgundyCorsetSkirtSet",
+  "BlackLongCapeCoatSet",
+  "BlackWhiteRoseGothicLolitaDress",
+  "BurgundyHeartPrintJumperDress",
+  "BurgundyJumperWhiteBlouseDress",
+  "BurgundyPlaidBowCapeCoat",
+  "BurgundyRabbitScarfCoat",
+  "BurgundyTweedFurCapeDress",
+  "BurgundyWhiteLolitaDress",
+  "BurgundyWitchDress",
+  "CatKimonoMaidDress",
+  "ChristmasPlaidDress",
+  "ClassicMaidLongDress",
+  "CreamBlouseBlackCorsetSkirtSet",
+  "CreamBlouseBlackSkirtSet",
+  "CreamBlouseGreyPlaidSkirtSet",
+  "CreamBlouseRedSkirtSet",
+  "CreamCapeBlouseBlackSkirtSet",
+  "CreamCardiganPlaidSkirtSet",
+  "CreamDuffleCoatRedCheckDress",
+  "CreamFloralOffShoulderKimonoCoat",
+  "CreamFrillDress",
+  "CreamFurBowCapeCoat",
+  "CreamFurCollarLongCoat",
+  "CreamFurDuffleCoat",
+  "CreamKnitBlackPleatedSkirtSet",
+  "CreamLaceRedBowDress",
+  "CreamLaceTieredDress",
+  "CreamSailorCapeFloralSkirtSet",
+  "CreamSailorCoat",
+  "CrimsonTieredDress",
+  "CrimsonVelvetHoodCapeDress",
+  "DarkFloralKimonoDress",
+  "DarkPurpleSkirtBlouseSet",
+  "DarkTweedCoatRedScarfSet",
+  "DeepBlueOffShoulderCoatDress",
+  "DustyPinkSailorCollarLolitaDress",
+  "GothicNunLolitaDress",
+  "GreenPlaidJumperDress",
+  "GreyBluePlaidStarUniformSet",
+  "GreyCardiganBlackSkirtSet",
+  "GreyCheckBigRibbonDress",
+  "GreyCoatPlaidSkirtSet",
+  "GreyFurCapeCoat",
+  "GreyPinkBowLolitaDress",
+  "GreySailorDress",
+  "GreyTieredGothicDress",
+  "LavenderCatFurCapeCoat",
+  "LavenderGradientLolitaDress",
+  "LavenderLaceCollarLolitaDress",
+  "LavenderSailorLolitaDress",
+  "LightPinkFrillCoatDress",
+  "LightPinkLaceTieredDress",
+  "MarieGothicDress",
+  "MauveJacketBeigeSkirtSet",
+  "MintKimonoMaidDress",
+  "MintSailorCapeDress",
+  "MustardKimonoPurpleHakamaSet",
+  "NavyBeretSailorDress",
+  "NavyBlueMaidUniformDress",
+  "NavyCapeCoat",
+  "NavyCapeUniform",
+  "NavyCatEarCoatDress",
+  "NavyCoatRedPlaidSkirtSet",
+  "NavyCreamClassicLolitaDress",
+  "NavyCreamPrinceDress",
+  "NavyFurCapeCoat",
+  "NavyGoldCapeLolitaDress",
+  "NavyGoldCatMaidDress",
+  "NavyGoldMusicianDress",
+  "NavyGoldPrinceCapeDress",
+  "NavyGoldTrimCapeCoatDress",
+  "NavyHeartSailorDress",
+  "NavyLongCoatSailorDress",
+  "NavyPinstripeJumperDressSet",
+  "NavyPurplePrincessLongDress",
+  "NavyRobeSchoolUniform",
+  "NavySailorDress",
+  "NavySailorKimonoDress",
+  "NavySailorLongDress",
+  "NavySailorPinkTrimDress",
+  "NavyWhiteCapeDress",
+  "NavyWideSleeveRobeDress",
+  "NavyZigzagCorsetGown",
+  "OrangeBlackWitchDress",
+  "PalePinkTieredBowLolitaDress",
+  "PalePinkTieredLolitaDress",
+  "PinkBearMaidLolitaDress",
+  "PinkBowFurCoatDress",
+  "PinkBunnyKimonoMaidDress",
+  "PinkCapeDress",
+  "PinkCardiganPastelPlaidSkirtSet",
+  "PinkCheckIdolDress",
+  "PinkCheckSailorDress",
+  "PinkDuffleCoatPlaidSkirtSet",
+  "PinkDuffleCoatScarfSet",
+  "PinkFloralWideSleeveDress",
+  "PinkFoxMaidDress",
+  "PinkFrillDress",
+  "PinkFurCapeCoat",
+  "PinkFurCoatBrownSkirtSet",
+  "PinkHeartFurCapeCoat",
+  "PinkJacketFrillSkirtUniform",
+  "PinkJacketSailorUniform",
+  "PinkPlaidLolitaDress",
+  "PinkPlaidSailorCollarDress",
+  "PinkRibbonCoatDress",
+  "PinkSailorCardiganPlaidSkirtSet",
+  "PinkSailorCoatDress",
+  "PinkSakuraKimonoMaidDress",
+  "PinkSkyFrillIdolDress",
+  "PinkStrawberryLolitaDress",
+  "PinkTieredLolitaDress",
+  "PinkWhiteFrillIdolDress",
+  "PinkWhiteKimonoMaidDress",
+  "PinkWhiteTieredLolitaDress",
+  "PurpleBlackCadetDress",
+  "PurpleBlackGothicLolitaDress",
+  "PurpleBlackLayeredDress",
+  "PurpleCardSuitLolitaDress",
+  "PurpleGradientIdolDress",
+  "PurpleKimonoLolitaDress",
+  "PurpleMaidLongDress",
+  "PurplePinkWitchDress",
+  "PurpleRoseGothicDress",
+  "PurpleWhiteMilitaryCoatDress",
+  "PurpleWitchCapeDress",
+  "PurpleWitchDress",
+  "RedBlackBatDress",
+  "RedBlackBowDress",
+  "RedBlackGothicLolitaDress",
+  "RedBlackMilitaryCapeDress",
+  "RedBlackTieredGothicDress",
+  "RedCapeFrillDress",
+  "RedCardiganPlaidSkirtSet",
+  "RedCreamEmbroideredLongDress",
+  "RedGoldHalterQipaoLongDress",
+  "RedHoodedCapeJacketSet",
+  "RedHoodGothicDress",
+  "RedPlaidBunnyDress",
+  "RedRoseLolitaDress",
+  "RedSantaFurDress",
+  "RedWhiteApronMaidDress",
+  "RedWhiteChineseMaidDress",
+  "RedWhiteFrillDress",
+  "RoyalBlueBlackLolitaDress",
+  "SantaCapeDress",
+  "SkyBlueBlackObiKimonoDress",
+  "SkyBlueBowCapeCoat",
+  "SkyBlueLongCoatUniform",
+  "SkyBlueSailorCollarLolitaDress",
+  "SkyBlueSnowFurCapeDress",
+  "SkyBlueSnowFurCoatSet",
+  "SkyCheckSailorDress",
+  "SkyFurHoodCoat",
+  "SkyPinkBowIdolDress",
+  "SkyPlaidJumperDress",
+  "SkySailorCoatDress",
+  "SkySailorDress",
+  "SkyWhiteFrillLolitaDress",
+  "SkyWhiteFurIdolDress",
+  "SweetPinkLolitaDress",
+  "TealCapeWhiteFrillDress",
+  "TealPinkGradientPetalDress",
+  "WhiteBlackBowJacketSet",
+  "WhiteBlackFrillIdolDress",
+  "WhiteBlackLongCoatDress",
+  "WhiteBlackNunMaidDress",
+  "WhiteBlackOffShoulderMaidDress",
+  "WhiteBlackPianoDress",
+  "WhiteBlackRedRibbonUniformSet",
+  "WhiteBlackRibbonOffShoulderFrillDress",
+  "WhiteBlackTrimSailorDress",
+  "WhiteBlouseBlackSkirtSet",
+  "WhiteBlouseBlackTieredSkirtSet",
+  "WhiteBlouseBurgundyLongSkirtSet",
+  "WhiteBlouseBurgundySkirtSet",
+  "WhiteBlouseDarkFrillSkirtSet",
+  "WhiteBlousePlaidSkirtSet",
+  "WhiteBlueFrillJacket",
+  "WhiteBlueSchoolUniform",
+  "WhiteBlueSheepDress",
+  "WhiteBowCapeCoat",
+  "WhiteBrownFurCapeletDress",
+  "WhiteCableKnitSkirtSet",
+  "WhiteCapeFrillDress",
+  "WhiteCardiganPleatedSkirtSet",
+  "WhiteCatPrintCoatSet",
+  "WhiteCoatBrownRibbon",
+  "WhiteDoubleBreastedCoatDress",
+  "WhiteFrillCapeCoatDress",
+  "WhiteFurCapeletBlackDress",
+  "WhiteFurTrimDress",
+  "WhiteGoldDiamondSlitGown",
+  "WhiteHoodieBluePlaidTieUniform",
+  "WhiteHoodieDress",
+  "WhiteJacketBlackFrillSkirtSet",
+  "WhiteLaceBlouseSkirtSet",
+  "WhiteLongFrillDress",
+  "WhiteNavyCapeDress",
+  "WhiteOffShoulderLaceDress",
+  "WhitePinkChineseDress",
+  "WhitePinkFlowerOffShoulderDress",
+  "WhitePinkMoonKimono",
+  "WhitePinkPrincessCapeDress",
+  "WhitePurpleFurSleeveSet",
+  "WhiteRedRoseCorsetDress",
+  "WhiteRedShrineDress",
+  "WhiteRoseCollarLongCoat",
+  "WhiteRuffleBlouseGreySkirtSet",
+  "WhiteSailorCollarCoatDress",
+  "WhiteSailorGreyPlaidSkirtSet",
+  "WhiteSailorLongDress",
+  "WhiteSailorPinkPlaidSkirtSet",
+  "WhiteShirtGreyPlaidSkirtUniform",
+  "WhiteSkyFrillDress",
+  "WineBowLolitaDress",
+  "WineFurCapeCoat",
+  "WineFurCollarCoatDress",
+  "YellowKimonoDress",
+  "YellowKimonoMaidDress",
+  "BraidBobHair",
+  "BraidTwinCurlLongHair",
+  "GradientHimeLongHair",
+  "HalfUpCurlLongHair",
+  "GothicBlackLolitaDress",
+  "GreyPlaidIdolDress",
+  "NavyPurpleFloralKimono",
+  "NavyWhiteAcademyUniform",
+  "PinkHeartFrillDress",
+  "PinkRoseCageDress",
+  "RedChristmasCapeDress",
+  "WhiteBlackSailorCardiganSet",
+  "WhiteBlackSailorDress",
+  "WhiteBlueGoldIdolDress",
+  "WhiteNavySailorDress",
+  "WhitePurpleIdolUniform",
+  "WhiteRedPianoCoatSet",
+  "HalfUpLongHair"
  ]
 }

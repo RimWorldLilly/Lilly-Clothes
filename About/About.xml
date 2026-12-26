@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <ModMetaData>
-  <name>Lilly-Clothes - 옷 340벌 / 모자 20개 / 헤어 28개</name>
+  <name>Lilly-Clothes - 옷 325벌 / 모자 20개 / 헤어 26개</name>
   <author>Lilly</author>
   <packageId>Lilly.Clothes</packageId>
   <url>https://github.com/RimWorldLilly/Lilly-Clothes</url>
@@ -31,6 +31,8 @@ Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 �
 
 체형 안내: 현재 의상은 얇은 체형(Thin body type)을 기준으로 제작되어 있습니다. 다른 체형에서는 의상 위치나 크기가 맞지 않을 수 있으므로, 얇은 체형을 유지하도록 하는 체형 고정·변경 모드와 함께 사용하는 것을 권장합니다. 해당 체형 모드는 이 모드에 포함되어 있지 않습니다.
 
+함께 사용하면 좋습니다: https://steamcommunity.com/sharedfiles/filedetails/?id=3863534437
+
 주요 기능:
 • 전기가 필요 없는 1×1 전용 수동 재봉 작업대 및 자동 재봉 작업 연결
 • Lilly Framework 기반 공통 의상 설정: Lilly-Clothes 소유 의류 Def를 직접 수정하며 검색·다중 선택 및 대상별 프리셋 연결 지원
@@ -47,6 +49,8 @@ Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 �
 Lilly-Clothes is a modern women's apparel, headwear, and visual-customization mod for RimWorld 1.7. It adds Gothic, Lolita, Sailor, Maid, Hanbok, uniform, coat, and dress styles, plus 11 HairDef hairstyles.
 
 Body-type note: The current apparel graphics are made for the Thin body type. Clothing may not align or fit correctly on other body types, so using a separate body-type locking or changing mod to keep pawns on the Thin body type is recommended. That body-type mod is not included.
+
+Recommended to use together with: https://steamcommunity.com/sharedfiles/filedetails/?id=3863534437
 
 Features:
 • A dedicated manual 1×1 tailoring bench with automatic Tailoring work integration

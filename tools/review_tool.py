@@ -60,11 +60,11 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            명령줄 --hash-size / --similar-threshold 는 그 실행에만
            저장값보다 우선한다.
            목록만 확인: --check-similar <이름>
-           중복창에서도 삭제할 수 있다: 후보 삭제(D, 확인 창) 또는
+           중복창에서도 삭제할 수 있다: 후보 삭제(Delete, 확인 창) 또는
            비슷한 기존 항목마다 붙은 삭제 버튼(확인 창). 둘 다
            bak/tools/review_deleted/ 로 이동 보관되며 Z로 복원된다.
            기존 항목을 지우면 About 개수와 통과 기록도 함께 빠진다.
-  D        삭제 (확인 창) -> 다음 항목. 파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관
+  Delete   삭제 (확인 창) -> 다음 항목. 파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관
            (본 폴더 tools/review_deleted/ 에 옛 삭제본이 남아 있으면
            시작할 때 bak 쪽으로 쓸어 옮긴다)
   F        실패 + 편집-이동 모드 진입 (bak에 그대로 둠)
@@ -555,7 +555,8 @@ class ReviewCore:
         self.settings = load_settings(self.settings_path)
         self.state_path = self.tools / "review_state.json"
         self.state = {"passed": [], "failed": [], "remake": [],
-                      "instructions": [], "history": []}
+                      "instructions": [], "history": [],
+                      "coord_done": []}
         if self.state_path.exists():
             try:
                 self.state.update(json.loads(
@@ -563,7 +564,7 @@ class ReviewCore:
             except (ValueError, OSError):
                 pass
         for key in ("passed", "failed", "remake", "instructions",
-                    "history"):
+                    "history", "coord_done"):
             self.state.setdefault(key, [])
         self._state_mtime_ns = self._state_file_mtime()
         self._sweep_deleted_to_bak()
@@ -593,10 +594,10 @@ class ReviewCore:
         if not isinstance(loaded, dict):
             return False
         state = {"passed": [], "failed": [], "remake": [],
-                 "instructions": [], "history": []}
+                 "instructions": [], "history": [], "coord_done": []}
         state.update(loaded)
         for key in ("passed", "failed", "remake", "instructions",
-                    "history"):
+                    "history", "coord_done"):
             if not isinstance(state.get(key), list):
                 state[key] = []
         self.state = state
@@ -1598,6 +1599,189 @@ def audit_all(root, write_previews=True):
     print(f"보고서: {report}")
     return totals
 
+def coordinate_candidate(item):
+    """항목 하나의 좌표 보정안. 필요 없으면 None."""
+    if item.kind == "headwear":
+        return None
+    imgs, boxes = {}, {}
+    for d in DIRS:
+        path = item.tex_path(d)
+        if not path.exists():
+            return None
+        img = Image.open(path).convert("RGBA")
+        bb = img.getchannel("A").getbbox()
+        if bb is None:
+            return None
+        imgs[d], boxes[d] = img, bb
+    w = imgs["south"].width
+    scale = 256 / w
+    if item.kind == "clothing":
+        max_w = max((boxes[d][2] - boxes[d][0]) * scale
+                    for d in ("south", "north"))
+        target_w = 136 if max_w > 160 else 120
+        factor = min(1.0, target_w / max_w) if max_w else 1.0
+        target_top = 100
+    else:
+        max_w = max((boxes[d][2] - boxes[d][0]) * scale for d in DIRS)
+        factor = min(1.0, 162 / max_w) if max_w else 1.0
+        max_h = max((boxes[d][3] - boxes[d][1]) * scale for d in DIRS)
+        if max_h:
+            factor = min(factor, 190 / max_h)
+        target_top = 60
+    needs = factor < 0.999
+    moves = {}
+    for d in DIRS:
+        img, bb = imgs[d], boxes[d]
+        if abs(bb[1] * scale * factor - target_top) > 4:
+            needs = True
+        if item.kind == "hair" and img.height != w:
+            needs = True
+        center_px = (bb[0] + bb[2]) / 2
+        dx = round(w / 2 - center_px * factor) \
+            if d in ("south", "north") or item.kind == "hair" else \
+            round((w - img.width * factor) / 2)
+        dy = round(target_top / scale - bb[1] * factor)
+        moves[d] = (dx, dy)
+    if not needs:
+        return None
+    return {"factor": factor, "moves": moves, "width": w,
+            "desc": "; ".join(
+                f"{d} 배율 {factor:.2f} 이동 ({moves[d][0]:+d},{moves[d][1]:+d})"
+                for d in DIRS)}
+
+
+def corrected_image(img, cand, direction):
+    factor = cand["factor"]
+    dx, dy = cand["moves"][direction]
+    w = cand["width"]
+    resized = img.resize((max(1, round(img.width * factor)),
+                          max(1, round(img.height * factor))),
+                         Image.LANCZOS)
+    out = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+    out.alpha_composite(resized, (dx, dy))
+    return out
+
+
+def apply_coordinate_candidate(root, composer, item, cand):
+    """보정안 하나 적용: 백업 후 텍스처 교체 + 프리뷰 재생성."""
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    where = "bak" if item.root.name.endswith(" bak") else "본"
+    backup = (root / "tools" / "coordinate_backup" / stamp
+              / where / item.kind / item.name)
+    backup.mkdir(parents=True, exist_ok=True)
+    for d in DIRS:
+        path = item.tex_path(d)
+        shutil.copyfile(path, backup / path.name)
+        img = Image.open(path).convert("RGBA")
+        corrected_image(img, cand, d).save(path, optimize=True)
+    composer.write_preview(item)
+    return backup
+
+def fix_coords(root, apply=False):
+    """기존 옷/헤어 좌표 일괄 보정 (새 표준).
+
+    옷: 윗단 y100(256 기준), south/north 폭 128 이하
+    (폭 160 초과 케이프류는 144 이하), 중심 x128.
+    헤어: 정사각 캔버스, 돔 윗단 y60, 폭 170 이하, 중심 x128.
+    해상도는 바꾸지 않는다(128은 128 그대로 좌표만 보정).
+    apply=False면 미리보기 보고서만, True면 백업 후 적용+프리뷰 재생성.
+    """
+    roots = [root]
+    bak = root.parent / (root.name + " bak")
+    if bak.is_dir():
+        roots.append(bak)
+    composer = Composer(root)
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    backup_root = root / "tools" / "coordinate_backup" / stamp
+    lines = []
+    changed_items = 0
+    for r in roots:
+        for item in discover_items(r):
+            if item.kind == "headwear":
+                continue
+            imgs = {}
+            boxes = {}
+            for d in DIRS:
+                path = item.tex_path(d)
+                if not path.exists():
+                    imgs = None
+                    break
+                img = Image.open(path).convert("RGBA")
+                bb = img.getchannel("A").getbbox()
+                if bb is None:
+                    imgs = None
+                    break
+                imgs[d] = img
+                boxes[d] = bb
+            if not imgs:
+                continue
+            w = imgs["south"].width
+            scale = 256 / w
+            if item.kind == "clothing":
+                max_w = max((boxes[d][2] - boxes[d][0]) * scale
+                            for d in ("south", "north"))
+                target_w = 136 if max_w > 160 else 120  # 리사이즈 번짐 여유
+                factor = min(1.0, target_w / max_w) if max_w else 1.0
+                target_top = 100
+            else:
+                max_w = max((boxes[d][2] - boxes[d][0]) * scale
+                            for d in DIRS)
+                factor = min(1.0, 162 / max_w) if max_w else 1.0
+                max_h = max((boxes[d][3] - boxes[d][1]) * scale
+                            for d in DIRS)
+                if max_h:
+                    factor = min(factor, 190 / max_h)  # 돔60+높이<=250
+                target_top = 60
+            needs = factor < 0.999
+            for d in DIRS:
+                top = boxes[d][1] * scale * factor
+                if abs(top - target_top) > 4:
+                    needs = True
+                if item.kind == "hair" and imgs[d].height != w:
+                    needs = True
+            if not needs:
+                continue
+            changed_items += 1
+            where = "bak" if r == bak else "본"
+            desc = []
+            for d in DIRS:
+                img, bb = imgs[d], boxes[d]
+                center_px = (bb[0] + bb[2]) / 2
+                dx = round(w / 2 - center_px * factor) \
+                    if d in ("south", "north") or item.kind == "hair" else \
+                    round((w - img.width * factor) / 2)
+                dy = round(target_top / scale - bb[1] * factor)
+                desc.append(f"{d} 배율 {factor:.2f} 이동 ({dx:+d},{dy:+d})")
+                if apply:
+                    path = item.tex_path(d)
+                    backup = backup_root / where / item.kind / item.name
+                    backup.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(path, backup / path.name)
+                    resized = img.resize(
+                        (max(1, round(img.width * factor)),
+                         max(1, round(img.height * factor))),
+                        Image.LANCZOS)
+                    out = Image.new("RGBA", (w, w), (0, 0, 0, 0))
+                    out.alpha_composite(resized, (dx, dy))
+                    out.save(path, optimize=True)
+            lines.append(f"[{where}] {item.kind}\t{item.name}\t"
+                         + "; ".join(desc))
+            if apply:
+                try:
+                    composer.write_preview(item)
+                except Exception:
+                    pass
+    header = (f"좌표 보정 {'적용' if apply else '미리보기'}: "
+              f"{changed_items}개 항목")
+    report = root / "tools" / "coordinate_fix_report.txt"
+    report.write_text(header + "\n\n" + "\n".join(lines) + "\n",
+                      encoding="utf-8")
+    print(header)
+    print(f"보고서: {report}")
+    if apply:
+        print(f"백업: {backup_root}")
+    return changed_items
+
 def apply_edits(core, composer, item, transforms):
     changed, _backup = apply_edits_with_backup(
         core, composer, item, transforms)
@@ -2018,11 +2202,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     composer = Composer(root)
     original_sources = load_original_sources(root)
     queue = core.queue()
-    state = {"index": 0, "mode": "judge",   # judge | move | size_x | size_y
+    state = {"index": 0, "mode": "move",   # judge | move | size_x | size_y
              "dir": "south",
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
              "show_hair": True,   # Tab으로 샘플 헤어 표시/숨김
+             "coord": None,       # 좌표 보정 모드 {cands, index}
              "settings": settings}
 
     win = tk.Tk()
@@ -2037,6 +2222,96 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         header_frame, text="설정 (O)", font=("Malgun Gothic", 10),
         command=lambda: open_settings())
     settings_button.pack(side="right")
+
+    def run_fix_coords(apply):
+        if apply and not messagebox.askokcancel(
+                "좌표 보정 적용",
+                "기존 옷/헤어 좌표를 표준으로 일괄 보정합니다.\n"
+                "원본은 tools/coordinate_backup에 백업됩니다.\n"
+                "계속할까요?"):
+            return
+        count = fix_coords(root, apply=apply)
+        messagebox.showinfo(
+            "좌표 보정",
+            f"{'적용' if apply else '미리보기'}: {count}개 항목\n"
+            f"보고서: tools/coordinate_fix_report.txt")
+        refresh(f"좌표 보정 {'적용' if apply else '미리보기'} {count}개")
+
+    def cand_width(item):
+        return Image.open(item.tex_path("south")).width
+
+    def load_coord():
+        coord = state["coord"]
+        if coord["index"] >= len(coord["cands"]):
+            state["coord"] = None
+            reset_transforms()
+            refresh("좌표 보정 완료")
+            return
+        item, cand = coord["cands"][coord["index"]]
+        w = cand["width"]
+        transforms = {}
+        for d in DIRS:
+            t = Transform()
+            t.sx = t.sy = cand["factor"]
+            dx, dy = cand["moves"][d]
+            img_h = Image.open(item.tex_path(d)).height
+            t.dx = round(dx - (w - w * cand["factor"]) / 2)
+            t.dy = round(dy - (img_h - img_h * cand["factor"]) / 2)
+            transforms[d] = t
+        state["transforms"] = transforms
+        state["mode"] = "move"
+        state["dir"] = "south"
+        refresh(f"좌표 보정안: {cand['desc']}")
+
+    def open_coord_review():
+        """메인 창에서 좌표 보정 대상을 하나씩 편집 가능하게 연다."""
+        roots = [root]
+        bak = root.parent / (root.name + " bak")
+        if bak.is_dir():
+            roots.append(bak)
+        cands = []
+        for r in roots:
+            for it in discover_items(r):
+                if it.name in core.state.get("coord_done", []):
+                    continue
+                cand = coordinate_candidate(it)
+                if cand:
+                    cands.append((it, cand))
+        if not cands:
+            messagebox.showinfo("좌표 보정", "보정 대상이 없습니다.")
+            return
+        state["coord"] = {"cands": cands, "index": 0}
+        load_coord()
+
+    def mark_coord_done(name):
+        done = core.state.setdefault("coord_done", [])
+        if name not in done:
+            done.append(name)
+            core.save_state()
+
+    def coord_next(msg=""):
+        state["coord"]["index"] += 1
+        load_coord()
+        if msg and state.get("coord"):
+            refresh(msg)
+
+    tk.Button(header_frame, text="좌표 보정 하나씩",
+              font=("Malgun Gothic", 10),
+              command=open_coord_review).pack(side="right", padx=4)
+    tk.Button(header_frame, text="좌표 보정 적용",
+              font=("Malgun Gothic", 10),
+              command=lambda: run_fix_coords(True)).pack(side="right", padx=4)
+    tk.Button(header_frame, text="좌표 보정 미리보기",
+              font=("Malgun Gothic", 10),
+              command=lambda: run_fix_coords(False)).pack(side="right", padx=4)
+    tk.Button(header_frame, text="전체 검사",
+              font=("Malgun Gothic", 10),
+              command=lambda: (audit_all(root, write_previews=True),
+                               messagebox.showinfo(
+                                   "전체 검사",
+                                   "보고서: tools/audit_report.txt"),
+                               refresh("전체 검사 완료"))).pack(
+                                   side="right", padx=4)
     # 상단 상태 텍스트 색: 일반(판정)=초록, 편집-이동=하늘색, 사이즈=노랑
     mode_colors = {"judge": "#69db7c", "move": "#66d9ff",
                    "size_x": "#ffd479", "size_y": "#ffd479"}
@@ -2106,7 +2381,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                   adjust_size(a, d, ad)).pack(side="left", padx=2)
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
-        ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · D 삭제 · F 실패/편집 · "
+        ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · Delete 삭제 · F 실패/편집 · "
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
         ("move", "[편집-이동] 방향키 이동 · A/D 측면 기울기(A 반시계/D 시계, "
                  "Shift 5°) · X 가로 크기 · C 세로 크기 · "
@@ -2167,6 +2442,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         original_name.config(text=str(path))
 
     def current():
+        if state.get("coord"):
+            cands = state["coord"]["cands"]
+            idx = state["coord"]["index"]
+            return cands[idx][0] if idx < len(cands) else None
         return queue[state["index"]] if queue else None
 
     def refresh(msg=""):
@@ -2189,9 +2468,19 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         failed = " [실패 표시됨]" if item.name in core.state["failed"] else ""
         mode = {"judge": "판정", "move": "편집-이동",
                 "size_x": "편집-가로 크기", "size_y": "편집-세로 크기"}[state["mode"]]
-        header.config(
-            text=f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
-                 f"({KIND_LABEL[item.kind]}){failed}")
+        if state.get("coord"):
+            where = "bak" if item.root.name.endswith(" bak") else "본"
+            header_text = (
+                f"[좌표 보정 {where}] "
+                f"{state['coord']['index'] + 1}/"
+                f"{len(state['coord']['cands'])}  {item.name}  "
+                f"({KIND_LABEL[item.kind]}){failed}  "
+                f"W 적용(머무름) · S 적용+다음 · N 건너뛰기 · R 다시 만들기 · Delete 삭제 · ESC 종료")
+        else:
+            header_text = (
+                f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
+                f"({KIND_LABEL[item.kind]}){failed}")
+        header.config(text=header_text)
         status.config(
             fg=mode_colors[state["mode"]],
             text=f"모드: {mode} · 선택: {DIR_LABEL[state['dir']]}"
@@ -2237,7 +2526,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
 
     def reset_transforms():
         state["transforms"] = {d: Transform() for d in DIRS}
-        state["mode"] = "judge"
+        state["mode"] = "move"
         state["dir"] = "south"
 
     def advance(msg=""):
@@ -2335,7 +2624,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         tk.Label(right, bg="#22242c", fg="#8b8fa3", anchor="w",
                  justify="left", font=("Malgun Gothic", 10),
                  text="유사도 = 100% - 해시 거리. Enter/S 반영 · "
-                      "Esc 반영 안 함 · D 후보 삭제\n"
+                      "Esc 반영 안 함 · Delete 후보 삭제\n"
                       "기존 항목 삭제는 각 프리뷰 아래 버튼. "
                       "삭제는 bak/tools/review_deleted/ 보관, Z 복원\n"
                       "스크롤: PgDn/PgUp 페이지 · 방향키 ↑↓←→").pack(
@@ -2363,7 +2652,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         tk.Button(buttons, text="반영 안 함 (Esc)",
                   font=("Malgun Gothic", 11),
                   command=lambda: choose(False)).pack(side="left", padx=8)
-        tk.Button(buttons, text="후보 삭제 (D)",
+        tk.Button(buttons, text="후보 삭제 (Delete)",
                   font=("Malgun Gothic", 11), fg="#ff6b6b",
                   command=delete_candidate).pack(side="left")
         # 비슷한 항목 프리뷰 전부 (스크롤 그리드, 유사도 높은 순)
@@ -2435,7 +2724,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         dlg.bind("<Return>", lambda e: choose(True))
         dlg.bind("<Key-s>", lambda e: choose(True))
         dlg.bind("<Key-S>", lambda e: choose(True))
-        dlg.bind("<Key-d>", lambda e: delete_candidate())
+        dlg.bind("<Delete>", lambda e: delete_candidate())
         dlg.bind("<Key-D>", lambda e: delete_candidate())
         dlg.bind("<Escape>", lambda e: choose(False))
         # 스크롤 키: PgDn/PgUp 페이지, 방향키 단위 이동
@@ -2459,6 +2748,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         if state["similar_dialog"] or state["settings_dialog"]:
             return    # 모달 창이 떠 있는 동안 본 창 키는 무시
         key = event.keysym.lower()
+        if getattr(event, "char", "") in ("+", "-"):
+            key = "plus" if event.char == "+" else "minus"
         shift = bool(event.state & 0x0001)
         item = current()
         if key == "tab":
@@ -2468,13 +2759,111 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh("샘플 헤어 표시" if state["show_hair"]
                     else "샘플 헤어 숨김")
             return "break"
+        if state.get("coord") and key in ("w", "s", "n", "r", "escape"):
+            item = current()
+            if key == "escape":
+                state["coord"] = None
+                reset_transforms()
+                refresh("좌표 보정 종료")
+            elif key == "delete":
+                if messagebox.askokcancel(
+                        "삭제 확인",
+                        f"{item.name} ({KIND_LABEL[item.kind]}) "
+                        "삭제할까요?\n\n파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
+                        "이동 보관됩니다."):
+                    try:
+                        core.delete_item(item)
+                    except Exception as exc:
+                        refresh(f"삭제 실패: {exc}")
+                        return
+                    mark_coord_done(item.name)
+                    coord_next(f"삭제: {item.name}")
+                else:
+                    refresh("삭제 취소")
+            elif key == "n":
+                mark_coord_done(item.name)
+                coord_next(f"건너뜀: {item.name}")
+            elif key == "r":
+                try:
+                    if not item.root.name.endswith(" bak"):
+                        core.move_item(item, core.staging)
+                        injected = core.extract_injected(
+                            core.root, {item.name})
+                        core.insert_injected(core.staging, injected)
+                        core._adjust_about_count(item.kind, -1)
+                        if item.name in core.state["passed"]:
+                            core.state["passed"].remove(item.name)
+                    core.mark_remake(item)
+                except Exception as exc:
+                    refresh(f"다시 만들기 실패: {exc}")
+                    return
+                mark_coord_done(item.name)
+                state["coord"]["cands"][state["coord"]["index"]] = (
+                    item, {"factor": 1.0,
+                           "moves": {d: (0, 0) for d in DIRS},
+                           "width": cand_width(item), "desc": "처리 완료"})
+                coord_next(f"다시 만들기 큐: {item.name}")
+            elif key in ("w", "s"):
+                changed = apply_edits(core, composer, item,
+                                      state["transforms"])
+                if item.kind == "hair":
+                    for d in DIRS:
+                        path = item.tex_path(d)
+                        img = Image.open(path).convert("RGBA")
+                        if img.height != img.width:
+                            out = Image.new(
+                                "RGBA", (img.width, img.width),
+                                (0, 0, 0, 0))
+                            out.alpha_composite(img, (0, 0))
+                            out.save(path, optimize=True)
+                    composer.write_preview(item)
+                mark_coord_done(item.name)
+                if key == "s":
+                    state["coord"]["cands"][state["coord"]["index"]] = (
+                        item, {"factor": 1.0,
+                               "moves": {d: (0, 0) for d in DIRS},
+                               "width": cand_width(item),
+                               "desc": "처리 완료"})
+                if key == "w":
+                    # W는 적용만, 같은 항목에 머문다 (편집값 초기화)
+                    # 적용 후 보정값 초기화 (다시 축소 방지)
+                    state["coord"]["cands"][state["coord"]["index"]] = (
+                        item, {"factor": 1.0,
+                               "moves": {d: (0, 0) for d in DIRS},
+                               "width": cand_width(item),
+                               "desc": "보정 완료"})
+                    reset_transforms()
+                    load_coord()
+                    refresh(f"좌표 보정 적용: {item.name} (머무름)")
+                elif item.root.name.endswith(" bak"):
+                    try:
+                        core.mark_pass(item)
+                    except FileExistsError as e:
+                        coord_next(str(e))
+                        return
+                    coord_next(f"좌표 보정 적용+통과: {item.name}")
+                else:
+                    coord_next(f"좌표 보정 적용: {item.name}")
+            return
         if key == "o":
             open_settings()
+            return
+        if key == "0":
+            # 원래 크기·위치로 초기화
+            reset_transforms()
+            refresh("원래 크기·위치로 초기화")
             return
         if key == "q":
             item = current()
             if item is None:
                 return
+            def next_after_q(msg=""):
+                if state.get("coord"):
+                    mark_coord_done(item.name)
+                    coord_next(msg)
+                else:
+                    advance(msg)
+
             text = simpledialog.askstring(
                 f"지시 - {item.name}",
                 "지시를 입력하세요. 처리 후 다음 항목으로 넘어갑니다.\n"
@@ -2491,7 +2880,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 editing=state["mode"] != "judge")
             if parsed is None:
                 core.mark_instruction(item, text)
-                advance(f"{item.name} 지시 기록: {text.strip()} "
+                next_after_q(f"{item.name} 지시 기록: {text.strip()} "
                         f"(tools/instruction_queue.txt, 총 "
                         f"{len(core.state['instructions'])}개)")
                 return
@@ -2509,13 +2898,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     core, composer, item, state["transforms"])
                 core.record_instruction_edit(
                     item, text, changed, backup_dir)
-                advance(f"{item.name} 지시 처리: {summary} "
+                next_after_q(f"{item.name} 지시 처리: {summary} "
                         f"(반영: {', '.join(DIR_LABEL[d] for d in changed)})")
             elif action == "pass":
                 choice = confirm_similar(item, state["transforms"])
                 if choice == "delete":
                     core.delete_item(item)
-                    advance(f"{item.name} 중복창에서 후보 삭제")
+                    next_after_q(f"{item.name} 중복창에서 후보 삭제")
                     return
                 if not choice:
                     refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류")
@@ -2528,7 +2917,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     reset_transforms()
                     refresh(str(e))
                     return
-                advance(f"{item.name} 지시 처리: 통과 - 본 폴더로 이동")
+                next_after_q(f"{item.name} 지시 처리: 통과 - 본 폴더로 이동")
             elif action == "delete":
                 if messagebox.askokcancel(
                         "삭제 확인",
@@ -2536,18 +2925,37 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                         "삭제할까요?\n\n파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
                         "이동 보관되며 Z로 복원할 수 있습니다."):
                     core.delete_item(item)
-                    advance(f"{item.name} 지시 처리: 삭제")
+                    next_after_q(f"{item.name} 지시 처리: 삭제")
                 else:
                     refresh("삭제 취소")
             elif action == "remake":
                 core.mark_remake(item)
-                advance(f"{item.name} 지시 처리: 다시 만들기 대기 "
+                next_after_q(f"{item.name} 지시 처리: 다시 만들기 대기 "
                         f"(총 {len(core.state['remake'])}개)")
             elif action == "fail":
                 core.mark_fail(item)
-                advance(f"{item.name} 지시 처리: 실패")
+                next_after_q(f"{item.name} 지시 처리: 실패")
             return
-        if key == "z" and state["mode"] == "judge":
+        if state.get("coord") and key in ("next", "prior", "z"):
+            if key == "next":
+                coord_next("다음 보정 대상")
+            elif state["coord"]["index"] > 0:
+                state["coord"]["index"] -= 1
+                load_coord()
+            else:
+                refresh("첫 보정 대상")
+            return
+        if not state.get("coord") and key in ("next", "prior"):
+            if key == "next" and state["index"] < len(queue) - 1:
+                state["index"] += 1
+                reset_transforms()
+                refresh()
+            elif key == "prior" and state["index"] > 0:
+                state["index"] -= 1
+                reset_transforms()
+                refresh()
+            return
+        if key == "z":
             name = core.undo_last()
             if name is None:
                 refresh("복원할 판정 없음")
@@ -2586,7 +2994,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     refresh(str(e))
                     return
                 advance(f"{item.name} 통과 - 본 폴더로 이동")
-            elif key == "d":
+            elif key == "delete":
                 targets = core.delete_targets(item)
                 listing = "\n".join(str(p.relative_to(core.staging))
                                     for p in targets)
@@ -2615,6 +3023,26 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             return
         # ---- 편집 모드
         t = state["transforms"][state["dir"]]
+        if key == "delete":
+            if messagebox.askokcancel(
+                    "삭제 확인",
+                    f"{item.name} ({KIND_LABEL[item.kind]}) 삭제할까요?\n\n"
+                    "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관되며 "
+                    "Z로 복원할 수 있습니다."):
+                core.delete_item(item)
+                advance(f"{item.name} 삭제")
+            else:
+                refresh("삭제 취소")
+            return
+        if key in ("plus", "equal", "minus", "underscore",
+                   "kp_add", "kp_subtract"):
+            delta = 0.05 if shift else 0.01
+            if key in ("minus", "underscore", "kp_subtract"):
+                delta = -delta
+            t.sx = max(0.1, min(3.0, t.sx + delta))
+            t.sy = max(0.1, min(3.0, t.sy + delta))
+            refresh(f"크기 {t.sx:.0%} x {t.sy:.0%}")
+            return
         if key == "s":
             # 편집 반영(W) 후 바로 통과(S): bak -> 본 폴더 이동, 다음 항목
             # 유사 비교는 편집값을 적용한 모습으로, 파일 반영 전에 한다.
@@ -2643,6 +3071,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             advance(f"{item.name} 편집 반영"
                     f"({', '.join(DIR_LABEL[d] for d in changed) if changed else '변경 없음'})"
                     " + 통과 - 본 폴더로 이동")
+        elif key == "f":
+            core.mark_fail(item)
+            refresh("실패 표시")
         elif key in ("a", "d"):
             # 측면 기울기: A 반시계 / D 시계, Shift면 5도씩.
             # 판정 모드의 D(삭제)와 달리 편집 모드에서만 동작한다.
@@ -2667,8 +3098,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 t.dy += 1
             refresh()
         elif key == "escape":
-            state["mode"] = "move" if state["mode"] in ("size_x", "size_y") \
-                else "judge"
+            state["mode"] = "move"
             refresh()
         elif key == "x":
             # 가로 사이즈 모드에서 X를 다시 누르면 이동 모드로 돌아간다
@@ -2779,6 +3209,11 @@ def main():
                         help="제작 시간을 초 단위로 직접 기록")
     parser.add_argument("--list-creation-times", action="store_true",
                         help="기록된 제작 시간 목록 출력")
+    parser.add_argument("--fix-coords", action="store_true",
+                        help="기존 옷/헤어 좌표 보정 미리보기 "
+                             "(tools/coordinate_fix_report.txt)")
+    parser.add_argument("--fix-coords-apply", action="store_true",
+                        help="좌표 보정 적용 (백업 후, 프리뷰 재생성)")
     parser.add_argument("--audit-all", action="store_true",
                         help="본 폴더+bak 전체 검사 + 프리뷰 재생성 "
                              "(tools/audit_report.txt)")
@@ -2821,6 +3256,9 @@ def main():
             print(f"{name}\t{format_duration(entry.get('seconds'))}"
                   f"\t{entry.get('recorded_at', '')}")
         print(f"제작 시간 기록 {len(items)}개")
+        return 0
+    if args.fix_coords or args.fix_coords_apply:
+        fix_coords(root, apply=args.fix_coords_apply)
         return 0
     if args.audit_all:
         audit_all(root, write_previews=True)

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- BraidTwinCurlLongHair: hairstyle, tinted by pawn hair color. -->
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_BraidTwinCurlLongHair</defName>
-    <label>braid twin curl long hair</label>
-    <texPath>Hair/General/BraidTwinCurlLongHair/BraidTwinCurlLongHair</texPath>
-  </HairDef>
-</Defs>
