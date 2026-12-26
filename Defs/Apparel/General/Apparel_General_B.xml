@@ -350,4 +350,24 @@
     <apparel>
       <wornGraphicPath>Apparel/General/BurgundyWitchDress/BurgundyWitchDress</wornGraphicPath>
     </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlueSailorCollarDress</defName>
+    <label>blue sailor collar dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueSailorCollarDress/BlueSailorCollarDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlueSailorCollarDress/BlueSailorCollarDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlueWhiteOffShoulderIdolDress</defName>
+    <label>blue white off-shoulder idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueWhiteOffShoulderIdolDress/BlueWhiteOffShoulderIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlueWhiteOffShoulderIdolDress/BlueWhiteOffShoulderIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

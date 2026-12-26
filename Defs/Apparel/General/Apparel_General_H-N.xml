@@ -482,4 +482,24 @@
       <wornGraphicPath>Apparel/General/NavyPurpleBowHeaddress/NavyPurpleBowHeaddress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGreyCatFrillDress</defName>
+    <label>navy grey cat frill dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyGreyCatFrillDress/NavyGreyCatFrillDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGreyCatFrillDress/NavyGreyCatFrillDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyMoonStarCapeDressSet</defName>
+    <label>navy moon star cape dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyMoonStarCapeDressSet/NavyMoonStarCapeDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyMoonStarCapeDressSet/NavyMoonStarCapeDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

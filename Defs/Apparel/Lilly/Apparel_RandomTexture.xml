@@ -10,7 +10,7 @@
  
     </graphicData>
     <apparel>
-      <wornGraphicPath>Apparel/Lilly/Lilly_Dress</wornGraphicPath>
+      <wornGraphicPath>Apparel/Lilly/Lilly_RedDress</wornGraphicPath>
     </apparel>
     <comps>
       <li Class="Lilly.Clothes.RandomTextureCompProperties" />

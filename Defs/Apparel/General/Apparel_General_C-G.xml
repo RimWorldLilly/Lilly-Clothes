@@ -481,4 +481,14 @@
       <wornGraphicPath>Apparel/General/GreyWhiteTatteredDress/GreyWhiteTatteredDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamBrownLongMaidDress</defName>
+    <label>cream-brown long maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamBrownLongMaidDress/CreamBrownLongMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamBrownLongMaidDress/CreamBrownLongMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

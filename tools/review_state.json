@@ -412,120 +412,16 @@
   "TwinTailHair",
   "WavyFloorLengthHair",
   "BlackGreyGothicLongDress",
-  "LoopBunHimeLongHair"
+  "LoopBunHimeLongHair",
+  "BlueSailorCollarDress",
+  "BlueWhiteOffShoulderIdolDress",
+  "ClassicBlackLolitaDress",
+  "CreamBrownLongMaidDress",
+  "NavyGreyCatFrillDress",
+  "NavyMoonStarCapeDressSet"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "NavyWideSleeveRobeDress",
-   "kind": "clothing",
-   "time": 1798284170.5413022
-  },
-  {
-   "name": "PurpleCardSuitLolitaDress",
-   "kind": "clothing",
-   "time": 1798284503.6164215
-  },
-  {
-   "name": "PurpleWitchCapeDress",
-   "kind": "clothing",
-   "time": 1798284632.9710138
-  },
-  {
-   "name": "PurpleWitchDress",
-   "kind": "clothing",
-   "time": 1798284641.595312
-  },
-  {
-   "name": "RedBlackBatDress",
-   "kind": "clothing",
-   "time": 1798284644.6753461
-  },
-  {
-   "name": "RedBlackBowDress",
-   "kind": "clothing",
-   "time": 1798284648.2593648
-  },
-  {
-   "name": "RedBlackGothicLolitaDress",
-   "kind": "clothing",
-   "time": 1798284654.324569
-  },
-  {
-   "name": "RedHoodGothicDress",
-   "kind": "clothing",
-   "time": 1798284718.844915
-  },
-  {
-   "name": "WhiteLaceBlouseSkirtSet",
-   "kind": "clothing",
-   "time": 1798285222.5647578
-  },
-  {
-   "name": "BraidTwinCurlLongHair",
-   "kind": "hair",
-   "time": 1798285481.1350648
-  },
-  {
-   "name": "HalfUpCurlLongHair",
-   "kind": "hair",
-   "time": 1798285520.3288653
-  },
-  {
-   "name": "WhiteBlackSailorDress",
-   "kind": "clothing",
-   "time": 1798285744.124344
-  },
-  {
-   "name": "BlueSailorCollarDress",
-   "kind": "clothing",
-   "time": 1798285982.5270612
-  },
-  {
-   "name": "BlueWhiteOffShoulderIdolDress",
-   "kind": "clothing",
-   "time": 1798285985.2951593
-  },
-  {
-   "name": "ClassicBlackLolitaDress",
-   "kind": "clothing",
-   "time": 1798286024.2555568
-  },
-  {
-   "name": "CreamBrownLongMaidDress",
-   "kind": "clothing",
-   "time": 1798286120.9052951
-  },
-  {
-   "name": "NavyCatMaidDress",
-   "kind": "clothing",
-   "time": 1798286718.518441
-  },
-  {
-   "name": "NavyGreyCatFrillDress",
-   "kind": "clothing",
-   "time": 1798286720.5103323
-  },
-  {
-   "name": "NavyMoonStarCapeDressSet",
-   "kind": "clothing",
-   "time": 1798286723.3582242
-  },
-  {
-   "name": "OmbreLongWaveHair",
-   "kind": "hair",
-   "time": 1798286859.7513332
-  },
-  {
-   "name": "NavyRedRibbonSchoolUniform",
-   "kind": "clothing",
-   "time": 1798287124.4757476
-  },
-  {
-   "name": "NavyStarryKimono",
-   "kind": "clothing",
-   "time": 1798287450.8645232
-  },
   {
    "name": "PinkCherryBlossomKimono",
    "kind": "clothing",
@@ -617,7 +513,14 @@
    "time": 1798301389.7559242
   }
  ],
- "instructions": [],
+ "instructions": [
+  {
+   "name": "NavyStarryKimono",
+   "kind": "clothing",
+   "text": "측면 뭉개졌음",
+   "time": 1798305523.920606
+  }
+ ],
  "history": [
   {
    "action": "remake",
@@ -16327,6 +16230,108 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798303410.609049
+  },
+  {
+   "action": "pass",
+   "name": "BlueSailorCollarDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueSailorCollarDress",
+    "docs\\previews\\clothing\\BlueSailorCollarDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305416.4000938
+  },
+  {
+   "action": "pass",
+   "name": "BlueWhiteOffShoulderIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueWhiteOffShoulderIdolDress",
+    "docs\\previews\\clothing\\BlueWhiteOffShoulderIdolDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305425.8040555
+  },
+  {
+   "action": "pass",
+   "name": "ClassicBlackLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\Gothic\\ClassicBlackLolitaDress",
+    "docs\\previews\\clothing\\ClassicBlackLolitaDress.png",
+    "Defs\\Apparel\\Gothic\\Apparel_Gothic.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305435.9768546
+  },
+  {
+   "action": "pass",
+   "name": "CreamBrownLongMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBrownLongMaidDress",
+    "docs\\previews\\clothing\\CreamBrownLongMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305449.6888819
+  },
+  {
+   "action": "instruction",
+   "name": "NavyCatMaidDress",
+   "kind": "clothing",
+   "text": "뒷모습이 및및해",
+   "was_failed": false,
+   "time": 1798305469.2150414
+  },
+  {
+   "action": "pass",
+   "name": "NavyGreyCatFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyGreyCatFrillDress",
+    "docs\\previews\\clothing\\NavyGreyCatFrillDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305480.901522
+  },
+  {
+   "action": "pass",
+   "name": "NavyMoonStarCapeDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyMoonStarCapeDressSet",
+    "docs\\previews\\clothing\\NavyMoonStarCapeDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305485.2270954
+  },
+  {
+   "action": "instruction",
+   "name": "NavyRedRibbonSchoolUniform",
+   "kind": "clothing",
+   "text": "손목 소매가 안예뻐. 취향 아님",
+   "was_failed": false,
+   "time": 1798305508.0174618
+  },
+  {
+   "action": "instruction",
+   "name": "NavyStarryKimono",
+   "kind": "clothing",
+   "text": "측면 뭉개졌음",
+   "was_failed": false,
+   "time": 1798305523.9206076
   }
  ],
  "coord_done": [
