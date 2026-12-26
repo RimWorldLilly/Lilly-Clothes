@@ -1250,11 +1250,12 @@ class Transform:
         self.sx = 1.0
         self.sy = 1.0
         self.angle = 0.0
+        self.shear = 0.0  # 비틀기(전단): y에 비례해 x 이동
 
     @property
     def changed(self):
         return (self.dx or self.dy or self.sx != 1.0 or self.sy != 1.0
-                or self.angle != 0.0)
+                or self.angle != 0.0 or self.shear != 0.0)
 
     def apply_to_image(self, img, pivot=None):
         """원본 캔버스 크기 그대로 확대/축소 + 이동 + 기울인 이미지.
@@ -1272,6 +1273,12 @@ class Transform:
         canvas.alpha_composite(
             resized, (round((w - nw) / 2) + self.dx,
                       round((h - nh) / 2) + self.dy))
+        if self.shear:
+            py = (pivot or (w / 2, h / 2))[1]
+            canvas = canvas.transform(
+                (w, h), Image.AFFINE,
+                (1, -self.shear, self.shear * py, 0, 1, 0),
+                resample=Image.BICUBIC)
         if self.angle:
             # PIL rotate는 양수가 반시계라 부호를 뒤집는다
             canvas = canvas.rotate(
@@ -1282,13 +1289,15 @@ class Transform:
     def describe(self):
         return (f"이동 {self.dx:+d},{self.dy:+d}px  "
                 f"가로 {self.sx * 100:.0f}%  세로 {self.sy * 100:.0f}%  "
-                f"기울기 {self.angle:+g}°")
+                f"기울기 {self.angle:+g}°  비틀기 {self.shear:+.2f}")
 
     def describe_compact(self, include_angle=False):
         text = (f"이동 {self.dx:+d},{self.dy:+d}px · "
                 f"가로 {self.sx:.0%} × 세로 {self.sy:.0%}")
         if include_angle or self.angle:
             text += f" · 기울기 {self.angle:+g}°"
+        if self.shear:
+            text += f" · 비틀기 {self.shear:+.2f}"
         return text
 
 
@@ -1614,6 +1623,8 @@ def coordinate_candidate(item):
             return None
         imgs[d], boxes[d] = img, bb
     w = imgs["south"].width
+    if w >= 256:
+        return None  # 새 기준(256)으로 만든 항목은 좌표 보정 대상 아님
     scale = 256 / w
     if item.kind == "clothing":
         max_w = max((boxes[d][2] - boxes[d][0]) * scale
@@ -2274,6 +2285,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             for it in discover_items(r):
                 if it.name in core.state.get("coord_done", []):
                     continue
+                if it.name in core.state.get("passed", []):
+                    continue  # 성공 판정 내린 항목은 보정 대상 아님
                 cand = coordinate_candidate(it)
                 if cand:
                     cands.append((it, cand))
@@ -2759,7 +2772,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh("샘플 헤어 표시" if state["show_hair"]
                     else "샘플 헤어 숨김")
             return "break"
-        if state.get("coord") and key in ("w", "s", "n", "r", "escape"):
+        if state.get("coord") and key in ("w", "s", "n", "r", "escape", "delete", "prior", "next", "z"):
             item = current()
             if key == "escape":
                 state["coord"] = None
@@ -2770,7 +2783,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                         "삭제 확인",
                         f"{item.name} ({KIND_LABEL[item.kind]}) "
                         "삭제할까요?\n\n파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
-                        "이동 보관됩니다."):
+                        "이동 보관됩니다.", parent=win):
                     try:
                         core.delete_item(item)
                     except Exception as exc:
@@ -3074,6 +3087,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         elif key == "f":
             core.mark_fail(item)
             refresh("실패 표시")
+        elif key in ("v", "b"):
+            step = 0.10 if shift else 0.02
+            t.shear = max(-1.0, min(1.0, t.shear + (step if key == "b" else -step)))
+            refresh(f"비틀기 {t.shear:+.2f}")
         elif key in ("a", "d"):
             # 측면 기울기: A 반시계 / D 시계, Shift면 5도씩.
             # 판정 모드의 D(삭제)와 달리 편집 모드에서만 동작한다.

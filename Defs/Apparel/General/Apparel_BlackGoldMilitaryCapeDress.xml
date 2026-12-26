@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BlackGoldMilitaryCapeDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackGoldMilitaryCapeDress</defName>
+    <label>black gold military cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackGoldMilitaryCapeDress/BlackGoldMilitaryCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackGoldMilitaryCapeDress/BlackGoldMilitaryCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

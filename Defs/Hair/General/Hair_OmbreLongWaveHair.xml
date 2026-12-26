@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- OmbreLongWaveHair: hairstyle, tinted by pawn hair color. -->
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_OmbreLongWaveHair</defName>
-    <label>ombre long wave hair</label>
-    <texPath>Hair/General/OmbreLongWaveHair/OmbreLongWaveHair</texPath>
-  </HairDef>
-</Defs>
