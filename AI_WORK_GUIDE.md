@@ -469,3 +469,20 @@
 - 모자·머리 악세사리: `Overhead` 레이어 유지.
 - 안경·마스크 악세사리: `EyeCover` 레이어 사용.
 - 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).
+
+
+## Random Texture Apparel configuration
+
+- The single random apparel Def is `LillyClothes_RandomTextureApparel`.
+- `LillyClothesSettings.RandomTextureSourceDefNames` stores source apparel DefNames selected in Mod Options. Sample entries are seeded once after Def loading; an intentionally empty pool stays empty.
+- `RandomTextureComp` stores the selected source DefName per Thing and serializes it. It must never roll again during rendering or after reloading a save.
+- The picker has a mod filter at left, apparel texture tile grid at right, and direction switches above the grid. Source changes affect only newly created items.
+- Reuse only source apparel graphics. Never copy source stats, recipe maker, materials, apparel layers, comps, or other Def properties. Configure the random apparel's stats through the existing Lilly Framework apparel preset manager.
+- Preview and worn path resolution uses the source `wornGraphicPath`, preferring the pawn body type suffix, then Thin, when directional textures exist.
+- Dye permissions use clickable full apparel tiles with selected highlighting, not child checkboxes.
+
+## Remove all Lilly-Clothes recipe Bills
+
+- The global remove operation adds every own apparel DefName to `DisabledRecipeApparelDefNames`, empties its recipe users, updates implied RecipeDefs, and refreshes worktable recipe caches.
+- It deletes only Bills whose recipe products are Lilly-Clothes apparel from player-owned worktables on all loaded maps. Do not delete unrelated Bills.
+- Register All removes exclusions and re-enables the dedicated Lilly-Clothes tailoring workbench recipes.

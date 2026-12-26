@@ -157,6 +157,85 @@ internal static class LillyClothesApparelSettingsApplier
         return updatedRecipeCount;
     }
 
+    public static void RemoveAllApparelRecipesFromWorkbenches(
+        LillyClothesSettings settings,
+        ModContentPack content,
+        out int disabledRecipeCount,
+        out int removedBillCount,
+        out int workbenchCount)
+    {
+        disabledRecipeCount = 0;
+        removedBillCount = 0;
+        workbenchCount = 0;
+        if (settings == null || content == null)
+            return;
+
+        settings.EnsureDefaults();
+        List<ThingDef> apparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
+            .Where(def => def != null && def.apparel != null
+                && def.recipeMaker != null && def.modContentPack == content)
+            .ToList();
+        if (apparelDefs.Count == 0)
+            return;
+
+        // Persist the disabled state so removed recipes do not return after loading a save.
+        HashSet<string> allOwnApparelNames = new(
+            apparelDefs.Select(def => def.defName), StringComparer.Ordinal);
+        foreach (string defName in allOwnApparelNames)
+        {
+            if (!settings.DisabledRecipeApparelDefNames.Contains(defName))
+                settings.DisabledRecipeApparelDefNames.Add(defName);
+        }
+
+        // Register All explicitly restores the dedicated bench and clears this exclusion list.
+        foreach (ThingDef apparelDef in apparelDefs)
+            apparelDef.recipeMaker.recipeUsers = new List<ThingDef>();
+
+        disabledRecipeCount = UpdateImpliedRecipes(apparelDefs, settings);
+        RefreshWorkTableRecipeCaches();
+
+        HashSet<RecipeDef> ownedRecipes = new(
+            DefDatabase<RecipeDef>.AllDefsListForReading.Where(recipe =>
+                recipe != null
+                && recipe.products != null
+                && recipe.products.Any(product =>
+                    product?.thingDef?.apparel != null
+                    && product.thingDef.modContentPack == content)
+                && !recipe.products.Any(product =>
+                    product?.thingDef?.apparel != null
+                    && product.thingDef.modContentPack != content)));
+
+        if (Current.Game?.Maps != null)
+        {
+            foreach (Map map in Current.Game.Maps)
+            {
+                if (map?.listerBuildings == null)
+                    continue;
+
+                foreach (Building_WorkTable table
+                    in map.listerBuildings.AllBuildingsColonistOfClass<Building_WorkTable>())
+                {
+                    if (table?.BillStack == null)
+                        continue;
+
+                    workbenchCount++;
+                    List<Bill> billsToRemove = table.BillStack.Bills
+                        .Where(bill => bill != null && ownedRecipes.Contains(bill.recipe))
+                        .ToList();
+                    foreach (Bill bill in billsToRemove)
+                    {
+                        table.BillStack.Delete(bill);
+                        removedBillCount++;
+                    }
+                }
+            }
+        }
+
+        Log.Message("[Lilly-Clothes] 전체 작업대 레시피 제거: 비활성 레시피 "
+            + disabledRecipeCount + "개, 작업대 " + workbenchCount
+            + "개, 제거 Bill " + removedBillCount + "개.");
+    }
+
     public static bool RegisterApparelRecipesOnWorkbench(
         Building_WorkTable table,
         LillyClothesSettings settings,

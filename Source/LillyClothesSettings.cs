@@ -30,6 +30,10 @@ public sealed class LillyClothesSettings : ModSettings
     public int BulkRecipeBillCount = 10;
     public bool BulkRecipeBillIncludeEquipped;
 
+    // Source apparel Defs whose appearance can be rolled by the random-texture apparel.
+    public List<string> RandomTextureSourceDefNames = new();
+    public bool RandomTextureSourceDefsInitialized;
+
     public bool UseCustomProductCount;
     public int CustomProductCount = 1;
     public bool UseCustomWorkAmount;
@@ -90,6 +94,10 @@ public sealed class LillyClothesSettings : ModSettings
         Scribe_Values.Look(ref BulkRecipeBillCount, "bulkRecipeBillCount", 10);
         Scribe_Values.Look(ref BulkRecipeBillIncludeEquipped,
             "bulkRecipeBillIncludeEquipped", false);
+        Scribe_Collections.Look(ref RandomTextureSourceDefNames,
+            "randomTextureSourceDefNames", LookMode.Value);
+        Scribe_Values.Look(ref RandomTextureSourceDefsInitialized,
+            "randomTextureSourceDefsInitialized", false);
 
         Scribe_Values.Look(ref UseCustomProductCount, "useCustomProductCount", false);
         Scribe_Values.Look(ref CustomProductCount, "customProductCount", 1);
@@ -143,6 +151,7 @@ public sealed class LillyClothesSettings : ModSettings
         CustomCostMaterials ??= new List<ApparelCostSetting>();
         CustomStuffCategoryDefNames ??= new List<string>();
         DisabledRecipeApparelDefNames ??= new List<string>();
+        RandomTextureSourceDefNames ??= new List<string>();
         ColorableApparelDefNames = (ColorableApparelDefNames ?? new List<string>())
             .Where(name => !string.IsNullOrWhiteSpace(name))
             .Select(name => name.Trim())
@@ -170,6 +179,7 @@ public sealed class LillyClothesSettings : ModSettings
             || string.IsNullOrWhiteSpace(entry.ThingDefName) || entry.Count <= 0);
         RemoveEmptyDuplicates(CustomStuffCategoryDefNames);
         RemoveEmptyDuplicates(DisabledRecipeApparelDefNames);
+        RemoveEmptyDuplicates(RandomTextureSourceDefNames);
 
         if (!statDefaultsInitialized && DefDatabase<StatDef>.AllDefsListForReading.Count > 0)
         {
@@ -351,6 +361,35 @@ public sealed class LillyClothesSettings : ModSettings
     }
 
     /// <summary>
+    /// Seeds the initial sample apparel only after all Defs are available.
+    /// An empty pool is a valid user configuration after initialization.
+    /// </summary>
+    public bool EnsureRandomTextureSourceDefaults(ModContentPack content)
+    {
+        if (RandomTextureSourceDefsInitialized || content == null
+            || DefDatabase<ThingDef>.AllDefsListForReading.Count == 0)
+            return false;
+
+        RandomTextureSourceDefNames ??= new List<string>();
+        foreach (string defName in new[]
+        {
+            "Lilly_Lilly_Dress",
+            "Lilly_Lilly_BlueDress",
+            "Lilly_Lilly_RedDress",
+            "Lilly_Lilly_GreenDress"
+        })
+        {
+            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+            if (def?.apparel != null && def.modContentPack == content
+                && !RandomTextureSourceDefNames.Contains(defName))
+                RandomTextureSourceDefNames.Add(defName);
+        }
+
+        RandomTextureSourceDefsInitialized = true;
+        return true;
+    }
+
+    /// <summary>
     /// Migrates the legacy global CompColorable option after all Defs are loaded.
     /// A legacy save with dyeing enabled keeps all currently available apparel dyeable.
     /// </summary>
@@ -414,6 +453,8 @@ public sealed class LillyClothesSettings : ModSettings
             source.ColorableApparelDefNames ?? new List<string>());
         ColorableApparelSettingsInitialized = source.ColorableApparelSettingsInitialized;
         BulkRecipeBillIncludeEquipped = source.BulkRecipeBillIncludeEquipped;
+        RandomTextureSourceDefNames = new List<string>(source.RandomTextureSourceDefNames ?? new List<string>());
+        RandomTextureSourceDefsInitialized = source.RandomTextureSourceDefsInitialized;
         UseCustomProductCount = source.UseCustomProductCount;
         CustomProductCount = source.CustomProductCount;
         UseCustomWorkAmount = source.UseCustomWorkAmount;

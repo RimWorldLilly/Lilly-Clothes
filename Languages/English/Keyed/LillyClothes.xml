@@ -6,6 +6,33 @@
   <LillyClothes_HideBaseBodyForAllApparel_Description>When enabled, regular apparel from other mods also hides the base body. Headwear and eyewear layers alone do not trigger this option.</LillyClothes_HideBaseBodyForAllApparel_Description>
   <LillyClothes_RemoveCompColorable>Preserve authored apparel colors (remove CompColorable)</LillyClothes_RemoveCompColorable>
   <LillyClothes_RemoveCompColorable_Description>Enabled by default. Removes manual recoloring support from Lilly-Clothes apparel and headwear. Stuff ingredient colors remain excluded from crafted products even when this option is off. New items update immediately; existing items use the current component setup after the saved game is loaded again.</LillyClothes_RemoveCompColorable_Description>
+  <LillyClothes_ColorTileEnabled>Dye enabled · click to disable</LillyClothes_ColorTileEnabled>
+  <LillyClothes_ColorTileDisabled>Dye disabled · click to enable</LillyClothes_ColorTileDisabled>
+  <LillyClothes_ManagementToolsHeader>Apparel management tools</LillyClothes_ManagementToolsHeader>
+  <LillyClothes_OpenApparelSettingsTooltip>Manage shared stats, crafting materials, recipes, and presets for Lilly-Clothes apparel.</LillyClothes_OpenApparelSettingsTooltip>
+  <LillyClothes_OpenColorSettingsTooltip>Click an apparel icon tile to toggle dye permission for that apparel Def.</LillyClothes_OpenColorSettingsTooltip>
+  <LillyClothes_OpenRandomTextureSettings>Manage random apparel texture pool</LillyClothes_OpenRandomTextureSettings>
+  <LillyClothes_OpenRandomTextureSettingsTooltip>Choose which source apparel appearances can be rolled by Random Texture Apparel. Select a mod on the left and click apparel tiles on the right to add or remove them from the pool. Source stats and crafting settings are not copied; configure the random apparel's stats in the Apparel Preset Manager.</LillyClothes_OpenRandomTextureSettingsTooltip>
+  <LillyClothes_RandomTextureWindowTitle>Manage random apparel texture pool</LillyClothes_RandomTextureWindowTitle>
+  <LillyClothes_RandomTextureWindowDescription>Select a mod on the left and click apparel tiles on the right to include or exclude appearances from the random pool. Use the direction buttons to inspect worn textures. The chosen appearance is stored on each item when it is created. Source stats, materials, and recipes are not copied. Edit the Random Texture Apparel Def's stats in the Apparel Preset Manager.</LillyClothes_RandomTextureWindowDescription>
+  <LillyClothes_RandomTextureAllMods>All mods</LillyClothes_RandomTextureAllMods>
+  <LillyClothes_RandomTextureModSearch>Search mods</LillyClothes_RandomTextureModSearch>
+  <LillyClothes_RandomTextureApparelSearch>Search apparel name or DefName</LillyClothes_RandomTextureApparelSearch>
+  <LillyClothes_RandomTextureDirection>Preview direction</LillyClothes_RandomTextureDirection>
+  <LillyClothes_RandomTextureNorth>North</LillyClothes_RandomTextureNorth>
+  <LillyClothes_RandomTextureEast>East</LillyClothes_RandomTextureEast>
+  <LillyClothes_RandomTextureSouth>South</LillyClothes_RandomTextureSouth>
+  <LillyClothes_RandomTextureWest>West</LillyClothes_RandomTextureWest>
+  <LillyClothes_RandomTexturePoolCount>{0} in random pool / {1} currently visible</LillyClothes_RandomTexturePoolCount>
+  <LillyClothes_RandomTexturePoolEnabled>In random pool · click to remove</LillyClothes_RandomTexturePoolEnabled>
+  <LillyClothes_RandomTexturePoolDisabled>Not in random pool · click to add</LillyClothes_RandomTexturePoolDisabled>
+  <LillyClothes_RandomTextureAddVisible>Add all visible</LillyClothes_RandomTextureAddVisible>
+  <LillyClothes_RandomTextureRemoveVisible>Remove all visible</LillyClothes_RandomTextureRemoveVisible>
+  <LillyClothes_RandomTextureNoApparel>No compatible apparel is available in the selected mod.</LillyClothes_RandomTextureNoApparel>
+  <LillyClothes_RemoveAllCurrentModRecipes>Remove Lilly-Clothes recipes from all workbenches</LillyClothes_RemoveAllCurrentModRecipes>
+  <LillyClothes_RemoveAllCurrentModRecipesTooltip>Checks every player-owned workbench on all loaded maps, removes only Bills that produce Lilly-Clothes apparel, and disables those recipes. Bills from other mods are preserved. Use Register All Recipes to enable them again.</LillyClothes_RemoveAllCurrentModRecipesTooltip>
+  <LillyClothes_ConfirmRemoveAllCurrentModRecipes>Disable Lilly-Clothes apparel recipes and remove their Bills from every player-owned workbench? Bills from other mods will be kept. Continue?</LillyClothes_ConfirmRemoveAllCurrentModRecipes>
+  <LillyClothes_AllCurrentModRecipesRemoved>Disabled {0} Lilly-Clothes recipes and removed {2} Bills from {1} workbenches.</LillyClothes_AllCurrentModRecipesRemoved>
   <LillyClothes_MainAppearanceSettingsHeader>Appearance and general settings</LillyClothes_MainAppearanceSettingsHeader>
   <LillyClothes_MainBillSettingsHeader>Default bill settings</LillyClothes_MainBillSettingsHeader>
   <LillyClothes_ColorSettingsDescription>Coloring is disabled by default. Select the apparel Defs that should allow dyeing below. Changes affect newly created items.</LillyClothes_ColorSettingsDescription>

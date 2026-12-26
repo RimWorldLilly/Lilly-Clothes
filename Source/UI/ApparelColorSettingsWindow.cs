@@ -127,6 +127,17 @@ public sealed class ApparelColorSettingsWindow : Window
                 if (enabled)
                     Widgets.DrawHighlightSelected(tile);
 
+                // Clicking anywhere on the apparel tile toggles its dye permission.
+                if (Widgets.ButtonInvisible(tile))
+                {
+                    enabled = !enabled;
+                    settings.SetApparelColorable(def.defName, enabled);
+                    mod.ApplyApparelColorSettings(new[] { def });
+                }
+
+                if (enabled)
+                    Widgets.DrawHighlightSelected(tile);
+
                 float iconSize = Mathf.Clamp(Mathf.Min(tileWidth - 12f, 64f), 40f, 64f);
                 Rect iconRect = new(
                     tile.x + (tile.width - iconSize) * 0.5f,
@@ -135,21 +146,20 @@ public sealed class ApparelColorSettingsWindow : Window
                     iconSize);
                 Widgets.DefIcon(iconRect, def, null, 1f, null, true);
 
-                Rect checkRect = new(
-                    tile.x + 3f,
-                    tile.y + 70f,
-                    tile.width - 6f,
-                    30f);
-                Widgets.CheckboxLabeled(
-                    checkRect,
-                    Text.ClampTextWithEllipsis(checkRect, def.LabelCap.ToString()),
-                    ref enabled);
-
-                if (enabled != settings.IsApparelColorable(def.defName))
-                {
-                    settings.SetApparelColorable(def.defName, enabled);
-                    mod.ApplyApparelColorSettings(new[] { def });
-                }
+                TextAnchor previousAnchor = Text.Anchor;
+                bool previousWordWrap = Text.WordWrap;
+                Text.Anchor = TextAnchor.MiddleCenter;
+                Text.WordWrap = false;
+                Rect tileLabelRect = new(tile.x + 3f, tile.y + 70f,
+                    tile.width - 6f, 30f);
+                string stateLabel = enabled
+                    ? "LillyClothes_ColorTileEnabled".Translate()
+                    : "LillyClothes_ColorTileDisabled".Translate();
+                Widgets.Label(tileLabelRect,
+                    Text.ClampTextWithEllipsis(tileLabelRect, def.LabelCap.ToString())
+                    + "\\n" + stateLabel);
+                Text.Anchor = previousAnchor;
+                Text.WordWrap = previousWordWrap;
 
                 TooltipHandler.TipRegion(tile,
                     def.LabelCap + "\n" + def.defName

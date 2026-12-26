@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <LillyClothes_RandomTextureApparel.label>랜덤텍스쳐의상</LillyClothes_RandomTextureApparel.label>
-  <LillyClothes_RandomTextureApparel.description>생성 시 무작위로 외형이 결정되는 장식용 의상입니다. 개별 의상의 외형은 저장 후에도 유지됩니다.</LillyClothes_RandomTextureApparel.description>
+  <LillyClothes_RandomTextureApparel.description>생성 시 선택된 원본 의상 외형을 개별 아이템에 저장하는 장식용 의상입니다. 원본 의상의 스탯이나 제작 설정은 복사하지 않습니다.</LillyClothes_RandomTextureApparel.description>
 </LanguageData>

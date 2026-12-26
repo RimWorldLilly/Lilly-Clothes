@@ -6,6 +6,7 @@ using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using UnityEngine;
 
 namespace Lilly.Clothes;
 
@@ -23,6 +24,7 @@ public sealed class LillyClothesMod : Mod
     {
         Settings.CopyFrom(source);
         Settings.EnsureDefaults();
+        Settings.EnsureRandomTextureSourceDefaults(Content);
         Settings.EnsureColorableApparelDefaults(Content);
         LillyClothesFrameworkPresetMigration.MigrateIfNeeded(Settings, Content);
         frameworkSettingsHost.ApplyTargets(frameworkSettingsHost.GetTargets().ToList());
@@ -41,11 +43,12 @@ public sealed class LillyClothesMod : Mod
         LongEventHandler.ExecuteWhenFinished(() =>
         {
             Settings.EnsureDefaults();
+            bool randomTextureDefaultsInitialized = Settings.EnsureRandomTextureSourceDefaults(Content);
             bool colorSettingsMigrated = Settings.EnsureColorableApparelDefaults(Content);
             bool migrated = LillyClothesFrameworkPresetMigration.MigrateIfNeeded(Settings, Content);
             List<ThingDef> apparel = frameworkSettingsHost.GetTargets().ToList();
             frameworkSettingsHost.ApplyTargets(apparel);
-            if (colorSettingsMigrated || migrated || apparel.Count > 0)
+            if (randomTextureDefaultsInitialized || colorSettingsMigrated || migrated || apparel.Count > 0)
                 WriteSettings();
         });
     }
@@ -54,18 +57,19 @@ public sealed class LillyClothesMod : Mod
 
     public override void DoSettingsWindowContents(UnityEngine.Rect inRect)
     {
-        const float actionButtonHeight = 28f;
-        const float actionButtonGap = 6f;
-        const float columnGap = 10f;
-        float reservedHeight = actionButtonHeight * 2f + actionButtonGap + 4f;
-        float settingsHeight = UnityEngine.Mathf.Max(0f, inRect.height - reservedHeight);
-        float columnWidth = UnityEngine.Mathf.Max(0f, (inRect.width - columnGap) * 0.5f);
+        const float actionButtonHeight = 30f;
+        const float actionButtonGap = 8f;
+        const float columnGap = 8f;
+        float footerHeight = actionButtonHeight + 6f;
+        float settingsHeight = UnityEngine.Mathf.Max(0f, inRect.height - footerHeight);
+        float columnWidth = UnityEngine.Mathf.Max(0f, (inRect.width - columnGap * 2f) / 3f);
 
         bool previousGeneralLogs = Settings.EnableGeneralLogs;
         LillyClothesBulkRecipeBillMode previousBulkRecipeBillMode = Settings.BulkRecipeBillMode;
         int previousBulkRecipeBillCount = Settings.BulkRecipeBillCount;
         bool previousBulkRecipeBillIncludeEquipped = Settings.BulkRecipeBillIncludeEquipped;
 
+        // Column 1: general appearance settings.
         UnityEngine.Rect appearanceRect = new(
             inRect.x, inRect.y, columnWidth, settingsHeight);
         Widgets.DrawMenuSection(appearanceRect);
@@ -80,12 +84,12 @@ public sealed class LillyClothesMod : Mod
             "LillyClothes_HideBaseBodyForAllApparel".Translate(),
             ref Settings.HideBaseBodyForAllApparel);
         appearanceListing.Label("LillyClothes_HideBaseBodyForAllApparel_Description".Translate());
-        appearanceListing.Label("LillyClothes_ColorSettingsDescription".Translate());
         appearanceListing.CheckboxLabeled(
             "LillyClothes_EnableGeneralLogs".Translate(),
             ref Settings.EnableGeneralLogs);
         appearanceListing.End();
 
+        // Column 2: default Bill policy.
         UnityEngine.Rect billRect = new(
             appearanceRect.xMax + columnGap,
             inRect.y,
@@ -134,7 +138,6 @@ public sealed class LillyClothesMod : Mod
             billListing.Label("LillyClothes_BulkBillForeverDescription".Translate());
         }
 
-        // Synchronize this vanilla Bill flag on both existing and newly created Bills.
         billListing.CheckboxLabeled(
             "LillyClothes_BulkBillIncludeEquipped".Translate(),
             ref Settings.BulkRecipeBillIncludeEquipped);
@@ -165,44 +168,81 @@ public sealed class LillyClothesMod : Mod
                 false);
         }
 
-        UnityEngine.Rect registerAllRect = new(
-            inRect.x,
-            inRect.yMax - reservedHeight + 2f,
-            inRect.width,
-            actionButtonHeight);
-        TooltipHandler.TipRegion(
-            registerAllRect,
-            "LillyClothes_RegisterAllCurrentModRecipesTooltip".Translate());
-        if (Widgets.ButtonText(
-            registerAllRect,
-            "LillyClothes_RegisterAllCurrentModRecipes".Translate()))
-        {
-            RegisterAllCurrentModRecipes();
-        }
+        // Column 3: independent management tools, visually separate from both settings columns.
+        UnityEngine.Rect toolsRect = new(
+            billRect.xMax + columnGap,
+            inRect.y,
+            columnWidth,
+            settingsHeight);
+        Widgets.DrawMenuSection(toolsRect);
+        UnityEngine.Rect toolsContent = toolsRect.ContractedBy(8f);
+        Widgets.Label(new UnityEngine.Rect(toolsContent.x, toolsContent.y,
+                toolsContent.width, 28f),
+            "LillyClothes_ManagementToolsHeader".Translate());
 
-        float halfButtonWidth = (inRect.width - actionButtonGap) / 2f;
-        UnityEngine.Rect settingsButtonRect = new(
-            inRect.x,
-            registerAllRect.yMax + actionButtonGap,
-            halfButtonWidth,
-            actionButtonHeight);
-        if (Widgets.ButtonText(
-            settingsButtonRect,
+        float toolButtonY = toolsContent.y + 36f;
+        const float toolButtonHeight = 38f;
+        const float toolButtonGap = 10f;
+
+        UnityEngine.Rect presetButtonRect = new(
+            toolsContent.x, toolButtonY, toolsContent.width, toolButtonHeight);
+        TooltipHandler.TipRegion(presetButtonRect,
+            "LillyClothes_OpenApparelSettingsTooltip".Translate());
+        if (Widgets.ButtonText(presetButtonRect,
             "LillyClothes_OpenApparelSettings".Translate()))
         {
             Find.WindowStack.Add(new EquipmentSettingsWindow(frameworkSettingsHost));
         }
 
-        UnityEngine.Rect colorSettingsButtonRect = new(
-            settingsButtonRect.xMax + actionButtonGap,
-            settingsButtonRect.y,
-            halfButtonWidth,
-            actionButtonHeight);
-        if (Widgets.ButtonText(
-            colorSettingsButtonRect,
+        toolButtonY += toolButtonHeight + toolButtonGap;
+        UnityEngine.Rect colorButtonRect = new(
+            toolsContent.x, toolButtonY, toolsContent.width, toolButtonHeight);
+        TooltipHandler.TipRegion(colorButtonRect,
+            "LillyClothes_OpenColorSettingsTooltip".Translate());
+        if (Widgets.ButtonText(colorButtonRect,
             "LillyClothes_OpenColorSettings".Translate()))
         {
             Find.WindowStack.Add(new ApparelColorSettingsWindow(this));
+        }
+
+        toolButtonY += toolButtonHeight + toolButtonGap;
+        UnityEngine.Rect randomTextureButtonRect = new(
+            toolsContent.x, toolButtonY, toolsContent.width, toolButtonHeight);
+        TooltipHandler.TipRegion(randomTextureButtonRect,
+            "LillyClothes_OpenRandomTextureSettingsTooltip".Translate());
+        if (Widgets.ButtonText(randomTextureButtonRect,
+            "LillyClothes_OpenRandomTextureSettings".Translate()))
+        {
+            Find.WindowStack.Add(new RandomTextureSettingsWindow(this));
+        }
+
+        // Global actions are outside the three columns and span the full settings width.
+        float footerY = inRect.yMax - actionButtonHeight;
+        float halfButtonWidth = (inRect.width - actionButtonGap) * 0.5f;
+        UnityEngine.Rect registerAllRect = new(
+            inRect.x, footerY, halfButtonWidth, actionButtonHeight);
+        TooltipHandler.TipRegion(registerAllRect,
+            "LillyClothes_RegisterAllCurrentModRecipesTooltip".Translate());
+        if (Widgets.ButtonText(registerAllRect,
+            "LillyClothes_RegisterAllCurrentModRecipes".Translate()))
+        {
+            RegisterAllCurrentModRecipes();
+        }
+
+        UnityEngine.Rect removeAllRect = new(
+            registerAllRect.xMax + actionButtonGap,
+            footerY,
+            halfButtonWidth,
+            actionButtonHeight);
+        TooltipHandler.TipRegion(removeAllRect,
+            "LillyClothes_RemoveAllCurrentModRecipesTooltip".Translate());
+        if (Widgets.ButtonText(removeAllRect,
+            "LillyClothes_RemoveAllCurrentModRecipes".Translate()))
+        {
+            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                "LillyClothes_ConfirmRemoveAllCurrentModRecipes".Translate(),
+                RemoveAllCurrentModRecipes,
+                true));
         }
     }
 
@@ -232,6 +272,26 @@ public sealed class LillyClothesMod : Mod
     {
         Settings.BulkRecipeBillMode = mode;
         WriteSettings();
+    }
+
+    internal void SaveRandomTextureSettings()
+    {
+        WriteSettings();
+    }
+
+    private void RemoveAllCurrentModRecipes()
+    {
+        LillyClothesApparelSettingsApplier.RemoveAllApparelRecipesFromWorkbenches(
+            Settings, Content,
+            out int disabledRecipeCount,
+            out int removedBillCount,
+            out int workbenchCount);
+        WriteSettings();
+        Messages.Message(
+            "LillyClothes_AllCurrentModRecipesRemoved".Translate(
+                disabledRecipeCount, workbenchCount, removedBillCount),
+            MessageTypeDefOf.PositiveEvent,
+            false);
     }
 
     private void RegisterAllCurrentModRecipes()

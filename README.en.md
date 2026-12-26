@@ -150,7 +150,7 @@ When the side-view body reference is tilted, the clothing must follow the same d
 Choose which apparel Defs retain `CompColorable`.
 
 - Dyeing is disabled by default. Only selected apparel retains `CompColorable` and can be recolored at the styling station.
-- **Per-apparel dye settings** uses a grid of apparel icon tiles with item names and checkboxes. Search matches both labels and DefNames; individual toggles and allow/disable-all actions are retained. Only visible tile rows are drawn while scrolling to keep large apparel lists responsive.
+- **Per-apparel dye settings** uses a grid of apparel icon tiles with item names and checkboxes. Search matches both labels and DefNames; clicking the full apparel tile toggles its state, alongside allow/disable-all actions. Only visible tile rows are drawn while scrolling to keep large apparel lists responsive.
 - Saves from versions where the old global coloring-removal option was disabled are migrated with all existing Lilly-Clothes apparel allowed. Saves that used the old default (dyeing disabled) keep that behavior.
 - This changes the component setup on the Def and therefore applies to newly created apparel items. Existing item instances are not retroactively modified.
 - Other Lilly Framework appearance settings, such as preset-specific base-body hiding, remain available. The old preset-wide `CompColorable` removal value is ignored; this per-apparel allow-list takes precedence.
@@ -165,3 +165,20 @@ Enable **Hide base body when wearing Lilly-Clothes apparel** in Mod Settings to 
 - Head, hair, hats, apparel, and other render nodes remain visible.
 - The base body becomes visible again after all qualifying apparel is removed.
 - The setting also applies to pawn portraits.
+
+
+## Random Texture Apparel
+
+- The single Def is `LillyClothes_RandomTextureApparel`. Each created item stores the chosen source apparel DefName in its ThingComp, so changing the pool later does not change existing items.
+- Use **Manage random apparel texture pool** in Mod Options. The left pane filters by mod; the right pane displays clickable apparel texture tiles from compatible apparel Defs across loaded mods. North, East, South, and West worn-texture previews are available.
+- Only the source apparel's worn and ground graphics are borrowed. Its stats, recipes, materials, layers, and components are not copied. Configure the Random Texture Apparel Def's Stat Base / Factor / Offset independently in the **Apparel Preset Manager**.
+
+## Remove Lilly-Clothes recipes from all workbenches
+
+- **Remove Lilly-Clothes recipes from all workbenches** scans player-owned workbenches on all loaded maps and deletes only Bills whose products are Lilly-Clothes apparel.
+- The disabled state is saved, so these recipes remain unavailable after reloading a save. Use **Register all recipes** to enable them again.
+- Bills belonging to other mods are preserved.
+
+## Dye permission tiles
+
+- The per-apparel dye window now uses the full apparel icon tile as the toggle instead of a checkbox. Enabled tiles use the selected highlight.
