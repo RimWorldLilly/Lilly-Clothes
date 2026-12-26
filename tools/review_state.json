@@ -1728,6 +1728,12 @@
    "kind": "headwear",
    "text": "측면 이상했어. 전부 다시",
    "time": 1798270570.0574868
+  },
+  {
+   "name": "GreyTieredGothicDress",
+   "kind": "clothing",
+   "text": "측면 텍스쳐 깨졌어. 전부다 다시해.",
+   "time": 1798273233.2702904
   }
  ],
  "history": [
@@ -12340,6 +12346,14 @@
    ],
    "injected": {},
    "time": 1798270718.540662
+  },
+  {
+   "action": "instruction",
+   "name": "GreyTieredGothicDress",
+   "kind": "clothing",
+   "text": "측면 텍스쳐 깨졌어. 전부다 다시해.",
+   "was_failed": false,
+   "time": 1798273233.2702923
   }
  ]
 }
