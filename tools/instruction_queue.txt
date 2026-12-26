@@ -9,3 +9,5 @@ clothing	CreamKnitBlackSkirtSet	목부분 장식 뺀걸로 다시 그려
 clothing	GreyTieredGothicDress	상체폭 너무 좁음
 clothing	NavyBlazerBluePlaidSkirtUniform	흰색버전으로 변경
 clothing	NavySweaterScarfPlaidSkirtSet	팔 제거로 다시그리기
+hair	LavenderStreakCatEarLongHair	너무커
+hair	MediumWaveHair	정면 외각선에 계단현상 보여

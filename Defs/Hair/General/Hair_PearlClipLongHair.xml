@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- PearlClipLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_PearlClipLongHair</defName>
+    <label>pearl clip long hair</label>
+    <texPath>Hair/General/PearlClipLongHair/PearlClipLongHair</texPath>
+  </HairDef>
+</Defs>

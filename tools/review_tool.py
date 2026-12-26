@@ -34,6 +34,10 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            기록된 지시는 처리 후
            py -3 tools\review_tool.py --clear-instruction <이름> 으로
            판정 큐에 되돌린다. Z로 지시 기록도 복원할 수 있다.
+  Tab      샘플 헤어(Matriarch) 표시/숨김 토글. 옷은 샘플 헤어를
+           옷 위에, 모자는 샘플 헤어 위에 그려서 보여준다. 헤어 항목
+           판정 때는 후보 헤어 자체를 숨겼다 보여준다. 샘플 헤어는
+           화면 합성에만 쓰고 저장되는 프리뷰에는 넣지 않는다.
   O        설정창: 유사도 해시 크기와 검사 거리값(기준 이내 비율)을
            바꿔 tools/review_settings.json 에 저장한다. 다음 실행 때도
            저장된 값을 쓴다. 해시 캐시는 크기별로 따로 보관되므로,
@@ -1112,8 +1116,19 @@ class Composer:
                 return self._load(path)
         raise FileNotFoundError(f"얼굴 기준 png 없음: {direction}")
 
-    def panel(self, item, direction, transform, bottom):
-        """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선)."""
+    def sample_hair(self, direction):
+        """샘플 헤어 Matriarch_<방향>.png. 없으면 None (표시만 생략)."""
+        path = self.ref / f"Matriarch_{direction}.png"
+        return self._load(path) if path.exists() else None
+
+    def panel(self, item, direction, transform, bottom,
+              hair_visible=True, sample_hair=False):
+        """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선).
+
+        sample_hair=True면 Matriarch 샘플 헤어를 화면 합성에만 얹는다
+        (옷 위 / 모자 아래). hair_visible=False면 샘플 헤어를 숨기고,
+        헤어 항목이면 후보 헤어 자체를 숨긴다.
+        """
         cloth = Image.open(item.tex_path(direction)).convert("RGBA")
         if transform is not None and transform.changed:
             cloth = transform.apply_to_image(
@@ -1126,27 +1141,56 @@ class Composer:
         y = round(52 * s / 128)          # 몸통 y
         hy = y - round(40 * s / 128)     # 머리 y (=12 at 128)
         item_y = hy if item.kind in ("hair", "headwear") else y
+        # 샘플 헤어는 헤어 텍스처와 같은 자리(머리 y)에, 캔버스 너비에
+        # 맞춰 축소해 얹는다 (Matriarch 원본 256x256).
+        sample = None
+        if sample_hair and hair_visible and item.kind != "hair":
+            sample = self.sample_hair(direction)
+            if sample is not None and sample.width != s:
+                sample = sample.resize((s, s), Image.LANCZOS)
+        show_item = hair_visible or item.kind != "hair"
         panel = Image.new("RGBA", (s, int(s * 1.5)), (0, 0, 0, 0))
         if bottom:  # 아이템 뒤, 몸/머리 앞 반투명
-            panel.alpha_composite(cloth, (0, item_y))
+            if sample is not None and item.kind == "headwear":
+                panel.alpha_composite(sample, (0, hy))   # 모자 아래
+            if show_item:
+                panel.alpha_composite(cloth, (0, item_y))
+            if sample is not None and item.kind != "headwear":
+                panel.alpha_composite(sample, (0, hy))   # 옷 위
             panel.alpha_composite(ghost(body), (0, y))
             panel.alpha_composite(ghost(head), (0, hy))
         else:       # 몸/머리 뒤 불투명, 아이템 앞 불투명
             panel.alpha_composite(body, (0, y))
             panel.alpha_composite(head, (0, hy))
-            panel.alpha_composite(cloth, (0, item_y))
+            if sample is not None and item.kind == "headwear":
+                panel.alpha_composite(sample, (0, hy))   # 모자 아래
+            if show_item:
+                panel.alpha_composite(cloth, (0, item_y))
+            if sample is not None and item.kind != "headwear":
+                panel.alpha_composite(sample, (0, hy))   # 옷 위
         resize = Image.NEAREST if s == 128 else Image.LANCZOS
         return panel.resize((192, 288), resize)
 
-    def compose(self, item, transforms):
-        """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선)."""
+    def compose(self, item, transforms, hair_visible=True,
+                sample_hair=False):
+        """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선).
+
+        기본값은 저장 프리뷰용이라 샘플 헤어를 넣지 않는다. 판정
+        화면에서만 sample_hair=True로 Matriarch를 얹어 보여준다.
+        """
         canvas = Image.new("RGBA", (576, 576), BG)
         for i, d in enumerate(DIRS):
             t = transforms.get(d) if transforms else None
-            canvas.alpha_composite(self.panel(item, d, t, bottom=False),
-                                   (i * 192, 0))
-            canvas.alpha_composite(self.panel(item, d, t, bottom=True),
-                                   (i * 192, 288))
+            canvas.alpha_composite(
+                self.panel(item, d, t, bottom=False,
+                           hair_visible=hair_visible,
+                           sample_hair=sample_hair),
+                (i * 192, 0))
+            canvas.alpha_composite(
+                self.panel(item, d, t, bottom=True,
+                           hair_visible=hair_visible,
+                           sample_hair=sample_hair),
+                (i * 192, 288))
         return canvas
 
     def write_preview(self, item):
@@ -1496,6 +1540,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
              "dir": "south",
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
+             "show_hair": True,   # Tab으로 샘플 헤어 표시/숨김
              "settings": settings}
 
     win = tk.Tk()
@@ -1539,8 +1584,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         ("size", "[편집-사이즈] 방향키 크기(↓← 축소 ↑→ 확대) · "
                  "Shift+방향키 이동 조정 · A/D 측면 기울기 · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
-        ("common", "[공통] 1/2/3 정/후/측면 선택 · R 다시 만들기 · "
-                   "Q 지시 입력(처리 후 다음) · O 설정(해시 크기/검사 거리)"),
+        ("common", "[공통] 1/2/3 정/후/측면 선택 · Tab 샘플 헤어 표시/숨김 · "
+                   "R 다시 만들기 · Q 지시 입력(처리 후 다음) · "
+                   "O 설정(해시 크기/검사 거리)"),
     ]
     help_labels = {}
     for group, text in help_lines:
@@ -1580,6 +1626,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         status.config(
             fg=mode_colors[state["mode"]],
             text=f"모드: {mode} · 선택: {DIR_LABEL[state['dir']]}"
+                 f" · 샘플 헤어 {'표시' if state['show_hair'] else '숨김'}"
                  + (f" · {msg}" if msg else ""))
         for d in DIRS:
             selected = d == state["dir"]
@@ -1598,7 +1645,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else "#8b8fa3",
                 font=("Malgun Gothic", 10, "bold") if group == active_group
                 else ("Malgun Gothic", 10))
-        img = composer.compose(item, state["transforms"])
+        img = composer.compose(item, state["transforms"],
+                               hair_visible=state["show_hair"],
+                               sample_hair=True)
         photo["img"] = ImageTk.PhotoImage(img)
         canvas.delete("all")
         canvas.create_image(0, 0, anchor="nw", image=photo["img"])
@@ -1831,6 +1880,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         key = event.keysym.lower()
         shift = bool(event.state & 0x0001)
         item = current()
+        if key == "tab":
+            # 샘플 헤어 표시/숨김 (헤어 항목이면 후보 헤어 자체).
+            # 포커스 이동으로 새지 않게 break로 막는다.
+            state["show_hair"] = not state["show_hair"]
+            refresh("샘플 헤어 표시" if state["show_hair"]
+                    else "샘플 헤어 숨김")
+            return "break"
         if key == "o":
             open_settings()
             return

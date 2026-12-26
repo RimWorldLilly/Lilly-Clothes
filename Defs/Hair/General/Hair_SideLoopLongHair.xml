@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- SideLoopLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SideLoopLongHair</defName>
+    <label>side loop long hair</label>
+    <texPath>Hair/General/SideLoopLongHair/SideLoopLongHair</texPath>
+  </HairDef>
+</Defs>
