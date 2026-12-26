@@ -9,7 +9,6 @@ WhiteSailorLongDress # 사용자 통과
 WhiteBlueSchoolUniform # 사용자 통과
 WhiteRedShrineDress # 사용자 통과
 WhiteBlackOffShoulderMaidDress # 사용자 통과
-RedFurCoat # 사용자 통과
 ClassicMaidLongDress # 사용자 통과
 NavyWhiteAcademyUniform # 사용자 통과
 WhiteBlackNunMaidDress # 사용자 통과
@@ -311,3 +310,35 @@ WhiteCatPrintCoatSet # 사용자 통과 (review_tool)
 WhiteDoubleBreastedCoatDress # 사용자 통과 (review_tool)
 WhiteFrillCapeCoatDress # 사용자 통과 (review_tool)
 WhiteFurCapeCoat # 사용자 통과 (review_tool)
+WhiteFurCapeletBlackDress # 사용자 통과 (review_tool)
+WhiteFurTrimDress # 사용자 통과 (review_tool)
+WhiteGoldDiamondSlitGown # 사용자 통과 (review_tool)
+WhiteHoodieBluePlaidTieUniform # 사용자 통과 (review_tool)
+WhiteJacketBlackFrillSkirtSet # 사용자 통과 (review_tool)
+WhiteLongFrillDress # 사용자 통과 (review_tool)
+WhiteNavyCapeDress # 사용자 통과 (review_tool)
+WhiteOffShoulderLaceDress # 사용자 통과 (review_tool)
+WhitePinkChineseDress # 사용자 통과 (review_tool)
+WhitePinkMoonKimono # 사용자 통과 (review_tool)
+WhitePinkPrincessCapeDress # 사용자 통과 (review_tool)
+WhitePurpleFurSleeveSet # 사용자 통과 (review_tool)
+WhiteRedPianoCoatSet # 사용자 통과 (review_tool)
+WhiteRedRoseCorsetDress # 사용자 통과 (review_tool)
+WhiteRoseCollarLongCoat # 사용자 통과 (review_tool)
+WhiteRuffleBlouseGreySkirtSet # 사용자 통과 (review_tool)
+WhiteSailorCollarCoatDress # 사용자 통과 (review_tool)
+WhiteSailorGreyPlaidSkirtSet # 사용자 통과 (review_tool)
+WhiteSailorPinkPlaidSkirtSet # 사용자 통과 (review_tool)
+WhiteShirtGreyPlaidSkirtUniform # 사용자 통과 (review_tool)
+WhiteSkyFrillDress # 사용자 통과 (review_tool)
+WineFurCapeCoat # 사용자 통과 (review_tool)
+WineFurCollarCoatDress # 사용자 통과 (review_tool)
+YellowKimonoDress # 사용자 통과 (review_tool)
+YellowKimonoMaidDress # 사용자 통과 (review_tool)
+BlackBatMiniTopHat # 사용자 통과 (review_tool)
+BlackMiniTopHat # 사용자 통과 (review_tool)
+BlackRibbonBeret # 사용자 통과 (review_tool)
+BlackWhiteFloralBeret # 사용자 통과 (review_tool)
+BunnyEarHeadband # 사용자 통과 (review_tool)
+BurgundyRibbonBeret # 사용자 통과 (review_tool)
+PurpleFlowerHairOrnament # 사용자 통과 (review_tool)

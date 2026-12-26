@@ -236,7 +236,39 @@
   "WhiteCatPrintCoatSet",
   "WhiteDoubleBreastedCoatDress",
   "WhiteFrillCapeCoatDress",
-  "WhiteFurCapeCoat"
+  "WhiteFurCapeCoat",
+  "WhiteFurCapeletBlackDress",
+  "WhiteFurTrimDress",
+  "WhiteGoldDiamondSlitGown",
+  "WhiteHoodieBluePlaidTieUniform",
+  "WhiteJacketBlackFrillSkirtSet",
+  "WhiteLongFrillDress",
+  "WhiteNavyCapeDress",
+  "WhiteOffShoulderLaceDress",
+  "WhitePinkChineseDress",
+  "WhitePinkMoonKimono",
+  "WhitePinkPrincessCapeDress",
+  "WhitePurpleFurSleeveSet",
+  "WhiteRedPianoCoatSet",
+  "WhiteRedRoseCorsetDress",
+  "WhiteRoseCollarLongCoat",
+  "WhiteRuffleBlouseGreySkirtSet",
+  "WhiteSailorCollarCoatDress",
+  "WhiteSailorGreyPlaidSkirtSet",
+  "WhiteSailorPinkPlaidSkirtSet",
+  "WhiteShirtGreyPlaidSkirtUniform",
+  "WhiteSkyFrillDress",
+  "WineFurCapeCoat",
+  "WineFurCollarCoatDress",
+  "YellowKimonoDress",
+  "YellowKimonoMaidDress",
+  "BlackBatMiniTopHat",
+  "BlackMiniTopHat",
+  "BlackRibbonBeret",
+  "BlackWhiteFloralBeret",
+  "BunnyEarHeadband",
+  "BurgundyRibbonBeret",
+  "PurpleFlowerHairOrnament"
  ],
  "failed": [],
  "remake": [
@@ -1024,6 +1056,491 @@
    "name": "WhiteCoatNavyPolkaBowSet",
    "kind": "clothing",
    "time": 1798263076.8300261
+  },
+  {
+   "name": "WhiteGoldWingPleatedDress",
+   "kind": "clothing",
+   "time": 1798263161.094828
+  },
+  {
+   "name": "WhiteGreenCoatDress",
+   "kind": "clothing",
+   "time": 1798263164.2950966
+  },
+  {
+   "name": "WhiteGreySailorUniform",
+   "kind": "clothing",
+   "time": 1798263165.2636561
+  },
+  {
+   "name": "WhiteHeartGemStraplessBridalDress",
+   "kind": "clothing",
+   "time": 1798263168.863552
+  },
+  {
+   "name": "WhiteJacketBeigeCardiganUniform",
+   "kind": "clothing",
+   "time": 1798263174.1911564
+  },
+  {
+   "name": "WhiteJacketNavySailorSkirtSet",
+   "kind": "clothing",
+   "time": 1798263186.7431777
+  },
+  {
+   "name": "WhiteKnitOffShoulderDress",
+   "kind": "clothing",
+   "time": 1798263192.1438591
+  },
+  {
+   "name": "WhiteLaceCamisoleBlueSkirtSet",
+   "kind": "clothing",
+   "time": 1798263192.975421
+  },
+  {
+   "name": "WhiteLaceOffShoulderLongGown",
+   "kind": "clothing",
+   "time": 1798263194.1439695
+  },
+  {
+   "name": "WhiteLavenderCorsetBodysuit",
+   "kind": "clothing",
+   "time": 1798263196.407411
+  },
+  {
+   "name": "WhiteMagentaTrimBeltedDress",
+   "kind": "clothing",
+   "time": 1798263206.0803568
+  },
+  {
+   "name": "WhiteMermaidRedScarfGown",
+   "kind": "clothing",
+   "time": 1798263206.7437775
+  },
+  {
+   "name": "WhiteNavyBowDress",
+   "kind": "clothing",
+   "time": 1798263208.7598298
+  },
+  {
+   "name": "WhiteNavyCatEarDress",
+   "kind": "clothing",
+   "time": 1798263220.96796
+  },
+  {
+   "name": "WhiteNavyChineseCapeDress",
+   "kind": "clothing",
+   "time": 1798263223.1199837
+  },
+  {
+   "name": "WhiteNavyQipaoLongDress",
+   "kind": "clothing",
+   "time": 1798263226.5442183
+  },
+  {
+   "name": "WhiteNavySailorSkirtSet",
+   "kind": "clothing",
+   "time": 1798263228.2161183
+  },
+  {
+   "name": "WhiteOffShoulderBowBridalDress",
+   "kind": "clothing",
+   "time": 1798263228.856419
+  },
+  {
+   "name": "WhiteOffShoulderBurgundySkirtSet",
+   "kind": "clothing",
+   "time": 1798263229.5519838
+  },
+  {
+   "name": "WhiteOffShoulderCollarMiniDress",
+   "kind": "clothing",
+   "time": 1798263230.2879603
+  },
+  {
+   "name": "WhiteOffShoulderLongMaidDress",
+   "kind": "clothing",
+   "time": 1798263248.1362305
+  },
+  {
+   "name": "WhitePinkBowOffShoulderDress",
+   "kind": "clothing",
+   "time": 1798263250.1522412
+  },
+  {
+   "name": "WhitePinkBowTieredMiniDress",
+   "kind": "clothing",
+   "time": 1798263250.8572526
+  },
+  {
+   "name": "WhitePinkGoldLongCoatDress",
+   "kind": "clothing",
+   "time": 1798263266.5925128
+  },
+  {
+   "name": "WhitePinkHeartMaidDress",
+   "kind": "clothing",
+   "time": 1798263268.3690157
+  },
+  {
+   "name": "WhitePinkKimonoMaidDress",
+   "kind": "clothing",
+   "time": 1798263273.5448966
+  },
+  {
+   "name": "WhitePinkRibbonOffShoulderDress",
+   "kind": "clothing",
+   "time": 1798263319.8741302
+  },
+  {
+   "name": "WhitePinkSailorIdolDress",
+   "kind": "clothing",
+   "time": 1798263329.5692484
+  },
+  {
+   "name": "WhiteRedBlackShrineGothicDress",
+   "kind": "clothing",
+   "time": 1798263345.3705857
+  },
+  {
+   "name": "WhiteRedBowOffShoulderFrillDress",
+   "kind": "clothing",
+   "time": 1798263346.1379604
+  },
+  {
+   "name": "WhiteRedCatSailorUniform",
+   "kind": "clothing",
+   "time": 1798263347.9381087
+  },
+  {
+   "name": "WhiteRedCordWrapDress",
+   "kind": "clothing",
+   "time": 1798263349.1135495
+  },
+  {
+   "name": "WhiteRedPurpleLayeredIdolDress",
+   "kind": "clothing",
+   "time": 1798263364.234094
+  },
+  {
+   "name": "WhiteRibbonCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798263377.6266477
+  },
+  {
+   "name": "WhiteRoseBridalGown",
+   "kind": "clothing",
+   "time": 1798263378.3066764
+  },
+  {
+   "name": "WhiteSailorGreyPlaidSkirtUniform",
+   "kind": "clothing",
+   "time": 1798263438.202862
+  },
+  {
+   "name": "WhiteSakuraBlackObiKimonoSet",
+   "kind": "clothing",
+   "time": 1798263459.011407
+  },
+  {
+   "name": "WhiteShirtBlackSkirtUniformSet",
+   "kind": "clothing",
+   "time": 1798263460.5792162
+  },
+  {
+   "name": "WhiteShirtBurgundySkirtUniform",
+   "kind": "clothing",
+   "time": 1798263461.219119
+  },
+  {
+   "name": "WhiteShirtRedBowPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798263470.3880897
+  },
+  {
+   "name": "WhiteSilverFloralGloveDress",
+   "kind": "clothing",
+   "time": 1798263471.604038
+  },
+  {
+   "name": "WhiteSkyCatMaidDress",
+   "kind": "clothing",
+   "time": 1798263473.8752136
+  },
+  {
+   "name": "WhiteSkyFrillIdolDress",
+   "kind": "clothing",
+   "time": 1798263485.4836855
+  },
+  {
+   "name": "WhiteSkyFrillRibbonDress",
+   "kind": "clothing",
+   "time": 1798263488.099375
+  },
+  {
+   "name": "WhiteSkyRibbonFrillDress",
+   "kind": "clothing",
+   "time": 1798263494.0275073
+  },
+  {
+   "name": "WhiteSkyRibbonOffShoulderDress",
+   "kind": "clothing",
+   "time": 1798263495.451862
+  },
+  {
+   "name": "WhiteSkyTechJacketSet",
+   "kind": "clothing",
+   "time": 1798263505.1884902
+  },
+  {
+   "name": "WhiteStraplessPuffBowBridalDress",
+   "kind": "clothing",
+   "time": 1798263505.9407823
+  },
+  {
+   "name": "WhiteSweaterBluePlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798263506.8841257
+  },
+  {
+   "name": "WhiteSweaterPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798263508.0839496
+  },
+  {
+   "name": "WhiteTieredCoatDress",
+   "kind": "clothing",
+   "time": 1798263510.6209192
+  },
+  {
+   "name": "WhiteWeddingDress",
+   "kind": "clothing",
+   "time": 1798263511.8845701
+  },
+  {
+   "name": "WineCapeDress",
+   "kind": "clothing",
+   "time": 1798263514.3798015
+  },
+  {
+   "name": "WineSailorDress",
+   "kind": "clothing",
+   "time": 1798263538.965094
+  },
+  {
+   "name": "YellowOversizedJacketShortsSet",
+   "kind": "clothing",
+   "time": 1798263561.4365473
+  },
+  {
+   "name": "BlackBandWhiteFrillMaidHeaddress",
+   "kind": "headwear",
+   "time": 1798263565.5577295
+  },
+  {
+   "name": "BlackBeret",
+   "kind": "headwear",
+   "time": 1798263584.724921
+  },
+  {
+   "name": "BlackBigBowBeret",
+   "kind": "headwear",
+   "time": 1798263585.7492917
+  },
+  {
+   "name": "BlackBlueWitchHat",
+   "kind": "headwear",
+   "time": 1798263587.7090836
+  },
+  {
+   "name": "BlackHeartMiniTopHat",
+   "kind": "headwear",
+   "time": 1798263591.1409607
+  },
+  {
+   "name": "BlackLargeBackBow",
+   "kind": "headwear",
+   "time": 1798263592.12494
+  },
+  {
+   "name": "BlackPinkWitchHat",
+   "kind": "headwear",
+   "time": 1798263602.63788
+  },
+  {
+   "name": "BlackRedGemWitchHat",
+   "kind": "headwear",
+   "time": 1798263610.8619106
+  },
+  {
+   "name": "BlackRedLinedWideWitchHat",
+   "kind": "headwear",
+   "time": 1798263611.653482
+  },
+  {
+   "name": "BlackSideBowHeadband",
+   "kind": "headwear",
+   "time": 1798263638.4136407
+  },
+  {
+   "name": "BlackStripedBowHat",
+   "kind": "headwear",
+   "time": 1798263639.4616928
+  },
+  {
+   "name": "BlackTealWitchHat",
+   "kind": "headwear",
+   "time": 1798263640.214431
+  },
+  {
+   "name": "BlackWhiteCatEarHeaddress",
+   "kind": "headwear",
+   "time": 1798263642.3819575
+  },
+  {
+   "name": "BlackWhiteRoseBonnet",
+   "kind": "headwear",
+   "time": 1798263649.8617606
+  },
+  {
+   "name": "BlackWhiteRoseWideBrimHat",
+   "kind": "headwear",
+   "time": 1798263652.0697694
+  },
+  {
+   "name": "BlackWhiteWideBrimHat",
+   "kind": "headwear",
+   "time": 1798263653.1979764
+  },
+  {
+   "name": "BlueFeatherBlackHairpin",
+   "kind": "headwear",
+   "time": 1798263656.8541543
+  },
+  {
+   "name": "BlueFlowerStrawHat",
+   "kind": "headwear",
+   "time": 1798263660.9026065
+  },
+  {
+   "name": "BrownRibbonHeadband",
+   "kind": "headwear",
+   "time": 1798263668.95807
+  },
+  {
+   "name": "BrownWhiteCatMaidHeaddress",
+   "kind": "headwear",
+   "time": 1798263672.9664626
+  },
+  {
+   "name": "BurgundyBigBow",
+   "kind": "headwear",
+   "time": 1798263677.894068
+  },
+  {
+   "name": "BurgundyWitchHat",
+   "kind": "headwear",
+   "time": 1798263686.4148
+  },
+  {
+   "name": "CreamBrownMaidHeaddress",
+   "kind": "headwear",
+   "time": 1798263702.1666741
+  },
+  {
+   "name": "DarkGreenLeafWitchHat",
+   "kind": "headwear",
+   "time": 1798263704.66241
+  },
+  {
+   "name": "FlowerHeadband",
+   "kind": "headwear",
+   "time": 1798263706.7348583
+  },
+  {
+   "name": "GoldLatticeHeadband",
+   "kind": "headwear",
+   "time": 1798263708.4239771
+  },
+  {
+   "name": "GothicNunVeil",
+   "kind": "headwear",
+   "time": 1798263715.0306327
+  },
+  {
+   "name": "GreyPlaidBeret",
+   "kind": "headwear",
+   "time": 1798263724.246936
+  },
+  {
+   "name": "HeartCatMaidHeaddress",
+   "kind": "headwear",
+   "time": 1798263726.8789108
+  },
+  {
+   "name": "NavyPurpleBowHeaddress",
+   "kind": "headwear",
+   "time": 1798263743.535099
+  },
+  {
+   "name": "NunVeil",
+   "kind": "headwear",
+   "time": 1798263750.0473235
+  },
+  {
+   "name": "OffShoulderMaidHeaddress",
+   "kind": "headwear",
+   "time": 1798263752.9274707
+  },
+  {
+   "name": "PinkBigBowHairRibbon",
+   "kind": "headwear",
+   "time": 1798263766.0717995
+  },
+  {
+   "name": "PinkCheckSailorBeret",
+   "kind": "headwear",
+   "time": 1798263771.4395742
+  },
+  {
+   "name": "PinkFloralLolitaHat",
+   "kind": "headwear",
+   "time": 1798263774.2958076
+  },
+  {
+   "name": "PinkFlowerHairpin",
+   "kind": "headwear",
+   "time": 1798263775.4324467
+  },
+  {
+   "name": "PinkHairBows",
+   "kind": "headwear",
+   "time": 1798263782.1204174
+  },
+  {
+   "name": "PinkSailorBeret",
+   "kind": "headwear",
+   "time": 1798263793.2397232
+  },
+  {
+   "name": "PinkSkyFrillHeaddress",
+   "kind": "headwear",
+   "time": 1798263796.8718414
+  },
+  {
+   "name": "PurpleBlackGothicBowHeaddress",
+   "kind": "headwear",
+   "time": 1798263805.3684008
+  },
+  {
+   "name": "PurpleBlackWitchHat",
+   "kind": "headwear",
+   "time": 1798263806.5999217
+  },
+  {
+   "name": "PurpleOrangeBowWitchHat",
+   "kind": "headwear",
+   "time": 1798263811.4164171
   }
  ],
  "instructions": [
@@ -5577,6 +6094,2079 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798263096.046348
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurCapeletBlackDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurCapeletBlackDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteFurCapeletBlackDress.xml",
+    "docs\\previews\\clothing\\WhiteFurCapeletBlackDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263137.1782532
+  },
+  {
+   "action": "fail",
+   "name": "WhiteFurTrimDress",
+   "kind": "clothing",
+   "time": 1798263142.3025274
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurTrimDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurTrimDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteFurTrimDress.xml",
+    "docs\\previews\\clothing\\WhiteFurTrimDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263148.679488
+  },
+  {
+   "action": "pass",
+   "name": "WhiteGoldDiamondSlitGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteGoldDiamondSlitGown",
+    "Defs\\Apparel\\General\\Apparel_WhiteGoldDiamondSlitGown.xml",
+    "docs\\previews\\clothing\\WhiteGoldDiamondSlitGown.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263150.2681735
+  },
+  {
+   "action": "fail",
+   "name": "WhiteGoldWingPleatedDress",
+   "kind": "clothing",
+   "time": 1798263153.871369
+  },
+  {
+   "action": "remake",
+   "name": "WhiteGoldWingPleatedDress",
+   "kind": "clothing",
+   "was_failed": true,
+   "time": 1798263161.094829
+  },
+  {
+   "action": "remake",
+   "name": "WhiteGreenCoatDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263164.2950978
+  },
+  {
+   "action": "remake",
+   "name": "WhiteGreySailorUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263165.2636573
+  },
+  {
+   "action": "remake",
+   "name": "WhiteHeartGemStraplessBridalDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263168.8635533
+  },
+  {
+   "action": "pass",
+   "name": "WhiteHoodieBluePlaidTieUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteHoodieBluePlaidTieUniform",
+    "Defs\\Apparel\\General\\Apparel_WhiteHoodieBluePlaidTieUniform.xml",
+    "docs\\previews\\clothing\\WhiteHoodieBluePlaidTieUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263172.0838509
+  },
+  {
+   "action": "remake",
+   "name": "WhiteJacketBeigeCardiganUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263174.1911578
+  },
+  {
+   "action": "pass",
+   "name": "WhiteJacketBlackFrillSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteJacketBlackFrillSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_WhiteJacketBlackFrillSkirtSet.xml",
+    "docs\\previews\\clothing\\WhiteJacketBlackFrillSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263183.1664205
+  },
+  {
+   "action": "remake",
+   "name": "WhiteJacketNavySailorSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263186.7431793
+  },
+  {
+   "action": "remake",
+   "name": "WhiteKnitOffShoulderDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263192.1438606
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLaceCamisoleBlueSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263192.9754221
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLaceOffShoulderLongGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263194.1439707
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLavenderCorsetBodysuit",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263196.4074123
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLongFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLongFrillDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteLongFrillDress.xml",
+    "docs\\previews\\clothing\\WhiteLongFrillDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263204.9001288
+  },
+  {
+   "action": "remake",
+   "name": "WhiteMagentaTrimBeltedDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263206.0803578
+  },
+  {
+   "action": "remake",
+   "name": "WhiteMermaidRedScarfGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263206.7437785
+  },
+  {
+   "action": "remake",
+   "name": "WhiteNavyBowDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263208.7598307
+  },
+  {
+   "action": "fail",
+   "name": "WhiteNavyCapeDress",
+   "kind": "clothing",
+   "time": 1798263215.9040546
+  },
+  {
+   "action": "pass",
+   "name": "WhiteNavyCapeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteNavyCapeDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteNavyCapeDress.xml",
+    "docs\\previews\\clothing\\WhiteNavyCapeDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263219.3692584
+  },
+  {
+   "action": "remake",
+   "name": "WhiteNavyCatEarDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263220.967961
+  },
+  {
+   "action": "remake",
+   "name": "WhiteNavyChineseCapeDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263223.1199849
+  },
+  {
+   "action": "remake",
+   "name": "WhiteNavyQipaoLongDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263226.5442214
+  },
+  {
+   "action": "remake",
+   "name": "WhiteNavySailorSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263228.2161193
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderBowBridalDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263228.8564203
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderBurgundySkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263229.5519848
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderCollarMiniDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263230.2879615
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderLaceDress",
+   "kind": "clothing",
+   "time": 1798263233.8318577
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderLaceDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderLaceDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteOffShoulderLaceDress.xml",
+    "docs\\previews\\clothing\\WhiteOffShoulderLaceDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263246.1902325
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderLongMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263248.1362314
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkBowOffShoulderDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263250.1522422
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkBowTieredMiniDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263250.8572538
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkChineseDress",
+   "kind": "clothing",
+   "time": 1798263256.6731942
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkChineseDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkChineseDress",
+    "Defs\\Apparel\\General\\Apparel_WhitePinkChineseDress.xml",
+    "docs\\previews\\clothing\\WhitePinkChineseDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263263.082164
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkGoldLongCoatDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263266.592514
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkHeartMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263268.369017
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkKimonoMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263273.5448978
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkMoonKimono",
+   "kind": "clothing",
+   "time": 1798263280.3524733
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkMoonKimono",
+   "kind": "clothing",
+   "time": 1798263286.496931
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkMoonKimono",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkMoonKimono",
+    "Defs\\Apparel\\General\\Apparel_WhitePinkMoonKimono.xml",
+    "docs\\previews\\clothing\\WhitePinkMoonKimono.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263304.2740993
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkPrincessCapeDress",
+   "kind": "clothing",
+   "time": 1798263308.3691719
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkPrincessCapeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkPrincessCapeDress",
+    "Defs\\Apparel\\General\\Apparel_WhitePinkPrincessCapeDress.xml",
+    "docs\\previews\\clothing\\WhitePinkPrincessCapeDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263318.2940876
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkRibbonOffShoulderDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263319.8741314
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkSailorIdolDress",
+   "kind": "clothing",
+   "time": 1798263322.8172429
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkSailorIdolDress",
+   "kind": "clothing",
+   "was_failed": true,
+   "time": 1798263329.5692499
+  },
+  {
+   "action": "pass",
+   "name": "WhitePurpleFurSleeveSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePurpleFurSleeveSet",
+    "Defs\\Apparel\\General\\Apparel_WhitePurpleFurSleeveSet.xml",
+    "docs\\previews\\clothing\\WhitePurpleFurSleeveSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263340.2765539
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRedBlackShrineGothicDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263345.3705869
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRedBowOffShoulderFrillDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263346.1379614
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRedCatSailorUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263347.9381099
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRedCordWrapDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263349.113551
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRedPianoCoatSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRedPianoCoatSet",
+    "Defs\\Apparel\\General\\Apparel_WhiteRedPianoCoatSet.xml",
+    "docs\\previews\\clothing\\WhiteRedPianoCoatSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263355.1442845
+  },
+  {
+   "action": "fail",
+   "name": "WhiteRedPurpleLayeredIdolDress",
+   "kind": "clothing",
+   "time": 1798263359.753466
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRedPurpleLayeredIdolDress",
+   "kind": "clothing",
+   "was_failed": true,
+   "time": 1798263364.234095
+  },
+  {
+   "action": "fail",
+   "name": "WhiteRedRoseCorsetDress",
+   "kind": "clothing",
+   "time": 1798263369.8579307
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRedRoseCorsetDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRedRoseCorsetDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteRedRoseCorsetDress.xml",
+    "docs\\previews\\clothing\\WhiteRedRoseCorsetDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263375.5885968
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRibbonCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263377.6266491
+  },
+  {
+   "action": "remake",
+   "name": "WhiteRoseBridalGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263378.3066778
+  },
+  {
+   "action": "fail",
+   "name": "WhiteRoseCollarLongCoat",
+   "kind": "clothing",
+   "time": 1798263381.0743644
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRoseCollarLongCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRoseCollarLongCoat",
+    "Defs\\Apparel\\General\\Apparel_WhiteRoseCollarLongCoat.xml",
+    "docs\\previews\\clothing\\WhiteRoseCollarLongCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263385.277973
+  },
+  {
+   "action": "fail",
+   "name": "WhiteRuffleBlouseGreySkirtSet",
+   "kind": "clothing",
+   "time": 1798263387.9860206
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRuffleBlouseGreySkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRuffleBlouseGreySkirtSet",
+    "Defs\\Apparel\\General\\Apparel_WhiteRuffleBlouseGreySkirtSet.xml",
+    "docs\\previews\\clothing\\WhiteRuffleBlouseGreySkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263393.065904
+  },
+  {
+   "action": "fail",
+   "name": "WhiteSailorCollarCoatDress",
+   "kind": "clothing",
+   "time": 1798263395.4503741
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSailorCollarCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSailorCollarCoatDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteSailorCollarCoatDress.xml",
+    "docs\\previews\\clothing\\WhiteSailorCollarCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263419.9675019
+  },
+  {
+   "action": "fail",
+   "name": "WhiteSailorGreyPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798263422.826968
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSailorGreyPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSailorGreyPlaidSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_WhiteSailorGreyPlaidSkirtSet.xml",
+    "docs\\previews\\clothing\\WhiteSailorGreyPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263435.1925263
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSailorGreyPlaidSkirtUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263438.2028635
+  },
+  {
+   "action": "fail",
+   "name": "WhiteSailorPinkPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798263442.410995
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSailorPinkPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSailorPinkPlaidSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_WhiteSailorPinkPlaidSkirtSet.xml",
+    "docs\\previews\\clothing\\WhiteSailorPinkPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263457.9083169
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSakuraBlackObiKimonoSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263459.0114079
+  },
+  {
+   "action": "remake",
+   "name": "WhiteShirtBlackSkirtUniformSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263460.5792174
+  },
+  {
+   "action": "remake",
+   "name": "WhiteShirtBurgundySkirtUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263461.2191205
+  },
+  {
+   "action": "fail",
+   "name": "WhiteShirtGreyPlaidSkirtUniform",
+   "kind": "clothing",
+   "time": 1798263463.715186
+  },
+  {
+   "action": "pass",
+   "name": "WhiteShirtGreyPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteShirtGreyPlaidSkirtUniform",
+    "Defs\\Apparel\\General\\Apparel_WhiteShirtGreyPlaidSkirtUniform.xml",
+    "docs\\previews\\clothing\\WhiteShirtGreyPlaidSkirtUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263469.5000489
+  },
+  {
+   "action": "remake",
+   "name": "WhiteShirtRedBowPlaidSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263470.3880906
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSilverFloralGloveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263471.604039
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSkyCatMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263473.8752146
+  },
+  {
+   "action": "fail",
+   "name": "WhiteSkyFrillDress",
+   "kind": "clothing",
+   "time": 1798263478.2994273
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSkyFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSkyFrillDress",
+    "Defs\\Apparel\\General\\Apparel_WhiteSkyFrillDress.xml",
+    "docs\\previews\\clothing\\WhiteSkyFrillDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263482.947964
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSkyFrillIdolDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263485.4836867
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSkyFrillRibbonDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263488.099378
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSkyRibbonFrillDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263494.0275085
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSkyRibbonOffShoulderDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263495.4518633
+  },
+  {
+   "action": "fail",
+   "name": "WhiteSkyTechJacketSet",
+   "kind": "clothing",
+   "time": 1798263501.6359062
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSkyTechJacketSet",
+   "kind": "clothing",
+   "was_failed": true,
+   "time": 1798263505.1884916
+  },
+  {
+   "action": "remake",
+   "name": "WhiteStraplessPuffBowBridalDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263505.9407835
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSweaterBluePlaidSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263506.884127
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSweaterPlaidSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263508.0839508
+  },
+  {
+   "action": "remake",
+   "name": "WhiteTieredCoatDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263510.6209207
+  },
+  {
+   "action": "remake",
+   "name": "WhiteWeddingDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263511.884571
+  },
+  {
+   "action": "remake",
+   "name": "WineCapeDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263514.379803
+  },
+  {
+   "action": "pass",
+   "name": "WineFurCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineFurCapeCoat",
+    "Defs\\Apparel\\General\\Apparel_WineFurCapeCoat.xml",
+    "docs\\previews\\clothing\\WineFurCapeCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263518.9560244
+  },
+  {
+   "action": "fail",
+   "name": "WineFurCollarCoatDress",
+   "kind": "clothing",
+   "time": 1798263521.7485342
+  },
+  {
+   "action": "delete",
+   "name": "RedFurCoat",
+   "kind": "clothing",
+   "source": "main",
+   "was_passed": false,
+   "exception_lines": [
+    "RedFurCoat # 사용자 통과\n"
+   ],
+   "bundle": "tools\\review_deleted\\20261226-143856_RedFurCoat",
+   "moved": [
+    "Textures\\Apparel\\General\\RedFurCoat",
+    "Defs\\Apparel\\General\\Apparel_RedFurCoat.xml",
+    "docs\\previews\\clothing\\RedFurCoat.png"
+   ],
+   "injected": {},
+   "time": 1798263536.218093
+  },
+  {
+   "action": "pass",
+   "name": "WineFurCollarCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineFurCollarCoatDress",
+    "Defs\\Apparel\\General\\Apparel_WineFurCollarCoatDress.xml",
+    "docs\\previews\\clothing\\WineFurCollarCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263537.724949
+  },
+  {
+   "action": "remake",
+   "name": "WineSailorDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263538.9650953
+  },
+  {
+   "action": "fail",
+   "name": "YellowKimonoDress",
+   "kind": "clothing",
+   "time": 1798263541.8533819
+  },
+  {
+   "action": "pass",
+   "name": "YellowKimonoDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\YellowKimonoDress",
+    "Defs\\Apparel\\General\\Apparel_YellowKimonoDress.xml",
+    "docs\\previews\\clothing\\YellowKimonoDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263551.361732
+  },
+  {
+   "action": "fail",
+   "name": "YellowKimonoMaidDress",
+   "kind": "clothing",
+   "time": 1798263553.8527832
+  },
+  {
+   "action": "pass",
+   "name": "YellowKimonoMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\YellowKimonoMaidDress",
+    "Defs\\Apparel\\General\\Apparel_YellowKimonoMaidDress.xml",
+    "docs\\previews\\clothing\\YellowKimonoMaidDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263560.432609
+  },
+  {
+   "action": "remake",
+   "name": "YellowOversizedJacketShortsSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798263561.4365487
+  },
+  {
+   "action": "remake",
+   "name": "BlackBandWhiteFrillMaidHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263565.557731
+  },
+  {
+   "action": "fail",
+   "name": "BlackBatMiniTopHat",
+   "kind": "headwear",
+   "time": 1798263568.9654946
+  },
+  {
+   "action": "pass",
+   "name": "BlackBatMiniTopHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBatMiniTopHat",
+    "Defs\\Apparel\\General\\Apparel_BlackBatMiniTopHat.xml",
+    "docs\\previews\\headwear\\BlackBatMiniTopHat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263579.239671
+  },
+  {
+   "action": "delete",
+   "name": "BlackBearBlueEyeHairpin",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-143942_BlackBearBlueEyeHairpin",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBearBlueEyeHairpin",
+    "Defs\\Apparel\\General\\Apparel_BlackBearBlueEyeHairpin.xml",
+    "docs\\previews\\headwear\\BlackBearBlueEyeHairpin.png"
+   ],
+   "injected": {},
+   "time": 1798263582.5359535
+  },
+  {
+   "action": "remake",
+   "name": "BlackBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263584.7249227
+  },
+  {
+   "action": "remake",
+   "name": "BlackBigBowBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263585.749293
+  },
+  {
+   "action": "remake",
+   "name": "BlackBlueWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263587.7090847
+  },
+  {
+   "action": "remake",
+   "name": "BlackHeartMiniTopHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263591.140962
+  },
+  {
+   "action": "remake",
+   "name": "BlackLargeBackBow",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263592.124941
+  },
+  {
+   "action": "pass",
+   "name": "BlackMiniTopHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackMiniTopHat",
+    "Defs\\Apparel\\General\\Apparel_BlackMiniTopHat.xml",
+    "docs\\previews\\headwear\\BlackMiniTopHat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263597.755282
+  },
+  {
+   "action": "delete",
+   "name": "BlackNewsboyCap",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144001_BlackNewsboyCap",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackNewsboyCap",
+    "Defs\\Apparel\\General\\Apparel_BlackNewsboyCap.xml",
+    "docs\\previews\\headwear\\BlackNewsboyCap.png"
+   ],
+   "injected": {},
+   "time": 1798263601.367968
+  },
+  {
+   "action": "remake",
+   "name": "BlackPinkWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263602.6378813
+  },
+  {
+   "action": "delete",
+   "name": "BlackPinstripeRoseBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144007_BlackPinstripeRoseBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPinstripeRoseBeret",
+    "Defs\\Apparel\\General\\Apparel_BlackPinstripeRoseBeret.xml",
+    "docs\\previews\\headwear\\BlackPinstripeRoseBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263607.3841357
+  },
+  {
+   "action": "delete",
+   "name": "BlackPurpleSkullCap",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144009_BlackPurpleSkullCap",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPurpleSkullCap",
+    "Defs\\Apparel\\General\\Apparel_BlackPurpleSkullCap.xml",
+    "docs\\previews\\headwear\\BlackPurpleSkullCap.png"
+   ],
+   "injected": {},
+   "time": 1798263609.0167801
+  },
+  {
+   "action": "remake",
+   "name": "BlackRedGemWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263610.8619118
+  },
+  {
+   "action": "remake",
+   "name": "BlackRedLinedWideWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263611.6534832
+  },
+  {
+   "action": "delete",
+   "name": "BlackRedVeilHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144018_BlackRedVeilHat",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRedVeilHat",
+    "Defs\\Apparel\\General\\Apparel_BlackRedVeilHat.xml",
+    "docs\\previews\\headwear\\BlackRedVeilHat.png"
+   ],
+   "injected": {},
+   "time": 1798263618.9365
+  },
+  {
+   "action": "fail",
+   "name": "BlackRibbonBeret",
+   "kind": "headwear",
+   "time": 1798263625.3974285
+  },
+  {
+   "action": "pass",
+   "name": "BlackRibbonBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRibbonBeret",
+    "Defs\\Apparel\\General\\Apparel_BlackRibbonBeret.xml",
+    "docs\\previews\\headwear\\BlackRibbonBeret.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263631.7015436
+  },
+  {
+   "action": "delete",
+   "name": "BlackSailorBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144034_BlackSailorBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSailorBeret",
+    "Defs\\Apparel\\General\\Apparel_BlackSailorBeret.xml",
+    "docs\\previews\\headwear\\BlackSailorBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263634.9050934
+  },
+  {
+   "action": "remake",
+   "name": "BlackSideBowHeadband",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263638.413642
+  },
+  {
+   "action": "remake",
+   "name": "BlackStripedBowHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263639.4616942
+  },
+  {
+   "action": "remake",
+   "name": "BlackTealWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263640.2144322
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteCatEarHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263642.381959
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteFloralBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteFloralBeret",
+    "Defs\\Apparel\\General\\Apparel_BlackWhiteFloralBeret.xml",
+    "docs\\previews\\headwear\\BlackWhiteFloralBeret.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263647.6122928
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteRoseBonnet",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263649.8617618
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteRoseWideBrimHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263652.0697706
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteWideBrimHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263653.1979775
+  },
+  {
+   "action": "remake",
+   "name": "BlueFeatherBlackHairpin",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263656.8541555
+  },
+  {
+   "action": "remake",
+   "name": "BlueFlowerStrawHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263660.9026077
+  },
+  {
+   "action": "delete",
+   "name": "BlueVeilBowHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144103_BlueVeilBowHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueVeilBowHeaddress",
+    "Defs\\Apparel\\General\\Apparel_BlueVeilBowHeaddress.xml",
+    "docs\\previews\\headwear\\BlueVeilBowHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263663.6804683
+  },
+  {
+   "action": "delete",
+   "name": "BrownCatEarHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144104_BrownCatEarHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownCatEarHeadband",
+    "Defs\\Apparel\\General\\Apparel_BrownCatEarHeadband.xml",
+    "docs\\previews\\headwear\\BrownCatEarHeadband.png"
+   ],
+   "injected": {},
+   "time": 1798263664.8640425
+  },
+  {
+   "action": "delete",
+   "name": "BrownCatEarMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144107_BrownCatEarMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownCatEarMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_BrownCatEarMaidHeaddress.xml",
+    "docs\\previews\\headwear\\BrownCatEarMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263667.2806785
+  },
+  {
+   "action": "remake",
+   "name": "BrownRibbonHeadband",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263668.9580712
+  },
+  {
+   "action": "delete",
+   "name": "BrownSailorBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144110_BrownSailorBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownSailorBeret",
+    "Defs\\Apparel\\General\\Apparel_BrownSailorBeret.xml",
+    "docs\\previews\\headwear\\BrownSailorBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263670.2810454
+  },
+  {
+   "action": "remake",
+   "name": "BrownWhiteCatMaidHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263672.9664636
+  },
+  {
+   "action": "pass",
+   "name": "BunnyEarHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BunnyEarHeadband",
+    "Defs\\Apparel\\General\\Apparel_BunnyEarHeadband.xml",
+    "docs\\previews\\headwear\\BunnyEarHeadband.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263675.135136
+  },
+  {
+   "action": "remake",
+   "name": "BurgundyBigBow",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263677.8940709
+  },
+  {
+   "action": "delete",
+   "name": "BurgundyBowBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144119_BurgundyBowBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyBowBeret",
+    "Defs\\Apparel\\General\\Apparel_BurgundyBowBeret.xml",
+    "docs\\previews\\headwear\\BurgundyBowBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263679.7855859
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyRibbonBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyRibbonBeret",
+    "Defs\\Apparel\\General\\Apparel_BurgundyRibbonBeret.xml",
+    "docs\\previews\\headwear\\BurgundyRibbonBeret.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263685.2946556
+  },
+  {
+   "action": "remake",
+   "name": "BurgundyWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263686.4148011
+  },
+  {
+   "action": "delete",
+   "name": "CatEarBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144129_CatEarBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\CatEarBeret",
+    "Defs\\Apparel\\General\\Apparel_CatEarBeret.xml",
+    "docs\\previews\\headwear\\CatEarBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263689.0738764
+  },
+  {
+   "action": "delete",
+   "name": "CatEarHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144131_CatEarHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\CatEarHeadband",
+    "Defs\\Apparel\\General\\Apparel_CatEarHeadband.xml",
+    "docs\\previews\\headwear\\CatEarHeadband.png"
+   ],
+   "injected": {},
+   "time": 1798263691.2492838
+  },
+  {
+   "action": "delete",
+   "name": "CatEarMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144134_CatEarMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\CatEarMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_CatEarMaidHeaddress.xml",
+    "docs\\previews\\headwear\\CatEarMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263694.6895614
+  },
+  {
+   "action": "delete",
+   "name": "CreamBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144136_CreamBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBeret",
+    "Defs\\Apparel\\General\\Apparel_CreamBeret.xml",
+    "docs\\previews\\headwear\\CreamBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263696.1445742
+  },
+  {
+   "action": "delete",
+   "name": "CreamBigBowHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144137_CreamBigBowHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBigBowHeadband",
+    "Defs\\Apparel\\General\\Apparel_CreamBigBowHeadband.xml",
+    "docs\\previews\\headwear\\CreamBigBowHeadband.png"
+   ],
+   "injected": {},
+   "time": 1798263697.7776563
+  },
+  {
+   "action": "delete",
+   "name": "CreamBrownFoxEars",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144139_CreamBrownFoxEars",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBrownFoxEars",
+    "Defs\\Apparel\\General\\Apparel_CreamBrownFoxEars.xml",
+    "docs\\previews\\headwear\\CreamBrownFoxEars.png"
+   ],
+   "injected": {},
+   "time": 1798263699.2410812
+  },
+  {
+   "action": "remake",
+   "name": "CreamBrownMaidHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263702.1666756
+  },
+  {
+   "action": "delete",
+   "name": "CreamWhiteBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144143_CreamWhiteBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamWhiteBeret",
+    "Defs\\Apparel\\General\\Apparel_CreamWhiteBeret.xml",
+    "docs\\previews\\headwear\\CreamWhiteBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263703.409151
+  },
+  {
+   "action": "remake",
+   "name": "DarkGreenLeafWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263704.6624112
+  },
+  {
+   "action": "remake",
+   "name": "FlowerHeadband",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263706.7348595
+  },
+  {
+   "action": "remake",
+   "name": "GoldLatticeHeadband",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263708.4239786
+  },
+  {
+   "action": "delete",
+   "name": "GoldPrincessCrown",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144149_GoldPrincessCrown",
+   "moved": [
+    "Textures\\Apparel\\General\\GoldPrincessCrown",
+    "Defs\\Apparel\\General\\Apparel_GoldPrincessCrown.xml",
+    "docs\\previews\\headwear\\GoldPrincessCrown.png"
+   ],
+   "injected": {},
+   "time": 1798263709.6331403
+  },
+  {
+   "action": "delete",
+   "name": "GoldTwinHornHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144151_GoldTwinHornHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\GoldTwinHornHeaddress",
+    "Defs\\Apparel\\General\\Apparel_GoldTwinHornHeaddress.xml",
+    "docs\\previews\\headwear\\GoldTwinHornHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263711.0887647
+  },
+  {
+   "action": "remake",
+   "name": "GothicNunVeil",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263715.030634
+  },
+  {
+   "action": "delete",
+   "name": "GreyBluePlaidStarBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144157_GreyBluePlaidStarBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyBluePlaidStarBeret",
+    "Defs\\Apparel\\General\\Apparel_GreyBluePlaidStarBeret.xml",
+    "docs\\previews\\headwear\\GreyBluePlaidStarBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263717.649722
+  },
+  {
+   "action": "delete",
+   "name": "GreyCatEarBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144159_GreyCatEarBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyCatEarBeret",
+    "Defs\\Apparel\\General\\Apparel_GreyCatEarBeret.xml",
+    "docs\\previews\\headwear\\GreyCatEarBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263719.0578978
+  },
+  {
+   "action": "delete",
+   "name": "GreyPinkBowBonnet",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144200_GreyPinkBowBonnet",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyPinkBowBonnet",
+    "Defs\\Apparel\\General\\Apparel_GreyPinkBowBonnet.xml",
+    "docs\\previews\\headwear\\GreyPinkBowBonnet.png"
+   ],
+   "injected": {},
+   "time": 1798263720.4743066
+  },
+  {
+   "action": "remake",
+   "name": "GreyPlaidBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263724.246937
+  },
+  {
+   "action": "remake",
+   "name": "HeartCatMaidHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263726.8789115
+  },
+  {
+   "action": "delete",
+   "name": "MaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144208_MaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\MaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_MaidHeaddress.xml",
+    "docs\\previews\\headwear\\MaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263728.1138496
+  },
+  {
+   "action": "delete",
+   "name": "NavyBandWhiteFrillMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144209_NavyBandWhiteFrillMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyBandWhiteFrillMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_NavyBandWhiteFrillMaidHeaddress.xml",
+    "docs\\previews\\headwear\\NavyBandWhiteFrillMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263729.4816825
+  },
+  {
+   "action": "delete",
+   "name": "NavyBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144210_NavyBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyBeret",
+    "Defs\\Apparel\\General\\Apparel_NavyBeret.xml",
+    "docs\\previews\\headwear\\NavyBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263730.7217257
+  },
+  {
+   "action": "delete",
+   "name": "NavyCatMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144215_NavyCatMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyCatMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_NavyCatMaidHeaddress.xml",
+    "docs\\previews\\headwear\\NavyCatMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263735.5293577
+  },
+  {
+   "action": "delete",
+   "name": "NavyCrossBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144217_NavyCrossBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyCrossBeret",
+    "Defs\\Apparel\\General\\Apparel_NavyCrossBeret.xml",
+    "docs\\previews\\headwear\\NavyCrossBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263737.4272165
+  },
+  {
+   "action": "delete",
+   "name": "NavyGoldCatMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144218_NavyGoldCatMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyGoldCatMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_NavyGoldCatMaidHeaddress.xml",
+    "docs\\previews\\headwear\\NavyGoldCatMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263738.602219
+  },
+  {
+   "action": "delete",
+   "name": "NavyGreyCatEarHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144220_NavyGreyCatEarHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyGreyCatEarHeaddress",
+    "Defs\\Apparel\\General\\Apparel_NavyGreyCatEarHeaddress.xml",
+    "docs\\previews\\headwear\\NavyGreyCatEarHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263740.1714087
+  },
+  {
+   "action": "remake",
+   "name": "NavyPurpleBowHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263743.5351005
+  },
+  {
+   "action": "delete",
+   "name": "NavySilverRibbonBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144225_NavySilverRibbonBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\NavySilverRibbonBeret",
+    "Defs\\Apparel\\General\\Apparel_NavySilverRibbonBeret.xml",
+    "docs\\previews\\headwear\\NavySilverRibbonBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263745.0342443
+  },
+  {
+   "action": "delete",
+   "name": "NavyTasselCap",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144227_NavyTasselCap",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyTasselCap",
+    "Defs\\Apparel\\General\\Apparel_NavyTasselCap.xml",
+    "docs\\previews\\headwear\\NavyTasselCap.png"
+   ],
+   "injected": {},
+   "time": 1798263747.7235296
+  },
+  {
+   "action": "delete",
+   "name": "NavyWhiteFluffyCatEars",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144228_NavyWhiteFluffyCatEars",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyWhiteFluffyCatEars",
+    "Defs\\Apparel\\General\\Apparel_NavyWhiteFluffyCatEars.xml",
+    "docs\\previews\\headwear\\NavyWhiteFluffyCatEars.png"
+   ],
+   "injected": {},
+   "time": 1798263748.7620227
+  },
+  {
+   "action": "remake",
+   "name": "NunVeil",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263750.0473244
+  },
+  {
+   "action": "delete",
+   "name": "NurseCap",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144231_NurseCap",
+   "moved": [
+    "Textures\\Apparel\\General\\NurseCap",
+    "Defs\\Apparel\\General\\Apparel_NurseCap.xml",
+    "docs\\previews\\headwear\\NurseCap.png"
+   ],
+   "injected": {},
+   "time": 1798263751.4904494
+  },
+  {
+   "action": "remake",
+   "name": "OffShoulderMaidHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263752.9274719
+  },
+  {
+   "action": "delete",
+   "name": "OrangeBlackWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144239_OrangeBlackWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\OrangeBlackWitchHat",
+    "Defs\\Apparel\\General\\Apparel_OrangeBlackWitchHat.xml",
+    "docs\\previews\\headwear\\OrangeBlackWitchHat.png"
+   ],
+   "injected": {},
+   "time": 1798263759.6117225
+  },
+  {
+   "action": "delete",
+   "name": "PianoHornHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144241_PianoHornHat",
+   "moved": [
+    "Textures\\Apparel\\General\\PianoHornHat",
+    "Defs\\Apparel\\General\\Apparel_PianoHornHat.xml",
+    "docs\\previews\\headwear\\PianoHornHat.png"
+   ],
+   "injected": {},
+   "time": 1798263761.3936465
+  },
+  {
+   "action": "delete",
+   "name": "PinkBearEarHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144242_PinkBearEarHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBearEarHeaddress",
+    "Defs\\Apparel\\General\\Apparel_PinkBearEarHeaddress.xml",
+    "docs\\previews\\headwear\\PinkBearEarHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263762.841296
+  },
+  {
+   "action": "delete",
+   "name": "PinkBearEarHood",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144243_PinkBearEarHood",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBearEarHood",
+    "Defs\\Apparel\\General\\Apparel_PinkBearEarHood.xml",
+    "docs\\previews\\headwear\\PinkBearEarHood.png"
+   ],
+   "injected": {},
+   "time": 1798263763.7132595
+  },
+  {
+   "action": "delete",
+   "name": "PinkBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144244_PinkBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBeret",
+    "Defs\\Apparel\\General\\Apparel_PinkBeret.xml",
+    "docs\\previews\\headwear\\PinkBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263764.6105545
+  },
+  {
+   "action": "remake",
+   "name": "PinkBigBowHairRibbon",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263766.071801
+  },
+  {
+   "action": "delete",
+   "name": "PinkBunnyEarHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144248_PinkBunnyEarHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBunnyEarHeadband",
+    "Defs\\Apparel\\General\\Apparel_PinkBunnyEarHeadband.xml",
+    "docs\\previews\\headwear\\PinkBunnyEarHeadband.png"
+   ],
+   "injected": {},
+   "time": 1798263768.4429517
+  },
+  {
+   "action": "delete",
+   "name": "PinkBunnyEarMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144249_PinkBunnyEarMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBunnyEarMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_PinkBunnyEarMaidHeaddress.xml",
+    "docs\\previews\\headwear\\PinkBunnyEarMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263769.465467
+  },
+  {
+   "action": "remake",
+   "name": "PinkCheckSailorBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263771.4395754
+  },
+  {
+   "action": "remake",
+   "name": "PinkFloralLolitaHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263774.2958088
+  },
+  {
+   "action": "remake",
+   "name": "PinkFlowerHairpin",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263775.4324477
+  },
+  {
+   "action": "delete",
+   "name": "PinkFoxEarHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144257_PinkFoxEarHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFoxEarHeaddress",
+    "Defs\\Apparel\\General\\Apparel_PinkFoxEarHeaddress.xml",
+    "docs\\previews\\headwear\\PinkFoxEarHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263777.5319974
+  },
+  {
+   "action": "delete",
+   "name": "PinkFrillMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144259_PinkFrillMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFrillMaidHeaddress",
+    "Defs\\Apparel\\General\\Apparel_PinkFrillMaidHeaddress.xml",
+    "docs\\previews\\headwear\\PinkFrillMaidHeaddress.png"
+   ],
+   "injected": {},
+   "time": 1798263779.2828035
+  },
+  {
+   "action": "remake",
+   "name": "PinkHairBows",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263782.1204183
+  },
+  {
+   "action": "delete",
+   "name": "PinkPlaidBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144304_PinkPlaidBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkPlaidBeret",
+    "Defs\\Apparel\\General\\Apparel_PinkPlaidBeret.xml",
+    "docs\\previews\\headwear\\PinkPlaidBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263784.6193595
+  },
+  {
+   "action": "remake",
+   "name": "PinkSailorBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263793.2397244
+  },
+  {
+   "action": "delete",
+   "name": "PinkSailorRibbonBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144314_PinkSailorRibbonBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkSailorRibbonBeret",
+    "Defs\\Apparel\\General\\Apparel_PinkSailorRibbonBeret.xml",
+    "docs\\previews\\headwear\\PinkSailorRibbonBeret.png"
+   ],
+   "injected": {},
+   "time": 1798263794.5150497
+  },
+  {
+   "action": "remake",
+   "name": "PinkSkyFrillHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263796.8718426
+  },
+  {
+   "action": "delete",
+   "name": "PinkTieredLolitaBonnet",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144321_PinkTieredLolitaBonnet",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkTieredLolitaBonnet",
+    "Defs\\Apparel\\General\\Apparel_PinkTieredLolitaBonnet.xml",
+    "docs\\previews\\headwear\\PinkTieredLolitaBonnet.png"
+   ],
+   "injected": {},
+   "time": 1798263801.411011
+  },
+  {
+   "action": "delete",
+   "name": "PinkWhiteLolitaBonnet",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144322_PinkWhiteLolitaBonnet",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkWhiteLolitaBonnet",
+    "Defs\\Apparel\\General\\Apparel_PinkWhiteLolitaBonnet.xml",
+    "docs\\previews\\headwear\\PinkWhiteLolitaBonnet.png"
+   ],
+   "injected": {},
+   "time": 1798263802.6754892
+  },
+  {
+   "action": "remake",
+   "name": "PurpleBlackGothicBowHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263805.368402
+  },
+  {
+   "action": "remake",
+   "name": "PurpleBlackWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263806.599923
+  },
+  {
+   "action": "pass",
+   "name": "PurpleFlowerHairOrnament",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleFlowerHairOrnament",
+    "Defs\\Apparel\\General\\Apparel_PurpleFlowerHairOrnament.xml",
+    "docs\\previews\\headwear\\PurpleFlowerHairOrnament.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798263810.5784397
+  },
+  {
+   "action": "remake",
+   "name": "PurpleOrangeBowWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798263811.4164183
+  },
+  {
+   "action": "delete",
+   "name": "PurplePinkWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144333_PurplePinkWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\PurplePinkWitchHat",
+    "Defs\\Apparel\\General\\Apparel_PurplePinkWitchHat.xml",
+    "docs\\previews\\headwear\\PurplePinkWitchHat.png"
+   ],
+   "injected": {},
+   "time": 1798263813.945397
+  },
+  {
+   "action": "delete",
+   "name": "PurpleRoseFrillBonnet",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144335_PurpleRoseFrillBonnet",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleRoseFrillBonnet",
+    "Defs\\Apparel\\General\\Apparel_PurpleRoseFrillBonnet.xml",
+    "docs\\previews\\headwear\\PurpleRoseFrillBonnet.png"
+   ],
+   "injected": {},
+   "time": 1798263815.0112846
+  },
+  {
+   "action": "delete",
+   "name": "PurpleWhiteMilitaryHornCap",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144335_PurpleWhiteMilitaryHornCap",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleWhiteMilitaryHornCap",
+    "Defs\\Apparel\\General\\Apparel_PurpleWhiteMilitaryHornCap.xml",
+    "docs\\previews\\headwear\\PurpleWhiteMilitaryHornCap.png"
+   ],
+   "injected": {},
+   "time": 1798263815.9302645
+  },
+  {
+   "action": "delete",
+   "name": "PurpleWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-144337_PurpleWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleWitchHat",
+    "Defs\\Apparel\\General\\Apparel_PurpleWitchHat.xml",
+    "docs\\previews\\headwear\\PurpleWitchHat.png"
+   ],
+   "injected": {},
+   "time": 1798263817.0176647
   }
  ]
 }
