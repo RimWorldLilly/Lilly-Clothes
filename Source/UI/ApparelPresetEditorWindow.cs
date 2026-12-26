@@ -44,7 +44,6 @@ public sealed class ApparelPresetEditorWindow : Window
     private Vector2 presetListScroll;
     private readonly HashSet<string> collapsedPresetCategories = new(StringComparer.Ordinal);
     private readonly HashSet<string> collapsedPickerGroups = new(StringComparer.Ordinal);
-    private readonly HashSet<string> selectedTargets = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> numberBuffers = new(StringComparer.Ordinal);
     private string selectedCategoryId;
     private string selectedPresetId;
@@ -1303,6 +1302,9 @@ public sealed class ApparelPresetEditorWindow : Window
 
     private void DrawApplyTargetsTab(Rect rect, LillyClothesApparelPreset preset)
     {
+        EnsureApplyTargetSelectionInitialized(preset);
+        List<string> selectedTargets = preset.ApplyTargetDefNames;
+
         float y = 0f;
         DrawSection(rect.width, ref y, "Lilly-Clothes 적용대상");
         DrawHint(rect.width, ref y,
@@ -1317,8 +1319,9 @@ public sealed class ApparelPresetEditorWindow : Window
         DrawListActions(rect.width, ref y, "ApplyTargets", selectedTargets.ToList(),
             values =>
             {
-                selectedTargets.Clear();
-                foreach (string value in values) selectedTargets.Add(value);
+                preset.ApplyTargetDefNames = values;
+                preset.ApplyTargetSelectionInitialized = true;
+                mod.WriteSettings();
             });
 
         List<ThingDef> all = GetOwnApparelDefs();
@@ -1329,17 +1332,29 @@ public sealed class ApparelPresetEditorWindow : Window
 
         const float actionWidth = 112f;
         Rect selectAll = new(0f, y, actionWidth, 24f);
+        bool selectionChanged = false;
         if (Widgets.ButtonText(selectAll, "검색 결과 전체 선택"))
-            foreach (ThingDef def in visible) selectedTargets.Add(def.defName);
+        {
+            foreach (ThingDef def in visible)
+                if (!selectedTargets.Contains(def.defName))
+                {
+                    selectedTargets.Add(def.defName);
+                    selectionChanged = true;
+                }
+        }
         Rect clear = new(selectAll.xMax + 4f, y, actionWidth, 24f);
         if (Widgets.ButtonText(clear, "검색 결과 전체 해제"))
-            foreach (ThingDef def in visible) selectedTargets.Remove(def.defName);
+        {
+            foreach (ThingDef def in visible)
+                selectionChanged |= selectedTargets.Remove(def.defName);
+        }
         Rect assign = new(clear.xMax + 4f, y, actionWidth + 18f, 24f);
         if (Widgets.ButtonText(assign, "현재 프리셋 지정"))
         {
             foreach (string defName in selectedTargets.ToList())
                 if (visible.Any(def => def.defName == defName))
                     settings.AssignTarget(defName, preset.Id);
+            mod.WriteSettings();
         }
         Rect summary = new(assign.xMax + 8f, y, Mathf.Max(100f, rect.width - assign.xMax - 8f), 24f);
         Widgets.Label(summary, "선택 " + selectedTargets.Count + "개 · 전체 " + all.Count + "개");
@@ -1355,7 +1370,8 @@ public sealed class ApparelPresetEditorWindow : Window
             int column = i % columns;
             Rect tile = new(column * (tileWidth + TileGap), y + rowIndex * 116f, tileWidth, 110f);
             Widgets.DrawMenuSection(tile);
-            bool selected = selectedTargets.Contains(def.defName);
+            bool wasSelected = selectedTargets.Contains(def.defName);
+            bool selected = wasSelected;
             if (selected) Widgets.DrawHighlightSelected(tile);
 
             Rect icon = new(tile.x + (tile.width - 62f) * 0.5f, tile.y + 2f, 62f, 62f);
@@ -1363,8 +1379,12 @@ public sealed class ApparelPresetEditorWindow : Window
 
             Rect check = new(tile.x + 3f, tile.y + 66f, tile.width - 6f, 20f);
             Widgets.CheckboxLabeled(check, Text.ClampTextWithEllipsis(check, def.LabelCap.ToString()), ref selected);
-            if (selected) selectedTargets.Add(def.defName);
-            else selectedTargets.Remove(def.defName);
+            if (selected != wasSelected)
+            {
+                if (selected) selectedTargets.Add(def.defName);
+                else selectedTargets.Remove(def.defName);
+                selectionChanged = true;
+            }
 
             string assignedId = settings.GetAssignedPresetId(def.defName);
             LillyClothesApparelPreset assigned = settings.ApparelPresets.FirstOrDefault(item => item.Id == assignedId);
@@ -1374,6 +1394,29 @@ public sealed class ApparelPresetEditorWindow : Window
             TooltipHandler.TipRegion(tile, def.LabelCap + "\n" + def.defName
                 + "\n적용 프리셋: " + (assigned?.Name ?? "기본"));
         }
+
+        if (selectionChanged)
+        {
+            preset.ApplyTargetDefNames = selectedTargets
+                .Distinct(StringComparer.Ordinal)
+                .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
+                .ToList();
+            preset.ApplyTargetSelectionInitialized = true;
+            mod.WriteSettings();
+        }
+    }
+
+    private void EnsureApplyTargetSelectionInitialized(LillyClothesApparelPreset preset)
+    {
+        if (preset == null || preset.ApplyTargetSelectionInitialized)
+            return;
+
+        preset.ApplyTargetDefNames = GetOwnApparelDefs()
+            .Where(def => settings.GetAssignedPresetId(def.defName) == preset.Id)
+            .Select(def => def.defName)
+            .ToList();
+        preset.ApplyTargetSelectionInitialized = true;
+        mod.WriteSettings();
     }
 
     private List<ThingDef> GetOwnApparelDefs()
@@ -1722,6 +1765,11 @@ public sealed class ApparelPresetEditorWindow : Window
                 target.ReplaceBodyPartGroups = source.ReplaceBodyPartGroups;
                 target.BodyPartGroupDefNames = new List<string>(source.BodyPartGroupDefNames);
                 break;
+            case EditorTab.ApplyTargets:
+                target.ApplyTargetDefNames = new List<string>(
+                    source.ApplyTargetDefNames ?? new List<string>());
+                target.ApplyTargetSelectionInitialized = source.ApplyTargetSelectionInitialized;
+                break;
             case EditorTab.ApparelLayers:
                 target.ReplaceApparelLayers = source.ReplaceApparelLayers;
                 target.ApparelLayerDefNames = new List<string>(source.ApparelLayerDefNames);
@@ -1738,6 +1786,9 @@ public sealed class ApparelPresetEditorWindow : Window
         return new LillyClothesApparelPreset(source.CategoryId, source.Name, source.IsDefault)
         {
             Id = source.Id,
+            ApplyTargetDefNames = new List<string>(
+                source.ApplyTargetDefNames ?? new List<string>()),
+            ApplyTargetSelectionInitialized = source.ApplyTargetSelectionInitialized,
             OverrideDescription = source.OverrideDescription,
             CustomDescription = source.CustomDescription,
             AppendLabelSuffix = source.AppendLabelSuffix,
