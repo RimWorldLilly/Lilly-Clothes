@@ -30,7 +30,7 @@ public sealed class LillyClothesSettings : ModSettings
     public int BulkRecipeBillCount = 10;
     public bool BulkRecipeBillIncludeEquipped;
 
-    // Source apparel Defs whose appearance can be rolled by the random-texture apparel.
+    // Legacy random texture pool fields are retained only for migration by Lilly.RandomApparel.
     public List<string> RandomTextureSourceDefNames = new();
     public bool RandomTextureSourceDefsInitialized;
 
@@ -360,34 +360,7 @@ public sealed class LillyClothesSettings : ModSettings
             || item.PresetId == defaultPreset.Id);
     }
 
-    /// <summary>
-    /// Seeds the initial sample apparel only after all Defs are available.
-    /// An empty pool is a valid user configuration after initialization.
-    /// </summary>
-    public bool EnsureRandomTextureSourceDefaults(ModContentPack content)
-    {
-        if (RandomTextureSourceDefsInitialized || content == null
-            || DefDatabase<ThingDef>.AllDefsListForReading.Count == 0)
-            return false;
-
-        RandomTextureSourceDefNames ??= new List<string>();
-        foreach (string defName in new[]
-        {
-            "Lilly_Lilly_Dress",
-            "Lilly_Lilly_BlueDress",
-            "Lilly_Lilly_RedDress",
-            "Lilly_Lilly_GreenDress"
-        })
-        {
-            ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
-            if (def?.apparel != null && def.modContentPack == content
-                && !RandomTextureSourceDefNames.Contains(defName))
-                RandomTextureSourceDefNames.Add(defName);
-        }
-
-        RandomTextureSourceDefsInitialized = true;
-        return true;
-    }
+    // Random texture pool initialization and usage now belong to Lilly.RandomApparel.
 
     /// <summary>
     /// Migrates the legacy global CompColorable option after all Defs are loaded.
