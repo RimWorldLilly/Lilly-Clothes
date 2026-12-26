@@ -650,4 +650,64 @@
       <wornGraphicPath>Apparel/General/RoyalBlueBlackLolitaDress/RoyalBlueBlackLolitaDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_OffShoulderMaidHeaddress</defName>
+    <label>off-shoulder maid headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/OffShoulderMaidHeaddress/OffShoulderMaidHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/OffShoulderMaidHeaddress/OffShoulderMaidHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_PurpleBlackGothicBowHeaddress</defName>
+    <label>purple black gothic bow headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/PurpleBlackGothicBowHeaddress/PurpleBlackGothicBowHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PurpleBlackGothicBowHeaddress/PurpleBlackGothicBowHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_PurpleBlackWitchHat</defName>
+    <label>purple black witch hat</label>
+    <graphicData>
+      <texPath>Apparel/General/PurpleBlackWitchHat/PurpleBlackWitchHat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PurpleBlackWitchHat/PurpleBlackWitchHat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_RedBlackBowHeadband</defName>
+    <label>red black bow headband</label>
+    <graphicData>
+      <texPath>Apparel/General/RedBlackBowHeadband/RedBlackBowHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/RedBlackBowHeadband/RedBlackBowHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_RoyalBlueBlackHairRibbon</defName>
+    <label>royal blue black hair ribbon</label>
+    <graphicData>
+      <texPath>Apparel/General/RoyalBlueBlackHairRibbon/RoyalBlueBlackHairRibbon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/RoyalBlueBlackHairRibbon/RoyalBlueBlackHairRibbon</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_RedIdolSideBow</defName>
+    <label>red idol side bow</label>
+    <graphicData>
+      <texPath>Apparel/General/RedIdolSideBow/RedIdolSideBow</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/RedIdolSideBow/RedIdolSideBow</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

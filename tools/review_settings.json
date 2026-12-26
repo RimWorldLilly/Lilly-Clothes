@@ -1,4 +1,6 @@
 {
  "hash_size": 8,
- "similarity_threshold": 0.15
+ "similarity_threshold": 0.13,
+ "hair_opacity": 1.0,
+ "body_opacity": 1.0
 }

@@ -376,115 +376,30 @@
   "WhiteSkyRibbonFrillDress",
   "WhiteSkyTechJacketSet",
   "WhiteSweaterBluePlaidSkirtSet",
-  "WhiteSweaterPlaidSkirtSet"
+  "WhiteSweaterPlaidSkirtSet",
+  "WhiteTieredCoatDress",
+  "WhiteWeddingDress",
+  "WineCapeDress",
+  "BlackPinkWitchHat",
+  "BlackSideBowHeadband",
+  "BlueFeatherBlackHairpin",
+  "WineSailorDress",
+  "BlackBigBowBeret",
+  "BlackStripedBowHat",
+  "HeartCatMaidHeaddress",
+  "NavyPurpleBowHeaddress",
+  "OffShoulderMaidHeaddress",
+  "PurpleBlackGothicBowHeaddress",
+  "PurpleBlackWitchHat",
+  "RedBlackBowHeadband",
+  "BlackLargeBackBow",
+  "RoyalBlueBlackHairRibbon",
+  "SkyWhiteStrawHat",
+  "StrawberryHat",
+  "RedIdolSideBow"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "PinkCheckSailorBeret",
-   "kind": "headwear",
-   "time": 1798270457.3415694
-  },
-  {
-   "name": "PinkFloralLolitaHat",
-   "kind": "headwear",
-   "time": 1798270458.6524546
-  },
-  {
-   "name": "PinkHairBows",
-   "kind": "headwear",
-   "time": 1798270497.909375
-  },
-  {
-   "name": "PinkSailorBeret",
-   "kind": "headwear",
-   "time": 1798270498.8773243
-  },
-  {
-   "name": "PinkSkyFrillHeaddress",
-   "kind": "headwear",
-   "time": 1798270499.6290987
-  },
-  {
-   "name": "PurpleBlackGothicBowHeaddress",
-   "kind": "headwear",
-   "time": 1798270500.4450276
-  },
-  {
-   "name": "PurpleBlackWitchHat",
-   "kind": "headwear",
-   "time": 1798270501.2530434
-  },
-  {
-   "name": "RedBlackBowHeadband",
-   "kind": "headwear",
-   "time": 1798270504.2775095
-  },
-  {
-   "name": "RedIdolSideBow",
-   "kind": "headwear",
-   "time": 1798270506.397238
-  },
-  {
-   "name": "RoyalBlueBlackHairRibbon",
-   "kind": "headwear",
-   "time": 1798270510.8534315
-  },
-  {
-   "name": "SilverLavenderBowHairpin",
-   "kind": "headwear",
-   "time": 1798270521.9248064
-  },
-  {
-   "name": "SkyBigBow",
-   "kind": "headwear",
-   "time": 1798270530.0536296
-  },
-  {
-   "name": "SkyBlueAnimalEarHeadband",
-   "kind": "headwear",
-   "time": 1798270531.1495235
-  },
-  {
-   "name": "SkyBlueFrillSummerHat",
-   "kind": "headwear",
-   "time": 1798270532.0934741
-  },
-  {
-   "name": "SkyBlueTwinRibbonHeaddress",
-   "kind": "headwear",
-   "time": 1798270539.2218997
-  },
-  {
-   "name": "SkyCheckSailorBeret",
-   "kind": "headwear",
-   "time": 1798270541.9095967
-  },
-  {
-   "name": "SkyPinkBowHairRibbon",
-   "kind": "headwear",
-   "time": 1798270542.87761
-  },
-  {
-   "name": "SkyWhiteStrawHat",
-   "kind": "headwear",
-   "time": 1798270543.7338145
-  },
-  {
-   "name": "StrawberryHat",
-   "kind": "headwear",
-   "time": 1798270545.4702528
-  },
-  {
-   "name": "WhiteBlackTrimBeret",
-   "kind": "headwear",
-   "time": 1798270547.8779209
-  },
-  {
-   "name": "WhiteBlueGoldIdolRibbon",
-   "kind": "headwear",
-   "time": 1798270549.1099176
-  },
   {
    "name": "WhiteBlueTrimBeret",
    "kind": "headwear",
@@ -849,9 +764,56 @@
    "name": "WhitePinkSailorIdolDress",
    "kind": "clothing",
    "time": 1798294589.500785
+  },
+  {
+   "name": "BurgundyBigBow",
+   "kind": "headwear",
+   "time": 1798297149.9923756
+  },
+  {
+   "name": "GreyPlaidBeret",
+   "kind": "headwear",
+   "time": 1798297151.6963832
+  },
+  {
+   "name": "PinkCheckSailorBeret",
+   "kind": "headwear",
+   "time": 1798297483.35717
+  },
+  {
+   "name": "PinkFloralLolitaHat",
+   "kind": "headwear",
+   "time": 1798297485.5811315
+  },
+  {
+   "name": "PinkHairBows",
+   "kind": "headwear",
+   "time": 1798297486.6371927
+  },
+  {
+   "name": "PinkSailorBeret",
+   "kind": "headwear",
+   "time": 1798297487.5570738
+  },
+  {
+   "name": "PinkSkyFrillHeaddress",
+   "kind": "headwear",
+   "time": 1798297488.3495088
+  },
+  {
+   "name": "WhiteBlueGoldIdolRibbon",
+   "kind": "headwear",
+   "time": 1798298492.4995577
   }
  ],
- "instructions": [],
+ "instructions": [
+  {
+   "name": "SkyBlueFrillSummerHat",
+   "kind": "headwear",
+   "text": "세방향의 챙 가장자리 디자인이 다 다로 노는데",
+   "time": 1798298434.1099608
+  }
+ ],
  "history": [
   {
    "action": "remake",
@@ -15575,6 +15537,500 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798295598.4537854
+  },
+  {
+   "action": "pass",
+   "name": "WhiteTieredCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteTieredCoatDress",
+    "docs\\previews\\clothing\\WhiteTieredCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798296443.5243292
+  },
+  {
+   "action": "pass",
+   "name": "WhiteWeddingDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteWeddingDress",
+    "docs\\previews\\clothing\\WhiteWeddingDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798296459.682597
+  },
+  {
+   "action": "pass",
+   "name": "WineCapeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineCapeDress",
+    "docs\\previews\\clothing\\WineCapeDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798296487.4184287
+  },
+  {
+   "action": "instruction",
+   "name": "WineSailorDress",
+   "kind": "clothing",
+   "text": "색이 다른데",
+   "was_failed": false,
+   "time": 1798296503.7135885
+  },
+  {
+   "action": "instruction",
+   "name": "BlackBigBowBeret",
+   "kind": "headwear",
+   "text": "모자가 너무 큰데",
+   "was_failed": false,
+   "time": 1798296518.638905
+  },
+  {
+   "action": "instruction",
+   "name": "BlackLargeBackBow",
+   "kind": "headwear",
+   "text": "너무 큰데. 측면도 안어울려",
+   "was_failed": false,
+   "time": 1798296567.7475476
+  },
+  {
+   "action": "pass",
+   "name": "BlackPinkWitchHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPinkWitchHat",
+    "docs\\previews\\headwear\\BlackPinkWitchHat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798296608.1604846
+  },
+  {
+   "action": "pass",
+   "name": "BlackSideBowHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSideBowHeadband",
+    "docs\\previews\\headwear\\BlackSideBowHeadband.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798296792.505622
+  },
+  {
+   "action": "instruction",
+   "name": "BlackStripedBowHat",
+   "kind": "headwear",
+   "text": "정면이 모자에 얼굴을 가려",
+   "was_failed": false,
+   "time": 1798297093.7786674
+  },
+  {
+   "action": "pass",
+   "name": "BlueFeatherBlackHairpin",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueFeatherBlackHairpin",
+    "docs\\previews\\headwear\\BlueFeatherBlackHairpin.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297147.3702035
+  },
+  {
+   "action": "remake",
+   "name": "BurgundyBigBow",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297149.9923768
+  },
+  {
+   "action": "remake",
+   "name": "GreyPlaidBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297151.6963844
+  },
+  {
+   "action": "pass",
+   "name": "WineSailorDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineSailorDress",
+    "docs\\previews\\clothing\\WineSailorDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297347.9543023
+  },
+  {
+   "action": "pass",
+   "name": "BlackBigBowBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBigBowBeret",
+    "docs\\previews\\headwear\\BlackBigBowBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297352.0016255
+  },
+  {
+   "action": "instruction",
+   "name": "BlackLargeBackBow",
+   "kind": "headwear",
+   "text": "정면은 얼굴을 가리면 안되지",
+   "was_failed": false,
+   "time": 1798297370.7263021
+  },
+  {
+   "action": "pass",
+   "name": "BlackStripedBowHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackStripedBowHat",
+    "docs\\previews\\headwear\\BlackStripedBowHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297402.2898781
+  },
+  {
+   "action": "pass",
+   "name": "HeartCatMaidHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\HeartCatMaidHeaddress",
+    "docs\\previews\\headwear\\HeartCatMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297443.1900506
+  },
+  {
+   "action": "pass",
+   "name": "NavyPurpleBowHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyPurpleBowHeaddress",
+    "docs\\previews\\headwear\\NavyPurpleBowHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297467.9543474
+  },
+  {
+   "action": "pass",
+   "name": "OffShoulderMaidHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\OffShoulderMaidHeaddress",
+    "docs\\previews\\headwear\\OffShoulderMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297481.8336964
+  },
+  {
+   "action": "remake",
+   "name": "PinkCheckSailorBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297483.3571718
+  },
+  {
+   "action": "remake",
+   "name": "PinkFloralLolitaHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297485.5811336
+  },
+  {
+   "action": "remake",
+   "name": "PinkHairBows",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297486.6371937
+  },
+  {
+   "action": "remake",
+   "name": "PinkSailorBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297487.557075
+  },
+  {
+   "action": "remake",
+   "name": "PinkSkyFrillHeaddress",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798297488.34951
+  },
+  {
+   "action": "pass",
+   "name": "PurpleBlackGothicBowHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleBlackGothicBowHeaddress",
+    "docs\\previews\\headwear\\PurpleBlackGothicBowHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297507.0804203
+  },
+  {
+   "action": "pass",
+   "name": "PurpleBlackWitchHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleBlackWitchHat",
+    "docs\\previews\\headwear\\PurpleBlackWitchHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297510.7708828
+  },
+  {
+   "action": "pass",
+   "name": "RedBlackBowHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\RedBlackBowHeadband",
+    "docs\\previews\\headwear\\RedBlackBowHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297527.8599877
+  },
+  {
+   "action": "pass",
+   "name": "BlackLargeBackBow",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLargeBackBow",
+    "docs\\previews\\headwear\\BlackLargeBackBow.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297598.307372
+  },
+  {
+   "action": "instruction",
+   "name": "RedIdolSideBow",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798297653.0100257
+  },
+  {
+   "action": "pass",
+   "name": "RoyalBlueBlackHairRibbon",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\RoyalBlueBlackHairRibbon",
+    "docs\\previews\\headwear\\RoyalBlueBlackHairRibbon.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798297701.2205498
+  },
+  {
+   "action": "delete",
+   "name": "SilverLavenderBowHairpin",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-000826_SilverLavenderBowHairpin",
+   "moved": [
+    "Textures\\Apparel\\General\\SilverLavenderBowHairpin",
+    "docs\\previews\\headwear\\SilverLavenderBowHairpin.png",
+    "Defs\\Apparel\\General\\Apparel_SilverLavenderBowHairpin.xml"
+   ],
+   "injected": {},
+   "time": 1798297706.3914518
+  },
+  {
+   "action": "delete",
+   "name": "SkyBigBow",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-000829_SkyBigBow",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBigBow",
+    "docs\\previews\\headwear\\SkyBigBow.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBigBow.xml"
+   ],
+   "injected": {},
+   "time": 1798297709.2544136
+  },
+  {
+   "action": "delete",
+   "name": "SkyBlueAnimalEarHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-000832_SkyBlueAnimalEarHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueAnimalEarHeadband",
+    "docs\\previews\\headwear\\SkyBlueAnimalEarHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBlueAnimalEarHeadband.xml"
+   ],
+   "injected": {},
+   "time": 1798297712.2692676
+  },
+  {
+   "action": "instruction",
+   "name": "SkyBlueFrillSummerHat",
+   "kind": "headwear",
+   "text": "정면 다시",
+   "was_failed": false,
+   "time": 1798297727.2989557
+  },
+  {
+   "action": "delete",
+   "name": "SkyBlueTwinRibbonHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-000851_SkyBlueTwinRibbonHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueTwinRibbonHeaddress",
+    "docs\\previews\\headwear\\SkyBlueTwinRibbonHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBlueTwinRibbonHeaddress.xml"
+   ],
+   "injected": {},
+   "time": 1798297731.158656
+  },
+  {
+   "action": "instruction",
+   "name": "RedIdolSideBow",
+   "kind": "headwear",
+   "text": "디자인이 바꼇잔아 정후면도 맞춰",
+   "was_failed": false,
+   "time": 1798297800.4778447
+  },
+  {
+   "action": "instruction",
+   "name": "SkyBlueFrillSummerHat",
+   "kind": "headwear",
+   "text": "세방향의 챙 가장자리 디자인이 다 다로 노는데",
+   "was_failed": false,
+   "time": 1798298434.1099625
+  },
+  {
+   "action": "delete",
+   "name": "SkyCheckSailorBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-002038_SkyCheckSailorBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyCheckSailorBeret",
+    "docs\\previews\\headwear\\SkyCheckSailorBeret.png",
+    "Defs\\Apparel\\General\\Apparel_SkyCheckSailorBeret.xml"
+   ],
+   "injected": {},
+   "time": 1798298438.4801233
+  },
+  {
+   "action": "delete",
+   "name": "SkyPinkBowHairRibbon",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-002118_SkyPinkBowHairRibbon",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyPinkBowHairRibbon",
+    "docs\\previews\\headwear\\SkyPinkBowHairRibbon.png",
+    "Defs\\Apparel\\General\\Apparel_SkyPinkBowHairRibbon.xml"
+   ],
+   "injected": {},
+   "time": 1798298478.2965393
+  },
+  {
+   "action": "pass",
+   "name": "SkyWhiteStrawHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyWhiteStrawHat",
+    "docs\\previews\\headwear\\SkyWhiteStrawHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798298482.9606936
+  },
+  {
+   "action": "pass",
+   "name": "StrawberryHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\StrawberryHat",
+    "docs\\previews\\headwear\\StrawberryHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798298484.5078754
+  },
+  {
+   "action": "delete",
+   "name": "WhiteBlackTrimBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-002129_WhiteBlackTrimBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackTrimBeret",
+    "docs\\previews\\headwear\\WhiteBlackTrimBeret.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteBlackTrimBeret.xml"
+   ],
+   "injected": {},
+   "time": 1798298489.1219394
+  },
+  {
+   "action": "remake",
+   "name": "WhiteBlueGoldIdolRibbon",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798298492.4995594
+  },
+  {
+   "action": "pass",
+   "name": "RedIdolSideBow",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\RedIdolSideBow",
+    "docs\\previews\\headwear\\RedIdolSideBow.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798298495.2238202
   }
  ],
  "coord_done": [

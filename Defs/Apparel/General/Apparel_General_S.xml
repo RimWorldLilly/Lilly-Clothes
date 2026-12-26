@@ -180,4 +180,25 @@
       <wornGraphicPath>Apparel/General/SkyWhiteFurIdolDress/SkyWhiteFurIdolDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SkyWhiteStrawHat</defName>
+    <label>sky white straw hat</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyWhiteStrawHat/SkyWhiteStrawHat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyWhiteStrawHat/SkyWhiteStrawHat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_StrawberryHat</defName>
+    <label>strawberry hat</label>
+
+    <graphicData>
+      <texPath>Apparel/General/StrawberryHat/StrawberryHat</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/StrawberryHat/StrawberryHat</wornGraphicPath>
+    </apparel></ThingDef>
 </Defs>

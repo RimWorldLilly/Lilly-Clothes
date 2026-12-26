@@ -581,4 +581,26 @@
       <wornGraphicPath>Apparel/General/BlackWideSleeveCapeDressSet/BlackWideSleeveCapeDressSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackStripedBowHat</defName>
+    <label>black striped bow hat</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackStripedBowHat/BlackStripedBowHat</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackStripedBowHat/BlackStripedBowHat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackLargeBackBow</defName>
+    <label>black large back bow</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLargeBackBow/BlackLargeBackBow</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLargeBackBow/BlackLargeBackBow</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

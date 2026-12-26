@@ -462,4 +462,24 @@
       <wornGraphicPath>Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_HeartCatMaidHeaddress</defName>
+    <label>heart cat maid headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/HeartCatMaidHeaddress/HeartCatMaidHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/HeartCatMaidHeaddress/HeartCatMaidHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_NavyPurpleBowHeaddress</defName>
+    <label>black big bow headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyPurpleBowHeaddress/NavyPurpleBowHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyPurpleBowHeaddress/NavyPurpleBowHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

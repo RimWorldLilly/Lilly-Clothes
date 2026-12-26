@@ -284,4 +284,14 @@
     <apparel>
       <wornGraphicPath>Apparel/General/BlackGoldMilitaryCapeDress/BlackGoldMilitaryCapeDress</wornGraphicPath>
     </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackBigBowBeret</defName>
+    <label>black big bow beret</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackBigBowBeret/BlackBigBowBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackBigBowBeret/BlackBigBowBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

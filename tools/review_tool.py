@@ -72,20 +72,20 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
   PgDn/PgUp 다음 / 이전 항목 (N/P와 동일, 판정 없이 이동)
   [편집-이동 모드]
   방향키   선택 방향 이동 (1px)
-  A / D    측면(east) 선택 시 기울기 조정 (A 반시계 / D 시계, 1도,
+  A / D    선택 방향 기울기 조정 (정/후/측면 모두, A 반시계 / D 시계, 1도,
            Shift+A/D 5도). 허리(옷)/머리 중심(모자·헤어)을 축으로 돈다.
-  X        가로 사이즈 변경 모드로
-  C        세로 사이즈 변경 모드로
+  X        사이즈 조정 모드 켜기/끄기 (이동 모드와 왔다갔다)
   W        편집 반영 (백업 후 텍스처 덮어쓰기 + 프리뷰 재생성)
   S        편집 반영 후 통과 (bak -> 본 폴더 이동)
   ESC      판정 모드로
   [편집-사이즈 모드]
-  방향키   X 가로 / C 세로 크기 (아래·왼쪽 = 축소, 위·오른쪽 = 확대, 1%)
+  ←/→      가로 크기 (← 축소, → 확대, 1%)
+  ↑/↓      세로 크기 (↓ 축소, ↑ 확대, 1%)
   Shift+방향키  상하좌우 이동 조정 (1px)
-  A / D    측면(east) 선택 시 기울기 조정 (위와 동일)
+  A / D    선택 방향 기울기 조정 (정/후/측면 모두, 위와 동일)
   W        편집 반영
   S        편집 반영 후 통과
-  X        가로 사이즈 모드에서 다시 누르면 편집-이동 모드로
+  X        다시 누르면 편집-이동 모드로
   ESC      편집-이동 모드로
 실행: py -3 tools\\review_tool.py   (Pillow 필요: py -3 -m pip install Pillow)
 상태 파일: tools/review_state.json
@@ -2326,7 +2326,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     composer = Composer(root)
     original_sources = load_original_sources(root)
     queue = core.queue()
-    state = {"index": 0, "mode": "move",   # judge | move | size_x | size_y
+    state = {"index": 0, "mode": "move",   # judge | move | size
              "dir": "south",
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
@@ -2444,7 +2444,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                                    side="right", padx=4)
     # 상단 상태 텍스트 색: 일반(판정)=초록, 편집-이동=하늘색, 사이즈=노랑
     mode_colors = {"judge": "#69db7c", "move": "#66d9ff",
-                   "size_x": "#ffd479", "size_y": "#ffd479"}
+                   "size": "#ffd479"}
     status = tk.Label(win, bg="#22242c", fg=mode_colors["judge"],
                       font=("Malgun Gothic", 11), anchor="w")
     status.pack(fill="x", padx=10)
@@ -2513,11 +2513,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · Delete 삭제 · F 실패/편집 · "
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
-        ("move", "[편집-이동] 방향키 이동 · A/D 측면 기울기(A 반시계/D 시계, "
-                 "Shift 5°) · X 가로 크기 · C 세로 크기 · "
+        ("move", "[편집-이동] 방향키 이동 · A/D 기울기(정/후/측면, A 반시계/D 시계, "
+                 "Shift 5°) · X 사이즈 조정 모드 · "
                  "W 반영 · S 반영+통과 · ESC 판정"),
-        ("size", "[편집-사이즈] 방향키 크기(↓← 축소 ↑→ 확대) · "
-                 "Shift+방향키 이동 조정 · A/D 측면 기울기 · "
+        ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
+                 "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
         ("common", "[공통] 1/2/3 정/후/측면 선택 · Tab 샘플 헤어 표시/숨김 · "
                    "R 다시 만들기 · Q 지시 입력(처리 후 다음) · "
@@ -2597,7 +2597,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             return
         failed = " [실패 표시됨]" if item.name in core.state["failed"] else ""
         mode = {"judge": "판정", "move": "편집-이동",
-                "size_x": "편집-가로 크기", "size_y": "편집-세로 크기"}[state["mode"]]
+                "size": "편집-사이즈 조정"}[state["mode"]]
         if state.get("coord"):
             where = "bak" if item.root.name.endswith(" bak") else "본"
             header_text = (
@@ -2630,8 +2630,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 bg="#2c2f3a" if selected else "#22242c",
                 font=("Malgun Gothic", 10, "bold") if selected
                 else ("Malgun Gothic", 10))
-        active_group = ("size" if state["mode"] in ("size_x", "size_y")
-                        else state["mode"])
+        active_group = state["mode"]
         for group, label in help_labels.items():
             label.config(
                 fg=mode_colors[state["mode"]] if group == active_group
@@ -3209,16 +3208,14 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             t.shear = max(-1.0, min(1.0, t.shear + (step if key == "b" else -step)))
             refresh(f"비틀기 {t.shear:+.2f}")
         elif key in ("a", "d"):
-            # 측면 기울기: A 반시계 / D 시계, Shift면 5도씩.
+            # 기울기: 정/후/측면 모두 선택 방향에 적용.
+            # A 반시계 / D 시계, Shift면 5도씩.
             # 판정 모드의 D(삭제)와 달리 편집 모드에서만 동작한다.
-            if state["dir"] != "east":
-                refresh("기울기는 측면(3) 선택 후 A/D")
-                return
             step = 5.0 if shift else 1.0
             t.angle = max(-45.0, min(45.0,
                                      t.angle + (step if key == "d"
                                                 else -step)))
-            refresh(f"측면 기울기 {t.angle:+g}° "
+            refresh(f"{DIR_LABEL[state['dir']]} 기울기 {t.angle:+g}° "
                     f"({'시계' if t.angle > 0 else '반시계' if t.angle < 0 else '없음'})")
         elif shift and key in ("left", "right", "up", "down"):
             # Shift+방향키: 사이즈 모드에서도 상하좌우 이동 조정 (1px)
@@ -3235,12 +3232,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             state["mode"] = "move"
             refresh()
         elif key == "x":
-            # 가로 사이즈 모드에서 X를 다시 누르면 이동 모드로 돌아간다
-            state["mode"] = "move" if state["mode"] == "size_x" else "size_x"
-            refresh()
-        elif key == "c":
-            state["mode"] = "size_y"
-            refresh()
+            # X는 사이즈 조정 모드 토글: 이동 <-> 사이즈 조정
+            state["mode"] = "move" if state["mode"] == "size" else "size"
+            refresh("사이즈 조정 모드: ←→ 가로 · ↑↓ 세로"
+                    if state["mode"] == "size" else "이동 모드")
         elif key == "w":
             changed = apply_edits(core, composer, item, state["transforms"])
             reset_transforms()
@@ -3258,22 +3253,19 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             else:
                 return
             refresh()
-        elif state["mode"] == "size_x":
-            if key in ("down", "left"):
+        elif state["mode"] == "size":
+            # 가로 방향키 = 가로 크기, 세로 방향키 = 세로 크기
+            if key == "left":
                 t.sx = max(0.1, t.sx - 0.01)
-            elif key in ("up", "right"):
+            elif key == "right":
                 t.sx = min(3.0, t.sx + 0.01)
-            else:
-                return
-            refresh()
-        elif state["mode"] == "size_y":
-            if key in ("down", "left"):
+            elif key == "down":
                 t.sy = max(0.1, t.sy - 0.01)
-            elif key in ("up", "right"):
+            elif key == "up":
                 t.sy = min(3.0, t.sy + 0.01)
             else:
                 return
-            refresh()
+            refresh(f"크기 가로 {t.sx:.0%} x 세로 {t.sy:.0%}")
 
     def poll_external_state():
         # 외부에서 큐를 비웠으면 판정 큐를 다시 만든다 (현재 항목 유지)

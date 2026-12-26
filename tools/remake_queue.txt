@@ -3,27 +3,6 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
-headwear	PinkCheckSailorBeret
-headwear	PinkFloralLolitaHat
-headwear	PinkHairBows
-headwear	PinkSailorBeret
-headwear	PinkSkyFrillHeaddress
-headwear	PurpleBlackGothicBowHeaddress
-headwear	PurpleBlackWitchHat
-headwear	RedBlackBowHeadband
-headwear	RedIdolSideBow
-headwear	RoyalBlueBlackHairRibbon
-headwear	SilverLavenderBowHairpin
-headwear	SkyBigBow
-headwear	SkyBlueAnimalEarHeadband
-headwear	SkyBlueFrillSummerHat
-headwear	SkyBlueTwinRibbonHeaddress
-headwear	SkyCheckSailorBeret
-headwear	SkyPinkBowHairRibbon
-headwear	SkyWhiteStrawHat
-headwear	StrawberryHat
-headwear	WhiteBlackTrimBeret
-headwear	WhiteBlueGoldIdolRibbon
 headwear	WhiteBlueTrimBeret
 headwear	WhiteBrownMarineCap
 headwear	WhiteGreyCatEarHeadband
@@ -97,3 +76,11 @@ clothing	RedSantaBunnyDress
 clothing	WhiteNavyCatEarDress
 clothing	WhitePinkHeartMaidDress
 clothing	WhitePinkSailorIdolDress
+headwear	BurgundyBigBow
+headwear	GreyPlaidBeret
+headwear	PinkCheckSailorBeret
+headwear	PinkFloralLolitaHat
+headwear	PinkHairBows
+headwear	PinkSailorBeret
+headwear	PinkSkyFrillHeaddress
+headwear	WhiteBlueGoldIdolRibbon

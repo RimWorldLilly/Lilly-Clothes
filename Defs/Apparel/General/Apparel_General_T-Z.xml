@@ -761,4 +761,15 @@
       <wornGraphicPath>Apparel/General/YellowKimonoMaidDress/YellowKimonoMaidDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineSailorDress</defName>
+    <label>wine sailor dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/WineSailorDress/WineSailorDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WineSailorDress/WineSailorDress</wornGraphicPath>
+    </apparel></ThingDef>
 </Defs>
