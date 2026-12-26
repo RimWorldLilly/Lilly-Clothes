@@ -29,6 +29,10 @@ public sealed class LillyClothesApparelPreset : IExposable
     public string CategoryId;
     public bool IsDefault;
 
+    // Preset editor selection state for the Apply Targets tab.
+    public List<string> ApplyTargetDefNames = new();
+    public bool ApplyTargetSelectionInitialized;
+
     public bool OverrideDescription;
     public string CustomDescription = string.Empty;
     public bool AppendLabelSuffix;
@@ -85,6 +89,7 @@ public sealed class LillyClothesApparelPreset : IExposable
         if (string.IsNullOrWhiteSpace(Name)) Name = "새 프리셋";
         Description ??= string.Empty;
         CategoryId ??= string.Empty;
+        ApplyTargetDefNames = Normalize(ApplyTargetDefNames);
         CustomDescription ??= string.Empty;
         LabelSuffix ??= string.Empty;
         StackLimit = Math.Max(1, StackLimit);
@@ -153,6 +158,8 @@ public sealed class LillyClothesApparelPreset : IExposable
         Scribe_Values.Look(ref Description, "description", string.Empty);
         Scribe_Values.Look(ref CategoryId, "categoryId");
         Scribe_Values.Look(ref IsDefault, "isDefault", false);
+        Scribe_Collections.Look(ref ApplyTargetDefNames, "applyTargetDefNames", LookMode.Value);
+        Scribe_Values.Look(ref ApplyTargetSelectionInitialized, "applyTargetSelectionInitialized", false);
         Scribe_Values.Look(ref OverrideDescription, "overrideDescription", false);
         Scribe_Values.Look(ref CustomDescription, "customDescription", string.Empty);
         Scribe_Values.Look(ref AppendLabelSuffix, "appendLabelSuffix", false);
