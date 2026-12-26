@@ -285,7 +285,8 @@
 - 프리셋 모델과 목록·탭·공통 스탯 템플릿은 `Source/Settings/LillyClothesApparelPreset.cs` (또는 같은 namespace의 모델 파일) 및 `Source/LillyClothesSettings.cs`에 둔다. 프리셋 원본 복원과 Def 적용은 `Source/Generation/LillyClothesApparelSettingsApplier.cs`가 담당한다.
 - 적용대상은 `ThingDef.apparel != null`이고 `ThingDef.modContentPack == LillyClothesMod.ContentPack`인 현재 Lilly-Clothes Def만 포함한다. 헤어스타일 `HairDef`, 타 모드의 의류 및 별도 복제 Def는 절대로 대상에 넣지 않는다.
 - 이 기능은 기존 ThingDef를 직접 수정한다. 새로운 ThingDef를 생성하거나 DefName을 바꾸거나 의류를 복제하지 않는다. 복제 모드에서 쓰던 DefName 접두사는 이 UI에서 제외한다.
-- 현재 의류별 프리셋 연결은 `PresetTargetAssignments`에 비기본 프리셋의 명시적 선택만 DefName/프리셋 ID로 저장한다. 연결이 없는 의류 및 신규 Lilly-Clothes apparel은 항상 현재 기본 프리셋을 적용한다. 기본 프리셋을 바꾸면 명시적 연결이 없는 모든 의류가 새 기본 프리셋을 따른다. 적용대상 선택 목록 템플릿은 `OptionListPresets`의 `ApplyTargets` 형식을 사용한다.
+- 현재 의류별 프리셋 연결은 `PresetTargetAssignments`에 비기본 프리셋의 명시적 선택만 DefName/프리셋 ID로 저장한다. 연결이 없는 의류 및 신규 Lilly-Clothes apparel은 항상 현재 기본 프리셋을 적용한다. 기본 프리셋을 바꾸면 명시적 연결이 없는 모든 의류가 새 기본 프리셋을 따른다.
+- 적용대상 탭의 체크 선택 상태는 각 `LillyClothesApparelPreset.ApplyTargetDefNames`에 저장하고 `ApplyTargetSelectionInitialized`로 초기화 여부를 구분한다. 사용자가 전체 해제한 빈 목록은 유효한 설정이며, 창을 다시 열 때 모든 항목으로 재초기화하면 안 된다. `CopyTabFields`, `ClonePreset`, `ClonePresetData`, `LillyClothesApparelPreset.ExposeData` 및 탭 템플릿 Save/Load에서 이 값을 반드시 보존한다.
 - 기존 공유 제작·재료·스탯 옵션은 `PresetSystemInitialized`가 false인 최초 마이그레이션 때 기본 프리셋으로 한 번 이관한다. 이후에는 프리셋별 값만 적용하며 기존 글로벌 옵션을 다시 덮어쓰지 않는다.
 
 ### 프리셋 필드 및 적용 의미
