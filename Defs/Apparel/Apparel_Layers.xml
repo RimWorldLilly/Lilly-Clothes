@@ -6,4 +6,9 @@
     <label>Lilly Clothes Outer</label>
     <drawOrder>299</drawOrder>
   </ApparelLayerDef>
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Belt</defName>
+    <label>Lilly Clothes Belt</label>
+    <drawOrder>399</drawOrder>
+  </ApparelLayerDef>
 </Defs>

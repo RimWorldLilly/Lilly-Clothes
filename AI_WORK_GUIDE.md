@@ -456,19 +456,16 @@
 - 개별 프리뷰 576x288은 옛 576x576을 잘라 만들지 말고 처음부터 패널 y=0으로 직접 만든다. 잘라 만들면 전체가 위로 밀린다.
 
 
-## Main Mod Options UI
-
-- The main DoSettingsWindowContents screen uses two side-by-side columns.
-- The left column contains base-body visibility and general logging settings.
-- The right column contains new Bill repeat mode, target/repeat count, and include-equipped settings.
-- The bulk recipe registration button and apparel/dye settings window buttons remain below the two columns.
-- Do not alter the existing Bill-setting change detection or synchronization of includeEquipped when rearranging the controls.
-
 ## Per-apparel dye configuration
 
 - Dye permission is stored in `LillyClothesSettings.ColorableApparelDefNames` by apparel `defName`.
 - Coloring is disabled by default. The Framework host captures original `CompColorable` properties and restores or removes them according to the per-Def allow-list after normal apparel settings are applied.
 - The legacy `RemoveCompColorable` value is read only for one-time migration: old saves with the global option disabled migrate all currently loaded Lilly-Clothes apparel into the allow-list; old default-disabled saves remain disabled.
-- `ApparelColorSettingsWindow` is the dedicated UI for per-Def toggles, search, and bulk allow/disable. Render apparel as a virtualized grid of Def-icon tiles with the item label and checkbox, not as a text-only row list. Search must match both label and DefName. Changes affect newly created Thing instances; do not claim that existing ThingComp instances are retroactively changed.
+- `ApparelColorSettingsWindow` is the dedicated UI for per-Def toggles, search, and bulk allow/disable. Changes affect newly created Thing instances; do not claim that existing ThingComp instances are retroactively changed.
 - Keep the Framework host's enabled features at `EquipmentSettingsFeatures.Apparel | EquipmentSettingsFeatures.ApparelAppearance` so existing preset-specific base-body hiding and ingredient-color settings remain available.
 - Before applying Framework profiles, force each profile's legacy `RemoveCompColorable` field to false. The host then applies the per-Def allow-list after Framework settings. Do not remove `ApparelAppearance` from the enabled feature set merely to avoid its old color-removal field; that would also remove unrelated appearance controls.
+
+## 악세사리 레이어 규칙 (2026-12-26 사용자 지시)
+- 모자·머리 악세사리: `Overhead` 레이어 유지.
+- 안경·마스크 악세사리: `EyeCover` 레이어 사용.
+- 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).

@@ -342,70 +342,22 @@
   "SkyFurCapeCoat",
   "SkySailorUniform",
   "SkyStripeSailorDress",
-  "SkyWhiteFrillSummerDress"
+  "SkyWhiteFrillSummerDress",
+  "WhiteBlackLongMaidDress",
+  "WhiteBlackRedUniformDress",
+  "WhiteBlazerPinkPlaidSkirtUniform",
+  "WhiteBeretCoatDressSet",
+  "WhiteBlackBunnySailorUniform",
+  "WhiteBlouseBlackCorsetTieredSkirtSet",
+  "WhiteBlouseRedPlaidSkirtSet",
+  "WhiteBlouseTealLongSkirtSet",
+  "WhiteBurgundySailorUniform",
+  "WhiteCardiganPlaidSkirtSet",
+  "WhiteCoatNavyPolkaBowSet",
+  "WhiteGreenCoatDress"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "WhiteBeretCoatDressSet",
-   "kind": "clothing",
-   "time": 1798270270.6660497
-  },
-  {
-   "name": "WhiteBlackBunnySailorUniform",
-   "kind": "clothing",
-   "time": 1798270271.6981862
-  },
-  {
-   "name": "WhiteBlackLongMaidDress",
-   "kind": "clothing",
-   "time": 1798270272.8179574
-  },
-  {
-   "name": "WhiteBlackRedUniformDress",
-   "kind": "clothing",
-   "time": 1798270273.6579998
-  },
-  {
-   "name": "WhiteBlazerPinkPlaidSkirtUniform",
-   "kind": "clothing",
-   "time": 1798270274.2902336
-  },
-  {
-   "name": "WhiteBlouseBlackCorsetTieredSkirtSet",
-   "kind": "clothing",
-   "time": 1798270275.0418882
-  },
-  {
-   "name": "WhiteBlouseRedPlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798270275.5299582
-  },
-  {
-   "name": "WhiteBlouseTealLongSkirtSet",
-   "kind": "clothing",
-   "time": 1798270276.1701515
-  },
-  {
-   "name": "WhiteBurgundySailorUniform",
-   "kind": "clothing",
-   "time": 1798270281.4420207
-  },
-  {
-   "name": "WhiteCardiganPlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798270283.8900187
-  },
-  {
-   "name": "WhiteCoatNavyPolkaBowSet",
-   "kind": "clothing",
-   "time": 1798270284.7462807
-  },
-  {
-   "name": "WhiteGreenCoatDress",
-   "kind": "clothing",
-   "time": 1798270286.8898633
-  },
   {
    "name": "WhiteGreySailorUniform",
    "kind": "clothing",
@@ -1070,16 +1022,14 @@
    "name": "SkyWhiteIdolUniformSet",
    "kind": "clothing",
    "time": 1798290366.0173326
-  }
- ],
- "instructions": [
+  },
   {
    "name": "RedSantaBunnyDress",
    "kind": "clothing",
-   "text": "치마가 중세옷처럼 곡선으로 부풀어 오르는게 별로야. 치마 옆선은 직선 처럼",
-   "time": 1798290311.762891
+   "time": 1798291162.3725195
   }
  ],
+ "instructions": [],
  "history": [
   {
    "action": "remake",
@@ -15306,6 +15256,187 @@
    "kind": "clothing",
    "was_failed": false,
    "time": 1798290366.0173337
+  },
+  {
+   "action": "fail",
+   "name": "RedSantaBunnyDress",
+   "kind": "clothing",
+   "time": 1798290968.9060683
+  },
+  {
+   "action": "instruction",
+   "name": "RedSantaBunnyDress",
+   "kind": "clothing",
+   "text": "가슴이 너무 강조돼",
+   "was_failed": true,
+   "time": 1798290977.1410673
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBeretCoatDressSet",
+   "kind": "clothing",
+   "text": "어깨가 너무 넓어",
+   "was_failed": false,
+   "time": 1798291023.4039927
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBlackBunnySailorUniform",
+   "kind": "clothing",
+   "text": "너무 폭이 커",
+   "was_failed": false,
+   "time": 1798291039.9425807
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackLongMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackLongMaidDress",
+    "docs\\previews\\clothing\\WhiteBlackLongMaidDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798291094.3512616
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackRedUniformDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackRedUniformDress",
+    "docs\\previews\\clothing\\WhiteBlackRedUniformDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798291138.7746024
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlazerPinkPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlazerPinkPlaidSkirtUniform",
+    "docs\\previews\\clothing\\WhiteBlazerPinkPlaidSkirtUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798291160.0943413
+  },
+  {
+   "action": "remake",
+   "name": "RedSantaBunnyDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798291162.3725214
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBeretCoatDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBeretCoatDressSet",
+    "docs\\previews\\clothing\\WhiteBeretCoatDressSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798291914.4941113
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackBunnySailorUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackBunnySailorUniform",
+    "docs\\previews\\clothing\\WhiteBlackBunnySailorUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798291965.078748
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlouseBlackCorsetTieredSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlouseBlackCorsetTieredSkirtSet",
+    "docs\\previews\\clothing\\WhiteBlouseBlackCorsetTieredSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798291997.3343146
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlouseRedPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlouseRedPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteBlouseRedPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292021.0247016
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlouseTealLongSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlouseTealLongSkirtSet",
+    "docs\\previews\\clothing\\WhiteBlouseTealLongSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292029.968909
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBurgundySailorUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBurgundySailorUniform",
+    "docs\\previews\\clothing\\WhiteBurgundySailorUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292048.9503884
+  },
+  {
+   "action": "pass",
+   "name": "WhiteCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteCardiganPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteCardiganPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292064.4697409
+  },
+  {
+   "action": "pass",
+   "name": "WhiteCoatNavyPolkaBowSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteCoatNavyPolkaBowSet",
+    "docs\\previews\\clothing\\WhiteCoatNavyPolkaBowSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292074.8771384
+  },
+  {
+   "action": "pass",
+   "name": "WhiteGreenCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteGreenCoatDress",
+    "docs\\previews\\clothing\\WhiteGreenCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292117.1790679
   }
  ],
  "coord_done": [
