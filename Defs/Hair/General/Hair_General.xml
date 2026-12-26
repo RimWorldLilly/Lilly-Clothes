@@ -133,4 +133,14 @@
     <label>two-tone gradient long hair</label>
     <texPath>Hair/General/TwoToneGradientLongHair/TwoToneGradientLongHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BlackPurpleGradientLongHair</defName>
+    <label>black purple gradient long hair</label>
+    <texPath>Hair/General/BlackPurpleGradientLongHair/BlackPurpleGradientLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BlackPurpleStreakHimeHair</defName>
+    <label>black purple streak hime hair</label>
+    <texPath>Hair/General/BlackPurpleStreakHimeHair/BlackPurpleStreakHimeHair</texPath>
+  </HairDef>
 </Defs>

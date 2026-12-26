@@ -772,4 +772,55 @@
     <apparel>
       <wornGraphicPath>Apparel/General/WineSailorDress/WineSailorDress</wornGraphicPath>
     </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WhiteMarineHat</defName>
+    <label>white marine hat</label>
+
+    <graphicData>
+      <texPath>Apparel/General/WhiteMarineHat/WhiteMarineHat</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteMarineHat/WhiteMarineHat</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WhiteSailorCap</defName>
+    <label>white sailor cap</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSailorCap/WhiteSailorCap</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSailorCap/WhiteSailorCap</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WhiteSideBowHeadband</defName>
+    <label>white side bow headband</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSideBowHeadband/WhiteSideBowHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSideBowHeadband/WhiteSideBowHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WhiteSideRibbonHeadband</defName>
+    <label>white side ribbon headband</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSideRibbonHeadband/WhiteSideRibbonHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSideRibbonHeadband/WhiteSideRibbonHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WineMaidBigBow</defName>
+    <label>wine maid big bow</label>
+    <graphicData>
+      <texPath>Apparel/General/WineMaidBigBow/WineMaidBigBow</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WineMaidBigBow/WineMaidBigBow</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

@@ -3,30 +3,6 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
-headwear	WhiteBlueTrimBeret
-headwear	WhiteBrownMarineCap
-headwear	WhiteGreyCatEarHeadband
-headwear	WhiteLongBridalVeilHeaddress
-headwear	WhiteMarineHat
-headwear	WhitePinkRibbonMaidHeaddress
-headwear	WhiteRedMaidHeaddress
-headwear	WhiteSailorCap
-headwear	WhiteSideBowHeadband
-headwear	WhiteSideRibbonHeadband
-headwear	WhiteSideRibbonHeaddress
-headwear	WineMaidBigBow
-hair	AsymmetricSideBunWaveHair
-hair	BlackPurpleGradientLongHair
-hair	BlackPurpleStreakHimeHair
-hair	BluePurpleGradientLongHair
-hair	BraidTwinTailLongHair
-hair	GradientLongStraightHair
-hair	HighPonytailCurlHair
-hair	HighTwinTailLongHair
-hair	HimeCutHair
-hair	LongCurlHair
-hair	LongLowTwinTailHair
-hair	LongSideCurlWaveHair
 hair	LongStraightHair
 hair	LongWaveHair
 hair	LoopBunHimeLongHair
@@ -84,3 +60,5 @@ headwear	PinkHairBows
 headwear	PinkSailorBeret
 headwear	PinkSkyFrillHeaddress
 headwear	WhiteBlueGoldIdolRibbon
+headwear	WhiteBlueTrimBeret
+headwear	SkyBlueFrillSummerHat

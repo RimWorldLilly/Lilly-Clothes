@@ -396,130 +396,16 @@
   "RoyalBlueBlackHairRibbon",
   "SkyWhiteStrawHat",
   "StrawberryHat",
-  "RedIdolSideBow"
+  "RedIdolSideBow",
+  "WhiteMarineHat",
+  "WhiteSailorCap",
+  "WhiteSideBowHeadband",
+  "WhiteSideRibbonHeadband",
+  "BlackPurpleGradientLongHair",
+  "BlackPurpleStreakHimeHair"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "WhiteBlueTrimBeret",
-   "kind": "headwear",
-   "time": 1798270550.0779402
-  },
-  {
-   "name": "WhiteBrownMarineCap",
-   "kind": "headwear",
-   "time": 1798270551.7020345
-  },
-  {
-   "name": "WhiteGreyCatEarHeadband",
-   "kind": "headwear",
-   "time": 1798270576.8622246
-  },
-  {
-   "name": "WhiteLongBridalVeilHeaddress",
-   "kind": "headwear",
-   "time": 1798270579.998591
-  },
-  {
-   "name": "WhiteMarineHat",
-   "kind": "headwear",
-   "time": 1798270582.1581342
-  },
-  {
-   "name": "WhitePinkRibbonMaidHeaddress",
-   "kind": "headwear",
-   "time": 1798270583.6065068
-  },
-  {
-   "name": "WhiteRedMaidHeaddress",
-   "kind": "headwear",
-   "time": 1798270584.5745492
-  },
-  {
-   "name": "WhiteSailorCap",
-   "kind": "headwear",
-   "time": 1798270605.4227562
-  },
-  {
-   "name": "WhiteSideBowHeadband",
-   "kind": "headwear",
-   "time": 1798270606.415204
-  },
-  {
-   "name": "WhiteSideRibbonHeadband",
-   "kind": "headwear",
-   "time": 1798270607.9027123
-  },
-  {
-   "name": "WhiteSideRibbonHeaddress",
-   "kind": "headwear",
-   "time": 1798270609.4868536
-  },
-  {
-   "name": "WineMaidBigBow",
-   "kind": "headwear",
-   "time": 1798270613.6871178
-  },
-  {
-   "name": "AsymmetricSideBunWaveHair",
-   "kind": "hair",
-   "time": 1798270618.1348298
-  },
-  {
-   "name": "BlackPurpleGradientLongHair",
-   "kind": "hair",
-   "time": 1798270640.375377
-  },
-  {
-   "name": "BlackPurpleStreakHimeHair",
-   "kind": "hair",
-   "time": 1798270641.3831825
-  },
-  {
-   "name": "BluePurpleGradientLongHair",
-   "kind": "hair",
-   "time": 1798270642.2230735
-  },
-  {
-   "name": "BraidTwinTailLongHair",
-   "kind": "hair",
-   "time": 1798270642.9990351
-  },
-  {
-   "name": "GradientLongStraightHair",
-   "kind": "hair",
-   "time": 1798270651.8236117
-  },
-  {
-   "name": "HighPonytailCurlHair",
-   "kind": "hair",
-   "time": 1798270653.271615
-  },
-  {
-   "name": "HighTwinTailLongHair",
-   "kind": "hair",
-   "time": 1798270657.9434683
-  },
-  {
-   "name": "HimeCutHair",
-   "kind": "hair",
-   "time": 1798270658.7355335
-  },
-  {
-   "name": "LongCurlHair",
-   "kind": "hair",
-   "time": 1798270680.5602224
-  },
-  {
-   "name": "LongLowTwinTailHair",
-   "kind": "hair",
-   "time": 1798270681.2075875
-  },
-  {
-   "name": "LongSideCurlWaveHair",
-   "kind": "hair",
-   "time": 1798270681.6715825
-  },
   {
    "name": "LongStraightHair",
    "kind": "hair",
@@ -804,16 +690,19 @@
    "name": "WhiteBlueGoldIdolRibbon",
    "kind": "headwear",
    "time": 1798298492.4995577
-  }
- ],
- "instructions": [
+  },
+  {
+   "name": "WhiteBlueTrimBeret",
+   "kind": "headwear",
+   "time": 1798299491.7217293
+  },
   {
    "name": "SkyBlueFrillSummerHat",
    "kind": "headwear",
-   "text": "세방향의 챙 가장자리 디자인이 다 다로 노는데",
-   "time": 1798298434.1099608
+   "time": 1798299734.4606485
   }
  ],
+ "instructions": [],
  "history": [
   {
    "action": "remake",
@@ -16031,6 +15920,210 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798298495.2238202
+  },
+  {
+   "action": "remake",
+   "name": "WhiteBlueTrimBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798299491.7217307
+  },
+  {
+   "action": "delete",
+   "name": "WhiteBrownMarineCap",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-003813_WhiteBrownMarineCap",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBrownMarineCap",
+    "docs\\previews\\headwear\\WhiteBrownMarineCap.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteBrownMarineCap.xml"
+   ],
+   "injected": {},
+   "time": 1798299493.8792505
+  },
+  {
+   "action": "delete",
+   "name": "WhiteGreyCatEarHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-003816_WhiteGreyCatEarHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteGreyCatEarHeadband",
+    "docs\\previews\\headwear\\WhiteGreyCatEarHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteGreyCatEarHeadband.xml"
+   ],
+   "injected": {},
+   "time": 1798299496.7031395
+  },
+  {
+   "action": "pass",
+   "name": "WhiteMarineHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteMarineHat",
+    "docs\\previews\\headwear\\WhiteMarineHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798299700.4346104
+  },
+  {
+   "action": "delete",
+   "name": "WhitePinkRibbonMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-004143_WhitePinkRibbonMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkRibbonMaidHeaddress",
+    "docs\\previews\\headwear\\WhitePinkRibbonMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_WhitePinkRibbonMaidHeaddress.xml"
+   ],
+   "injected": {},
+   "time": 1798299703.139278
+  },
+  {
+   "action": "delete",
+   "name": "WhiteRedMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-004145_WhiteRedMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRedMaidHeaddress",
+    "docs\\previews\\headwear\\WhiteRedMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteRedMaidHeaddress.xml"
+   ],
+   "injected": {},
+   "time": 1798299705.5133598
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSailorCap",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSailorCap",
+    "docs\\previews\\headwear\\WhiteSailorCap.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798299726.9619856
+  },
+  {
+   "action": "remake",
+   "name": "SkyBlueFrillSummerHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798299734.46065
+  },
+  {
+   "action": "delete",
+   "name": "WhiteLongBridalVeilHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-005210_WhiteLongBridalVeilHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLongBridalVeilHeaddress",
+    "docs\\previews\\headwear\\WhiteLongBridalVeilHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteLongBridalVeilHeaddress.xml"
+   ],
+   "injected": {},
+   "time": 1798300330.2100277
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSideBowHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSideBowHeadband",
+    "docs\\previews\\headwear\\WhiteSideBowHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798300366.3715594
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSideRibbonHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSideRibbonHeadband",
+    "docs\\previews\\headwear\\WhiteSideRibbonHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798300393.9532652
+  },
+  {
+   "action": "delete",
+   "name": "WhiteSideRibbonHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-005316_WhiteSideRibbonHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSideRibbonHeaddress",
+    "docs\\previews\\headwear\\WhiteSideRibbonHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteSideRibbonHeaddress.xml"
+   ],
+   "injected": {},
+   "time": 1798300396.1716635
+  },
+  {
+   "action": "delete",
+   "name": "AsymmetricSideBunWaveHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-005357_AsymmetricSideBunWaveHair",
+   "moved": [
+    "Textures\\Hair\\General\\AsymmetricSideBunWaveHair",
+    "docs\\previews\\hair\\AsymmetricSideBunWaveHair.png",
+    "Defs\\Hair\\General\\Hair_AsymmetricSideBunWaveHair.xml"
+   ],
+   "injected": {},
+   "time": 1798300437.4458141
+  },
+  {
+   "action": "pass",
+   "name": "BlackPurpleGradientLongHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BlackPurpleGradientLongHair",
+    "docs\\previews\\hair\\BlackPurpleGradientLongHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798300478.3635647
+  },
+  {
+   "action": "pass",
+   "name": "BlackPurpleStreakHimeHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BlackPurpleStreakHimeHair",
+    "docs\\previews\\hair\\BlackPurpleStreakHimeHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798300501.3698273
   }
  ],
  "coord_done": [
