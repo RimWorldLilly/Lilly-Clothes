@@ -6,6 +6,8 @@
   <LillyClothes_HideBaseBodyForAllApparel_Description>When enabled, regular apparel from other mods also hides the base body. Headwear and eyewear layers alone do not trigger this option.</LillyClothes_HideBaseBodyForAllApparel_Description>
   <LillyClothes_RemoveCompColorable>Preserve authored apparel colors (remove CompColorable)</LillyClothes_RemoveCompColorable>
   <LillyClothes_RemoveCompColorable_Description>Enabled by default. Removes manual recoloring support from Lilly-Clothes apparel and headwear. Stuff ingredient colors remain excluded from crafted products even when this option is off. New items update immediately; existing items use the current component setup after the saved game is loaded again.</LillyClothes_RemoveCompColorable_Description>
+  <LillyClothes_MainAppearanceSettingsHeader>Appearance and general settings</LillyClothes_MainAppearanceSettingsHeader>
+  <LillyClothes_MainBillSettingsHeader>Default bill settings</LillyClothes_MainBillSettingsHeader>
   <LillyClothes_ColorSettingsDescription>Coloring is disabled by default. Select the apparel Defs that should allow dyeing below. Changes affect newly created items.</LillyClothes_ColorSettingsDescription>
   <LillyClothes_OpenColorSettings>Per-apparel dye settings</LillyClothes_OpenColorSettings>
   <LillyClothes_ColorSettingsTitle>Per-apparel dye permissions</LillyClothes_ColorSettingsTitle>

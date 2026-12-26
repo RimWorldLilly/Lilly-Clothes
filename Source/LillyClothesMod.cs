@@ -56,34 +56,47 @@ public sealed class LillyClothesMod : Mod
     {
         const float actionButtonHeight = 28f;
         const float actionButtonGap = 6f;
+        const float columnGap = 10f;
         float reservedHeight = actionButtonHeight * 2f + actionButtonGap + 4f;
+        float settingsHeight = UnityEngine.Mathf.Max(0f, inRect.height - reservedHeight);
+        float columnWidth = UnityEngine.Mathf.Max(0f, (inRect.width - columnGap) * 0.5f);
 
-        var listing = new Listing_Standard();
-        listing.Begin(new UnityEngine.Rect(
-            inRect.x,
-            inRect.y,
-            inRect.width,
-            UnityEngine.Mathf.Max(0f, inRect.height - reservedHeight)));
-        listing.CheckboxLabeled(
-            "LillyClothes_HideBaseBodyWhenWearingLillyClothes".Translate(),
-            ref Settings.HideBaseBodyWhenWearingLillyClothes);
-        listing.Label("LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description".Translate());
-        listing.CheckboxLabeled(
-            "LillyClothes_HideBaseBodyForAllApparel".Translate(),
-            ref Settings.HideBaseBodyForAllApparel);
-        listing.Label("LillyClothes_HideBaseBodyForAllApparel_Description".Translate());
-
-        listing.Label("LillyClothes_ColorSettingsDescription".Translate());
         bool previousGeneralLogs = Settings.EnableGeneralLogs;
         LillyClothesBulkRecipeBillMode previousBulkRecipeBillMode = Settings.BulkRecipeBillMode;
         int previousBulkRecipeBillCount = Settings.BulkRecipeBillCount;
         bool previousBulkRecipeBillIncludeEquipped = Settings.BulkRecipeBillIncludeEquipped;
-        listing.CheckboxLabeled(
+
+        UnityEngine.Rect appearanceRect = new(
+            inRect.x, inRect.y, columnWidth, settingsHeight);
+        Widgets.DrawMenuSection(appearanceRect);
+        var appearanceListing = new Listing_Standard();
+        appearanceListing.Begin(appearanceRect.ContractedBy(8f));
+        appearanceListing.Label("LillyClothes_MainAppearanceSettingsHeader".Translate());
+        appearanceListing.CheckboxLabeled(
+            "LillyClothes_HideBaseBodyWhenWearingLillyClothes".Translate(),
+            ref Settings.HideBaseBodyWhenWearingLillyClothes);
+        appearanceListing.Label("LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description".Translate());
+        appearanceListing.CheckboxLabeled(
+            "LillyClothes_HideBaseBodyForAllApparel".Translate(),
+            ref Settings.HideBaseBodyForAllApparel);
+        appearanceListing.Label("LillyClothes_HideBaseBodyForAllApparel_Description".Translate());
+        appearanceListing.Label("LillyClothes_ColorSettingsDescription".Translate());
+        appearanceListing.CheckboxLabeled(
             "LillyClothes_EnableGeneralLogs".Translate(),
             ref Settings.EnableGeneralLogs);
+        appearanceListing.End();
 
-        listing.Label("LillyClothes_BulkBillPolicyHeader".Translate());
-        if (listing.ButtonTextLabeled(
+        UnityEngine.Rect billRect = new(
+            appearanceRect.xMax + columnGap,
+            inRect.y,
+            columnWidth,
+            settingsHeight);
+        Widgets.DrawMenuSection(billRect);
+        var billListing = new Listing_Standard();
+        billListing.Begin(billRect.ContractedBy(8f));
+        billListing.Label("LillyClothes_MainBillSettingsHeader".Translate());
+        billListing.Label("LillyClothes_BulkBillPolicyHeader".Translate());
+        if (billListing.ButtonTextLabeled(
             "LillyClothes_BulkBillRepeatMode".Translate(),
             GetBulkRecipeBillModeLabel()))
         {
@@ -100,7 +113,7 @@ public sealed class LillyClothesMod : Mod
 
         if (Settings.BulkRecipeBillMode == LillyClothesBulkRecipeBillMode.TargetCount)
         {
-            listing.TextFieldNumericLabeled(
+            billListing.TextFieldNumericLabeled(
                 "LillyClothes_BulkBillTargetCount".Translate(),
                 ref Settings.BulkRecipeBillCount,
                 ref bulkRecipeBillCountBuffer,
@@ -109,7 +122,7 @@ public sealed class LillyClothesMod : Mod
         }
         else if (Settings.BulkRecipeBillMode == LillyClothesBulkRecipeBillMode.RepeatCount)
         {
-            listing.TextFieldNumericLabeled(
+            billListing.TextFieldNumericLabeled(
                 "LillyClothes_BulkBillRepeatCount".Translate(),
                 ref Settings.BulkRecipeBillCount,
                 ref bulkRecipeBillCountBuffer,
@@ -118,16 +131,16 @@ public sealed class LillyClothesMod : Mod
         }
         else
         {
-            listing.Label("LillyClothes_BulkBillForeverDescription".Translate());
+            billListing.Label("LillyClothes_BulkBillForeverDescription".Translate());
         }
+
         // Synchronize this vanilla Bill flag on both existing and newly created Bills.
-        listing.CheckboxLabeled(
+        billListing.CheckboxLabeled(
             "LillyClothes_BulkBillIncludeEquipped".Translate(),
             ref Settings.BulkRecipeBillIncludeEquipped);
-        listing.Label("LillyClothes_BulkBillIncludeEquippedDescription".Translate());
-        listing.Label("LillyClothes_BulkBillPolicyDescription".Translate());
-
-        listing.End();
+        billListing.Label("LillyClothes_BulkBillIncludeEquippedDescription".Translate());
+        billListing.Label("LillyClothes_BulkBillPolicyDescription".Translate());
+        billListing.End();
 
         bool equippedSettingChanged =
             previousBulkRecipeBillIncludeEquipped != Settings.BulkRecipeBillIncludeEquipped;

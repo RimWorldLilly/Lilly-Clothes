@@ -8,7 +8,9 @@ namespace Lilly.Clothes;
 
 public sealed class ApparelColorSettingsWindow : Window
 {
-    private const float RowHeight = 27f;
+    private const float TileGap = 5f;
+    private const float TileHeight = 108f;
+    private const float MinimumTileWidth = 88f;
 
     private readonly LillyClothesMod mod;
     private readonly LillyClothesSettings settings;
@@ -87,27 +89,72 @@ public sealed class ApparelColorSettingsWindow : Window
             return;
         }
 
-        Rect viewRect = new(0f, 0f, listRect.width - 18f,
-            Mathf.Max(listRect.height, visible.Count * RowHeight + 8f));
+        float viewWidth = Mathf.Max(0f, listRect.width - 16f);
+        int columns = Mathf.Max(1,
+            Mathf.FloorToInt((viewWidth + TileGap) / (MinimumTileWidth + TileGap)));
+        float tileWidth = Mathf.Max(0f,
+            (viewWidth - (columns - 1) * TileGap) / columns);
+        int rows = Mathf.CeilToInt(visible.Count / (float)columns);
+        float rowStride = TileHeight + TileGap;
+        float contentHeight = rows > 0
+            ? rows * TileHeight + (rows - 1) * TileGap
+            : 0f;
+        Rect viewRect = new(0f, 0f, viewWidth,
+            Mathf.Max(listRect.height, contentHeight));
         Widgets.BeginScrollView(listRect, ref apparelScroll, viewRect);
-        float y = 4f;
-        foreach (ThingDef def in visible)
+
+        int firstRow = Mathf.Max(0,
+            Mathf.FloorToInt(apparelScroll.y / rowStride) - 1);
+        int lastRow = Mathf.Min(rows,
+            Mathf.CeilToInt((apparelScroll.y + listRect.height) / rowStride) + 1);
+
+        for (int rowIndex = firstRow; rowIndex < lastRow; rowIndex++)
         {
-            Rect row = new(0f, y, viewRect.width, RowHeight);
-            bool enabled = settings.IsApparelColorable(def.defName);
-            Widgets.CheckboxLabeled(
-                row,
-                (def.LabelCap.ToString() ?? def.defName) + "  [" + def.defName + "]",
-                ref enabled);
-            TooltipHandler.TipRegion(row, def.defName);
-
-            if (enabled != settings.IsApparelColorable(def.defName))
+            int firstIndex = rowIndex * columns;
+            int lastIndex = Mathf.Min(visible.Count, firstIndex + columns);
+            for (int index = firstIndex; index < lastIndex; index++)
             {
-                settings.SetApparelColorable(def.defName, enabled);
-                mod.ApplyApparelColorSettings(new[] { def });
-            }
+                ThingDef def = visible[index];
+                int column = index - firstIndex;
+                Rect tile = new(
+                    column * (tileWidth + TileGap),
+                    rowIndex * rowStride,
+                    tileWidth,
+                    TileHeight);
 
-            y += RowHeight;
+                Widgets.DrawMenuSection(tile);
+                bool enabled = settings.IsApparelColorable(def.defName);
+                if (enabled)
+                    Widgets.DrawHighlightSelected(tile);
+
+                float iconSize = Mathf.Clamp(Mathf.Min(tileWidth - 12f, 64f), 40f, 64f);
+                Rect iconRect = new(
+                    tile.x + (tile.width - iconSize) * 0.5f,
+                    tile.y + 3f,
+                    iconSize,
+                    iconSize);
+                Widgets.DefIcon(iconRect, def, null, 1f, null, true);
+
+                Rect checkRect = new(
+                    tile.x + 3f,
+                    tile.y + 70f,
+                    tile.width - 6f,
+                    30f);
+                Widgets.CheckboxLabeled(
+                    checkRect,
+                    Text.ClampTextWithEllipsis(checkRect, def.LabelCap.ToString()),
+                    ref enabled);
+
+                if (enabled != settings.IsApparelColorable(def.defName))
+                {
+                    settings.SetApparelColorable(def.defName, enabled);
+                    mod.ApplyApparelColorSettings(new[] { def });
+                }
+
+                TooltipHandler.TipRegion(tile,
+                    def.LabelCap + "\n" + def.defName
+                    + "\n" + (def.modContentPack?.Name ?? "Core"));
+            }
         }
         Widgets.EndScrollView();
     }
