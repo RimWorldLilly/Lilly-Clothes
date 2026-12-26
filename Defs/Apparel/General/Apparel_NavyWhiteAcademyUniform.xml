@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWhiteAcademyUniform</defName>
+    <label>navy white academy uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

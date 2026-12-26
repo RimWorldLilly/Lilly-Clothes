@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- HimeTwinTailHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_HimeTwinTailHair</defName>
+    <label>hime twin tail hair</label>
+    <texPath>Hair/General/HimeTwinTailHair/HimeTwinTailHair</texPath>
+  </HairDef>
+</Defs>

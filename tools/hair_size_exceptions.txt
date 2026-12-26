@@ -1,0 +1,10 @@
+PonytailHair # 사용자 정상 판정 (2026-12-25), 정면 뒤 꽁지가 돔 위로 보이는 형태
+GradientHimeLongHair # 사용자 정상 판정 (2026-12-25)
+HighPonytailHimeHair # 사용자 정상 판정 (2026-12-25)
+HimeTwinTailHair # 사용자 정상 판정 (2026-12-25)
+LooseCurlLongHair # 사용자 정상 판정 (2026-12-25)
+ShortBobHair # 사용자 정상 판정 (2026-12-25)
+TwinCurlBobHair # 사용자 정상 판정 (2026-12-25)
+TwinTailWaveHair # 사용자 정상 판정 (2026-12-25)
+StraightLongHair # 사용자 정상 판정 (2026-12-25), 안 작음
+OmbreLongWaveHair # 사용자 정상 판정 (2026-12-25)

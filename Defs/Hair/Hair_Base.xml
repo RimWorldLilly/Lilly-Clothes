@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Real hairstyles use HairDef / StyleItemDef, not the apparel ThingDef hierarchy. -->
+  <HairDef Name="LillyClothes_HairBase" Abstract="True">
+    <!-- Available to any pawn gender by default; concrete hairstyles may override this. -->
+    <styleGender>Any</styleGender>
+  </HairDef>
+</Defs>

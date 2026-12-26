@@ -1,0 +1,160 @@
+# 측면 정렬 검사 예외 목록
+# 한 줄에 항목 이름 하나. # 뒤에 사유를 적을 수 있다.
+# 목록에 있는 항목은 FAIL/WARN 판정에서 제외되고 보고서에 "보정 완료/예외"로 표시된다.
+# 보정 완료 표시는 사용자가 통과시킨 것만 등록한다.
+RedWhiteChineseMaidDress # 사용자 통과
+NavySailorLongDress # 사용자 통과
+WhiteBlueFrillJacket # 사용자 통과
+WhiteSailorLongDress # 사용자 통과
+WhiteBlueSchoolUniform # 사용자 통과
+WhiteRedShrineDress # 사용자 통과
+WhiteBlackOffShoulderMaidDress # 사용자 통과
+RedFurCoat # 사용자 통과
+ClassicMaidLongDress # 사용자 통과
+NavyWhiteAcademyUniform # 사용자 통과
+WhiteBlackNunMaidDress # 사용자 통과
+SkyCheckSailorDress # 사용자 통과
+RedChristmasCapeDress # 사용자 통과
+BurgundyPlaidBowCapeCoat # 사용자 통과
+BlueNurseDress # 사용자 통과
+BlackWhiteLongMaidDress # 사용자 통과
+PurpleKimonoLolitaDress # 사용자 통과
+WhitePurpleIdolUniform # 사용자 통과
+BlackPinkGothicDress # 사용자 통과
+BlackWhiteCorsetMaidDress # 사용자 통과
+CrimsonTieredDress # 사용자 통과
+PinkFrillDress # 사용자 통과
+SkyFurHoodCoat # 사용자 통과
+BlackPinkMilitaryDress # 사용자 통과
+PinkCheckSailorDress # 사용자 통과
+MarieGothicDress # 사용자 통과
+SkySailorDress # 사용자 통과
+RedCardiganPlaidSkirtSet # 사용자 통과
+PurpleMaidLongDress # 사용자 통과
+PinkCheckIdolDress # 사용자 통과
+WhiteCoatBrownRibbon # 사용자 통과
+BlackWhiteHalterMaidDress # 사용자 통과
+NavyBeretSailorDress # 사용자 통과
+GothicNunLolitaDress # 사용자 통과
+RedWhiteFrillDress # 사용자 통과
+BlackCreamGothicLolitaDress # 사용자 통과
+BlackWhiteFrillDress # 사용자 통과
+RedPlaidBunnyDress # 사용자 통과
+PinkPlaidSailorCollarDress # 사용자 통과
+BlackWhiteMaidLolitaDress # 사용자 통과
+SkyBlueSnowFurCapeDress # 사용자 통과
+CrimsonVelvetHoodCapeDress # 사용자 통과
+PinkFurCapeCoat # 사용자 통과
+BurgundyBlackFurCapeCoat # 사용자 통과
+Lilly_Dress # 사용자 통과
+RedRoseLolitaDress # 사용자 통과
+NavyZigzagCorsetGown # 사용자 통과
+BlackLolitaWhiteLaceDress # 사용자 통과
+WhiteNavySailorDress # 사용자 통과
+NavyHeartSailorDress # 사용자 통과
+WineBowLolitaDress # 사용자 통과
+BlackBigRibbonDress # 사용자 통과
+BlackButterflyOffShoulderDress # 사용자 통과, 재작업 필요
+CreamSailorCoat # 사용자 통과
+BlackWhiteCatMaidDress # 사용자 통과
+PinkFoxMaidDress # 사용자 통과
+HarajukuLolitaDress # 사용자 통과
+CreamFurBowCapeCoat # 사용자 통과
+PinkRibbonCoatDress # 사용자 통과
+PinkFloralWideSleeveDress # 사용자 통과
+WhiteBlousePlaidSkirtSet # 사용자 통과
+WhiteLaceBlouseSkirtSet # 사용자 통과
+WhitePinkFlowerOffShoulderDress # 사용자 통과
+PinkJacketSailorUniform # 사용자 통과
+BlackDragonQipaoDress # 사용자 통과
+PinkStrawberryLolitaDress # 사용자 통과
+WhiteHoodieDress # 사용자 통과
+DeepBlueOffShoulderCoatDress # 사용자 통과
+SweetPinkLolitaDress # 사용자 통과
+CreamFrillDress # 사용자 통과
+BrownGreyJacketSkirtSet # 사용자 통과
+BrownPlaidCorsetDress # 사용자 통과
+BeigeFurCapeCoat # 사용자 통과 (review_tool)
+BeigeFurCoatMaidSet # 사용자 통과 (review_tool)
+BlackBlazerGreyLongSkirtSet # 사용자 통과 (review_tool)
+BlackBlazerGreySkirtSet # 사용자 통과 (review_tool)
+BlackBlazerGreySkirtUniform # 사용자 통과 (review_tool)
+BlackBlazerPlaidSkirtUniform # 사용자 통과 (review_tool)
+BlackBlazerTiePlaidSkirtUniform # 사용자 통과 (review_tool)
+BlackBlueCapeCloakSet # 사용자 통과 (review_tool)
+BlackBlueIdolUniform # 사용자 통과 (review_tool)
+BlackBlueSailorSuspenderDressSet # 사용자 통과 (review_tool)
+BlackBunnyCorsetDress # 사용자 통과 (review_tool)
+BlackBurgundyCapeSailorUniform # 사용자 통과 (review_tool)
+BlackCapeCoatWhiteCollar # 사용자 통과 (review_tool)
+BlackCapeWhiteFrillDress # 사용자 통과 (review_tool)
+BlackCapeWhiteFrillSkirtSet # 사용자 통과 (review_tool)
+BlackCatCorsetMaidDress # 사용자 통과 (review_tool)
+BlackCatDress # 사용자 통과 (review_tool)
+BlackCoatRedDressSet # 사용자 통과 (review_tool)
+BlackFurCollarCapeCoatDress # 사용자 통과 (review_tool)
+BlackHeartJacketPlaidSkirtSet # 사용자 통과 (review_tool)
+BlackHoodedCapeDress # 사용자 통과 (review_tool)
+BlackJacketTealSkirtSet # 사용자 통과 (review_tool)
+BlackJumperWhiteCapeletDress # 사용자 통과 (review_tool)
+BlackJumperWhiteFrillBlouseDress # 사용자 통과 (review_tool)
+BlackKimonoMaidLongDress # 사용자 통과 (review_tool)
+BlackLaceCapeLolitaDress # 사용자 통과 (review_tool)
+BlackLavenderVestDress # 사용자 통과 (review_tool)
+BlackLongCapeCoatSet # 사용자 통과 (review_tool)
+BlackLongSkirtWhiteBlouseSet # 사용자 통과 (review_tool)
+BlackPinkFloralCapeCoatDress # 사용자 통과 (review_tool)
+BlackPinkSailorMaidDress # 사용자 통과 (review_tool)
+BlackPinkWitchCapeCoat # 사용자 통과 (review_tool)
+BlackPinstripeBlazerSet # 사용자 통과 (review_tool)
+BlackPinstripeJumperDress # 사용자 통과 (review_tool)
+BlackPlaidBowBlouseSkirtSet # 사용자 통과 (review_tool)
+BlackPurpleCapeDress # 사용자 통과 (review_tool)
+BlackPurplePinkTieIdolDress # 사용자 통과 (review_tool)
+BlackRedShawlCapeDress # 사용자 통과 (review_tool)
+BlackSailorCoatDress # 사용자 통과 (review_tool)
+BlackSkyRibbonLolitaDress # 사용자 통과 (review_tool)
+BlackTealWitchDress # 사용자 통과 (review_tool)
+BlackTieredGothicDress # 사용자 통과 (review_tool)
+BlackTurtleneckCreamSkirtSet # 사용자 통과 (review_tool)
+BlackVestBlazerPlaidSkirtUniform # 사용자 통과 (review_tool)
+BlackVestGreyTieredSkirtSet # 사용자 통과 (review_tool)
+BlackVestPlaidSkirtUniform # 사용자 통과 (review_tool)
+BlackVestWhiteTieredDress # 사용자 통과 (review_tool)
+BlackWhiteApronMaidDress # 사용자 통과 (review_tool)
+BlackWhiteAsymmetricGothicDress # 사용자 통과 (review_tool)
+BlackWhiteBowMaidDress # 사용자 통과 (review_tool)
+BlackWhiteCollarDress # 사용자 통과 (review_tool)
+BlackWhiteCorsetLolitaDress # 사용자 통과 (review_tool)
+BlackWhiteCrossMaidDress # 사용자 통과 (review_tool)
+BlackWhiteFloralSleeveDress # 사용자 통과 (review_tool)
+BlackWhiteFrillCatMaidDress # 사용자 통과 (review_tool)
+BlackWhiteFrillHemDress # 사용자 통과 (review_tool)
+BlackWhiteGothicFrillDress # 사용자 통과 (review_tool)
+BlackWhiteLaceCorsetDress # 사용자 통과 (review_tool)
+BlackWhiteNunDress # 사용자 통과 (review_tool)
+BlackWhiteNunSailorDress # 사용자 통과 (review_tool)
+BlackWhitePawMaidDress # 사용자 통과 (review_tool)
+BlackWhitePlaidJumperDress # 사용자 통과 (review_tool)
+BlackWhiteQipaoMaidDress # 사용자 통과 (review_tool)
+BlackWhiteRibbonMaidDress # 사용자 통과 (review_tool)
+BlackWhiteRibbonSchoolUniform # 사용자 통과 (review_tool)
+BlackWhiteRoseGothicLolitaDress # 사용자 통과 (review_tool)
+BlackWideSleeveCapeDressSet # 사용자 통과 (review_tool)
+BlueBunnyCorsetDress # 사용자 통과 (review_tool)
+BlueButterflyDress # 사용자 통과 (review_tool)
+BlueFurCollarDuffleCoat # 사용자 통과 (review_tool)
+BlueWhiteStarDress # 사용자 통과 (review_tool)
+BrownCardiganPlaidSkirtSet # 사용자 통과 (review_tool)
+BrownCreamLolitaDress # 사용자 통과 (review_tool)
+BrownJacketPinkFrillDress # 사용자 통과 (review_tool)
+BrownPlaidCapeLolitaDress # 사용자 통과 (review_tool)
+BrownPlaidDress # 사용자 통과 (review_tool)
+BrownPlaidSkirtJacketSet # 사용자 통과 (review_tool)
+BrownRibbonPlaidSkirtSet # 사용자 통과 (review_tool)
+BrownWhiteCatMaidDress # 사용자 통과 (review_tool)
+BurgundyCoatBlackFrillSkirtSet # 사용자 통과 (review_tool)
+BurgundyCorsetSkirtSet # 사용자 통과 (review_tool)
+BurgundyHeartPrintJumperDress # 사용자 통과 (review_tool)
+BurgundyJumperWhiteBlouseDress # 사용자 통과 (review_tool)
+BurgundyRabbitScarfCoat # 사용자 통과 (review_tool)

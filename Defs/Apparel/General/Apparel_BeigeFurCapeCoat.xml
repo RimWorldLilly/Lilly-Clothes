@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BeigeFurCapeCoat: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BeigeFurCapeCoat</defName>
+    <label>beige fur cape coat</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BeigeFurCapeCoat/BeigeFurCapeCoat</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BeigeFurCapeCoat/BeigeFurCapeCoat</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

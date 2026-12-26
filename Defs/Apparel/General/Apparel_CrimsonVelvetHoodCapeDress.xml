@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- CrimsonVelvetHoodCapeDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CrimsonVelvetHoodCapeDress</defName>
+    <label>crimson velvet hood cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/CrimsonVelvetHoodCapeDress/CrimsonVelvetHoodCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/CrimsonVelvetHoodCapeDress/CrimsonVelvetHoodCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

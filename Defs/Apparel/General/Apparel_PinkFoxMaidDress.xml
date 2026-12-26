@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- PinkFoxMaidDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PinkFoxMaidDress</defName>
+    <label>pink fox maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkFoxMaidDress/PinkFoxMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PinkFoxMaidDress/PinkFoxMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

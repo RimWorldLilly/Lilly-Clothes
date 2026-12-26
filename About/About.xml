@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ModMetaData>
+  <name>Lilly-Clothes - 옷 154벌 / 모자 0개 / 헤어 10개</name>
+  <author>Lilly</author>
+  <packageId>Lilly.Clothes</packageId>
+  <url>https://github.com/RimWorldLilly/Lilly-Clothes</url>
+  <modIconPath>Lilly_64</modIconPath>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>Lilly.Framework</packageId>
+      <displayName>Lilly Framework</displayName>
+      <downloadUrl>https://github.com/RimWorldLilly/Lilly-Framework</downloadUrl>
+    </li>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>Lilly.Framework</li>
+    <li>brrainz.harmony</li>
+  </loadAfter>
+  <description><![CDATA[
+[한국어]
+Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 꾸미기 모드입니다. 고딕, 로리타, 세일러, 메이드, 한복, 교복, 코트와 드레스 등 다양한 의상과 11종의 HairDef 헤어스타일을 추가합니다.
+
+체형 안내: 현재 의상은 얇은 체형(Thin body type)을 기준으로 제작되어 있습니다. 다른 체형에서는 의상 위치나 크기가 맞지 않을 수 있으므로, 얇은 체형을 유지하도록 하는 체형 고정·변경 모드와 함께 사용하는 것을 권장합니다. 해당 체형 모드는 이 모드에 포함되어 있지 않습니다.
+
+주요 기능:
+• 전기가 필요 없는 1×1 전용 수동 재봉 작업대 및 자동 재봉 작업 연결
+• Lilly Framework 기반 공통 의상 설정: Lilly-Clothes 소유 의류 Def를 직접 수정하며 검색·다중 선택 및 대상별 프리셋 연결 지원
+• 기본 몸체 숨김은 몸체 렌더 노드에만 적용하고 Apparel 렌더 노드는 유지하여 착용 의상이 정상 표시됨
+• 프리셋별 설명·라벨·중첩 수, ThingCategory, Trade/Apparel Tags, Body Parts, Apparel Layers, 제작 재료·Stuff, 결과 수량·작업량 및 레시피 제작대 설정
+• Base / Factor / Offset 스탯별 유지·지정·제거, 비교 Def 및 공통 스탯 템플릿
+• 커스텀 ApparelLayerDef와 프리셋별 레이어 표시 우선순위, 탭·목록 템플릿, 전체 XML 설정 백업/복원
+• 의상별 레시피 등록·해제, 건설된 각 전용 작업대의 Bill 일괄 등록과 개별 레시피 재등록(기존 Lilly-Clothes Bill 제거 후 재생성), 새 Bill의 TargetCount / RepeatCount / Forever 설정, 기존·신규 Bill의 장착품 개수 포함 동기화, 15개 초과 후에도 Bill 추가 UI 유지, 기본 몸체 숨김과 저장고 분류(의류 > Lilly-Clothes)
+• 기본 염색 비활성화 및 의류 Def별 CompColorable 허용 목록, Stuff 재료 색상 전달 차단, 바닥 아이템 Beauty 0
+
+기본값은 외형 꾸미기에 중점을 두며 전투·이동·생존 성능 보너스를 추가하지 않습니다. 스탯 오버라이드는 사용자가 지정한 경우에만 적용됩니다.
+
+[English]
+Lilly-Clothes is a modern women's apparel, headwear, and visual-customization mod for RimWorld 1.7. It adds Gothic, Lolita, Sailor, Maid, Hanbok, uniform, coat, and dress styles, plus 11 HairDef hairstyles.
+
+Body-type note: The current apparel graphics are made for the Thin body type. Clothing may not align or fit correctly on other body types, so using a separate body-type locking or changing mod to keep pawns on the Thin body type is recommended. That body-type mod is not included.
+
+Features:
+• A dedicated manual 1×1 tailoring bench with automatic Tailoring work integration
+• Presets that directly modify Lilly-Clothes apparel Defs without creating cloned ThingDefs; searchable, multi-select apply targets
+• Per-preset descriptions, labels, stack limits, ThingCategories, Trade/Apparel Tags, body parts, apparel layers, materials, Stuff, product counts, work amounts, and recipe worktables
+• Base / Factor / Offset stat operations, comparison Defs, and common stat templates
+• Runtime custom ApparelLayerDefs, preset-specific layer draw order, tab/list templates, and full XML backup/restore
+• Individual recipe registration, bulk Bill creation, and per-workbench recipe refresh (remove and recreate Lilly-Clothes Bills on that bench); new Bills support TargetCount / RepeatCount / Forever; equipped-item counting also synchronizes existing Bills, and the Add Bill button remains available beyond the vanilla 15-Bill threshold
+• Lilly Framework-powered apparel settings and presets, base-body hiding without suppressing apparel render nodes, per-apparel CompColorable dye permissions, Stuff color-transfer prevention, Beauty 0 for dropped apparel, and storage classification under Apparel > Lilly-Clothes
+
+The default focus is visual customization, with no combat, movement, or survival bonuses. Stat overrides apply only when explicitly configured.
+
+[저작권 및 라이선스]
+저작권자: Copyright (C) 2026 Lilly
+라이선스: GNU General Public License v3.0 only (GPL-3.0-only)
+라이선스 전문: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/LICENSE
+
+[Copyright &amp; License]
+Copyright holder: Copyright (C) 2026 Lilly
+License: GNU General Public License v3.0 only (GPL-3.0-only)
+Full license text: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/LICENSE
+
+More details:
+한국어 설명서: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/README.ko.md
+English documentation: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/README.en.md
+
+Source code:
+https://github.com/RimWorldLilly/Lilly-Clothes]]>
+  </description>
+  <modVersion IgnoreIfNoMatchingField="True">0.241.226</modVersion>
+</ModMetaData>

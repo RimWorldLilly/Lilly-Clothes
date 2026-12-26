@@ -1,0 +1,1972 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+review_tool.py - Lilly-Clothes 판정/편집 도구
+
+판정 안 된 항목과 새로 만든 항목은 본 모드 폴더가 아니라 옆 폴더
+"Lilly-Clothes bak" 에 둔다. 이 도구는 bak의 항목을 하나씩 보여주며
+판정하고, S(통과/성공)인 것만 Lilly-Clothes 본 폴더로 옮긴다.
+새 항목을 만들 때도 bak 쪽 같은 상대 경로(Textures/Defs/docs/previews/
+Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을 두지
+않는다(게임이 중복 모드로 읽지 않게).
+
+기존 본 폴더의 미판정 항목 일괄 이동:
+  py -3 tools\review_tool.py --migrate   (미리보기 후 YES 입력)
+완성된 프리뷰 이미지를 보여주는 게 아니라, 몸/얼굴 기준 png를 고정해 두고
+그 위에 옷/헤어/장비 텍스처를 실시간으로 합성해서 보여준다.
+위 절반: 몸/머리 뒤 불투명, 아이템 앞 불투명 (아이템 우선)
+아래 절반: 아이템 뒤 불투명, 몸/머리 앞 반투명 25% (몸 우선, 맞춤 확인용)
+위/아래는 같은 편집값으로 연동된다.
+
+키 (모드별):
+  [공통]
+  1/2/3    정면(south)/후면(north)/측면(east) 선택
+  R        다시 만들기: 원본 재참조해 새로 만들 항목으로 표시하고 다음 항목으로.
+           bak에 그대로 두고 tools/remake_queue.txt 에 기록되며, 다시 만들기
+           전까지 판정 큐에서 빠진다. 다시 만든 뒤에는
+           py -3 tools\review_tool.py --clear-remake <이름> 으로 큐에 되돌린다.
+  Q        지시 입력: 입력창에 지시를 적으면 처리하고 다음 항목으로 넘어간다.
+           바로 처리 가능한 지시(예: "정면 가로 10% 줄여",
+           "측면 오른쪽 3px", "측면 시계방향 3도 기울여", "전후면 좌우 절반",
+           "통과", "삭제", "다시 만들어")는 즉시 반영하고, 그 외 지시
+           (예: "팔까지 그려", "좌우 두께 좁게 다시그려")는
+           tools/instruction_queue.txt 에 기록해 두고 다음 항목으로 넘어간다.
+           기록된 지시는 처리 후
+           py -3 tools\review_tool.py --clear-instruction <이름> 으로
+           판정 큐에 되돌린다. Z로 지시 기록도 복원할 수 있다.
+  O        설정창: 유사도 해시 크기와 검사 거리값(기준 이내 비율)을
+           바꿔 tools/review_settings.json 에 저장한다. 다음 실행 때도
+           저장된 값을 쓴다. 해시 캐시는 크기별로 따로 보관되므로,
+           예전 크기로 되돌리면 그때 캐시를 다시 쓴다.
+  [판정 모드]
+  S        통과/성공: 반영 전에 본 폴더 기존 항목(같은 종류)과 이미지
+           해시로 비교해, 기준 이내로 비슷한 항목이 있으면 그 프리뷰를
+           전부 보여주고 반영 여부를 묻는다. 반영을 고른 것만
+           bak -> Lilly-Clothes 본 폴더로 이동
+           (텍스처/Def/프리뷰/번역, About 개수 +1, 검사 예외 목록 등록).
+           해시는 tools/similarity_cache.json에 캐시되며 파일이 바뀌면
+           (수정시각/크기) 자동으로 다시 계산한다.
+           해시 크기와 기준값은 O 설정창에서 바꿔 저장할 수 있고,
+           명령줄 --hash-size / --similar-threshold 는 그 실행에만
+           저장값보다 우선한다.
+           목록만 확인: --check-similar <이름>
+  D        삭제 (확인 창) -> 다음 항목. 파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관
+  F        실패 + 편집-이동 모드 진입 (bak에 그대로 둠)
+  Z        이전 판정 복원 (통과는 bak로 되돌리고, 삭제/실패/다시 만들기도 복원)
+  PgDn/PgUp 다음 / 이전 항목 (N/P와 동일, 판정 없이 이동)
+  [편집-이동 모드]
+  방향키   선택 방향 이동 (1px)
+  A / D    측면(east) 선택 시 기울기 조정 (A 반시계 / D 시계, 1도,
+           Shift+A/D 5도). 허리(옷)/머리 중심(모자·헤어)을 축으로 돈다.
+  X        가로 사이즈 변경 모드로
+  C        세로 사이즈 변경 모드로
+  W        편집 반영 (백업 후 텍스처 덮어쓰기 + 프리뷰 재생성)
+  S        편집 반영 후 통과 (bak -> 본 폴더 이동)
+  ESC      판정 모드로
+  [편집-사이즈 모드]
+  방향키   X 가로 / C 세로 크기 (아래·왼쪽 = 축소, 위·오른쪽 = 확대, 1%)
+  Shift+방향키  상하좌우 이동 조정 (1px)
+  A / D    측면(east) 선택 시 기울기 조정 (위와 동일)
+  W        편집 반영
+  S        편집 반영 후 통과
+  ESC      편집-이동 모드로
+실행: py -3 tools\\review_tool.py   (Pillow 필요: py -3 -m pip install Pillow)
+상태 파일: tools/review_state.json
+"""
+import argparse
+import colorsys
+import json
+import os
+import re
+import shutil
+import sys
+import time
+from pathlib import Path
+
+try:
+    from PIL import Image, ImageTk
+except ImportError:
+    print("Pillow가 필요합니다: py -3 -m pip install Pillow")
+    raise SystemExit(1)
+
+DIRS = ["south", "north", "east"]
+DIR_LABEL = {"south": "정면", "north": "후면", "east": "측면"}
+KIND_LABEL = {"clothing": "옷", "headwear": "모자", "hair": "헤어"}
+GHOST = 0.25
+BG = (52, 55, 66, 255)
+# 유사 판정 기본값: 해시 거리 비율이 기준 이내면 비슷한 항목으로 본다.
+# 0 = 완전 동일, 1 = 전혀 다름. O 설정창에서 바꿔
+# tools/review_settings.json 에 저장하면 다음 실행에도 그 값을 쓴다.
+SIMILARITY_THRESHOLD = 0.20
+# 해시 크기 n = 방향마다 실루엣/명암 dHash 각 n x n 비트.
+# 기본 8 = 각 64비트. 클수록 세밀하게 비교하지만, 처음 쓰는 크기는
+# 해시를 새로 계산해야 한다 (크기별 캐시가 따로 쌓인다).
+DEFAULT_HASH_SIZE = 8
+HASH_SIZE_CHOICES = (4, 8, 12, 16, 20, 24, 32)
+HASH_CACHE_VERSION = 3
+SETTINGS_FILENAME = "review_settings.json"
+
+
+def default_settings():
+    return {"hash_size": DEFAULT_HASH_SIZE,
+            "similarity_threshold": SIMILARITY_THRESHOLD}
+
+
+def normalize_settings(data):
+    """설정 dict를 검증해 정규화한다. 잘못된 값은 기본값으로 되돌린다."""
+    settings = default_settings()
+    if not isinstance(data, dict):
+        return settings
+    try:
+        hash_size = int(data.get("hash_size", DEFAULT_HASH_SIZE))
+    except (TypeError, ValueError):
+        hash_size = DEFAULT_HASH_SIZE
+    if hash_size in HASH_SIZE_CHOICES:
+        settings["hash_size"] = hash_size
+    try:
+        threshold = float(data.get("similarity_threshold",
+                                   SIMILARITY_THRESHOLD))
+    except (TypeError, ValueError):
+        threshold = SIMILARITY_THRESHOLD
+    if 0 <= threshold <= 1:
+        settings["similarity_threshold"] = threshold
+    return settings
+
+
+def load_settings(path):
+    """저장된 설정을 읽는다. 파일이 없거나 깨졌으면 기본값."""
+    path = Path(path)
+    if path.exists():
+        try:
+            return normalize_settings(
+                json.loads(path.read_text(encoding="utf-8")))
+        except (ValueError, OSError):
+            pass
+    return default_settings()
+
+
+def save_settings(path, settings):
+    """설정을 JSON으로 저장하고 정규화된 값을 돌려준다."""
+    path = Path(path)
+    normalized = normalize_settings(settings)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(normalized, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    return normalized
+
+
+# ---------------------------------------------------------------- 항목 탐색
+class Item:
+    def __init__(self, name, kind, texdir, root):
+        self.name = name
+        self.kind = kind            # clothing | headwear | hair
+        self.texdir = Path(texdir)  # 방향 텍스처가 든 폴더
+        self.root = Path(root)      # 지금 들어 있는 폴더 (본 폴더 또는 bak)
+
+    def tex_path(self, direction):
+        if self.kind == "clothing":
+            return self.texdir / f"{self.name}_Thin_{direction}.png"
+        return self.texdir / f"{self.name}_{direction}.png"
+
+    def preview_path(self):
+        return self.root / "docs" / "previews" / self.kind / f"{self.name}.png"
+
+    def __repr__(self):
+        return f"<{self.kind}:{self.name}>"
+
+
+def discover_items(root):
+    """Textures 폴더를 훑어 옷/모자/헤어 항목 목록을 만든다."""
+    items = []
+    apparel = root / "Textures" / "Apparel"
+    if apparel.is_dir():
+        for folder in sorted(p for p in apparel.rglob("*") if p.is_dir()):
+            name = folder.name
+            if (folder / f"{name}_Thin_south.png").exists():
+                items.append(Item(name, "clothing", folder, root))
+            elif (folder / f"{name}_south.png").exists():
+                items.append(Item(name, "headwear", folder, root))
+    hair = root / "Textures" / "Hair"
+    if hair.is_dir():
+        for folder in sorted(p for p in hair.rglob("*") if p.is_dir()):
+            name = folder.name
+            if (folder / f"{name}_south.png").exists():
+                items.append(Item(name, "hair", folder, root))
+    order = {"clothing": 0, "headwear": 1, "hair": 2}
+    items.sort(key=lambda it: (order[it.kind], it.name.lower()))
+    return items
+
+
+def read_exception_names(path):
+    names = set()
+    if path.exists():
+        for line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                names.add(line.split("#")[0].strip())
+    return names
+
+
+# ---------------------------------------------------------------- 유사 비교
+# 반영(S) 전에 본 폴더 기존 항목과 비교한다. 프리뷰(몸/얼굴 포함)가 아니라
+# 방향 텍스처 자체를 해시한다. 방향마다 실루엣(알파) dHash와 명암 dHash
+# (설정한 해시 크기 n이면 각 n x n 비트)에 색상 히스토그램을 섞어
+# 정/후/측면 평균 거리 비율로 판정한다.
+# 측면 실루엣만으로는 옷끼리 다 비슷하게 나와서 색상이 구분을 돕고,
+# 반대로 색만 다른 변형은 실루엣/명암 해시가 거의 같으면 따로 잡는다
+# (해시 거리 12% 이내면 색상과 무관하게 비슷한 것으로 본다).
+def _dhash(gray, hash_size=DEFAULT_HASH_SIZE):
+    """(n+1) x n 으로 줄인 명암 이미지의 가로 기울기 해시 (n x n 비트)."""
+    small = gray.resize((hash_size + 1, hash_size), Image.LANCZOS)
+    px = list(small.getdata())
+    width = hash_size + 1
+    value = 0
+    for y in range(hash_size):
+        for x in range(hash_size):
+            value = (value << 1) | (1 if px[y * width + x]
+                                    > px[y * width + x + 1] else 0)
+    return value
+
+
+def texture_hashes(img, hash_size=DEFAULT_HASH_SIZE):
+    """RGBA 텍스처 한 장의 해시+색상 히스토그램.
+
+    {"hash_size": n,
+     "hash": [실루엣 dHash, 명암 dHash] (각 n x n 비트, hex),
+     "hist": 색상 15칸 비율 (색상환 12 + 검정/흰색/회색)}
+    """
+    img = img.convert("RGBA")
+    alpha = img.getchannel("A")
+    # 투명 영역은 중간 회색으로 깔아 명암 해시가 실루엣에 끌려가지 않게
+    flat = Image.new("RGBA", img.size, (128, 128, 128, 255))
+    flat.alpha_composite(img)
+    hist = [0.0] * 15
+    total = 0
+    for r, g, b, a in img.resize((32, 32), Image.LANCZOS).getdata():
+        if a < 128:
+            continue
+        total += 1
+        hue, sat, val = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        if val < 0.15:
+            hist[12] += 1            # 검정
+        elif sat < 0.15:
+            hist[13 if val > 0.85 else 14] += 1   # 흰색 / 회색
+        else:
+            hist[int(hue * 12) % 12] += 1
+    if total:
+        hist = [round(x / total, 4) for x in hist]
+    hex_width = hash_size * hash_size // 4
+    return {"hash_size": hash_size,
+            "hash": [f"{_dhash(alpha, hash_size):0{hex_width}x}",
+                     f"{_dhash(flat.convert('L'), hash_size):0{hex_width}x}"],
+            "hist": hist}
+
+
+def _hamming(a, b):
+    return bin(int(a, 16) ^ int(b, 16)).count("1")
+
+
+def hash_distance(a_hashes, b_hashes):
+    """방향별 해시 dict끼리의 거리 비율 (0~1). 겹치는 방향만 평균.
+
+    해시 거리 70% + 색상 거리 30%. 단, 해시 거리만으로 12% 이내면
+    색만 다른 변형으로 보고 그쪽을 기준으로 삼는다 (기준값 20%에
+    맞춰 0.6으로 나눠 환산).
+    """
+    bits, count, hist_total, dirs = 0, 0, 0.0, 0
+    for d in DIRS:
+        if d in a_hashes and d in b_hashes:
+            # 해시 크기가 다르면 비교할 수 없다 (캐시는 크기별로 분리됨)
+            size_a = a_hashes[d].get("hash_size")
+            size_b = b_hashes[d].get("hash_size")
+            if size_a and size_b and size_a != size_b:
+                return 1.0
+            for ha, hb in zip(a_hashes[d]["hash"], b_hashes[d]["hash"]):
+                bits += _hamming(ha, hb)
+                count += max(len(ha), len(hb)) * 4
+            hist_total += sum(abs(x - y) for x, y in
+                              zip(a_hashes[d]["hist"],
+                                  b_hashes[d]["hist"])) / 2
+            dirs += 1
+    if not count:
+        return 1.0
+    hash_dist = bits / count
+    combined = 0.7 * hash_dist + 0.3 * (hist_total / dirs)
+    return min(combined, hash_dist / 0.6)
+
+
+class SimilarityCache:
+    """이미지 해시 캐시: tools/similarity_cache.json
+
+    키는 해시크기/종류/이름/방향이라 bak에서 본 폴더로 옮겨도 그대로
+    쓰이고, 해시 크기를 바꿨다 되돌려도 예전 크기 캐시를 다시 쓴다.
+    수정시각(mtime_ns)과 크기가 다르면 그 항목만 다시 계산한다.
+    """
+    def __init__(self, path, hash_size=DEFAULT_HASH_SIZE):
+        self.path = Path(path)
+        self.hash_size = hash_size
+        self.entries = {}
+        self.dirty = False
+        if self.path.exists():
+            try:
+                data = json.loads(self.path.read_text(encoding="utf-8"))
+                if data.get("version") == HASH_CACHE_VERSION:
+                    self.entries = data.get("entries", {})
+                elif data.get("version") == 2:
+                    # 옛 캐시(64비트 = 해시 크기 8)를 크기별 키로 옮긴다
+                    for key, entry in data.get("entries", {}).items():
+                        hashes = entry.get("hashes", {})
+                        hashes.setdefault("hash_size", DEFAULT_HASH_SIZE)
+                        self.entries[f"{DEFAULT_HASH_SIZE}/{key}"] = entry
+                    self.dirty = bool(self.entries)
+            except (ValueError, OSError):
+                self.entries = {}
+
+    def hashes_for(self, item):
+        """항목의 방향별 해시 dict. 캐시에 있고 파일이 안 바뀌었으면 재사용."""
+        result = {}
+        for d in DIRS:
+            path = item.tex_path(d)
+            if not path.exists():
+                continue
+            stat = path.stat()
+            key = f"{self.hash_size}/{item.kind}/{item.name}/{d}"
+            entry = self.entries.get(key)
+            if entry and entry.get("mtime_ns") == stat.st_mtime_ns \
+                    and entry.get("size") == stat.st_size:
+                result[d] = entry["hashes"]
+                continue
+            with Image.open(path) as img:
+                hashes = texture_hashes(img, self.hash_size)
+            self.entries[key] = {"mtime_ns": stat.st_mtime_ns,
+                                 "size": stat.st_size, "hashes": hashes}
+            self.dirty = True
+            result[d] = hashes
+        return result
+
+    def save(self):
+        if not self.dirty:
+            return False
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(
+            {"version": HASH_CACHE_VERSION, "entries": self.entries},
+            ensure_ascii=False, indent=1), encoding="utf-8")
+        self.dirty = False
+        return True
+
+
+# ---------------------------------------------------------------- 상태/판정
+class ReviewCore:
+    def __init__(self, root):
+        self.root = Path(root)                       # Lilly-Clothes 본 폴더
+        self.staging = self.root.parent / f"{self.root.name} bak"
+        self.tools = self.root / "tools"
+        self._def_index = {}
+        self.settings_path = self.tools / SETTINGS_FILENAME
+        self.settings = load_settings(self.settings_path)
+        self.state_path = self.tools / "review_state.json"
+        self.state = {"passed": [], "failed": [], "remake": [],
+                      "instructions": [], "history": []}
+        if self.state_path.exists():
+            try:
+                self.state.update(json.loads(
+                    self.state_path.read_text(encoding="utf-8")))
+            except (ValueError, OSError):
+                pass
+        for key in ("passed", "failed", "remake", "instructions",
+                    "history"):
+            self.state.setdefault(key, [])
+        self.items = discover_items(self.staging)    # 판정 큐는 bak 기준
+        self.by_name = {it.name: it for it in self.items}
+
+    def refresh_items(self):
+        self.items = discover_items(self.staging)
+        self.by_name = {it.name: it for it in self.items}
+        self._def_index = {}
+
+    # -- 설정 저장 (유사도 해시 크기 / 검사 거리값)
+    def save_settings(self, settings):
+        self.settings = save_settings(self.settings_path, settings)
+        return self.settings
+
+    # -- 상태 저장
+    def save_state(self):
+        self.tools.mkdir(parents=True, exist_ok=True)
+        self.state_path.write_text(
+            json.dumps(self.state, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+        self._write_remake_queue()
+        self._write_instruction_queue()
+
+    def _write_remake_queue(self):
+        """R로 표시한 다시 만들기 대기 목록을 사람이 읽을 파일로 남긴다."""
+        lines = ["# 다시 만들기 대기 (review_tool R)",
+                 "# 원본 이미지를 재참조해 새로 만든 뒤, 아래 명령으로",
+                 "# 판정 큐에 되돌린다:",
+                 "#   py -3 tools\\review_tool.py --clear-remake <이름>",
+                 "# 형식: 종류<TAB>이름"]
+        for entry in self.state["remake"]:
+            lines.append(f"{entry['kind']}\t{entry['name']}")
+        (self.tools / "remake_queue.txt").write_text(
+            "\n".join(lines) + "\n", encoding="utf-8")
+
+    def remake_names(self):
+        return {entry["name"] for entry in self.state["remake"]}
+
+    def _write_instruction_queue(self):
+        """Q로 입력한 지시 중 바로 처리 못 한 것을 파일로 남긴다."""
+        lines = ["# 지시 대기 (review_tool Q)",
+                 "# 아래 지시를 처리한 뒤, 아래 명령으로 판정 큐에 되돌린다:",
+                 "#   py -3 tools\\review_tool.py --clear-instruction <이름>",
+                 "# 형식: 종류<TAB>이름<TAB>지시"]
+        for entry in self.state["instructions"]:
+            text = re.sub(r"[\t\r\n]+", " ", entry["text"]).strip()
+            lines.append(f"{entry['kind']}\t{entry['name']}\t{text}")
+        (self.tools / "instruction_queue.txt").write_text(
+            "\n".join(lines) + "\n", encoding="utf-8")
+
+    def instruction_names(self):
+        return {entry["name"] for entry in self.state["instructions"]}
+
+    # -- 통과 집합: 검사 예외 목록 + 이 도구의 통과 기록
+    def passed_names(self):
+        names = set(self.state["passed"])
+        names |= read_exception_names(self.tools / "east_alignment_exceptions.txt")
+        names |= read_exception_names(self.tools / "hair_size_exceptions.txt")
+        return names
+
+    def queue(self):
+        passed = self.passed_names()
+        remake = self.remake_names()   # 다시 만들기 전에는 다시 판정하지 않음
+        instructed = self.instruction_names()  # 지시 처리 전에는 재판정 안 함
+        return [it for it in self.items
+                if it.name not in passed and it.name not in remake
+                and it.name not in instructed]
+
+    def exception_file(self, item):
+        if item.kind == "hair":
+            return self.tools / "hair_size_exceptions.txt"
+        return self.tools / "east_alignment_exceptions.txt"
+
+    # -- 항목 파일/번역 이동 (bak <-> 본 폴더 공통)
+    def def_index(self, root):
+        root = Path(root)
+        if root not in self._def_index:
+            index = {}
+            defs = root / "Defs"
+            if defs.is_dir():
+                for xml in sorted(defs.rglob("*.xml")):
+                    for prefix in ("Apparel_", "Hair_"):
+                        if xml.name.startswith(prefix):
+                            index.setdefault(xml.name[len(prefix):-4],
+                                             []).append(xml)
+                            break
+                    else:
+                        try:
+                            text = xml.read_text(encoding="utf-8",
+                                                 errors="ignore")
+                        except OSError:
+                            continue
+                        for m in re.finditer(r"<defName>([^<]+)</defName>",
+                                             text):
+                            index.setdefault(m.group(1), []).append(xml)
+            self._def_index[root] = index
+        return self._def_index[root]
+
+    def item_targets(self, item):
+        """항목 파일 목록 (텍스처 폴더, Def, 프리뷰). item.root 기준."""
+        targets = []
+        if item.texdir.is_dir():
+            targets.append(item.texdir)
+        targets += self.def_index(item.root).get(item.name, [])
+        preview = item.preview_path()
+        if preview.exists():
+            targets.append(preview)
+        return targets
+
+    def move_item(self, item, dst_root):
+        """항목 파일을 dst_root의 같은 상대 경로로 이동. 충돌이면 예외."""
+        dst_root = Path(dst_root)
+        targets = self.item_targets(item)
+        for target in targets:
+            dest = dst_root / target.relative_to(item.root)
+            if dest.exists():
+                raise FileExistsError(f"이동 대상에 이미 있음: {dest}")
+        moved = []
+        for target in targets:
+            rel = target.relative_to(item.root)
+            dest = dst_root / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(target), str(dest))
+            moved.append(str(rel))
+        item.texdir = dst_root / item.texdir.relative_to(item.root)
+        item.root = dst_root
+        self._def_index = {}
+        return moved
+
+    @staticmethod
+    def _injected_files(root):
+        lang = Path(root) / "Languages"
+        if not lang.is_dir():
+            return []
+        return [xml for xml in sorted(lang.rglob("*.xml"))
+                if "DefInjected" in xml.parts]
+
+    def extract_injected(self, root, names):
+        """DefInjected에서 names 항목 줄을 빼내 {상대경로:{이름:[줄]}} 반환."""
+        root = Path(root)
+        data = {}
+        for xml in self._injected_files(root):
+            lines = xml.read_text(encoding="utf-8",
+                                  errors="ignore").splitlines(True)
+            kept, taken = [], {}
+            for line in lines:
+                m = re.match(r"\s*<([A-Za-z0-9_]+)\.[^>]+>", line)
+                if m and m.group(1) in names:
+                    taken.setdefault(m.group(1), []).append(line)
+                else:
+                    kept.append(line)
+            if taken:
+                xml.write_text("".join(kept), encoding="utf-8")
+                data[str(xml.relative_to(root))] = taken
+        return data
+
+    def insert_injected(self, root, data):
+        """extract_injected 결과를 root 쪽 같은 파일에 넣는다 (중복 제외)."""
+        root = Path(root)
+        for rel, by_name in (data or {}).items():
+            xml = root / rel
+            xml.parent.mkdir(parents=True, exist_ok=True)
+            if xml.exists():
+                text = xml.read_text(encoding="utf-8", errors="ignore")
+            else:
+                text = ('<?xml version="1.0" encoding="utf-8"?>\n'
+                        '<LanguageData>\n</LanguageData>\n')
+            add = [ln for lines in by_name.values() for ln in lines
+                   if ln.strip() not in text]
+            if not add:
+                continue
+            block = "".join(ln if ln.endswith("\n") else ln + "\n"
+                            for ln in add)
+            if "</LanguageData>" in text:
+                text = text.replace("</LanguageData>",
+                                    block + "</LanguageData>", 1)
+            else:
+                text = text.rstrip() + "\n" + block
+            xml.write_text(text, encoding="utf-8")
+
+    # -- 반영 전 유사 비교: 본 폴더 기존 항목(같은 종류) 중 기준 이내
+    def similar_items(self, item, threshold=None, transforms=None,
+                      hash_size=None):
+        """[(거리비율, 기존 항목), ...] 거리 오름차순. 전부 반환한다.
+
+        threshold/hash_size를 안 주면 저장된 설정을 쓴다.
+        transforms가 있으면 편집값을 적용한 모습으로 비교한다
+        (파일에 반영하기 전 판단용이라 후보 해시는 캐시하지 않는다).
+        기존 항목 해시는 similarity_cache.json 캐시를 쓴다.
+        """
+        if threshold is None:
+            threshold = self.settings["similarity_threshold"]
+        if hash_size is None:
+            hash_size = self.settings["hash_size"]
+        cache = SimilarityCache(self.tools / "similarity_cache.json",
+                                hash_size)
+        if transforms and any(t.changed for t in transforms.values()):
+            candidate = {}
+            for d in DIRS:
+                path = item.tex_path(d)
+                if not path.exists():
+                    continue
+                with Image.open(path) as img:
+                    img = img.convert("RGBA")
+                t = transforms[d]
+                if t.changed:
+                    img = t.apply_to_image(
+                        img, pivot=tilt_pivot(item, d, img.size))
+                candidate[d] = texture_hashes(img, hash_size)
+        else:
+            candidate = cache.hashes_for(item)
+        results = []
+        for other in discover_items(self.root):
+            if other.kind != item.kind or other.name == item.name:
+                continue
+            dist = hash_distance(candidate, cache.hashes_for(other))
+            if dist <= threshold:
+                results.append((dist, other))
+        cache.save()
+        results.sort(key=lambda pair: pair[0])
+        return results
+
+    # -- S 통과/성공: bak -> 본 폴더로 이동
+    def mark_pass(self, item):
+        moved = self.move_item(item, self.root)
+        injected = self.extract_injected(self.staging, {item.name})
+        self.insert_injected(self.root, injected)
+        self._adjust_about_count(item.kind, +1)
+        path = self.exception_file(item)
+        line = f"{item.name} # 사용자 통과 (review_tool)"
+        added = False
+        if item.name not in read_exception_names(path):
+            text = path.read_text(encoding="utf-8") if path.exists() else ""
+            if text and not text.endswith("\n"):
+                text += "\n"
+            path.write_text(text + line + "\n", encoding="utf-8")
+            added = True
+        if item.name not in self.state["passed"]:
+            self.state["passed"].append(item.name)
+        if item.name in self.state["failed"]:
+            self.state["failed"].remove(item.name)
+        self.state["remake"] = [e for e in self.state["remake"]
+                                 if e["name"] != item.name]
+        self.state["instructions"] = [
+            e for e in self.state["instructions"]
+            if e["name"] != item.name]
+        self.state["history"].append(
+            {"action": "pass", "name": item.name, "kind": item.kind,
+             "moved": moved, "injected": injected,
+             "exception_line_added": added, "time": time.time()})
+        self.save_state()
+        self.refresh_items()
+        return moved
+
+    # -- F 실패 (bak에 그대로)
+    def mark_fail(self, item):
+        if item.name not in self.state["failed"]:
+            self.state["failed"].append(item.name)
+        self.state["history"].append(
+            {"action": "fail", "name": item.name, "kind": item.kind,
+             "time": time.time()})
+        self.save_state()
+
+    # -- R 다시 만들기 (bak에 그대로, remake_queue.txt에 기록, 큐에서 제외)
+    def mark_remake(self, item):
+        was_failed = item.name in self.state["failed"]
+        if was_failed:
+            self.state["failed"].remove(item.name)
+        if item.name not in self.remake_names():
+            self.state["remake"].append(
+                {"name": item.name, "kind": item.kind, "time": time.time()})
+        self.state["history"].append(
+            {"action": "remake", "name": item.name, "kind": item.kind,
+             "was_failed": was_failed, "time": time.time()})
+        self.save_state()
+
+    def clear_remake(self, names):
+        """다시 만들기 완료 후 판정 큐로 되돌린다. 지운 이름 목록 반환."""
+        before = self.remake_names()
+        self.state["remake"] = [e for e in self.state["remake"]
+                                 if e["name"] not in set(names)]
+        cleared = [n for n in names if n in before]
+        if cleared:
+            self.save_state()
+        return cleared
+
+    # -- Q 지시 입력 중 바로 처리 못 한 것 (bak에 그대로,
+    #    instruction_queue.txt에 기록, 처리 전까지 큐에서 제외)
+    def mark_instruction(self, item, text):
+        was_failed = item.name in self.state["failed"]
+        if was_failed:
+            self.state["failed"].remove(item.name)
+        entry = {"name": item.name, "kind": item.kind,
+                 "text": text.strip(), "time": time.time()}
+        self.state["instructions"].append(entry)
+        self.state["history"].append(
+            {"action": "instruction", "name": item.name,
+             "kind": item.kind, "text": entry["text"],
+             "was_failed": was_failed, "time": time.time()})
+        self.save_state()
+        return entry
+
+    def record_instruction_edit(self, item, text, changed, backup_dir):
+        self.state["history"].append(
+            {"action": "instruction_edit", "name": item.name,
+             "kind": item.kind, "text": text.strip(),
+             "changed": changed,
+             "backup": str(Path(backup_dir).relative_to(self.root))
+             if backup_dir else None,
+             "time": time.time()})
+        self.save_state()
+
+    def clear_instruction(self, names):
+        """지시 처리 완료 후 판정 큐로 되돌린다. 지운 이름 목록 반환."""
+        before = self.instruction_names()
+        self.state["instructions"] = [
+            e for e in self.state["instructions"]
+            if e["name"] not in set(names)]
+        cleared = [n for n in names if n in before]
+        if cleared:
+            self.save_state()
+        return cleared
+
+    # -- D 삭제: bak에서 지우지 않고 bak/tools/review_deleted/ 로 이동 보관 (본 폴더에 넣지 않음)
+    def delete_targets(self, item):
+        return self.item_targets(item)
+
+    def delete_item(self, item):
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        bundle = self.staging / "tools" / "review_deleted" / f"{stamp}_{item.name}"
+        bundle.mkdir(parents=True, exist_ok=True)
+        moved = []
+        for target in self.delete_targets(item):
+            rel = target.relative_to(item.root)
+            dest = bundle / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(target), str(dest))
+            moved.append(str(rel))
+        injected = self.extract_injected(self.staging, {item.name})
+        if item.name in self.state["failed"]:
+            self.state["failed"].remove(item.name)
+        self.state["remake"] = [e for e in self.state["remake"]
+                                 if e["name"] != item.name]
+        self.state["instructions"] = [
+            e for e in self.state["instructions"]
+            if e["name"] != item.name]
+        self.state["history"].append(
+            {"action": "delete", "name": item.name, "kind": item.kind,
+             "bundle": str(bundle.relative_to(self.staging)),
+             "moved": moved, "injected": injected, "time": time.time()})
+        self.save_state()
+        self.refresh_items()
+        return bundle
+
+    def _adjust_about_count(self, kind, delta):
+        counts = self._about_counts()
+        if counts is None:
+            return
+        counts[kind] = max(0, counts[kind] + delta)
+        self._set_about_counts(counts)
+
+    def _about_counts(self):
+        about = self.root / "About" / "About.xml"
+        if not about.exists():
+            return None
+        text = about.read_text(encoding="utf-8", errors="ignore")
+        counts = {}
+        for kind, pat in (("clothing", r"옷\s*(\d+)\s*벌"),
+                          ("headwear", r"모자\s*(\d+)\s*개"),
+                          ("hair", r"헤어\s*(\d+)\s*개")):
+            m = re.search(pat, text)
+            counts[kind] = int(m.group(1)) if m else 0
+        return counts
+
+    def _set_about_counts(self, counts):
+        about = self.root / "About" / "About.xml"
+        if not about.exists():
+            return
+        text = about.read_text(encoding="utf-8", errors="ignore")
+        for kind, pat in (("clothing", r"(옷\s*)\d+(\s*벌)"),
+                          ("headwear", r"(모자\s*)\d+(\s*개)"),
+                          ("hair", r"(헤어\s*)\d+(\s*개)")):
+            text = re.sub(pat, lambda m: f"{m.group(1)}{counts[kind]}"
+                          f"{m.group(2)}", text, count=1)
+        about.write_text(text, encoding="utf-8")
+
+    # -- 기존 본 폴더 미판정 항목 -> bak 일괄 이동
+    def migrate_unpassed(self, assume_yes=False):
+        main_items = discover_items(self.root)
+        passed = self.passed_names()
+        stay = [it for it in main_items if it.name in passed]
+        move = [it for it in main_items if it.name not in passed]
+
+        def counts(items):
+            c = {"clothing": 0, "headwear": 0, "hair": 0}
+            for it in items:
+                c[it.kind] += 1
+            return c
+
+        sc, mc = counts(stay), counts(move)
+        print(f"본 폴더({self.root.name}) 전체 {len(main_items)}개")
+        print(f"  통과라 남음: {len(stay)}개 "
+              f"(옷 {sc['clothing']} / 모자 {sc['headwear']} / "
+              f"헤어 {sc['hair']})")
+        print(f"  bak로 이동: {len(move)}개 "
+              f"(옷 {mc['clothing']} / 모자 {mc['headwear']} / "
+              f"헤어 {mc['hair']}) -> {self.staging}")
+        if move:
+            print(f"  이동 첫 항목: {move[0].name} / "
+                  f"마지막 항목: {move[-1].name}")
+        conflicts = [it.name for it in move
+                     if any((self.staging / t.relative_to(self.root)).exists()
+                            for t in self.item_targets(it))]
+        if conflicts:
+            print(f"  bak에 이미 있어 건너뜀: {len(conflicts)}개 "
+                  f"{conflicts[:10]}")
+            move = [it for it in move if it.name not in set(conflicts)]
+        if not move:
+            print("이동할 항목 없음")
+            return {"moved": [], "skipped": conflicts, "stay": len(stay)}
+        if not assume_yes:
+            answer = input(f"{len(move)}개를 bak로 옮길까요? "
+                           "YES 입력 시 실행: ").strip()
+            if answer != "YES":
+                print("취소됨 - 아무것도 옮기지 않음")
+                return {"moved": [], "skipped": conflicts,
+                        "stay": len(stay), "cancelled": True}
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        backup = self.tools / "review_backup" / f"migrate-{stamp}"
+        for src in [self.root / "About" / "About.xml"] + \
+                self._injected_files(self.root) + \
+                self._injected_files(self.staging):
+            if src.exists():
+                base = self.root if self.root in src.parents else self.staging
+                dest = backup / base.name / src.relative_to(base)
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dest)
+        injected = self.extract_injected(self.root,
+                                         {it.name for it in move})
+        self.insert_injected(self.staging, injected)
+        moved_names = []
+        for item in move:
+            self.move_item(item, self.staging)
+            moved_names.append(item.name)
+        remaining = discover_items(self.root)
+        self._set_about_counts(counts(remaining))
+        manifest = self.tools / f"migrate_to_bak_{stamp}.json"
+        manifest.write_text(json.dumps(
+            {"moved": moved_names, "skipped_conflict": conflicts,
+             "stay_passed": [it.name for it in stay],
+             "backup": str(backup)}, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+        self.refresh_items()
+        print(f"완료: {len(moved_names)}개 bak로 이동, "
+              f"본 폴더에 통과 {len(remaining)}개 남음")
+        print(f"기록: {manifest}")
+        return {"moved": moved_names, "skipped": conflicts,
+                "stay": len(remaining)}
+
+    # -- Z 이전 판정 복원
+    def undo_last(self):
+        """마지막 판정을 되돌리고 그 항목 이름을 돌려준다. 없으면 None."""
+        if not self.state["history"]:
+            return None
+        entry = self.state["history"].pop()
+        name, kind = entry["name"], entry["kind"]
+        if entry["action"] == "pass":
+            item = next((it for it in discover_items(self.root)
+                         if it.name == name), None)
+            if item is not None:
+                self.move_item(item, self.staging)
+                injected = self.extract_injected(self.root, {name})
+                self.insert_injected(self.staging, injected)
+                self._adjust_about_count(kind, -1)
+            if name in self.state["passed"]:
+                self.state["passed"].remove(name)
+            if entry.get("exception_line_added"):
+                path = self.exception_file(
+                    Item(name, kind, self.staging, self.staging))
+                if path.exists():
+                    lines = path.read_text(encoding="utf-8").splitlines(True)
+                    lines = [ln for ln in lines
+                             if not ln.startswith(
+                                 f"{name} # 사용자 통과 (review_tool)")]
+                    path.write_text("".join(lines), encoding="utf-8")
+        elif entry["action"] == "fail":
+            if name in self.state["failed"]:
+                self.state["failed"].remove(name)
+        elif entry["action"] == "remake":
+            self.state["remake"] = [e for e in self.state["remake"]
+                                     if e["name"] != name]
+            if entry.get("was_failed") and \
+                    name not in self.state["failed"]:
+                self.state["failed"].append(name)
+        elif entry["action"] == "instruction":
+            # 같은 이름의 지시가 여럿이면 마지막 것만 되돌린다
+            for i in range(len(self.state["instructions"]) - 1, -1, -1):
+                e = self.state["instructions"][i]
+                if e["name"] == name and \
+                        e.get("text") == entry.get("text"):
+                    del self.state["instructions"][i]
+                    break
+            if entry.get("was_failed") and \
+                    name not in self.state["failed"]:
+                self.state["failed"].append(name)
+        elif entry["action"] == "instruction_edit":
+            item = next((it for it in discover_items(self.staging)
+                         if it.name == name), None)
+            if item is not None and entry.get("backup"):
+                backup = self.root / entry["backup"]
+                for d in entry.get("changed", []):
+                    src = backup / item.tex_path(d).name
+                    if src.exists():
+                        shutil.copyfile(src, item.tex_path(d))
+                try:
+                    Composer(self.root).write_preview(item)
+                except Exception:
+                    pass
+        elif entry["action"] == "delete":
+            # 삭제 보관은 bak/tools/review_deleted/ 기준.
+            # 옛 기록(본 폴더 tools/review_deleted/)도 복원되게 둘 다 찾는다.
+            bundle = self.staging / entry["bundle"]
+            if not bundle.exists():
+                bundle = self.root / entry["bundle"]
+            for rel in entry.get("moved", []):
+                src = bundle / rel
+                dest = self.staging / rel
+                if src.exists() and not dest.exists():
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(str(src), str(dest))
+            self.insert_injected(self.staging, entry.get("injected"))
+        self.save_state()
+        self.refresh_items()
+        return name
+
+# ---------------------------------------------------------------- 합성/편집
+class Transform:
+    """방향 하나의 편집값. dx/dy는 텍스처 픽셀, sx/sy는 배율.
+
+    angle은 기울기(도). 양수 = 시계 방향(D), 음수 = 반시계 방향(A).
+    측면(east) 방향축을 맞출 때 쓴다.
+    """
+    def __init__(self):
+        self.dx = 0
+        self.dy = 0
+        self.sx = 1.0
+        self.sy = 1.0
+        self.angle = 0.0
+
+    @property
+    def changed(self):
+        return (self.dx or self.dy or self.sx != 1.0 or self.sy != 1.0
+                or self.angle != 0.0)
+
+    def apply_to_image(self, img, pivot=None):
+        """원본 캔버스 크기 그대로 확대/축소 + 이동 + 기울인 이미지.
+
+        기울기는 pivot(캔버스 좌표)을 축으로 돈다. pivot이 없으면
+        캔버스 중심. 미리보기와 W 반영이 같은 pivot을 써야 화면과
+        실제 텍스처가 일치한다 (tilt_pivot 참고).
+        """
+        w, h = img.size
+        nw = max(1, round(w * self.sx))
+        nh = max(1, round(h * self.sy))
+        resized = img.resize((nw, nh), Image.LANCZOS) \
+            if (nw, nh) != (w, h) else img
+        canvas = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        canvas.alpha_composite(
+            resized, (round((w - nw) / 2) + self.dx,
+                      round((h - nh) / 2) + self.dy))
+        if self.angle:
+            # PIL rotate는 양수가 반시계라 부호를 뒤집는다
+            canvas = canvas.rotate(
+                -self.angle, resample=Image.BICUBIC,
+                center=pivot or (w / 2, h / 2))
+        return canvas
+
+    def describe(self):
+        return (f"이동 {self.dx:+d},{self.dy:+d}px  "
+                f"가로 {self.sx * 100:.0f}%  세로 {self.sy * 100:.0f}%  "
+                f"기울기 {self.angle:+g}°")
+
+    def describe_compact(self, include_angle=False):
+        text = (f"이동 {self.dx:+d},{self.dy:+d}px · "
+                f"가로 {self.sx:.0%} × 세로 {self.sy:.0%}")
+        if include_angle or self.angle:
+            text += f" · 기울기 {self.angle:+g}°"
+        return text
+
+
+def tilt_pivot(item, direction, size):
+    """기울기 회전축 (캔버스 좌표).
+
+    옷은 허리 중심(128 캔버스 y=72)이 축이라 기울여도 허리 위치가
+    어긋나지 않고, 모자·헤어는 머리 중심(y=55)이 축이다. 캔버스
+    너비를 기준으로 비례시킨다 (160 옷, 256 헤어 등).
+    """
+    w, h = size
+    frac = 72 / 128 if item.kind == "clothing" else 55 / 128
+    return (w / 2, w * frac)
+
+
+def ghost(img):
+    img = img.convert("RGBA")
+    img.putalpha(img.getchannel("A").point(lambda v: round(v * GHOST)))
+    return img
+
+
+class Composer:
+    """몸/얼굴 기준 png 고정 + 아이템 텍스처 합성. 프리뷰 규격과 동일 기하."""
+    def __init__(self, root):
+        self.ref = Path(root) / "docs" / "body-reference"
+        self._cache = {}
+
+    def _load(self, path):
+        if path not in self._cache:
+            self._cache[path] = Image.open(path).convert("RGBA")
+        return self._cache[path].copy()
+
+    def body(self, direction):
+        return self._load(self.ref / f"Naked_Thin_{direction}.png")
+
+    def head(self, direction):
+        for prefix in ("Thin_Average_Normal", "Female_Average_Normal"):
+            path = self.ref / f"{prefix}_{direction}.png"
+            if path.exists():
+                return self._load(path)
+        raise FileNotFoundError(f"얼굴 기준 png 없음: {direction}")
+
+    def panel(self, item, direction, transform, bottom):
+        """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선)."""
+        cloth = Image.open(item.tex_path(direction)).convert("RGBA")
+        if transform is not None and transform.changed:
+            cloth = transform.apply_to_image(
+                cloth, pivot=tilt_pivot(item, direction, cloth.size))
+        s = cloth.width
+        body, head = self.body(direction), self.head(direction)
+        if s != 128:
+            body = body.resize((s, s), Image.LANCZOS)
+            head = head.resize((s, s), Image.LANCZOS)
+        y = round(52 * s / 128)          # 몸통 y
+        hy = y - round(40 * s / 128)     # 머리 y (=12 at 128)
+        item_y = hy if item.kind in ("hair", "headwear") else y
+        panel = Image.new("RGBA", (s, int(s * 1.5)), (0, 0, 0, 0))
+        if bottom:  # 아이템 뒤, 몸/머리 앞 반투명
+            panel.alpha_composite(cloth, (0, item_y))
+            panel.alpha_composite(ghost(body), (0, y))
+            panel.alpha_composite(ghost(head), (0, hy))
+        else:       # 몸/머리 뒤 불투명, 아이템 앞 불투명
+            panel.alpha_composite(body, (0, y))
+            panel.alpha_composite(head, (0, hy))
+            panel.alpha_composite(cloth, (0, item_y))
+        resize = Image.NEAREST if s == 128 else Image.LANCZOS
+        return panel.resize((192, 288), resize)
+
+    def compose(self, item, transforms):
+        """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선)."""
+        canvas = Image.new("RGBA", (576, 576), BG)
+        for i, d in enumerate(DIRS):
+            t = transforms.get(d) if transforms else None
+            canvas.alpha_composite(self.panel(item, d, t, bottom=False),
+                                   (i * 192, 0))
+            canvas.alpha_composite(self.panel(item, d, t, bottom=True),
+                                   (i * 192, 288))
+        return canvas
+
+    def write_preview(self, item):
+        out = item.preview_path()   # 항목이 있는 폴더(bak) 쪽에 재생성
+        out.parent.mkdir(parents=True, exist_ok=True)
+        self.compose(item, None).convert("RGB").save(out, optimize=True)
+        return out
+
+
+def apply_edits(core, composer, item, transforms):
+    changed, _backup = apply_edits_with_backup(
+        core, composer, item, transforms)
+    return changed
+
+
+def apply_edits_with_backup(core, composer, item, transforms):
+    """W: 바뀐 방향 텍스처를 백업 후 덮어쓰고 프리뷰 재생성."""
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    backup_dir = core.tools / "review_backup" / f"{stamp}_{item.name}"
+    changed = []
+    for d in DIRS:
+        t = transforms[d]
+        if not t.changed:
+            continue
+        path = item.tex_path(d)
+        img = Image.open(path).convert("RGBA")
+        backup_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, backup_dir / path.name)
+        t.apply_to_image(img, pivot=tilt_pivot(item, d, img.size))\
+            .save(path, optimize=True)
+        changed.append(d)
+    if changed:
+        composer.write_preview(item)
+    return changed, backup_dir if changed else None
+
+
+# ---------------------------------------------------------------- Q 지시
+# 바로 처리 가능한 지시만 여기서 해석한다. 해석이 애매하거나 특정 부위를
+# 다시 그려야 하는 지시는 None을 돌려 instruction_queue.txt에 기록한다.
+_PART_WORDS = ("치마", "소매", "리본", "머리", "얼굴", "눈", "팔", "목",
+               "허리", "밑단", "장식", "챙", "칼라", "카라", "앞치마",
+               "꼬리", "날개", "귀", "뿔", "꽃", "보석", "단추", "끈")
+
+
+def _instruction_dirs(clause, selected_dir, editing):
+    if re.search(r"정후면|전후면|정면.{0,3}후면|후면.{0,3}정면", clause):
+        return ["south", "north"]
+    if re.search(r"전부|전체|모든\s*방향|세\s*방향|3\s*방향", clause):
+        return list(DIRS)
+    dirs = []
+    if re.search(r"정면|앞면|south", clause, re.I):
+        dirs.append("south")
+    if re.search(r"후면|뒷면|north", clause, re.I):
+        dirs.append("north")
+    if re.search(r"측면|옆면|east", clause, re.I):
+        dirs.append("east")
+    if dirs:
+        return dirs
+    # 방향을 안 적었으면 편집 중엔 선택 방향, 판정 중엔 세 방향 전부
+    return [selected_dir] if editing else list(DIRS)
+
+
+def parse_instruction(text, selected_dir="south", editing=False):
+    """Q 지시 해석. 반환: (동작, transforms 또는 None, 요약) 또는 None(기록).
+
+    동작: pass / delete / remake / fail / edit
+    """
+    raw = re.sub(r"\s+", " ", text).strip()
+    plain = raw.rstrip(".!。")
+    if plain in ("ㅇ", "통과", "정상", "통과해", "통과해줘"):
+        return ("pass", None, "통과")
+    if re.fullmatch(r"(삭제|지워|지워줘|삭제해|삭제해줘)", plain):
+        return ("delete", None, "삭제")
+    if re.fullmatch(r"(다시\s*(해|만들어|만들어줘|그려|그려줘)|"
+                    r"재제작|재제작해줘)", plain):
+        return ("remake", None, "다시 만들기")
+    if plain in ("실패", "실패로", "실패 표시"):
+        return ("fail", None, "실패")
+    if any(w in raw for w in _PART_WORDS):
+        return None
+    if re.search(r"다시|그려|만들|원본|보여|색|무늬|패턴", raw):
+        return None
+    clauses = [c.strip() for c in
+               re.split(r"[,;·/]|그리고|(?<=[고며])\s+|하고(?=\s)", raw) if c.strip()]
+    if not clauses:
+        return None
+    transforms = {d: Transform() for d in DIRS}
+    summaries = []
+    for clause in clauses:
+        dirs = _instruction_dirs(clause, selected_dir, editing)
+        dir_text = "/".join(DIR_LABEL[d] for d in dirs)
+        if re.search(r"기울|회전|돌리|돌려", clause):
+            # 기울기는 측면 방향축 조정 전용이다
+            deg = re.search(r"(\d+(?:\.\d+)?)\s*(?:도|°|deg)", clause)
+            if not deg or "east" not in dirs:
+                return None
+            if re.search(r"반시계|왼쪽|좌측", clause):
+                sign, word = -1, "반시계"
+            elif re.search(r"시계|오른쪽|우측", clause):
+                sign, word = 1, "시계"
+            else:
+                return None    # 방향 없는 기울기는 기록해서 판단받는다
+            value = float(deg.group(1))
+            if value <= 0 or value > 45:
+                return None
+            transforms["east"].angle += sign * value
+            summaries.append(f"측면 {word}방향 {value:g}도 기울기")
+            continue
+        move = re.search(r"(왼쪽|오른쪽|위쪽|아래쪽|위로|아래로|좌|우|상|하)"
+                         r"\s*(?:으로|로)?\s*(\d+)\s*(?:px|픽셀|칸)?",
+                         clause) or \
+            re.search(r"(\d+)\s*(?:px|픽셀|칸)\s*"
+                      r"(왼쪽|오른쪽|위쪽|아래쪽|위로|아래로|좌|우|상|하)",
+                      clause)
+        if move and re.search(r"이동|옮|밀|당기|올리|내리|왼쪽|오른쪽|"
+                              r"위쪽|아래쪽|위로|아래로", clause):
+            if move.group(1).isdigit():
+                amount, where = int(move.group(1)), move.group(2)
+            else:
+                where, amount = move.group(1), int(move.group(2))
+            if amount <= 0 or amount > 64:
+                return None
+            for d in dirs:
+                if where in ("왼쪽", "좌"):
+                    transforms[d].dx -= amount
+                elif where in ("오른쪽", "우"):
+                    transforms[d].dx += amount
+                elif where in ("위쪽", "위로", "상"):
+                    transforms[d].dy -= amount
+                else:
+                    transforms[d].dy += amount
+            summaries.append(f"{dir_text} {where} {amount}px")
+            continue
+        shrink = bool(re.search(r"줄|축소|좁|작게|절반", clause))
+        grow = bool(re.search(r"늘|확대|넓|크게|키워|두\s*배", clause))
+        if shrink == grow:
+            return None
+        if "절반" in clause or re.search(r"두\s*배", clause):
+            factor = 0.5 if shrink and "절반" in clause else 2.0
+            amount_text = "절반" if factor == 0.5 else "두 배"
+        else:
+            pct = re.search(r"(\d+(?:\.\d+)?)\s*%", clause)
+            if not pct:
+                return None    # 수치 없는 "좁게" 등은 기록해서 판단받는다
+            value = float(pct.group(1))
+            if value <= 0 or value >= 100:
+                return None
+            factor = 1 - value / 100 if shrink else 1 + value / 100
+            amount_text = f"{value:g}% {'축소' if shrink else '확대'}"
+        axis_x = bool(re.search(r"가로|좌우|폭|너비|두께", clause))
+        axis_y = bool(re.search(r"세로|상하|길이|높이", clause))
+        if not axis_x and not axis_y:
+            if re.search(r"크기|사이즈|전체", clause):
+                axis_x = axis_y = True
+            else:
+                return None
+        for d in dirs:
+            if axis_x:
+                transforms[d].sx *= factor
+            if axis_y:
+                transforms[d].sy *= factor
+        axis_text = ("가로" if axis_x and not axis_y else
+                     "세로" if axis_y and not axis_x else "크기")
+        summaries.append(f"{dir_text} {axis_text} {amount_text}")
+    if not any(t.changed for t in transforms.values()):
+        return None
+    return ("edit", transforms, ", ".join(summaries))
+
+
+# ---------------------------------------------------------------- GUI
+def show_settings_dialog(parent, settings):
+    """설정창. 저장하면 새 설정 dict, 취소하면 None을 돌려준다.
+
+    파일 저장은 호출한 쪽에서 한다 (여기서는 값만 고른다).
+    """
+    import tkinter as tk
+    from tkinter import messagebox
+
+    settings = normalize_settings(settings)
+    result = {"settings": None}
+    dlg = tk.Toplevel(parent)
+    dlg.title("설정 - 유사 비교")
+    dlg.configure(bg="#22242c")
+    dlg.transient(parent)
+    dlg.resizable(False, False)
+
+    hash_var = tk.StringVar(value=str(settings["hash_size"]))
+    threshold_var = tk.StringVar(
+        value=f"{settings['similarity_threshold'] * 100:g}")
+
+    tk.Label(dlg, text="유사 비교 설정", bg="#22242c", fg="#ffffff",
+             font=("Malgun Gothic", 13, "bold"), anchor="w").pack(
+                 fill="x", padx=14, pady=(12, 8))
+
+    hash_row = tk.Frame(dlg, bg="#22242c")
+    hash_row.pack(fill="x", padx=14, pady=4)
+    tk.Label(hash_row, text="유사도 해시 크기", bg="#22242c",
+             fg="#ffffff", font=("Malgun Gothic", 11), width=18,
+             anchor="w").pack(side="left")
+    hash_spin = tk.Spinbox(
+        hash_row, values=[str(n) for n in HASH_SIZE_CHOICES],
+        textvariable=hash_var, width=8, font=("Malgun Gothic", 11),
+        justify="center")
+    hash_spin.pack(side="left")
+    # values가 있는 Spinbox는 만들 때 첫 값으로 밀리므로 다시 넣어준다
+    hash_var.set(str(settings["hash_size"]))
+    hash_bits = tk.Label(hash_row, bg="#22242c", fg="#8b8fa3",
+                         font=("Malgun Gothic", 10), anchor="w")
+    hash_bits.pack(side="left", padx=(8, 0))
+
+    def update_hash_bits(*_args):
+        try:
+            n = int(hash_var.get())
+            hash_bits.config(
+                text=f"방향마다 실루엣/명암 각 {n * n}비트")
+        except ValueError:
+            hash_bits.config(text="")
+
+    hash_var.trace_add("write", update_hash_bits)
+    update_hash_bits()
+    tk.Label(dlg, bg="#22242c", fg="#8b8fa3", anchor="w", justify="left",
+             font=("Malgun Gothic", 10),
+             text="클수록 세밀하게 비교합니다. 처음 쓰는 크기는 해시를\n"
+                  "새로 계산하고, 크기별 캐시가 따로 저장됩니다.").pack(
+                      fill="x", padx=14, pady=(0, 8))
+
+    threshold_row = tk.Frame(dlg, bg="#22242c")
+    threshold_row.pack(fill="x", padx=14, pady=4)
+    tk.Label(threshold_row, text="검사 거리값", bg="#22242c",
+             fg="#ffffff", font=("Malgun Gothic", 11), width=18,
+             anchor="w").pack(side="left")
+    threshold_spin = tk.Spinbox(
+        threshold_row, from_=0, to=100, increment=0.5,
+        textvariable=threshold_var, width=8,
+        font=("Malgun Gothic", 11), justify="center")
+    threshold_spin.pack(side="left")
+    threshold_var.set(f"{settings['similarity_threshold'] * 100:g}")
+    tk.Label(threshold_row, text="% 이내면 비슷함", bg="#22242c",
+             fg="#8b8fa3", font=("Malgun Gothic", 10),
+             anchor="w").pack(side="left", padx=(8, 0))
+
+    scale_var = tk.DoubleVar(
+        value=settings["similarity_threshold"] * 100)
+    syncing = {"on": False}
+
+    def scale_changed(value):
+        if syncing["on"]:
+            return
+        syncing["on"] = True
+        threshold_var.set(f"{float(value):g}")
+        syncing["on"] = False
+
+    def threshold_changed(*_args):
+        if syncing["on"]:
+            return
+        try:
+            value = float(threshold_var.get())
+        except ValueError:
+            return
+        syncing["on"] = True
+        scale_var.set(max(0.0, min(100.0, value)))
+        syncing["on"] = False
+
+    threshold_var.trace_add("write", threshold_changed)
+    tk.Scale(dlg, from_=0, to=100, resolution=0.5, orient="horizontal",
+             variable=scale_var, command=scale_changed, bg="#22242c",
+             fg="#ffffff", highlightthickness=0,
+             troughcolor="#343742", length=340).pack(
+                 fill="x", padx=14, pady=(0, 4))
+    tk.Label(dlg, bg="#22242c", fg="#8b8fa3", anchor="w", justify="left",
+             font=("Malgun Gothic", 10),
+             text="거리 0% = 완전 동일, 100% = 전혀 다름.\n"
+                  "값이 클수록 더 많이 비슷한 항목으로 잡힙니다.").pack(
+                      fill="x", padx=14, pady=(0, 8))
+
+    def choose_save():
+        try:
+            hash_size = int(hash_var.get())
+        except ValueError:
+            hash_size = -1
+        if hash_size not in HASH_SIZE_CHOICES:
+            messagebox.showerror(
+                "설정 오류",
+                "해시 크기는 " + ", ".join(
+                    str(n) for n in HASH_SIZE_CHOICES)
+                + " 중 하나여야 합니다.", parent=dlg)
+            hash_spin.focus_set()
+            return
+        try:
+            threshold_percent = float(threshold_var.get())
+        except ValueError:
+            threshold_percent = -1
+        if not 0 <= threshold_percent <= 100:
+            messagebox.showerror(
+                "설정 오류", "검사 거리값은 0~100% 사이여야 합니다.",
+                parent=dlg)
+            threshold_spin.focus_set()
+            return
+        result["settings"] = {
+            "hash_size": hash_size,
+            "similarity_threshold": threshold_percent / 100}
+        dlg.destroy()
+
+    def choose_default():
+        defaults = default_settings()
+        hash_var.set(str(defaults["hash_size"]))
+        threshold_var.set(f"{defaults['similarity_threshold'] * 100:g}")
+
+    buttons = tk.Frame(dlg, bg="#22242c")
+    buttons.pack(fill="x", padx=14, pady=(4, 12))
+    tk.Button(buttons, text="저장 (Enter)",
+              font=("Malgun Gothic", 11, "bold"),
+              command=choose_save).pack(side="left")
+    tk.Button(buttons, text="취소 (Esc)", font=("Malgun Gothic", 11),
+              command=dlg.destroy).pack(side="left", padx=8)
+    tk.Button(buttons, text="기본값", font=("Malgun Gothic", 11),
+              command=choose_default).pack(side="right")
+    tk.Label(dlg, bg="#22242c", fg="#8b8fa3", anchor="w",
+             font=("Malgun Gothic", 10),
+             text=f"저장 위치: tools/{SETTINGS_FILENAME}").pack(
+                 fill="x", padx=14, pady=(0, 10))
+
+    dlg.bind("<Return>", lambda e: choose_save())
+    dlg.bind("<Escape>", lambda e: dlg.destroy())
+    dlg.protocol("WM_DELETE_WINDOW", dlg.destroy)
+    dlg.grab_set()
+    hash_spin.focus_set()
+    parent.wait_window(dlg)
+    return result["settings"]
+
+
+def run_gui(root, similarity_threshold=None, hash_size=None):
+    import tkinter as tk
+    from tkinter import messagebox, simpledialog
+
+    core = ReviewCore(root)
+    # 저장된 설정을 기본으로 쓰고, 명령줄 값은 이 실행에만 덮어쓴다
+    settings = dict(core.settings)
+    if similarity_threshold is not None:
+        settings["similarity_threshold"] = similarity_threshold
+    if hash_size is not None:
+        settings["hash_size"] = hash_size
+    settings = normalize_settings(settings)
+    composer = Composer(root)
+    queue = core.queue()
+    state = {"index": 0, "mode": "judge",   # judge | move | size_x | size_y
+             "dir": "south",
+             "transforms": {d: Transform() for d in DIRS},
+             "similar_dialog": False, "settings_dialog": False,
+             "settings": settings}
+
+    win = tk.Tk()
+    win.title("Lilly-Clothes bak 판정/편집 - 통과만 본 폴더로")
+    win.configure(bg="#22242c")
+    header_frame = tk.Frame(win, bg="#22242c")
+    header_frame.pack(fill="x", padx=10, pady=(8, 2))
+    header = tk.Label(header_frame, bg="#22242c", fg="#ffffff",
+                      font=("Malgun Gothic", 14, "bold"), anchor="w")
+    header.pack(side="left", fill="x", expand=True)
+    settings_button = tk.Button(
+        header_frame, text="설정 (O)", font=("Malgun Gothic", 10),
+        command=lambda: open_settings())
+    settings_button.pack(side="right")
+    # 상단 상태 텍스트 색: 일반(판정)=초록, 편집-이동=하늘색, 사이즈=노랑
+    mode_colors = {"judge": "#69db7c", "move": "#66d9ff",
+                   "size_x": "#ffd479", "size_y": "#ffd479"}
+    status = tk.Label(win, bg="#22242c", fg=mode_colors["judge"],
+                      font=("Malgun Gothic", 11), anchor="w")
+    status.pack(fill="x", padx=10)
+    # 조정값은 정면/후면/측면 각각 따로 표시 (패널 열과 같은 순서)
+    adjust_frame = tk.Frame(win, bg="#22242c")
+    adjust_frame.pack(fill="x", padx=10, pady=(2, 0))
+    adjust_labels = {}
+    for d in DIRS:
+        label = tk.Label(adjust_frame, bg="#22242c", fg="#cfd3dc",
+                         font=("Malgun Gothic", 10), anchor="w",
+                         justify="left")
+        label.pack(side="left", expand=True, fill="x")
+        adjust_labels[d] = label
+    canvas = tk.Canvas(win, width=576, height=576, bg="#343742",
+                       highlightthickness=0)
+    canvas.pack(padx=10, pady=6)
+    # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
+    help_lines = [
+        ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · D 삭제 · F 실패/편집 · "
+                  "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
+        ("move", "[편집-이동] 방향키 이동 · A/D 측면 기울기(A 반시계/D 시계, "
+                 "Shift 5°) · X 가로 크기 · C 세로 크기 · "
+                 "W 반영 · S 반영+통과 · ESC 판정"),
+        ("size", "[편집-사이즈] 방향키 크기(↓← 축소 ↑→ 확대) · "
+                 "Shift+방향키 이동 조정 · A/D 측면 기울기 · "
+                 "W 반영 · S 반영+통과 · ESC 이동"),
+        ("common", "[공통] 1/2/3 정/후/측면 선택 · R 다시 만들기 · "
+                   "Q 지시 입력(처리 후 다음) · O 설정(해시 크기/검사 거리)"),
+    ]
+    help_labels = {}
+    for group, text in help_lines:
+        label = tk.Label(win, text=text, bg="#22242c", fg="#8b8fa3",
+                         font=("Malgun Gothic", 10), justify="left",
+                         anchor="w")
+        label.pack(fill="x", padx=10)
+        help_labels[group] = label
+    tk.Frame(win, bg="#22242c", height=8).pack(fill="x")
+    photo = {"img": None}
+
+    def current():
+        return queue[state["index"]] if queue else None
+
+    def refresh(msg=""):
+        item = current()
+        if item is None:
+            header.config(text="bak에 판정 대기 항목 없음")
+            status.config(text=msg, fg=mode_colors["judge"])
+            for d in DIRS:
+                adjust_labels[d].config(
+                    text=f"{DIR_LABEL[d]}\n"
+                         f"{Transform().describe_compact(d == 'east')}",
+                    fg="#cfd3dc", bg="#22242c",
+                    font=("Malgun Gothic", 10))
+            for group, label in help_labels.items():
+                label.config(fg=mode_colors["judge"] if group == "judge"
+                             else "#8b8fa3")
+            canvas.delete("all")
+            return
+        failed = " [실패 표시됨]" if item.name in core.state["failed"] else ""
+        mode = {"judge": "판정", "move": "편집-이동",
+                "size_x": "편집-가로 크기", "size_y": "편집-세로 크기"}[state["mode"]]
+        header.config(
+            text=f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
+                 f"({KIND_LABEL[item.kind]}){failed}")
+        status.config(
+            fg=mode_colors[state["mode"]],
+            text=f"모드: {mode} · 선택: {DIR_LABEL[state['dir']]}"
+                 + (f" · {msg}" if msg else ""))
+        for d in DIRS:
+            selected = d == state["dir"]
+            adjust_labels[d].config(
+                text=(f"{'▶ ' if selected else ''}{DIR_LABEL[d]}\n"
+                      f"{state['transforms'][d].describe_compact(d == 'east')}"),
+                fg=mode_colors[state["mode"]] if selected else "#cfd3dc",
+                bg="#2c2f3a" if selected else "#22242c",
+                font=("Malgun Gothic", 10, "bold") if selected
+                else ("Malgun Gothic", 10))
+        active_group = ("size" if state["mode"] in ("size_x", "size_y")
+                        else state["mode"])
+        for group, label in help_labels.items():
+            label.config(
+                fg=mode_colors[state["mode"]] if group == active_group
+                else "#8b8fa3",
+                font=("Malgun Gothic", 10, "bold") if group == active_group
+                else ("Malgun Gothic", 10))
+        img = composer.compose(item, state["transforms"])
+        photo["img"] = ImageTk.PhotoImage(img)
+        canvas.delete("all")
+        canvas.create_image(0, 0, anchor="nw", image=photo["img"])
+        x = DIRS.index(state["dir"]) * 192
+        for y in (0, 288):
+            canvas.create_rectangle(x + 1, y + 1, x + 191, y + 287,
+                                    outline=mode_colors[state["mode"]],
+                                    width=2)
+        canvas.create_line(0, 288, 576, 288, fill="#22242c", width=2)
+
+    def reset_transforms():
+        state["transforms"] = {d: Transform() for d in DIRS}
+        state["mode"] = "judge"
+        state["dir"] = "south"
+
+    def advance(msg=""):
+        # 판정된 항목은 큐에서 빼고 같은 자리(다음 항목)를 보여준다
+        if queue:
+            queue.pop(state["index"])
+            if state["index"] >= len(queue):
+                state["index"] = max(0, len(queue) - 1)
+        reset_transforms()
+        refresh(msg)
+
+    def preview_thumb(item, size=176):
+        """프리뷰 썸네일. 프리뷰 파일이 없으면 합성해서 만든다."""
+        path = item.preview_path()
+        if path.exists():
+            img = Image.open(path).convert("RGB")
+        else:
+            img = composer.compose(item, None).convert("RGB")
+        return ImageTk.PhotoImage(img.resize((size, size), Image.LANCZOS))
+
+    def open_settings():
+        if state["similar_dialog"] or state["settings_dialog"]:
+            return
+        state["settings_dialog"] = True
+        try:
+            chosen = show_settings_dialog(win, state["settings"])
+        finally:
+            state["settings_dialog"] = False
+        if chosen is None:
+            refresh("설정 취소")
+            return
+        state["settings"] = core.save_settings(chosen)
+        n = state["settings"]["hash_size"]
+        refresh(f"설정 저장: 해시 크기 {n} (각 {n * n}비트) · "
+                f"검사 거리 {state['settings']['similarity_threshold']:.1%} "
+                f"이내 (tools/{SETTINGS_FILENAME})")
+
+    def confirm_similar(item, transforms=None):
+        """반영 전 유사 비교. 비슷한 기존 항목이 있으면 프리뷰를 전부
+        보여주고 반영 여부를 묻는다. True면 반영 진행."""
+        threshold = state["settings"]["similarity_threshold"]
+        results = core.similar_items(
+            item, threshold, transforms,
+            hash_size=state["settings"]["hash_size"])
+        if not results:
+            return True
+        result = {"reflect": False}
+        state["similar_dialog"] = True
+        dlg = tk.Toplevel(win)
+        dlg.title(f"비슷한 기존 항목 {len(results)}개 - {item.name}")
+        dlg.configure(bg="#22242c")
+        dlg.transient(win)
+        photos = []
+        top = tk.Frame(dlg, bg="#22242c")
+        top.pack(fill="x", padx=10, pady=8)
+        cand = preview_thumb(item, 144)
+        photos.append(cand)
+        left = tk.Frame(top, bg="#22242c")
+        left.pack(side="left")
+        tk.Label(left, image=cand, bg="#22242c").pack()
+        tk.Label(left, text=f"반영 후보\n{item.name}",
+                 bg="#22242c", fg="#ffd479", wraplength=150,
+                 font=("Malgun Gothic", 10, "bold")).pack()
+        right = tk.Frame(top, bg="#22242c")
+        right.pack(side="left", fill="both", expand=True, padx=(12, 0))
+        tk.Label(right, bg="#22242c", fg="#ffffff", anchor="w",
+                 justify="left", font=("Malgun Gothic", 11, "bold"),
+                 text=f"본 폴더 기존 {KIND_LABEL[item.kind]} 중 기준 "
+                      f"(해시 {state['settings']['hash_size']}, "
+                      f"거리 {threshold:.1%} 이내)으로 비슷한 "
+                      f"항목이 {len(results)}개 있어요.\n"
+                      "아래 프리뷰를 보고 반영할지 정하세요.").pack(
+                          anchor="w")
+        tk.Label(right, bg="#22242c", fg="#8b8fa3", anchor="w",
+                 justify="left", font=("Malgun Gothic", 10),
+                 text="유사도 = 100% - 해시 거리. Enter/S 반영 · "
+                      "Esc 반영 안 함").pack(anchor="w", pady=(4, 10))
+        buttons = tk.Frame(right, bg="#22242c")
+        buttons.pack(anchor="w")
+
+        def choose(reflect):
+            result["reflect"] = reflect
+            dlg.destroy()
+
+        tk.Button(buttons, text="그래도 반영 (Enter)",
+                  font=("Malgun Gothic", 11, "bold"),
+                  command=lambda: choose(True)).pack(side="left")
+        tk.Button(buttons, text="반영 안 함 (Esc)",
+                  font=("Malgun Gothic", 11),
+                  command=lambda: choose(False)).pack(side="left", padx=8)
+        # 비슷한 항목 프리뷰 전부 (스크롤 그리드, 유사도 높은 순)
+        frame = tk.Frame(dlg, bg="#22242c")
+        frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
+        grid_canvas = tk.Canvas(frame, bg="#22242c", highlightthickness=0,
+                                width=780, height=430)
+        scrollbar = tk.Scrollbar(frame, orient="vertical",
+                                 command=grid_canvas.yview)
+        grid_canvas.configure(yscrollcommand=scrollbar.set)
+        grid_canvas.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
+        grid = tk.Frame(grid_canvas, bg="#22242c")
+        grid_canvas.create_window((0, 0), window=grid, anchor="nw")
+        grid.bind("<Configure>", lambda e: grid_canvas.configure(
+            scrollregion=grid_canvas.bbox("all")))
+        grid_canvas.bind_all(
+            "<MouseWheel>",
+            lambda e: grid_canvas.yview_scroll(-e.delta // 120, "units")
+            if state["similar_dialog"] else None)
+        for i, (dist, other) in enumerate(results):
+            cell = tk.Frame(grid, bg="#2c2f3a")
+            cell.grid(row=i // 4, column=i % 4, padx=4, pady=4,
+                      sticky="n")
+            thumb = preview_thumb(other)
+            photos.append(thumb)
+            tk.Label(cell, image=thumb, bg="#2c2f3a").pack()
+            tk.Label(cell, bg="#2c2f3a", fg="#ffffff", wraplength=176,
+                     font=("Malgun Gothic", 9),
+                     text=f"{other.name}\n유사도 {1 - dist:.1%} "
+                          f"(거리 {dist:.1%})").pack(pady=(2, 4))
+        dlg.bind("<Return>", lambda e: choose(True))
+        dlg.bind("<Key-s>", lambda e: choose(True))
+        dlg.bind("<Key-S>", lambda e: choose(True))
+        dlg.bind("<Escape>", lambda e: choose(False))
+        dlg.protocol("WM_DELETE_WINDOW", lambda: choose(False))
+        dlg.grab_set()
+        dlg.focus_force()
+        win.wait_window(dlg)
+        state["similar_dialog"] = False
+        grid_canvas.unbind_all("<MouseWheel>")
+        return result["reflect"]
+
+    def on_key(event):
+        if state["similar_dialog"] or state["settings_dialog"]:
+            return    # 모달 창이 떠 있는 동안 본 창 키는 무시
+        key = event.keysym.lower()
+        shift = bool(event.state & 0x0001)
+        item = current()
+        if key == "o":
+            open_settings()
+            return
+        if key == "q":
+            item = current()
+            if item is None:
+                return
+            text = simpledialog.askstring(
+                f"지시 - {item.name}",
+                "지시를 입력하세요. 처리 후 다음 항목으로 넘어갑니다.\n"
+                "예: 정면 가로 10% 줄여 / 측면 오른쪽 3px / "
+                "전후면 좌우 절반\n"
+                "예: 팔까지 그려 / 좌우 두께 좁게 다시그려 "
+                "(기록 후 다음)",
+                parent=win)
+            if not text or not text.strip():
+                refresh("지시 취소")
+                return
+            parsed = parse_instruction(
+                text, selected_dir=state["dir"],
+                editing=state["mode"] != "judge")
+            if parsed is None:
+                core.mark_instruction(item, text)
+                advance(f"{item.name} 지시 기록: {text.strip()} "
+                        f"(tools/instruction_queue.txt, 총 "
+                        f"{len(core.state['instructions'])}개)")
+                return
+            action, transforms, summary = parsed
+            if action == "edit":
+                # 편집 중이던 변환값 위에 지시를 얹어 한 번에 반영한다
+                for d in DIRS:
+                    cur, add = state["transforms"][d], transforms[d]
+                    cur.dx += add.dx
+                    cur.dy += add.dy
+                    cur.sx *= add.sx
+                    cur.sy *= add.sy
+                    cur.angle += add.angle
+                changed, backup_dir = apply_edits_with_backup(
+                    core, composer, item, state["transforms"])
+                core.record_instruction_edit(
+                    item, text, changed, backup_dir)
+                advance(f"{item.name} 지시 처리: {summary} "
+                        f"(반영: {', '.join(DIR_LABEL[d] for d in changed)})")
+            elif action == "pass":
+                if not confirm_similar(item, state["transforms"]):
+                    refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류")
+                    return
+                changed = apply_edits(core, composer, item,
+                                      state["transforms"])
+                try:
+                    core.mark_pass(item)
+                except FileExistsError as e:
+                    reset_transforms()
+                    refresh(str(e))
+                    return
+                advance(f"{item.name} 지시 처리: 통과 - 본 폴더로 이동")
+            elif action == "delete":
+                if messagebox.askokcancel(
+                        "삭제 확인",
+                        f"{item.name} ({KIND_LABEL[item.kind]}) "
+                        "삭제할까요?\n\n파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
+                        "이동 보관되며 Z로 복원할 수 있습니다."):
+                    core.delete_item(item)
+                    advance(f"{item.name} 지시 처리: 삭제")
+                else:
+                    refresh("삭제 취소")
+            elif action == "remake":
+                core.mark_remake(item)
+                advance(f"{item.name} 지시 처리: 다시 만들기 대기 "
+                        f"(총 {len(core.state['remake'])}개)")
+            elif action == "fail":
+                core.mark_fail(item)
+                advance(f"{item.name} 지시 처리: 실패")
+            return
+        if key == "z" and state["mode"] == "judge":
+            name = core.undo_last()
+            if name is None:
+                refresh("복원할 판정 없음")
+                return
+            queue[:] = core.queue()
+            names = [it.name for it in queue]
+            state["index"] = names.index(name) if name in names else 0
+            reset_transforms()
+            refresh(f"{name} 판정 복원")
+            return
+        if item is None:
+            return
+        if key == "r":
+            core.mark_remake(item)
+            advance(f"{item.name} 다시 만들기 대기 "
+                    f"(tools/remake_queue.txt, 총 "
+                    f"{len(core.state['remake'])}개)")
+            return
+        if key in ("1", "2", "3"):
+            state["dir"] = DIRS[int(key) - 1]
+            refresh()
+            return
+        if state["mode"] == "judge":
+            if key == "s":
+                if not confirm_similar(item):
+                    refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류")
+                    return
+                try:
+                    core.mark_pass(item)
+                except FileExistsError as e:
+                    refresh(str(e))
+                    return
+                advance(f"{item.name} 통과 - 본 폴더로 이동")
+            elif key == "d":
+                targets = core.delete_targets(item)
+                listing = "\n".join(str(p.relative_to(core.staging))
+                                    for p in targets)
+                if messagebox.askokcancel(
+                        "삭제 확인",
+                        f"{item.name} ({KIND_LABEL[item.kind]}) 삭제할까요?\n\n"
+                        f"{listing}\n\n"
+                        "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관되며 "
+                        "Z로 복원할 수 있습니다."):
+                    core.delete_item(item)
+                    advance(f"{item.name} 삭제")
+                else:
+                    refresh("삭제 취소")
+            elif key == "f":
+                core.mark_fail(item)
+                state["mode"] = "move"
+                refresh("실패 - 편집 모드")
+            elif key in ("n", "next") and state["index"] < len(queue) - 1:  # PgDn=next
+                state["index"] += 1
+                reset_transforms()
+                refresh()
+            elif key in ("p", "prior") and state["index"] > 0:  # PgUp=prior
+                state["index"] -= 1
+                reset_transforms()
+                refresh()
+            return
+        # ---- 편집 모드
+        t = state["transforms"][state["dir"]]
+        if key == "s":
+            # 편집 반영(W) 후 바로 통과(S): bak -> 본 폴더 이동, 다음 항목
+            # 유사 비교는 편집값을 적용한 모습으로, 파일 반영 전에 한다.
+            # 보류하면 편집값과 모드를 그대로 유지한다.
+            if not confirm_similar(item, state["transforms"]):
+                refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류 "
+                        "(편집값 유지)")
+                return
+            changed = apply_edits(core, composer, item,
+                                  state["transforms"])
+            try:
+                core.mark_pass(item)
+            except FileExistsError as e:
+                # 편집은 이미 텍스처에 반영됐으니 변환값은 비운다
+                # (남겨두면 W에서 이중 적용됨). 통과만 실패로 남긴다.
+                reset_transforms()
+                refresh(f"{e} · 편집 반영: "
+                        + (", ".join(DIR_LABEL[d] for d in changed)
+                           if changed else "변경 없음"))
+                return
+            advance(f"{item.name} 편집 반영"
+                    f"({', '.join(DIR_LABEL[d] for d in changed) if changed else '변경 없음'})"
+                    " + 통과 - 본 폴더로 이동")
+        elif key in ("a", "d"):
+            # 측면 기울기: A 반시계 / D 시계, Shift면 5도씩.
+            # 판정 모드의 D(삭제)와 달리 편집 모드에서만 동작한다.
+            if state["dir"] != "east":
+                refresh("기울기는 측면(3) 선택 후 A/D")
+                return
+            step = 5.0 if shift else 1.0
+            t.angle = max(-45.0, min(45.0,
+                                     t.angle + (step if key == "d"
+                                                else -step)))
+            refresh(f"측면 기울기 {t.angle:+g}° "
+                    f"({'시계' if t.angle > 0 else '반시계' if t.angle < 0 else '없음'})")
+        elif shift and key in ("left", "right", "up", "down"):
+            # Shift+방향키: 사이즈 모드에서도 상하좌우 이동 조정 (1px)
+            if key == "left":
+                t.dx -= 1
+            elif key == "right":
+                t.dx += 1
+            elif key == "up":
+                t.dy -= 1
+            else:
+                t.dy += 1
+            refresh()
+        elif key == "escape":
+            state["mode"] = "move" if state["mode"] in ("size_x", "size_y") \
+                else "judge"
+            refresh()
+        elif key == "x":
+            state["mode"] = "size_x"
+            refresh()
+        elif key == "c":
+            state["mode"] = "size_y"
+            refresh()
+        elif key == "w":
+            changed = apply_edits(core, composer, item, state["transforms"])
+            reset_transforms()
+            refresh("반영: " + (", ".join(DIR_LABEL[d] for d in changed)
+                                if changed else "변경 없음"))
+        elif state["mode"] == "move":
+            if key == "left":
+                t.dx -= 1
+            elif key == "right":
+                t.dx += 1
+            elif key == "up":
+                t.dy -= 1
+            elif key == "down":
+                t.dy += 1
+            else:
+                return
+            refresh()
+        elif state["mode"] == "size_x":
+            if key in ("down", "left"):
+                t.sx = max(0.1, t.sx - 0.01)
+            elif key in ("up", "right"):
+                t.sx = min(3.0, t.sx + 0.01)
+            else:
+                return
+            refresh()
+        elif state["mode"] == "size_y":
+            if key in ("down", "left"):
+                t.sy = max(0.1, t.sy - 0.01)
+            elif key in ("up", "right"):
+                t.sy = min(3.0, t.sy + 0.01)
+            else:
+                return
+            refresh()
+
+    win.bind("<Key>", on_key)
+    win.focus_force()
+    win.after(100, win.focus_force)
+    refresh(f"bak 판정 대기 {len(queue)}개 · 해시 "
+            f"{state['settings']['hash_size']} · 검사 거리 "
+            f"{state['settings']['similarity_threshold']:.1%} 이내")
+    win.mainloop()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Lilly-Clothes 판정/편집 도구")
+    parser.add_argument("--root", default=None,
+                        help="모드 루트 (기본: 이 스크립트의 상위 폴더)")
+    parser.add_argument("--migrate", action="store_true",
+                        help="본 폴더 미판정 항목을 bak로 일괄 이동 "
+                             "(미리보기 후 YES)")
+    parser.add_argument("--yes", action="store_true",
+                        help="--migrate 확인 생략 (테스트용)")
+    parser.add_argument("--list-remake", action="store_true",
+                        help="다시 만들기 대기 목록 출력")
+    parser.add_argument("--clear-remake", nargs="+", metavar="이름",
+                        help="다시 만든 항목을 판정 큐로 되돌림")
+    parser.add_argument("--list-instructions", action="store_true",
+                        help="Q 지시 대기 목록 출력")
+    parser.add_argument("--clear-instruction", nargs="+", metavar="이름",
+                        help="지시 처리한 항목을 판정 큐로 되돌림")
+    parser.add_argument("--similar-threshold", type=float,
+                        default=None, metavar="비율",
+                        help="유사 판정 기준 해시 거리 비율 (0~1). "
+                             "안 주면 저장된 설정"
+                             f"(tools/{SETTINGS_FILENAME}, 없으면 "
+                             f"{SIMILARITY_THRESHOLD}) 사용")
+    parser.add_argument("--hash-size", type=int, default=None,
+                        choices=HASH_SIZE_CHOICES, metavar="크기",
+                        help="유사도 해시 크기 (방향마다 각 크기x크기 비트). "
+                             "안 주면 저장된 설정"
+                             f"(없으면 {DEFAULT_HASH_SIZE}) 사용")
+    parser.add_argument("--check-similar", metavar="이름",
+                        help="그 항목과 비슷한 본 폴더 기존 항목 목록 출력 "
+                             "(해시 캐시도 갱신)")
+    args = parser.parse_args()
+    root = Path(args.root).resolve() if args.root else \
+        Path(__file__).resolve().parent.parent
+    if not (root / "Textures").is_dir():
+        print(f"모드 루트를 찾을 수 없습니다: {root}")
+        return 1
+    if args.migrate:
+        ReviewCore(root).migrate_unpassed(assume_yes=args.yes)
+        return 0
+    if args.list_remake or args.clear_remake:
+        core = ReviewCore(root)
+        if args.clear_remake:
+            cleared = core.clear_remake(args.clear_remake)
+            print("판정 큐로 되돌림: " + (", ".join(cleared)
+                                          if cleared else "없음"))
+        for entry in core.state["remake"]:
+            print(f"{entry['kind']}\t{entry['name']}")
+        print(f"다시 만들기 대기 {len(core.state['remake'])}개")
+        return 0
+    if args.list_instructions or args.clear_instruction:
+        core = ReviewCore(root)
+        if args.clear_instruction:
+            cleared = core.clear_instruction(args.clear_instruction)
+            print("판정 큐로 되돌림: " + (", ".join(cleared)
+                                          if cleared else "없음"))
+        for entry in core.state["instructions"]:
+            print(f"{entry['kind']}\t{entry['name']}\t{entry['text']}")
+        print(f"지시 대기 {len(core.state['instructions'])}개")
+        return 0
+    if args.similar_threshold is not None \
+            and not 0 <= args.similar_threshold <= 1:
+        print("--similar-threshold는 0~1 사이여야 합니다")
+        return 1
+    if args.check_similar:
+        core = ReviewCore(root)
+        item = next((it for it in core.items
+                     if it.name == args.check_similar), None) or \
+            next((it for it in discover_items(root)
+                  if it.name == args.check_similar), None)
+        if item is None:
+            print(f"항목 없음: {args.check_similar}")
+            return 1
+        threshold = args.similar_threshold \
+            if args.similar_threshold is not None \
+            else core.settings["similarity_threshold"]
+        hash_size = args.hash_size if args.hash_size is not None \
+            else core.settings["hash_size"]
+        results = core.similar_items(item, threshold,
+                                     hash_size=hash_size)
+        for dist, other in results:
+            print(f"{other.kind}\t{other.name}\t유사도 {1 - dist:.1%}\t"
+                  f"거리 {dist:.1%}")
+        print(f"{item.name} ({KIND_LABEL[item.kind]}) 해시 {hash_size} "
+              f"기준 {threshold:.1%} 이내 비슷한 기존 항목 "
+              f"{len(results)}개")
+        return 0
+    run_gui(root, args.similar_threshold, args.hash_size)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

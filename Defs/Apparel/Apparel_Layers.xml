@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 초기 일반 의류용 Lilly-Clothes 전용 레이어. drawOrder 299는 기존 LillyDress의 Outer 순서를 참고한 초기값이다. -->
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Outer</defName>
+    <label>Lilly Clothes Outer</label>
+    <drawOrder>299</drawOrder>
+  </ApparelLayerDef>
+</Defs>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <LillyClothes_HideBaseBodyWhenWearingLillyClothes>Hide the pawn's base body when wearing apparel</LillyClothes_HideBaseBodyWhenWearingLillyClothes>
+  <LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>Hides only the pawn's base body when wearing regular Lilly-Clothes apparel. Wearing only hats or other headwear does not hide the body.</LillyClothes_HideBaseBodyWhenWearingLillyClothes_Description>
+  <LillyClothes_HideBaseBodyForAllApparel>Apply to apparel from all mods</LillyClothes_HideBaseBodyForAllApparel>
+  <LillyClothes_HideBaseBodyForAllApparel_Description>When enabled, regular apparel from other mods also hides the base body. Headwear and eyewear layers alone do not trigger this option.</LillyClothes_HideBaseBodyForAllApparel_Description>
+  <LillyClothes_RemoveCompColorable>Preserve authored apparel colors (remove CompColorable)</LillyClothes_RemoveCompColorable>
+  <LillyClothes_RemoveCompColorable_Description>Enabled by default. Removes manual recoloring support from Lilly-Clothes apparel and headwear. Stuff ingredient colors remain excluded from crafted products even when this option is off. New items update immediately; existing items use the current component setup after the saved game is loaded again.</LillyClothes_RemoveCompColorable_Description>
+  <LillyClothes_ColorSettingsDescription>Coloring is disabled by default. Select the apparel Defs that should allow dyeing below. Changes affect newly created items.</LillyClothes_ColorSettingsDescription>
+  <LillyClothes_OpenColorSettings>Per-apparel dye settings</LillyClothes_OpenColorSettings>
+  <LillyClothes_ColorSettingsTitle>Per-apparel dye permissions</LillyClothes_ColorSettingsTitle>
+  <LillyClothes_ColorSettingsCount>{0} dyeable / {1} total</LillyClothes_ColorSettingsCount>
+  <LillyClothes_EnableAllColoring>Allow dyeing for all apparel</LillyClothes_EnableAllColoring>
+  <LillyClothes_DisableAllColoring>Disable dyeing for all apparel</LillyClothes_DisableAllColoring>
+  <LillyClothes_NoMatchingColorApparel>No matching apparel was found.</LillyClothes_NoMatchingColorApparel>
+  <LillyClothes_ApparelColorSettingApplied>Saved the apparel color setting and applied it to newly created items. Existing items use the current component setup after the saved game is loaded again.</LillyClothes_ApparelColorSettingApplied>
+  <LillyClothes_BulkBillPolicyHeader>Default Bill policy for bulk recipe registration</LillyClothes_BulkBillPolicyHeader>
+  <LillyClothes_BulkBillRepeatMode>Repeat mode for new Bills</LillyClothes_BulkBillRepeatMode>
+  <LillyClothes_BulkBillTargetCount>Target product count on this map</LillyClothes_BulkBillTargetCount>
+  <LillyClothes_BulkBillRepeatCount>Number of production runs</LillyClothes_BulkBillRepeatCount>
+  <LillyClothes_BulkBillForeverDescription>New Bills will keep producing without a repeat limit.</LillyClothes_BulkBillForeverDescription>
+  <LillyClothes_BulkBillIncludeEquipped>Include equipped items in target counts</LillyClothes_BulkBillIncludeEquipped>
+  <LillyClothes_BulkBillIncludeEquippedDescription>When enabled, Lilly-Clothes products worn, equipped, or directly carried by colonists count toward TargetCount. This applies to both existing and new Bills. Changing the option updates existing Bills on loaded workbenches immediately, and Bills are synchronized again when a save is loaded. Other Bill settings are preserved.</LillyClothes_BulkBillIncludeEquippedDescription>
+  <LillyClothes_BulkBillPolicyDescription>Repeat mode and production amount are applied when a new Bill is added. The equipped-item counting option is synchronized separately for existing and new Lilly-Clothes Bills. TargetCount is measured using finished products on that map.</LillyClothes_BulkBillPolicyDescription>
+  <LillyClothes_RegisterAllCurrentModRecipes>Register all recipes and Bills on placed workbenches</LillyClothes_RegisterAllCurrentModRecipes>
+  <LillyClothes_RegisterAllCurrentModRecipesTooltip>Enables every Lilly-Clothes apparel and headwear recipe, then adds a missing Bill for each recipe to every currently spawned colonist-owned Lilly-Clothes tailoring bench on loaded maps. Existing Bills for the same RecipeDef are not duplicated or modified. TargetCount is evaluated independently on each map. After building another bench, press this button again to add its missing Bills.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
+  <LillyClothes_AllCurrentModRecipesRegistered>Enabled {0} recipes. Added {1} new Bills to {2} placed workbenches; kept {3} existing Bills unchanged. Used RepeatCount for {4} Bills that cannot count products and skipped {5} unsupported Bills.</LillyClothes_AllCurrentModRecipesRegistered>
+  <LillyClothes_NoCurrentModRecipesFound>No automatically generated Lilly-Clothes recipes were found. Check the dedicated workbench and apparel Defs.</LillyClothes_NoCurrentModRecipesFound>
+  <LillyClothes_RegisterRecipesAtThisBench>Refresh apparel recipes on this bench</LillyClothes_RegisterRecipesAtThisBench>
+  <LillyClothes_RegisterRecipesAtThisBenchTooltip>Removes every Lilly-Clothes Bill from this workbench, then recreates Bills for currently enabled Lilly-Clothes apparel and headwear recipes. Per-Bill ingredient filters, quality, hit-point, storage, and repeat settings are reset. Other mods' Bills and other workbenches are untouched.</LillyClothes_RegisterRecipesAtThisBenchTooltip>
+  <LillyClothes_ConfirmRegisterRecipesAtThisBench>All existing Lilly-Clothes Bills on this workbench will be deleted and recreated. Per-Bill ingredient filters, quality and hit-point ranges, storage settings, and repeat policies will be reset. Bills from other mods will be kept. Continue?</LillyClothes_ConfirmRegisterRecipesAtThisBench>
+  <LillyClothes_WorkbenchRecipesReRegistered>Workbench recipes refreshed: {0} active recipes, {1} old Bills removed, {2} new Bills added, {3} TargetCount fallbacks, {4} skipped</LillyClothes_WorkbenchRecipesReRegistered>
+  <LillyClothes_WorkbenchRecipeRegistrationUnavailable>Lilly-Clothes recipes cannot be refreshed on this workbench.</LillyClothes_WorkbenchRecipeRegistrationUnavailable>
+  <LillyClothes_ApparelSettingsTitle>Shared Apparel Settings</LillyClothes_ApparelSettingsTitle>
+  <LillyClothes_CraftingTab>Crafting</LillyClothes_CraftingTab>
+  <LillyClothes_RecipeRegistrationTab>Recipe Registration</LillyClothes_RecipeRegistrationTab>
+  <LillyClothes_StatsTab>Stats</LillyClothes_StatsTab>
+  <LillyClothes_ApplySettings>Save and Apply</LillyClothes_ApplySettings>
+  <LillyClothes_SettingsApplied>Shared settings applied: {0} apparel Defs, {1} implied recipes</LillyClothes_SettingsApplied>
+  <LillyClothes_NoApparelUpdated>No Lilly-Clothes apparel Defs were found to update.</LillyClothes_NoApparelUpdated>
+  <LillyClothes_NoAvailableMaterials>No available materials were found.</LillyClothes_NoAvailableMaterials>
+  <LillyClothes_ProductQuantityHeader>Product and Work Amount</LillyClothes_ProductQuantityHeader>
+  <LillyClothes_UseCustomProductCount>Set product count per craft</LillyClothes_UseCustomProductCount>
+  <LillyClothes_ProductCount>Product count</LillyClothes_ProductCount>
+  <LillyClothes_WorkAmount>Work amount</LillyClothes_WorkAmount>
+  <LillyClothes_ProductCountInherited>Use the default product count</LillyClothes_ProductCountInherited>
+  <LillyClothes_UseCustomWorkAmount>Set work amount</LillyClothes_UseCustomWorkAmount>
+  <LillyClothes_ProductCountDescription>Product count applied to automatically generated recipes for every apparel Def.</LillyClothes_ProductCountDescription>
+  <LillyClothes_WorkAmountDescription>Work amount applied to automatically generated recipes for every apparel Def.</LillyClothes_WorkAmountDescription>
+  <LillyClothes_MaterialCompositionHeader>Material composition</LillyClothes_MaterialCompositionHeader>
+  <LillyClothes_UseCustomCost>Replace default apparel materials with custom composition</LillyClothes_UseCustomCost>
+  <LillyClothes_MaterialCompositionDescription>When enabled, this completely replaces the existing fixed and Stuff ingredient requirements on each apparel Def. Stuff usage and fixed materials are configured independently.</LillyClothes_MaterialCompositionDescription>
+  <LillyClothes_KeepOriginalCost>Keep the original material composition for each apparel Def.</LillyClothes_KeepOriginalCost>
+  <LillyClothes_UseStuffIngredient>Require Stuff ingredient</LillyClothes_UseStuffIngredient>
+  <LillyClothes_StuffCount>Stuff count</LillyClothes_StuffCount>
+  <LillyClothes_StuffCategoriesHeader>Available Stuff categories</LillyClothes_StuffCategoriesHeader>
+  <LillyClothes_SelectAllStuffCategories>Select all</LillyClothes_SelectAllStuffCategories>
+  <LillyClothes_ClearStuffCategories>Clear all</LillyClothes_ClearStuffCategories>
+  <LillyClothes_FixedMaterialsHeader>Fixed material composition</LillyClothes_FixedMaterialsHeader>
+  <LillyClothes_MaterialCategoryColumn>Material categories</LillyClothes_MaterialCategoryColumn>
+  <LillyClothes_MaterialModColumn>Mods</LillyClothes_MaterialModColumn>
+  <LillyClothes_AvailableMaterials>Available materials</LillyClothes_AvailableMaterials>
+  <LillyClothes_MaterialNameHeader>Material</LillyClothes_MaterialNameHeader>
+  <LillyClothes_MaterialQuantityHeader>Count</LillyClothes_MaterialQuantityHeader>
+  <LillyClothes_SearchLabel>Search:</LillyClothes_SearchLabel>
+  <LillyClothes_ClearFixedMaterials>Clear all</LillyClothes_ClearFixedMaterials>
+  <LillyClothes_MaterialCountTooltip>Amount required when using this material.</LillyClothes_MaterialCountTooltip>
+  <LillyClothes_AllMaterialCategories>All categories</LillyClothes_AllMaterialCategories>
+  <LillyClothes_UncategorizedMaterial>Uncategorized</LillyClothes_UncategorizedMaterial>
+  <LillyClothes_AllMaterialMods>All mods</LillyClothes_AllMaterialMods>
+  <LillyClothes_UnknownMaterialMod>Unknown mod</LillyClothes_UnknownMaterialMod>
+  <LillyClothes_NoMatchingMaterials>No matching materials were found.</LillyClothes_NoMatchingMaterials>
+  <LillyClothes_AllMods>All mods</LillyClothes_AllMods>
+  <LillyClothes_UnknownMod>Unknown mod</LillyClothes_UnknownMod>
+  <LillyClothes_AllCategories>All categories</LillyClothes_AllCategories>
+  <LillyClothes_Uncategorized>Uncategorized</LillyClothes_Uncategorized>
+  <LillyClothes_RecipeRegistrationDescription>Select which current Lilly-Clothes apparel and headwear should have a bill on the tailoring bench. Newly added apparel is registered by default.</LillyClothes_RecipeRegistrationDescription>
+  <LillyClothes_RecipeRegistrationCount>{0} registered / {1} total</LillyClothes_RecipeRegistrationCount>
+  <LillyClothes_SelectAllRecipes>Register all</LillyClothes_SelectAllRecipes>
+  <LillyClothes_ClearAllRecipes>Unregister all</LillyClothes_ClearAllRecipes>
+  <LillyClothes_NoRecipeApparel>No Lilly-Clothes apparel with an automatically generated recipe was found.</LillyClothes_NoRecipeApparel>
+  <LillyClothes_StatsDescription>Stat Base changes the apparel item's own value. Factor and Offset are applied to pawn stats while the apparel is worn. Only checked stats are modified.</LillyClothes_StatsDescription>
+  <LillyClothes_StatCount>{0} shown / {1} total</LillyClothes_StatCount>
+  <LillyClothes_StatCategoryColumn>Stat categories</LillyClothes_StatCategoryColumn>
+  <LillyClothes_StatModColumn>Mods</LillyClothes_StatModColumn>
+  <LillyClothes_StatBaseHeader>Base</LillyClothes_StatBaseHeader>
+  <LillyClothes_StatFactorHeader>Factor</LillyClothes_StatFactorHeader>
+  <LillyClothes_StatOffsetHeader>Offset</LillyClothes_StatOffsetHeader>
+  <LillyClothes_SelectAllStats>Select all</LillyClothes_SelectAllStats>
+  <LillyClothes_ClearAllStats>Clear all</LillyClothes_ClearAllStats>
+  <LillyClothes_StatBaseTooltip>Changes the base value of the selected stat.</LillyClothes_StatBaseTooltip>
+  <LillyClothes_StatFactorTooltip>Applies a multiplier to the selected stat.</LillyClothes_StatFactorTooltip>
+  <LillyClothes_StatOffsetTooltip>Applies an offset to the selected stat.</LillyClothes_StatOffsetTooltip>
+  <LillyClothes_StatValueTooltip>Value applied to the selected stat.</LillyClothes_StatValueTooltip>
+  <LillyClothes_SettingsAppliedPlural>Shared settings applied: {0} apparel Defs, {1} implied recipes</LillyClothes_SettingsAppliedPlural>
+  <LillyClothes_OpenApparelSettings>Apparel Preset Manager</LillyClothes_OpenApparelSettings>
+  <LillyClothes_EnableGeneralLogs>Enable general logs</LillyClothes_EnableGeneralLogs>
+  <LillyClothes_EquippedItemSettingApplied>Applied the equipped-item counting option to {0} existing Lilly-Clothes Bills. Other Bill settings were preserved.</LillyClothes_EquippedItemSettingApplied>
+</LanguageData>

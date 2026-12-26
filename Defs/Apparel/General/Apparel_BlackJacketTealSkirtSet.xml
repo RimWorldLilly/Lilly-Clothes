@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BlackJacketTealSkirtSet: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackJacketTealSkirtSet</defName>
+    <label>black jacket teal skirt set</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackJacketTealSkirtSet/BlackJacketTealSkirtSet</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackJacketTealSkirtSet/BlackJacketTealSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

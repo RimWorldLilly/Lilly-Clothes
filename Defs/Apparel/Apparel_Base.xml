@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Lilly-Clothes의 모든 의류형 장비가 공유하는 최상위 추상 Def. -->
+  <ThingDef Name="LillyClothes_EquipmentBase" ParentName="ApparelMakeableBase" Abstract="True">
+    <useHitPoints>true</useHitPoints>
+    <thingCategories>
+      <li>LillyClothes_PresetCategory</li>
+    </thingCategories>
+    <!-- Keep the authored apparel texture neutral; do not inherit material color tint. -->
+    <comps>
+      <li>
+        <compClass>CompColorable</compClass>
+      </li>
+    </comps>
+    <!-- 공통 제작 기본값: 필요한 개별 아이템은 자식 Def에서 재정의 가능 -->
+    <costStuffCount>45</costStuffCount>
+    <stuffCategories>
+      <li>Fabric</li>
+    </stuffCategories>
+    <statBases>
+      <!-- Ground apparel should not reduce room beauty. -->
+      <Beauty>0</Beauty>
+      <MaxHitPoints>10000</MaxHitPoints>
+      <WorkToMake>1000</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <color>(1,1,1,1)</color>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <weight>10</weight>
+          <only>RGBA(1,1,1,1)</only>
+        </li>
+      </options>
+    </colorGenerator>
+
+    <!-- Automatically generated apparel recipes are available only at the dedicated manual tailoring bench. -->
+    <recipeMaker>
+      <!-- Stuff remains a required ingredient, but its color must not tint the authored apparel texture. -->
+      <useIngredientsForColor>false</useIngredientsForColor>
+      <recipeUsers Inherit="False">
+        <li>LillyClothes_TailoringBench</li>
+      </recipeUsers>
+    </recipeMaker>
+  </ThingDef>
+
+  <!-- 모자·머리 장식품 공통 추상 Def. 머리 전체를 덮으며 Overhead 레이어는 체형 접미사 생략에 필요하다. -->
+  <ThingDef Name="LillyClothes_HeadwearBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <description>외형 꾸미기용 머리 장식품입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+    <apparel>
+      <shellRenderedBehindHead>true</shellRenderedBehindHead>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <!-- 일반 의류 공통 추상 Def. 머리부터 발까지 모든 기본 인체 부위 그룹을 덮는다. -->
+  <ThingDef Name="LillyClothes_ClothingBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <description>외형 꾸미기용 의상입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+    <apparel>
+      <bodyPartGroups>
+        <li>FullHead</li>
+        <li>Neck</li>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
+        <li>Waist</li>
+        <li>Legs</li>
+        <li>Feet</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Outer</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+</Defs>

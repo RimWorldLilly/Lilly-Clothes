@@ -1,0 +1,40 @@
+# 다시 만들기 대기 (review_tool R)
+# 원본 이미지를 재참조해 새로 만든 뒤, 아래 명령으로
+# 판정 큐에 되돌린다:
+#   py -3 tools\review_tool.py --clear-remake <이름>
+# 형식: 종류<TAB>이름
+clothing	AquaPinkGoldTrimRibbonDress
+clothing	AzureWhiteApronMaidDress
+clothing	BlackBlazerPlaidVestUniform
+clothing	BlackBlueBowMaidApronDress
+clothing	BlackBlueWitchCapeDress
+clothing	BlackBowCreamCardiganLongDress
+clothing	BlackCapeLongCoat
+clothing	BlackCoatRedPlaidSkirtSet
+clothing	BlackDressCreamLaceCardiganSet
+clothing	BlackDressWhiteCapeletSet
+clothing	BlackGlossyNavyJacketPencilDress
+clothing	BlackGlossyStraplessMaidDress
+clothing	BlackGoldGradientShawlDress
+clothing	BlackGoldMilitaryCapeDress
+clothing	BlackGreyGothicLongDress
+clothing	BlackOffShoulderBowMiniDress
+clothing	BlackOffShoulderZigzagMaidDress
+clothing	BlackPurpleCorsetFrillDress
+clothing	BlackPurpleWitchTightDress
+clothing	BlackRedBowFrillOffShoulderDress
+clothing	BlackSailorCardiganSkirtSet
+clothing	BlackSailorDress
+clothing	BlackSkyApronMaidDress
+clothing	BlackStraplessCorsetRuffleDress
+clothing	BlackTealTrimFrillMaidDress
+clothing	BlackTurtleneckSuitSet
+clothing	BlackWhiteCrisscrossTieDress
+clothing	BlackWhiteFrillOffShoulderDress
+clothing	BlackWhiteOffShoulderBowDress
+clothing	BlueApronMaidLongDress
+clothing	BlueSailorCollarDress
+clothing	BlueWhiteOffShoulderIdolDress
+clothing	BrownVestBurgundySkirtUniform
+clothing	BurgundyOffShoulderLongKimono
+clothing	BurgundyRedPlaidUniformSet

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- Make the dedicated bench available to pawns assigned to the Tailoring work type. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>/Defs/WorkGiverDef[defName="DoBillsMakeApparel"]/fixedBillGiverDefs[not(li="LillyClothes_TailoringBench")]</xpath>
+    <value>
+      <li>LillyClothes_TailoringBench</li>
+    </value>
+  </Operation>
+</Patch>

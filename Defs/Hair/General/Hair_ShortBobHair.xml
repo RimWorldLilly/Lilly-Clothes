@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ShortBobHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_ShortBobHair</defName>
+    <label>short bob hair</label>
+    <texPath>Hair/General/ShortBobHair/ShortBobHair</texPath>
+  </HairDef>
+</Defs>

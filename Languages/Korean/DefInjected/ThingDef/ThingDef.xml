@@ -1,0 +1,738 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Lilly_SkyBlueGradientIdolDress.label>하늘색 그라데이션 아이돌 드레스</Lilly_SkyBlueGradientIdolDress.label>
+  <Lilly_PurpleGradientIdolDress.label>보라색 그라데이션 아이돌 드레스</Lilly_PurpleGradientIdolDress.label>
+  <Lilly_BeigeFurCapeCoat.label>베이지 퍼 케이프 코트</Lilly_BeigeFurCapeCoat.label>
+  <Lilly_BeigeFurCollarLongCoat.label>베이지 퍼 칼라 롱코트</Lilly_BeigeFurCollarLongCoat.label>
+  <Lilly_BlackBigRibbonDress.label>검 빅 리본 드레스</Lilly_BlackBigRibbonDress.label>
+  <Lilly_BlackBlueIdolUniform.label>검청 아이돌 제복</Lilly_BlackBlueIdolUniform.label>
+  <Lilly_BlackButterflyOffShoulderDress.label>검정 나비 오프숄더 드레스</Lilly_BlackButterflyOffShoulderDress.label>
+  <Lilly_BlackCapeCoatWhiteCollar.label>검 케이프 코트 백 칼라</Lilly_BlackCapeCoatWhiteCollar.label>
+  <Lilly_BlackCatDress.label>블랙 캣 드레스</Lilly_BlackCatDress.label>
+  <Lilly_BlackCreamGothicLolitaDress.label>검정 크림 고딕 로리타 드레스</Lilly_BlackCreamGothicLolitaDress.label>
+  <Lilly_BlackDragonQipaoDress.label>검정 용 자수 치파오</Lilly_BlackDragonQipaoDress.label>
+  <Lilly_BlackGoldMilitaryCapeDress.label>블랙 골드 밀리터리 케이프 드레스</Lilly_BlackGoldMilitaryCapeDress.label>
+  <Lilly_BlackGreyGothicLongDress.label>검정 회색 고딕 롱드레스</Lilly_BlackGreyGothicLongDress.label>
+  <Lilly_BlackLaceCapeLolitaDress.label>검정 레이스 케이프 로리타 드레스</Lilly_BlackLaceCapeLolitaDress.label>
+  <Lilly_BlackLolitaWhiteLaceDress.label>검 로리타 백 레이스 드레스</Lilly_BlackLolitaWhiteLaceDress.label>
+  <Lilly_BlackPinkGothicDress.label>블랙 핑크 고딕 드레스</Lilly_BlackPinkGothicDress.label>
+  <Lilly_BlackPinkMilitaryDress.label>블랙 핑크 밀리터리 드레스</Lilly_BlackPinkMilitaryDress.label>
+  <Lilly_BlackSailorDress.label>블랙 세일러 드레스</Lilly_BlackSailorDress.label>
+  <Lilly_BlackSkyRibbonLolitaDress.label>검정 하늘 리본 로리타 드레스</Lilly_BlackSkyRibbonLolitaDress.label>
+  <Lilly_BlackWhiteCatMaidDress.label>흑백 캣 메이드 드레스</Lilly_BlackWhiteCatMaidDress.label>
+  <Lilly_BlackWhiteCorsetMaidDress.label>흑백 코르셋 메이드 드레스</Lilly_BlackWhiteCorsetMaidDress.label>
+  <Lilly_BlackWhiteCrossMaidDress.label>검백 십자가 메이드 드레스</Lilly_BlackWhiteCrossMaidDress.label>
+  <Lilly_BlackWhiteFrillDress.label>블랙 화이트 프릴 드레스</Lilly_BlackWhiteFrillDress.label>
+  <Lilly_BlackWhiteHalterMaidDress.label>검백 홀터 메이드 드레스</Lilly_BlackWhiteHalterMaidDress.label>
+  <Lilly_BlackWhiteLongMaidDress.label>흑백 롱 메이드 드레스</Lilly_BlackWhiteLongMaidDress.label>
+  <Lilly_BlackWhiteMaidLolitaDress.label>흑백 메이드 로리타 드레스</Lilly_BlackWhiteMaidLolitaDress.label>
+  <Lilly_BlackWhiteNunDress.label>검백 수녀 원피스</Lilly_BlackWhiteNunDress.label>
+  <Lilly_BlackWhiteNunSailorDress.label>흑백 수녀 세일러 드레스</Lilly_BlackWhiteNunSailorDress.label>
+  <Lilly_BlueButterflyDress.label>블루 나비 드레스</Lilly_BlueButterflyDress.label>
+  <Lilly_BlueNurseDress.label>블루 간호사 드레스</Lilly_BlueNurseDress.label>
+  <Lilly_BlueRoseMaidDress.label>블루 로즈 메이드 드레스</Lilly_BlueRoseMaidDress.label>
+  <Lilly_BlueWhiteDress.label>블루 화이트 드레스</Lilly_BlueWhiteDress.label>
+  <Lilly_BlueWhiteStarDress.label>청백 별 드레스</Lilly_BlueWhiteStarDress.label>
+  <Lilly_BrownPlaidDress.label>브라운 체크 드레스</Lilly_BrownPlaidDress.label>
+  <Lilly_BurgundyBigBow.label>버건디 빅 리본</Lilly_BurgundyBigBow.label>
+  <Lilly_BurgundyPlaidBowCapeCoat.label>버건디 체크 리본 케이프 코트</Lilly_BurgundyPlaidBowCapeCoat.label>
+  <Lilly_BurgundyRabbitScarfCoat.label>버건디 토끼 목도리 코트</Lilly_BurgundyRabbitScarfCoat.label>
+  <Lilly_BurgundyTweedFurCapeDress.label>버건디 트위드 퍼 케이프 드레스</Lilly_BurgundyTweedFurCapeDress.label>
+  <Lilly_BurgundyWhiteLolitaDress.label>버건디 화이트 로리타 드레스</Lilly_BurgundyWhiteLolitaDress.label>
+  <Lilly_BurgundyWitchDress.label>버건디 마녀 드레스</Lilly_BurgundyWitchDress.label>
+  <Lilly_BurgundyWitchHat.label>버건디 마녀 모자</Lilly_BurgundyWitchHat.label>
+  <Lilly_CatEarBeret.label>고양이귀 베레</Lilly_CatEarBeret.label>
+  <Lilly_CatEarHeadband.label>고양이귀 헤드밴드</Lilly_CatEarHeadband.label>
+  <Lilly_CatEarMaidHeaddress.label>고양이귀 메이드 헤드드레스</Lilly_CatEarMaidHeaddress.label>
+  <Lilly_CatKimonoMaidDress.label>고양이 기모노 메이드 드레스</Lilly_CatKimonoMaidDress.label>
+  <Lilly_ChristmasPlaidDress.label>크리스마스 체크 드레스</Lilly_ChristmasPlaidDress.label>
+  <Lilly_ClassicBlackLolitaDress.label>클래식 블랙 로리타 드레스</Lilly_ClassicBlackLolitaDress.label>
+  <Lilly_ClassicMaidLongDress.label>클래식 메이드 롱드레스</Lilly_ClassicMaidLongDress.label>
+  <Lilly_CreamDuffleCoatRedCheckDress.label>크림 더플 코트 적 체크 드레스</Lilly_CreamDuffleCoatRedCheckDress.label>
+  <Lilly_CreamFrillDress.label>크림 프릴 원피스</Lilly_CreamFrillDress.label>
+  <Lilly_CreamFurBowCapeCoat.label>크림 퍼 리본 케이프 코트</Lilly_CreamFurBowCapeCoat.label>
+  <Lilly_CreamFurCollarLongCoat.label>크림 퍼 칼라 롱코트</Lilly_CreamFurCollarLongCoat.label>
+  <Lilly_CreamLaceTieredDress.label>크림 레이스 티어드 드레스</Lilly_CreamLaceTieredDress.label>
+  <Lilly_CreamSailorCoat.label>크림 세일러 코트</Lilly_CreamSailorCoat.label>
+  <Lilly_CrimsonTieredDress.label>진홍 티어드 드레스</Lilly_CrimsonTieredDress.label>
+  <Lilly_CrimsonVelvetHoodCapeDress.label>진홍 벨벳 후드 케이프 드레스</Lilly_CrimsonVelvetHoodCapeDress.label>
+  <Lilly_DeepBlueOffShoulderCoatDress.label>진파랑 오프숄더 코트 드레스</Lilly_DeepBlueOffShoulderCoatDress.label>
+  <Lilly_FlowerHeadband.label>꽃 머리띠</Lilly_FlowerHeadband.label>
+  <Lilly_GothicBlackLolitaDress.label>고딕 블랙 로리타 드레스</Lilly_GothicBlackLolitaDress.label>
+  <Lilly_GothicNunLolitaDress.label>고딕 수녀 로리타 드레스</Lilly_GothicNunLolitaDress.label>
+  <Lilly_GothicNunVeil.label>고딕 수녀 베일</Lilly_GothicNunVeil.label>
+  <Lilly_GreyCapePlaidDress.label>그레이 케이프 체크 드레스</Lilly_GreyCapePlaidDress.label>
+  <Lilly_GreyCheckBigRibbonDress.label>회색 체크 빅 리본 드레스</Lilly_GreyCheckBigRibbonDress.label>
+  <Lilly_GreyFurCapeCoat.label>그레이 퍼 케이프 코트</Lilly_GreyFurCapeCoat.label>
+  <Lilly_GreyPlaidBeret.label>그레이 체크 베레</Lilly_GreyPlaidBeret.label>
+  <Lilly_GreyPlaidIdolDress.label>그레이 체크 아이돌 드레스</Lilly_GreyPlaidIdolDress.label>
+  <Lilly_GreySailorDress.label>그레이 세일러 드레스</Lilly_GreySailorDress.label>
+  <Lilly_HanbokWeddingDress.label>한복 웨딩 드레스</Lilly_HanbokWeddingDress.label>
+  <Lilly_HarajukuLolitaDress.label>하라주쿠 로리타 드레스</Lilly_HarajukuLolitaDress.label>
+  <Lilly_LavenderCatFurCapeCoat.label>연보라 고양이 퍼 케이프 코트</Lilly_LavenderCatFurCapeCoat.label>
+  <Lilly_LavenderSailorLolitaDress.label>연보라 세일러 로리타 드레스</Lilly_LavenderSailorLolitaDress.label>
+  <Lilly_Lilly_BlueDress.label>릴리 블루 드레스</Lilly_Lilly_BlueDress.label>
+  <Lilly_Lilly_BlueDress2Variant.label>릴리 블루 드레스 2</Lilly_Lilly_BlueDress2Variant.label>
+  <Lilly_Lilly_BlueHeadDress.label>릴리 블루 헤드드레스</Lilly_Lilly_BlueHeadDress.label>
+  <Lilly_Lilly_BlueHeadDress2Variant.label>릴리 블루 헤드드레스 2</Lilly_Lilly_BlueHeadDress2Variant.label>
+  <Lilly_Lilly_Dress.label>릴리 드레스</Lilly_Lilly_Dress.label>
+  <Lilly_Lilly_GreenDress.label>릴리 그린 드레스</Lilly_Lilly_GreenDress.label>
+  <Lilly_Lilly_RedDress.label>릴리 레드 드레스</Lilly_Lilly_RedDress.label>
+  <Lilly_Lilly_RedDress2Variant.label>릴리 레드 드레스 2</Lilly_Lilly_RedDress2Variant.label>
+  <Lilly_Lilly_RedHeadDress.label>릴리 레드 헤드드레스</Lilly_Lilly_RedHeadDress.label>
+  <Lilly_Lilly_RedHeadDress2Variant.label>릴리 레드 헤드드레스 2</Lilly_Lilly_RedHeadDress2Variant.label>
+  <Lilly_Lilly_RedHeadDress3Variant.label>릴리 레드 헤드드레스 3</Lilly_Lilly_RedHeadDress3Variant.label>
+  <Lilly_MaidHeaddress.label>메이드 헤드드레스</Lilly_MaidHeaddress.label>
+  <Lilly_MarieGothicDress.label>마리 고딕 드레스</Lilly_MarieGothicDress.label>
+  <Lilly_NavyBeret.label>남색 베레</Lilly_NavyBeret.label>
+  <Lilly_NavyBeretSailorDress.label>네이비 베레 세일러 드레스</Lilly_NavyBeretSailorDress.label>
+  <Lilly_NavyCapeUniform.label>남색 케이프 교복</Lilly_NavyCapeUniform.label>
+  <Lilly_NavyCatEarCoatDress.label>남색 고양이귀 코트 드레스</Lilly_NavyCatEarCoatDress.label>
+  <Lilly_NavyCreamPrinceDress.label>네이비 크림 프린스 드레스</Lilly_NavyCreamPrinceDress.label>
+  <Lilly_NavyGoldMusicianDress.label>남색 금테 연주자 드레스</Lilly_NavyGoldMusicianDress.label>
+  <Lilly_NavyHeartSailorDress.label>네이비 하트 세일러 드레스</Lilly_NavyHeartSailorDress.label>
+  <Lilly_NavyPurpleFloralKimono.label>남보라 꽃 기모노</Lilly_NavyPurpleFloralKimono.label>
+  <Lilly_NavyRobeSchoolUniform.label>남색 로브 교복</Lilly_NavyRobeSchoolUniform.label>
+  <Lilly_NavySailorDress.label>네이비 세일러 드레스</Lilly_NavySailorDress.label>
+  <Lilly_NavySailorLongDress.label>남색 세일러 롱드레스</Lilly_NavySailorLongDress.label>
+  <Lilly_NavySweaterPlaidSkirtSet.label>네이비 스웨터 체크 스커트 세트</Lilly_NavySweaterPlaidSkirtSet.label>
+  <Lilly_NavyWhiteAcademyUniform.label>남백 학원 제복</Lilly_NavyWhiteAcademyUniform.label>
+  <Lilly_NavyZigzagCorsetGown.label>남색 지그재그 코르셋 가운</Lilly_NavyZigzagCorsetGown.label>
+  <Lilly_NunVeil.label>수녀 베일</Lilly_NunVeil.label>
+  <Lilly_NurseCap.label>간호사 모자</Lilly_NurseCap.label>
+  <Lilly_OffShoulderMaidHeaddress.label>오프숄더 메이드 헤드드레스</Lilly_OffShoulderMaidHeaddress.label>
+  <Lilly_PinkBearEarHeaddress.label>핑크 곰귀 헤드드레스</Lilly_PinkBearEarHeaddress.label>
+  <Lilly_PinkBearEarHood.label>핑크 곰귀 후드</Lilly_PinkBearEarHood.label>
+  <Lilly_PinkBearFurCoat.label>핑크 베어 퍼 코트</Lilly_PinkBearFurCoat.label>
+  <Lilly_PinkBearMaidLolitaDress.label>핑크 곰 메이드 로리타 드레스</Lilly_PinkBearMaidLolitaDress.label>
+  <Lilly_PinkBlackBowDress.label>핑크 블랙 리본 드레스</Lilly_PinkBlackBowDress.label>
+  <Lilly_PinkCapeDress.label>핑크 케이프 원피스</Lilly_PinkCapeDress.label>
+  <Lilly_PinkCheckIdolDress.label>핑크 체크 아이돌 드레스</Lilly_PinkCheckIdolDress.label>
+  <Lilly_PinkCheckSailorBeret.label>핑크 체크 세일러 베레</Lilly_PinkCheckSailorBeret.label>
+  <Lilly_PinkCheckSailorDress.label>핑크 체크 세일러 드레스</Lilly_PinkCheckSailorDress.label>
+  <Lilly_PinkCherryBlossomKimono.label>핑크 벚꽃 기모노</Lilly_PinkCherryBlossomKimono.label>
+  <Lilly_PinkFloralWideSleeveDress.label>핑크 꽃무늬 와이드 슬리브 드레스</Lilly_PinkFloralWideSleeveDress.label>
+  <Lilly_PinkFoxEarHeaddress.label>핑크 여우귀 헤드드레스</Lilly_PinkFoxEarHeaddress.label>
+  <Lilly_PinkFoxMaidDress.label>핑크 여우 메이드 드레스</Lilly_PinkFoxMaidDress.label>
+  <Lilly_PinkFrillDress.label>핑크 프릴 드레스</Lilly_PinkFrillDress.label>
+  <Lilly_PinkFurCapeCoat.label>핑크 퍼 케이프 코트</Lilly_PinkFurCapeCoat.label>
+  <Lilly_PinkJacketPlaidSkirtUniform.label>핑크 자켓 체크 스커트 교복</Lilly_PinkJacketPlaidSkirtUniform.label>
+  <Lilly_PinkJacketSailorUniform.label>핑크 자켓 세일러 교복</Lilly_PinkJacketSailorUniform.label>
+  <Lilly_PinkRibbonCoatDress.label>핑크 리본 코트 드레스</Lilly_PinkRibbonCoatDress.label>
+  <Lilly_PinkRoseCageDress.label>핑크 로즈 케이지 드레스</Lilly_PinkRoseCageDress.label>
+  <Lilly_PinkSailorBeret.label>핑크 세일러 베레</Lilly_PinkSailorBeret.label>
+  <Lilly_PinkSailorDress.label>핑크 세일러 원피스</Lilly_PinkSailorDress.label>
+  <Lilly_PinkStrawberryLolitaDress.label>핑크 딸기 로리타 드레스</Lilly_PinkStrawberryLolitaDress.label>
+  <Lilly_PurpleCoatPlaidSkirtSet.label>보라 코트 체크 스커트 세트</Lilly_PurpleCoatPlaidSkirtSet.label>
+  <Lilly_PurpleKimonoLolitaDress.label>보라 기모노 로리타 드레스</Lilly_PurpleKimonoLolitaDress.label>
+  <Lilly_PurpleMaidLongDress.label>보라 메이드 롱드레스</Lilly_PurpleMaidLongDress.label>
+  <Lilly_PurpleQipaoDress.label>퍼플 치파오 드레스</Lilly_PurpleQipaoDress.label>
+  <Lilly_RedCardiganPlaidSkirtSet.label>적 가디건 체크 스커트 세트</Lilly_RedCardiganPlaidSkirtSet.label>
+  <Lilly_RedChristmasCapeDress.label>적 크리스마스 케이프 드레스</Lilly_RedChristmasCapeDress.label>
+  <Lilly_RedFurCoat.label>적 퍼 코트</Lilly_RedFurCoat.label>
+  <Lilly_RedHoodGothicDress.label>레드 후드 고딕 드레스</Lilly_RedHoodGothicDress.label>
+  <Lilly_RedPlaidBunnyDress.label>레드 체크 토끼 드레스</Lilly_RedPlaidBunnyDress.label>
+  <Lilly_RedRoseLolitaDress.label>레드 로즈 로리타 드레스</Lilly_RedRoseLolitaDress.label>
+  <Lilly_RedWhiteChineseMaidDress.label>적백 차이나 메이드 드레스</Lilly_RedWhiteChineseMaidDress.label>
+  <Lilly_RedWhiteFrillDress.label>레드 화이트 프릴 드레스</Lilly_RedWhiteFrillDress.label>
+  <Lilly_RedWhiteStrawberryMaidDress.label>적백 딸기 메이드 드레스</Lilly_RedWhiteStrawberryMaidDress.label>
+  <Lilly_SailorMaidDress.label>세일러 메이드 드레스</Lilly_SailorMaidDress.label>
+  <Lilly_SantaCapeDress.label>산타 케이프 드레스</Lilly_SantaCapeDress.label>
+  <Lilly_SheepHornHeaddress.label>양뿔 헤드드레스</Lilly_SheepHornHeaddress.label>
+  <Lilly_SilverTiara.label>은색 티아라</Lilly_SilverTiara.label>
+  <Lilly_SkyBigBow.label>하늘 빅 리본</Lilly_SkyBigBow.label>
+  <Lilly_SkyBlueBowCapeCoat.label>하늘색 리본 케이프 코트</Lilly_SkyBlueBowCapeCoat.label>
+  <Lilly_SkyBlueSnowFurCapeDress.label>하늘색 눈꽃 퍼 케이프 드레스</Lilly_SkyBlueSnowFurCapeDress.label>
+  <Lilly_SkyBlueSnowFurCoatSet.label>하늘색 눈꽃 퍼 코트 세트</Lilly_SkyBlueSnowFurCoatSet.label>
+  <Lilly_SkyCheckSailorBeret.label>하늘 체크 세일러 베레</Lilly_SkyCheckSailorBeret.label>
+  <Lilly_SkyCheckSailorDress.label>하늘 체크 세일러 드레스</Lilly_SkyCheckSailorDress.label>
+  <Lilly_SkyFurCapeCoat.label>하늘 퍼 케이프 코트</Lilly_SkyFurCapeCoat.label>
+  <Lilly_SkyFurHoodCoat.label>하늘 퍼 후드 코트</Lilly_SkyFurHoodCoat.label>
+  <Lilly_SkySailorDress.label>하늘 세일러 원피스</Lilly_SkySailorDress.label>
+  <Lilly_SkySailorUniform.label>하늘 세일러 교복</Lilly_SkySailorUniform.label>
+  <Lilly_SkyStripeSailorDress.label>하늘 줄무늬 세일러 원피스</Lilly_SkyStripeSailorDress.label>
+  <Lilly_StrawberryHat.label>딸기 모자</Lilly_StrawberryHat.label>
+  <Lilly_SweetPinkLolitaDress.label>스위트 핑크 로리타 드레스</Lilly_SweetPinkLolitaDress.label>
+  <Lilly_WhiteBeret.label>흰 베레모</Lilly_WhiteBeret.label>
+  <Lilly_WhiteBlackNunMaidDress.label>백검 수녀 메이드 드레스</Lilly_WhiteBlackNunMaidDress.label>
+  <Lilly_WhiteBlackOffShoulderMaidDress.label>백검 오프숄더 메이드 드레스</Lilly_WhiteBlackOffShoulderMaidDress.label>
+  <Lilly_WhiteBlackSailorDress.label>백검 세일러 원피스</Lilly_WhiteBlackSailorDress.label>
+  <Lilly_WhiteBlousePlaidSkirtSet.label>화이트 블라우스 체크 스커트 세트</Lilly_WhiteBlousePlaidSkirtSet.label>
+  <Lilly_WhiteBlueFrillJacket.label>백청 프릴 재킷</Lilly_WhiteBlueFrillJacket.label>
+  <Lilly_WhiteBlueRibbonDress.label>화이트 블루 리본 드레스</Lilly_WhiteBlueRibbonDress.label>
+  <Lilly_WhiteBlueSchoolUniform.label>백청 교복</Lilly_WhiteBlueSchoolUniform.label>
+  <Lilly_WhiteBlueSheepDress.label>백청 양 드레스</Lilly_WhiteBlueSheepDress.label>
+  <Lilly_WhiteCoatBrownRibbon.label>백 코트 갈색 리본</Lilly_WhiteCoatBrownRibbon.label>
+  <Lilly_WhiteHoodieDress.label>백 후드티 원피스</Lilly_WhiteHoodieDress.label>
+  <Lilly_WhiteJacketBeigeCardiganUniform.label>백 자켓 베이지 가디건 교복</Lilly_WhiteJacketBeigeCardiganUniform.label>
+  <Lilly_WhiteKnitOffShoulderDress.label>백 니트 오프숄더 드레스</Lilly_WhiteKnitOffShoulderDress.label>
+  <Lilly_WhiteLaceBlouseSkirtSet.label>화이트 레이스 블라우스 스커트 세트</Lilly_WhiteLaceBlouseSkirtSet.label>
+  <Lilly_WhiteMarineHat.label>화이트 마린 모자</Lilly_WhiteMarineHat.label>
+  <Lilly_WhiteNavyBowDress.label>화이트 네이비 리본 드레스</Lilly_WhiteNavyBowDress.label>
+  <Lilly_WhiteNavyCapeDress.label>백남 케이프 원피스</Lilly_WhiteNavyCapeDress.label>
+  <Lilly_WhiteNavySailorDress.label>화이트 네이비 세일러 드레스</Lilly_WhiteNavySailorDress.label>
+  <Lilly_WhitePinkChineseDress.label>백핑크 중화풍 드레스</Lilly_WhitePinkChineseDress.label>
+  <Lilly_WhitePinkFlowerOffShoulderDress.label>백핑크 꽃 오프숄더 드레스</Lilly_WhitePinkFlowerOffShoulderDress.label>
+  <Lilly_WhitePurpleIdolUniform.label>백보라 아이돌 제복</Lilly_WhitePurpleIdolUniform.label>
+  <Lilly_WhiteRedBlackShrineGothicDress.label>백적검 무녀 고딕 드레스</Lilly_WhiteRedBlackShrineGothicDress.label>
+  <Lilly_WhiteRedCatSailorUniform.label>백적 고양이 세일러 교복</Lilly_WhiteRedCatSailorUniform.label>
+  <Lilly_WhiteRedPianoCoatSet.label>백적 피아노 코트 세트</Lilly_WhiteRedPianoCoatSet.label>
+  <Lilly_WhiteRedShrineDress.label>백적 무녀 원피스</Lilly_WhiteRedShrineDress.label>
+  <Lilly_WhiteSailorLongDress.label>백 세일러 롱드레스</Lilly_WhiteSailorLongDress.label>
+  <Lilly_WhiteSnowBeret.label>화이트 눈꽃 베레</Lilly_WhiteSnowBeret.label>
+  <Lilly_WhiteWeddingDress.label>화이트 웨딩드레스</Lilly_WhiteWeddingDress.label>
+  <Lilly_WhiteWideBrimHat.label>화이트 와이드 챙 모자</Lilly_WhiteWideBrimHat.label>
+  <Lilly_WineBowLolitaDress.label>와인 리본 로리타 드레스</Lilly_WineBowLolitaDress.label>
+  <Lilly_WineCapeDress.label>와인 케이프 드레스</Lilly_WineCapeDress.label>
+  <Lilly_WineSailorDress.label>와인 세일러 드레스</Lilly_WineSailorDress.label>
+  <Lilly_NavyFurCapeCoat.label>남색 퍼 케이프 코트</Lilly_NavyFurCapeCoat.label>
+  <Lilly_WhiteFurCapeCoat.label>흰색 퍼 케이프 코트</Lilly_WhiteFurCapeCoat.label>
+  <Lilly_BlackCatCorsetMaidDress.label>검은 고양이 코르셋 메이드 드레스</Lilly_BlackCatCorsetMaidDress.label>
+  <Lilly_NavyWhiteCapeDress.label>남색 흰색 케이프 드레스</Lilly_NavyWhiteCapeDress.label>
+  <Lilly_PurplePlaidBlazerUniform.label>보라 체크 블레이저 교복</Lilly_PurplePlaidBlazerUniform.label>
+  <Lilly_PinkHoodieUniformSet.label>핑크 후디 교복 세트</Lilly_PinkHoodieUniformSet.label>
+  <Lilly_BlackWhiteCollarDress.label>검흰 칼라 드레스</Lilly_BlackWhiteCollarDress.label>
+  <Lilly_WhiteBlackBowJacketSet.label>흰색 검은 리본 재킷 세트</Lilly_WhiteBlackBowJacketSet.label>
+  <Lilly_BlackMiniTopHat.label>검은 미니 탑햇</Lilly_BlackMiniTopHat.label>
+  <Lilly_WhiteBlackRedUniformDress.label>흰검빨 유니폼 드레스</Lilly_WhiteBlackRedUniformDress.label>
+  <Lilly_WineFurCapeCoat.label>와인 퍼 케이프 코트</Lilly_WineFurCapeCoat.label>
+  <Lilly_BlackWhiteApronMaidDress.label>검흰 앞치마 메이드 드레스</Lilly_BlackWhiteApronMaidDress.label>
+  <Lilly_WhiteCatPrintCoatSet.label>흰색 고양이 프린트 코트 세트</Lilly_WhiteCatPrintCoatSet.label>
+  <Lilly_NavySailorKimonoDress.label>남색 세일러 기모노 드레스</Lilly_NavySailorKimonoDress.label>
+  <Lilly_NavySailorTieUniform.label>남색 세일러 타이 교복</Lilly_NavySailorTieUniform.label>
+  <Lilly_LightPinkFurCapeCoat.label>연핑크 퍼 케이프 코트</Lilly_LightPinkFurCapeCoat.label>
+  <Lilly_WhiteFurTrimDress.label>흰색 퍼 트림 드레스</Lilly_WhiteFurTrimDress.label>
+  <Lilly_WhiteSailorCap.label>흰색 세일러 캡</Lilly_WhiteSailorCap.label>
+  <Lilly_RedBlackBatDress.label>빨검 박쥐 드레스</Lilly_RedBlackBatDress.label>
+  <Lilly_WhiteGreenCoatDress.label>흰초록 코트 드레스</Lilly_WhiteGreenCoatDress.label>
+  <Lilly_GreenPlaidJumperDress.label>초록 체크 점퍼 드레스</Lilly_GreenPlaidJumperDress.label>
+  <Lilly_PurpleBlackCadetDress.label>보라검정 카뎃 드레스</Lilly_PurpleBlackCadetDress.label>
+  <Lilly_WhiteBlackBunnySailorUniform.label>흰검 토끼 세일러 교복</Lilly_WhiteBlackBunnySailorUniform.label>
+  <Lilly_BrownGreyJacketSkirtSet.label>갈색 회색 재킷 스커트 세트</Lilly_BrownGreyJacketSkirtSet.label>
+  <Lilly_BlackWhitePawMaidDress.label>검흰 발바닥 메이드 드레스</Lilly_BlackWhitePawMaidDress.label>
+  <Lilly_BlueBunnyCorsetDress.label>파란 토끼 코르셋 드레스</Lilly_BlueBunnyCorsetDress.label>
+  <Lilly_BlackBunnyCorsetDress.label>검은 토끼 코르셋 드레스</Lilly_BlackBunnyCorsetDress.label>
+  <Lilly_BunnyEarHeadband.label>토끼귀 머리띠</Lilly_BunnyEarHeadband.label>
+  <Lilly_BlackPinstripeBlazerSet.label>검은 핀스트라이프 블레이저 세트</Lilly_BlackPinstripeBlazerSet.label>
+  <Lilly_RedCapeFrillDress.label>빨간 케이프 프릴 드레스</Lilly_RedCapeFrillDress.label>
+  <Lilly_DarkPurpleSkirtBlouseSet.label>진보라 스커트 블라우스 세트</Lilly_DarkPurpleSkirtBlouseSet.label>
+  <Lilly_BurgundyBlackFurCapeCoat.label>버건디 검은 퍼 케이프 코트</Lilly_BurgundyBlackFurCapeCoat.label>
+  <Lilly_PinkPlaidSailorCollarDress.label>핑크 체크 세일러 칼라 드레스</Lilly_PinkPlaidSailorCollarDress.label>
+  <Lilly_BeigeFurCoatMaidSet.label>베이지 퍼 코트 메이드 세트</Lilly_BeigeFurCoatMaidSet.label>
+  <Lilly_BlackBatMiniTopHat.label>검정 박쥐 미니 탑햇</Lilly_BlackBatMiniTopHat.label>
+  <Lilly_BlackBatWingGothicDress.label>검정 박쥐 날개 고딕 드레스</Lilly_BlackBatWingGothicDress.label>
+  <Lilly_BlackBeret.label>검정 베레모</Lilly_BlackBeret.label>
+  <Lilly_BlackBlazerGreyLongSkirtSet.label>검정 블레이저 회색 롱 스커트 세트</Lilly_BlackBlazerGreyLongSkirtSet.label>
+  <Lilly_BlackBlazerGreySkirtSet.label>검정 블레이저 회색 스커트 세트</Lilly_BlackBlazerGreySkirtSet.label>
+  <Lilly_BlackBlazerGreySkirtUniform.label>검정 블레이저 회색 스커트 유니폼</Lilly_BlackBlazerGreySkirtUniform.label>
+  <Lilly_BlackBlazerPlaidSkirtUniform.label>검정 블레이저 체크 스커트 유니폼</Lilly_BlackBlazerPlaidSkirtUniform.label>
+  <Lilly_BlackBlazerPlaidVestUniform.label>검정 블레이저 체크 베스트 유니폼</Lilly_BlackBlazerPlaidVestUniform.label>
+  <Lilly_BlackBlazerTiePlaidSkirtUniform.label>검정 블레이저 타이 체크 스커트 유니폼</Lilly_BlackBlazerTiePlaidSkirtUniform.label>
+  <Lilly_BlackBlueCapeCloakSet.label>검정 파랑 케이프 클록 세트</Lilly_BlackBlueCapeCloakSet.label>
+  <Lilly_BlackBlueSailorSuspenderDressSet.label>검정 파랑 세일러 서스펜더 드레스 세트</Lilly_BlackBlueSailorSuspenderDressSet.label>
+  <Lilly_BlackBlueWitchCapeDress.label>검정 파랑 마녀 케이프 드레스</Lilly_BlackBlueWitchCapeDress.label>
+  <Lilly_BlackBlueWitchHat.label>검정 파랑 마녀 모자</Lilly_BlackBlueWitchHat.label>
+  <Lilly_BlackBurgundyCapeSailorUniform.label>검정 버건디 케이프 세일러 유니폼</Lilly_BlackBurgundyCapeSailorUniform.label>
+  <Lilly_BlackCapeLongCoat.label>검정 케이프 롱 코트</Lilly_BlackCapeLongCoat.label>
+  <Lilly_BlackCapeWhiteFrillDress.label>검정 케이프 흰색 프릴 드레스</Lilly_BlackCapeWhiteFrillDress.label>
+  <Lilly_BlackCapeWhiteFrillSkirtSet.label>검정 케이프 흰색 프릴 스커트 세트</Lilly_BlackCapeWhiteFrillSkirtSet.label>
+  <Lilly_BlackCoatRedDressSet.label>검정 코트 빨강 드레스 세트</Lilly_BlackCoatRedDressSet.label>
+  <Lilly_BlackDressCreamLaceCardiganSet.label>검정 드레스 크림 레이스 가디건 세트</Lilly_BlackDressCreamLaceCardiganSet.label>
+  <Lilly_BlackDressWhiteCapeletSet.label>검정 드레스 흰색 케이플릿 세트</Lilly_BlackDressWhiteCapeletSet.label>
+  <Lilly_BlackFurCollarCapeCoatDress.label>검정 퍼 칼라 케이프 코트 드레스</Lilly_BlackFurCollarCapeCoatDress.label>
+  <Lilly_BlackGothicMaidDress.label>검정 고딕 메이드 드레스</Lilly_BlackGothicMaidDress.label>
+  <Lilly_BlackHeartJacketPlaidSkirtSet.label>검정 하트 재킷 체크 스커트 세트</Lilly_BlackHeartJacketPlaidSkirtSet.label>
+  <Lilly_BlackHeartMiniTopHat.label>검정 하트 미니 탑햇</Lilly_BlackHeartMiniTopHat.label>
+  <Lilly_BlackHoodedCapeDress.label>검정 후드 케이프 드레스</Lilly_BlackHoodedCapeDress.label>
+  <Lilly_BlackJacketTealSkirtSet.label>검정 재킷 청록 스커트 세트</Lilly_BlackJacketTealSkirtSet.label>
+  <Lilly_BlackJumperWhiteCapeletDress.label>검정 점퍼 흰색 케이플릿 드레스</Lilly_BlackJumperWhiteCapeletDress.label>
+  <Lilly_BlackJumperWhiteFrillBlouseDress.label>검정 점퍼 흰색 프릴 블라우스 드레스</Lilly_BlackJumperWhiteFrillBlouseDress.label>
+  <Lilly_BlackKimonoMaidLongDress.label>검정 기모노 메이드 롱 드레스</Lilly_BlackKimonoMaidLongDress.label>
+  <Lilly_BlackLavenderVestDress.label>검정 라벤더 베스트 드레스</Lilly_BlackLavenderVestDress.label>
+  <Lilly_BlackLongCapeCoatSet.label>검정 롱 케이프 코트 세트</Lilly_BlackLongCapeCoatSet.label>
+  <Lilly_BlackLongSkirtWhiteBlouseSet.label>검정 롱 스커트 흰색 블라우스 세트</Lilly_BlackLongSkirtWhiteBlouseSet.label>
+  <Lilly_BlackNewsboyCap.label>검정 뉴스보이 캡</Lilly_BlackNewsboyCap.label>
+  <Lilly_BlackPinkFloralCapeCoatDress.label>검정 핑크 꽃무늬 케이프 코트 드레스</Lilly_BlackPinkFloralCapeCoatDress.label>
+  <Lilly_BlackPinkSailorMaidDress.label>검정 핑크 세일러 메이드 드레스</Lilly_BlackPinkSailorMaidDress.label>
+  <Lilly_BlackPinkWitchCapeCoat.label>검정 핑크 마녀 케이프 코트</Lilly_BlackPinkWitchCapeCoat.label>
+  <Lilly_BlackPinkWitchHat.label>검정 핑크 마녀 모자</Lilly_BlackPinkWitchHat.label>
+  <Lilly_BlackPinstripeJumperDress.label>검정 핀스트라이프 점퍼 드레스</Lilly_BlackPinstripeJumperDress.label>
+  <Lilly_BlackPinstripeRoseBeret.label>검정 핀스트라이프 장미 베레모</Lilly_BlackPinstripeRoseBeret.label>
+  <Lilly_BlackPlaidBowBlouseSkirtSet.label>검정 체크 리본 블라우스 스커트 세트</Lilly_BlackPlaidBowBlouseSkirtSet.label>
+  <Lilly_BlackPurpleCapeDress.label>검정 보라 케이프 드레스</Lilly_BlackPurpleCapeDress.label>
+  <Lilly_BlackPurplePinkTieIdolDress.label>검정 보라 핑크 타이 아이돌 드레스</Lilly_BlackPurplePinkTieIdolDress.label>
+  <Lilly_BlackPurpleSkullCap.label>검정 보라 해골 캡</Lilly_BlackPurpleSkullCap.label>
+  <Lilly_BlackRedShawlCapeDress.label>검정 빨강 숄 케이프 드레스</Lilly_BlackRedShawlCapeDress.label>
+  <Lilly_BlackRedVeilHat.label>검정 빨강 베일 모자</Lilly_BlackRedVeilHat.label>
+  <Lilly_BlackRibbonBeret.label>검정 리본 베레모</Lilly_BlackRibbonBeret.label>
+  <Lilly_BlackSailorBeret.label>검정 세일러 베레모</Lilly_BlackSailorBeret.label>
+  <Lilly_BlackSailorCardiganSkirtSet.label>검정 세일러 가디건 스커트 세트</Lilly_BlackSailorCardiganSkirtSet.label>
+  <Lilly_BlackSailorCoatDress.label>검정 세일러 코트 드레스</Lilly_BlackSailorCoatDress.label>
+  <Lilly_BlackStripedBowHat.label>검정 줄무늬 리본 모자</Lilly_BlackStripedBowHat.label>
+  <Lilly_BlackTealWitchDress.label>검정 청록 마녀 드레스</Lilly_BlackTealWitchDress.label>
+  <Lilly_BlackTealWitchHat.label>검정 청록 마녀 모자</Lilly_BlackTealWitchHat.label>
+  <Lilly_BlackTieredGothicDress.label>검정 티어드 고딕 드레스</Lilly_BlackTieredGothicDress.label>
+  <Lilly_BlackTurtleneckCreamSkirtSet.label>검정 터틀넥 크림 스커트 세트</Lilly_BlackTurtleneckCreamSkirtSet.label>
+  <Lilly_BlackVestBlazerPlaidSkirtUniform.label>검정 베스트 블레이저 체크 스커트 유니폼</Lilly_BlackVestBlazerPlaidSkirtUniform.label>
+  <Lilly_BlackVestGreyTieredSkirtSet.label>검정 베스트 회색 티어드 스커트 세트</Lilly_BlackVestGreyTieredSkirtSet.label>
+  <Lilly_BlackVestPlaidSkirtUniform.label>검정 베스트 체크 스커트 유니폼</Lilly_BlackVestPlaidSkirtUniform.label>
+  <Lilly_BlackVestWhiteTieredDress.label>검정 베스트 흰색 티어드 드레스</Lilly_BlackVestWhiteTieredDress.label>
+  <Lilly_BlackWhiteAsymmetricGothicDress.label>검정 흰색 비대칭 고딕 드레스</Lilly_BlackWhiteAsymmetricGothicDress.label>
+  <Lilly_BlackWhiteBowMaidDress.label>검정 흰색 리본 메이드 드레스</Lilly_BlackWhiteBowMaidDress.label>
+  <Lilly_BlackWhiteCatEarHeaddress.label>검정 흰색 고양이귀 헤드드레스</Lilly_BlackWhiteCatEarHeaddress.label>
+  <Lilly_BlackWhiteCorsetLolitaDress.label>검정 흰색 코르셋 로리타 드레스</Lilly_BlackWhiteCorsetLolitaDress.label>
+  <Lilly_BlackWhiteFloralBeret.label>검정 흰색 꽃무늬 베레모</Lilly_BlackWhiteFloralBeret.label>
+  <Lilly_BlackWhiteFloralSleeveDress.label>검정 흰색 꽃무늬 소매 드레스</Lilly_BlackWhiteFloralSleeveDress.label>
+  <Lilly_BlackWhiteFrillCatMaidDress.label>검정 흰색 프릴 고양이 메이드 드레스</Lilly_BlackWhiteFrillCatMaidDress.label>
+  <Lilly_BlackWhiteFrillHemDress.label>검정 흰색 프릴 밑단 드레스</Lilly_BlackWhiteFrillHemDress.label>
+  <Lilly_BlackWhiteGothicFrillDress.label>검정 흰색 고딕 프릴 드레스</Lilly_BlackWhiteGothicFrillDress.label>
+  <Lilly_BlackWhiteLaceCorsetDress.label>검정 흰색 레이스 코르셋 드레스</Lilly_BlackWhiteLaceCorsetDress.label>
+  <Lilly_BlackWhitePlaidJumperDress.label>검정 흰색 체크 점퍼 드레스</Lilly_BlackWhitePlaidJumperDress.label>
+  <Lilly_BlackWhiteQipaoMaidDress.label>검정 흰색 치파오 메이드 드레스</Lilly_BlackWhiteQipaoMaidDress.label>
+  <Lilly_BlackWhiteRibbonMaidDress.label>검정 흰색 리본 메이드 드레스</Lilly_BlackWhiteRibbonMaidDress.label>
+  <Lilly_BlackWhiteRibbonSchoolUniform.label>검정 흰색 리본 교복 유니폼</Lilly_BlackWhiteRibbonSchoolUniform.label>
+  <Lilly_BlackWhiteRoseBonnet.label>검정 흰색 장미 보닛</Lilly_BlackWhiteRoseBonnet.label>
+  <Lilly_BlackWhiteRoseGothicLolitaDress.label>검정 흰색 장미 고딕 로리타 드레스</Lilly_BlackWhiteRoseGothicLolitaDress.label>
+  <Lilly_BlackWhiteRoseWideBrimHat.label>검정 흰색 장미 넓은 챙 모자</Lilly_BlackWhiteRoseWideBrimHat.label>
+  <Lilly_BlackWhiteWideBrimHat.label>검정 흰색 넓은 챙 모자</Lilly_BlackWhiteWideBrimHat.label>
+  <Lilly_BlackWideSleeveCapeDressSet.label>검정 넓은 소매 케이프 드레스 세트</Lilly_BlackWideSleeveCapeDressSet.label>
+  <Lilly_BlueApronMaidLongDress.label>파랑 앞치마 메이드 롱 드레스</Lilly_BlueApronMaidLongDress.label>
+  <Lilly_BlueFlowerStrawHat.label>파랑 꽃 밀짚 모자</Lilly_BlueFlowerStrawHat.label>
+  <Lilly_BlueFurCollarDuffleCoat.label>파랑 퍼 칼라 더플 코트</Lilly_BlueFurCollarDuffleCoat.label>
+  <Lilly_BlueSailorCollarDress.label>파랑 세일러 칼라 드레스</Lilly_BlueSailorCollarDress.label>
+  <Lilly_BlueVeilBowHeaddress.label>파랑 베일 리본 헤드드레스</Lilly_BlueVeilBowHeaddress.label>
+  <Lilly_BlueWhiteOffShoulderIdolDress.label>파랑 흰색 오프숄더 아이돌 드레스</Lilly_BlueWhiteOffShoulderIdolDress.label>
+  <Lilly_BrownCardiganPlaidSkirtSet.label>갈색 가디건 체크 스커트 세트</Lilly_BrownCardiganPlaidSkirtSet.label>
+  <Lilly_BrownCatEarHeadband.label>갈색 고양이귀 머리띠</Lilly_BrownCatEarHeadband.label>
+  <Lilly_BrownCatEarMaidHeaddress.label>갈색 고양이귀 메이드 헤드드레스</Lilly_BrownCatEarMaidHeaddress.label>
+  <Lilly_BrownCreamLolitaDress.label>갈색 크림 로리타 드레스</Lilly_BrownCreamLolitaDress.label>
+  <Lilly_BrownJacketPinkFrillDress.label>갈색 재킷 핑크 프릴 드레스</Lilly_BrownJacketPinkFrillDress.label>
+  <Lilly_BrownPlaidCapeLolitaDress.label>갈색 체크 케이프 로리타 드레스</Lilly_BrownPlaidCapeLolitaDress.label>
+  <Lilly_BrownPlaidCorsetDress.label>갈색 체크 코르셋 드레스</Lilly_BrownPlaidCorsetDress.label>
+  <Lilly_BrownPlaidSkirtJacketSet.label>갈색 체크 스커트 재킷 세트</Lilly_BrownPlaidSkirtJacketSet.label>
+  <Lilly_BrownRibbonHeadband.label>갈색 리본 머리띠</Lilly_BrownRibbonHeadband.label>
+  <Lilly_BrownRibbonPlaidSkirtSet.label>갈색 리본 체크 스커트 세트</Lilly_BrownRibbonPlaidSkirtSet.label>
+  <Lilly_BrownSailorBeret.label>갈색 세일러 베레모</Lilly_BrownSailorBeret.label>
+  <Lilly_BrownVestBurgundySkirtUniform.label>갈색 베스트 버건디 스커트 유니폼</Lilly_BrownVestBurgundySkirtUniform.label>
+  <Lilly_BrownWhiteCatMaidDress.label>갈색 흰색 고양이 메이드 드레스</Lilly_BrownWhiteCatMaidDress.label>
+  <Lilly_BrownWhiteCatMaidHeaddress.label>갈색 흰색 고양이 메이드 헤드드레스</Lilly_BrownWhiteCatMaidHeaddress.label>
+  <Lilly_BurgundyBowBeret.label>버건디 리본 베레모</Lilly_BurgundyBowBeret.label>
+  <Lilly_BurgundyCoatBlackFrillSkirtSet.label>버건디 코트 검정 프릴 스커트 세트</Lilly_BurgundyCoatBlackFrillSkirtSet.label>
+  <Lilly_BurgundyCorsetSkirtSet.label>버건디 코르셋 스커트 세트</Lilly_BurgundyCorsetSkirtSet.label>
+  <Lilly_BurgundyHeartPrintJumperDress.label>버건디 하트 프린트 점퍼 드레스</Lilly_BurgundyHeartPrintJumperDress.label>
+  <Lilly_BurgundyJumperWhiteBlouseDress.label>버건디 점퍼 흰색 블라우스 드레스</Lilly_BurgundyJumperWhiteBlouseDress.label>
+  <Lilly_BurgundyRedPlaidUniformSet.label>버건디 빨강 체크 유니폼 세트</Lilly_BurgundyRedPlaidUniformSet.label>
+  <Lilly_BurgundyRibbonBeret.label>버건디 리본 베레모</Lilly_BurgundyRibbonBeret.label>
+  <Lilly_CreamBeltedCoatDress.label>크림 벨트 코트 드레스</Lilly_CreamBeltedCoatDress.label>
+  <Lilly_CreamBeret.label>크림 베레모</Lilly_CreamBeret.label>
+  <Lilly_CreamBigBowHeadband.label>크림 큰 리본 머리띠</Lilly_CreamBigBowHeadband.label>
+  <Lilly_CreamBlackSailorDress.label>크림 검정 세일러 드레스</Lilly_CreamBlackSailorDress.label>
+  <Lilly_CreamBlazerPleatedSkirtSet.label>크림 블레이저 플리츠 스커트 세트</Lilly_CreamBlazerPleatedSkirtSet.label>
+  <Lilly_CreamBlouseBlackCorsetSkirtSet.label>크림 블라우스 검정 코르셋 스커트 세트</Lilly_CreamBlouseBlackCorsetSkirtSet.label>
+  <Lilly_CreamBlouseBlackSkirtSet.label>크림 블라우스 검정 스커트 세트</Lilly_CreamBlouseBlackSkirtSet.label>
+  <Lilly_CreamBlouseGreyPlaidSkirtSet.label>크림 블라우스 회색 체크 스커트 세트</Lilly_CreamBlouseGreyPlaidSkirtSet.label>
+  <Lilly_CreamBlouseRedSkirtSet.label>크림 블라우스 빨강 스커트 세트</Lilly_CreamBlouseRedSkirtSet.label>
+  <Lilly_CreamBrownLongMaidDress.label>크림 갈색 롱 메이드 드레스</Lilly_CreamBrownLongMaidDress.label>
+  <Lilly_CreamBrownMaidHeaddress.label>크림 갈색 메이드 헤드드레스</Lilly_CreamBrownMaidHeaddress.label>
+  <Lilly_CreamCapeBlouseBlackSkirtSet.label>크림 케이프 블라우스 검정 스커트 세트</Lilly_CreamCapeBlouseBlackSkirtSet.label>
+  <Lilly_CreamCardiganPlaidSkirtSet.label>크림 가디건 체크 스커트 세트</Lilly_CreamCardiganPlaidSkirtSet.label>
+  <Lilly_CreamFurDuffleCoat.label>크림 퍼 더플 코트</Lilly_CreamFurDuffleCoat.label>
+  <Lilly_CreamKnitBlackPleatedSkirtSet.label>크림 니트 검정 플리츠 스커트 세트</Lilly_CreamKnitBlackPleatedSkirtSet.label>
+  <Lilly_CreamKnitBlackSkirtSet.label>크림 니트 검정 스커트 세트</Lilly_CreamKnitBlackSkirtSet.label>
+  <Lilly_CreamLaceRedBowDress.label>크림 레이스 빨강 리본 드레스</Lilly_CreamLaceRedBowDress.label>
+  <Lilly_CreamRibbonSweaterSkirtSet.label>크림 리본 스웨터 스커트 세트</Lilly_CreamRibbonSweaterSkirtSet.label>
+  <Lilly_CreamSailorCapeFloralSkirtSet.label>크림 세일러 케이프 꽃무늬 스커트 세트</Lilly_CreamSailorCapeFloralSkirtSet.label>
+  <Lilly_CreamSweatshirtFrillSkirtSet.label>크림 스웨트셔츠 프릴 스커트 세트</Lilly_CreamSweatshirtFrillSkirtSet.label>
+  <Lilly_CreamWhiteBeret.label>크림 흰색 베레모</Lilly_CreamWhiteBeret.label>
+  <Lilly_DarkFloralKimonoDress.label>다크 꽃무늬 기모노 드레스</Lilly_DarkFloralKimonoDress.label>
+  <Lilly_DarkTweedCoatRedScarfSet.label>다크 트위드 코트 빨강 스카프 세트</Lilly_DarkTweedCoatRedScarfSet.label>
+  <Lilly_DustyPinkSailorCollarLolitaDress.label>더스티핑크 세일러 칼라 로리타 드레스</Lilly_DustyPinkSailorCollarLolitaDress.label>
+  <Lilly_GoldPrincessCrown.label>금색 프린세스 왕관</Lilly_GoldPrincessCrown.label>
+  <Lilly_GreyBluePlaidStarBeret.label>회색 파랑 체크 별 베레모</Lilly_GreyBluePlaidStarBeret.label>
+  <Lilly_GreyBluePlaidStarUniformSet.label>회색 파랑 체크 별 유니폼 세트</Lilly_GreyBluePlaidStarUniformSet.label>
+  <Lilly_GreyBowBeltCoat.label>회색 리본 벨트 코트</Lilly_GreyBowBeltCoat.label>
+  <Lilly_GreyCardiganBlackSkirtSet.label>회색 가디건 검정 스커트 세트</Lilly_GreyCardiganBlackSkirtSet.label>
+  <Lilly_GreyCatEarBeret.label>회색 고양이귀 베레모</Lilly_GreyCatEarBeret.label>
+  <Lilly_GreyCoatPlaidSkirtSet.label>회색 코트 체크 스커트 세트</Lilly_GreyCoatPlaidSkirtSet.label>
+  <Lilly_GreyLavenderPlaidUniformSet.label>회색 라벤더 체크 유니폼 세트</Lilly_GreyLavenderPlaidUniformSet.label>
+  <Lilly_GreyPinkBowBonnet.label>회색 핑크 리본 보닛</Lilly_GreyPinkBowBonnet.label>
+  <Lilly_GreyPinkBowLolitaDress.label>회색 핑크 리본 로리타 드레스</Lilly_GreyPinkBowLolitaDress.label>
+  <Lilly_GreySweaterBlackSkirtSet.label>회색 스웨터 검정 스커트 세트</Lilly_GreySweaterBlackSkirtSet.label>
+  <Lilly_GreyTieredGothicDress.label>회색 티어드 고딕 드레스</Lilly_GreyTieredGothicDress.label>
+  <Lilly_GreyVestFrillSkirtUniform.label>회색 베스트 프릴 스커트 유니폼</Lilly_GreyVestFrillSkirtUniform.label>
+  <Lilly_GreyWhiteTatteredDress.label>회색 흰색 너덜 드레스</Lilly_GreyWhiteTatteredDress.label>
+  <Lilly_HeartCatMaidHeaddress.label>하트 고양이 메이드 헤드드레스</Lilly_HeartCatMaidHeaddress.label>
+  <Lilly_LavenderGradientLolitaDress.label>라벤더 그라데이션 로리타 드레스</Lilly_LavenderGradientLolitaDress.label>
+  <Lilly_LavenderHalterMaidDress.label>라벤더 홀터 메이드 드레스</Lilly_LavenderHalterMaidDress.label>
+  <Lilly_LavenderLaceCollarLolitaDress.label>라벤더 레이스 칼라 로리타 드레스</Lilly_LavenderLaceCollarLolitaDress.label>
+  <Lilly_LavenderWhiteTieredGown.label>라벤더 흰색 티어드 가운</Lilly_LavenderWhiteTieredGown.label>
+  <Lilly_LightPinkFrillCoatDress.label>연핑크 프릴 코트 드레스</Lilly_LightPinkFrillCoatDress.label>
+  <Lilly_LightPinkLaceTieredDress.label>연핑크 레이스 티어드 드레스</Lilly_LightPinkLaceTieredDress.label>
+  <Lilly_MauveJacketBeigeSkirtSet.label>모브 재킷 베이지 스커트 세트</Lilly_MauveJacketBeigeSkirtSet.label>
+  <Lilly_MintKimonoMaidDress.label>민트 기모노 메이드 드레스</Lilly_MintKimonoMaidDress.label>
+  <Lilly_MintSailorCapeDress.label>민트 세일러 케이프 드레스</Lilly_MintSailorCapeDress.label>
+  <Lilly_MustardKimonoPurpleHakamaSet.label>겨자색 기모노 보라 하카마 세트</Lilly_MustardKimonoPurpleHakamaSet.label>
+  <Lilly_NavyBlazerBluePlaidSkirtUniform.label>네이비 블레이저 파랑 체크 스커트 유니폼</Lilly_NavyBlazerBluePlaidSkirtUniform.label>
+  <Lilly_NavyBlueMaidUniformDress.label>네이비 파랑 메이드 유니폼 드레스</Lilly_NavyBlueMaidUniformDress.label>
+  <Lilly_NavyCapeCoat.label>네이비 케이프 코트</Lilly_NavyCapeCoat.label>
+  <Lilly_NavyCatMaidDress.label>네이비 고양이 메이드 드레스</Lilly_NavyCatMaidDress.label>
+  <Lilly_NavyCatMaidHeaddress.label>네이비 고양이 메이드 헤드드레스</Lilly_NavyCatMaidHeaddress.label>
+  <Lilly_NavyCoatRedPlaidSkirtSet.label>네이비 코트 빨강 체크 스커트 세트</Lilly_NavyCoatRedPlaidSkirtSet.label>
+  <Lilly_NavyCreamClassicLolitaDress.label>네이비 크림 클래식 로리타 드레스</Lilly_NavyCreamClassicLolitaDress.label>
+  <Lilly_NavyCrossBeret.label>네이비 십자가 베레모</Lilly_NavyCrossBeret.label>
+  <Lilly_NavyGoldCapeLolitaDress.label>네이비 금색 케이프 로리타 드레스</Lilly_NavyGoldCapeLolitaDress.label>
+  <Lilly_NavyGoldCatMaidDress.label>네이비 금색 고양이 메이드 드레스</Lilly_NavyGoldCatMaidDress.label>
+  <Lilly_NavyGoldCatMaidHeaddress.label>네이비 금색 고양이 메이드 헤드드레스</Lilly_NavyGoldCatMaidHeaddress.label>
+  <Lilly_NavyGoldPrinceCapeDress.label>네이비 금색 프린스 케이프 드레스</Lilly_NavyGoldPrinceCapeDress.label>
+  <Lilly_NavyGoldTrimCapeCoatDress.label>네이비 금색 트림 케이프 코트 드레스</Lilly_NavyGoldTrimCapeCoatDress.label>
+  <Lilly_NavyGreyCatEarHeaddress.label>네이비 회색 고양이귀 헤드드레스</Lilly_NavyGreyCatEarHeaddress.label>
+  <Lilly_NavyGreyCatFrillDress.label>네이비 회색 고양이 프릴 드레스</Lilly_NavyGreyCatFrillDress.label>
+  <Lilly_NavyLongCoatSailorDress.label>네이비 롱 코트 세일러 드레스</Lilly_NavyLongCoatSailorDress.label>
+  <Lilly_NavyMoonStarCapeDressSet.label>네이비 달 별 케이프 드레스 세트</Lilly_NavyMoonStarCapeDressSet.label>
+  <Lilly_NavyPinstripeJumperDressSet.label>네이비 핀스트라이프 점퍼 드레스 세트</Lilly_NavyPinstripeJumperDressSet.label>
+  <Lilly_NavyPurpleBowHeaddress.label>네이비 보라 리본 헤드드레스</Lilly_NavyPurpleBowHeaddress.label>
+  <Lilly_NavyPurplePrincessLongDress.label>네이비 보라 프린세스 롱 드레스</Lilly_NavyPurplePrincessLongDress.label>
+  <Lilly_NavyRedRibbonSchoolUniform.label>네이비 빨강 리본 교복 유니폼</Lilly_NavyRedRibbonSchoolUniform.label>
+  <Lilly_NavySailorPinkTrimDress.label>네이비 세일러 핑크 트림 드레스</Lilly_NavySailorPinkTrimDress.label>
+  <Lilly_NavySailorWideSleeveDress.label>네이비 세일러 넓은 소매 드레스</Lilly_NavySailorWideSleeveDress.label>
+  <Lilly_NavyStarryKimono.label>네이비 별무늬 기모노</Lilly_NavyStarryKimono.label>
+  <Lilly_NavySweaterScarfPlaidSkirtSet.label>네이비 스웨터 스카프 체크 스커트 세트</Lilly_NavySweaterScarfPlaidSkirtSet.label>
+  <Lilly_NavyTasselCap.label>네이비 태슬 캡</Lilly_NavyTasselCap.label>
+  <Lilly_NavyWhiteApronLongDress.label>네이비 흰색 앞치마 롱 드레스</Lilly_NavyWhiteApronLongDress.label>
+  <Lilly_NavyWhiteJumperDressSet.label>네이비 흰색 점퍼 드레스 세트</Lilly_NavyWhiteJumperDressSet.label>
+  <Lilly_NavyWhiteWideSleeveUniformDress.label>네이비 흰색 넓은 소매 유니폼 드레스</Lilly_NavyWhiteWideSleeveUniformDress.label>
+  <Lilly_NavyWideSleeveRobeDress.label>네이비 넓은 소매 로브 드레스</Lilly_NavyWideSleeveRobeDress.label>
+  <Lilly_OrangeBlackWitchDress.label>주황 검정 마녀 드레스</Lilly_OrangeBlackWitchDress.label>
+  <Lilly_OrangeBlackWitchHat.label>주황 검정 마녀 모자</Lilly_OrangeBlackWitchHat.label>
+  <Lilly_PalePinkTieredBowLolitaDress.label>연핑크 티어드 리본 로리타 드레스</Lilly_PalePinkTieredBowLolitaDress.label>
+  <Lilly_PalePinkTieredLolitaDress.label>연핑크 티어드 로리타 드레스</Lilly_PalePinkTieredLolitaDress.label>
+  <Lilly_PianoHornHat.label>피아노 뿔 모자</Lilly_PianoHornHat.label>
+  <Lilly_PinkBeret.label>핑크 베레모</Lilly_PinkBeret.label>
+  <Lilly_PinkBlouseBlackSkirtSet.label>핑크 블라우스 검정 스커트 세트</Lilly_PinkBlouseBlackSkirtSet.label>
+  <Lilly_PinkBlouseGreyPlaidSkirtSet.label>핑크 블라우스 회색 체크 스커트 세트</Lilly_PinkBlouseGreyPlaidSkirtSet.label>
+  <Lilly_PinkBlueIdolDress.label>핑크 파랑 아이돌 드레스</Lilly_PinkBlueIdolDress.label>
+  <Lilly_PinkBowFurCoatDress.label>핑크 리본 퍼 코트 드레스</Lilly_PinkBowFurCoatDress.label>
+  <Lilly_PinkBunnyKimonoMaidDress.label>핑크 토끼 기모노 메이드 드레스</Lilly_PinkBunnyKimonoMaidDress.label>
+  <Lilly_PinkCardiganPastelPlaidSkirtSet.label>핑크 가디건 파스텔 체크 스커트 세트</Lilly_PinkCardiganPastelPlaidSkirtSet.label>
+  <Lilly_PinkDuffleCoatPlaidSkirtSet.label>핑크 더플 코트 체크 스커트 세트</Lilly_PinkDuffleCoatPlaidSkirtSet.label>
+  <Lilly_PinkDuffleCoatScarfSet.label>핑크 더플 코트 스카프 세트</Lilly_PinkDuffleCoatScarfSet.label>
+  <Lilly_PinkFloralLolitaDress.label>핑크 꽃무늬 로리타 드레스</Lilly_PinkFloralLolitaDress.label>
+  <Lilly_PinkFloralLolitaHat.label>핑크 꽃무늬 로리타 모자</Lilly_PinkFloralLolitaHat.label>
+  <Lilly_PinkFlowerHairpin.label>핑크 꽃 헤어핀</Lilly_PinkFlowerHairpin.label>
+  <Lilly_PinkFurCoatBrownSkirtSet.label>핑크 퍼 코트 갈색 스커트 세트</Lilly_PinkFurCoatBrownSkirtSet.label>
+  <Lilly_PinkHairBows.label>핑크 헤어 리본</Lilly_PinkHairBows.label>
+  <Lilly_PinkHeartFrillDress.label>핑크 하트 프릴 드레스</Lilly_PinkHeartFrillDress.label>
+  <Lilly_PinkHeartFurCapeCoat.label>핑크 하트 퍼 케이프 코트</Lilly_PinkHeartFurCapeCoat.label>
+  <Lilly_PinkJacketBlackSkirtUniform.label>핑크 재킷 검정 스커트 유니폼</Lilly_PinkJacketBlackSkirtUniform.label>
+  <Lilly_PinkJacketFrillSkirtUniform.label>핑크 재킷 프릴 스커트 유니폼</Lilly_PinkJacketFrillSkirtUniform.label>
+  <Lilly_PinkKnitBurgundyBowSweaterDress.label>핑크 니트 버건디 리본 스웨터 드레스</Lilly_PinkKnitBurgundyBowSweaterDress.label>
+  <Lilly_PinkKnitLaceSkirtSet.label>핑크 니트 레이스 스커트 세트</Lilly_PinkKnitLaceSkirtSet.label>
+  <Lilly_PinkLaceCoatLolitaDress.label>핑크 레이스 코트 로리타 드레스</Lilly_PinkLaceCoatLolitaDress.label>
+  <Lilly_PinkPlaidBeret.label>핑크 체크 베레모</Lilly_PinkPlaidBeret.label>
+  <Lilly_PinkPlaidLolitaDress.label>핑크 체크 로리타 드레스</Lilly_PinkPlaidLolitaDress.label>
+  <Lilly_PinkSailorCardiganPlaidSkirtSet.label>핑크 세일러 가디건 체크 스커트 세트</Lilly_PinkSailorCardiganPlaidSkirtSet.label>
+  <Lilly_PinkSailorCoatDress.label>핑크 세일러 코트 드레스</Lilly_PinkSailorCoatDress.label>
+  <Lilly_PinkSailorJacketSkirtSet.label>핑크 세일러 재킷 스커트 세트</Lilly_PinkSailorJacketSkirtSet.label>
+  <Lilly_PinkSailorRibbonBeret.label>핑크 세일러 리본 베레모</Lilly_PinkSailorRibbonBeret.label>
+  <Lilly_PinkSakuraKimonoMaidDress.label>핑크 벚꽃 기모노 메이드 드레스</Lilly_PinkSakuraKimonoMaidDress.label>
+  <Lilly_PinkSkyFrillHeaddress.label>핑크 하늘 프릴 헤드드레스</Lilly_PinkSkyFrillHeaddress.label>
+  <Lilly_PinkSkyFrillIdolDress.label>핑크 하늘 프릴 아이돌 드레스</Lilly_PinkSkyFrillIdolDress.label>
+  <Lilly_PinkTieredLolitaBonnet.label>핑크 티어드 로리타 보닛</Lilly_PinkTieredLolitaBonnet.label>
+  <Lilly_PinkTieredLolitaDress.label>핑크 티어드 로리타 드레스</Lilly_PinkTieredLolitaDress.label>
+  <Lilly_PinkWhiteFrillIdolDress.label>핑크 흰색 프릴 아이돌 드레스</Lilly_PinkWhiteFrillIdolDress.label>
+  <Lilly_PinkWhiteKimonoMaidDress.label>핑크 흰색 기모노 메이드 드레스</Lilly_PinkWhiteKimonoMaidDress.label>
+  <Lilly_PinkWhiteLolitaBonnet.label>핑크 흰색 로리타 보닛</Lilly_PinkWhiteLolitaBonnet.label>
+  <Lilly_PinkWhiteMageDress.label>핑크 흰색 마법사 드레스</Lilly_PinkWhiteMageDress.label>
+  <Lilly_PinkWhiteTieredLolitaDress.label>핑크 흰색 티어드 로리타 드레스</Lilly_PinkWhiteTieredLolitaDress.label>
+  <Lilly_PurpleBlackGothicBowHeaddress.label>보라 검정 고딕 리본 헤드드레스</Lilly_PurpleBlackGothicBowHeaddress.label>
+  <Lilly_PurpleBlackGothicLolitaDress.label>보라 검정 고딕 로리타 드레스</Lilly_PurpleBlackGothicLolitaDress.label>
+  <Lilly_PurpleBlackLayeredDress.label>보라 검정 레이어드 드레스</Lilly_PurpleBlackLayeredDress.label>
+  <Lilly_PurpleBlackWitchHat.label>보라 검정 마녀 모자</Lilly_PurpleBlackWitchHat.label>
+  <Lilly_PurpleCardSuitLolitaDress.label>보라 카드무늬 로리타 드레스</Lilly_PurpleCardSuitLolitaDress.label>
+  <Lilly_PurpleFlowerHairOrnament.label>보라 꽃 헤어 장식</Lilly_PurpleFlowerHairOrnament.label>
+  <Lilly_PurpleKimonoObiDress.label>보라 기모노 오비 드레스</Lilly_PurpleKimonoObiDress.label>
+  <Lilly_PurplePinkWitchDress.label>보라 핑크 마녀 드레스</Lilly_PurplePinkWitchDress.label>
+  <Lilly_PurplePinkWitchHat.label>보라 핑크 마녀 모자</Lilly_PurplePinkWitchHat.label>
+  <Lilly_PurpleRoseGothicDress.label>보라 장미 고딕 드레스</Lilly_PurpleRoseGothicDress.label>
+  <Lilly_PurpleWhiteMilitaryCoatDress.label>보라 흰색 밀리터리 코트 드레스</Lilly_PurpleWhiteMilitaryCoatDress.label>
+  <Lilly_PurpleWhiteMilitaryHornCap.label>보라 흰색 밀리터리 뿔 캡</Lilly_PurpleWhiteMilitaryHornCap.label>
+  <Lilly_PurpleWitchCapeDress.label>보라 마녀 케이프 드레스</Lilly_PurpleWitchCapeDress.label>
+  <Lilly_PurpleWitchDress.label>보라 마녀 드레스</Lilly_PurpleWitchDress.label>
+  <Lilly_PurpleWitchHat.label>보라 마녀 모자</Lilly_PurpleWitchHat.label>
+  <Lilly_RedBlackBowDress.label>빨강 검정 리본 드레스</Lilly_RedBlackBowDress.label>
+  <Lilly_RedBlackBowHeadband.label>빨강 검정 리본 머리띠</Lilly_RedBlackBowHeadband.label>
+  <Lilly_RedBlackGothicLolitaDress.label>빨강 검정 고딕 로리타 드레스</Lilly_RedBlackGothicLolitaDress.label>
+  <Lilly_RedBlackMilitaryCapeDress.label>빨강 검정 밀리터리 케이프 드레스</Lilly_RedBlackMilitaryCapeDress.label>
+  <Lilly_RedBlackTieredGothicDress.label>빨강 검정 티어드 고딕 드레스</Lilly_RedBlackTieredGothicDress.label>
+  <Lilly_RedBlazerPleatedSkirtUniform.label>빨강 블레이저 플리츠 스커트 유니폼</Lilly_RedBlazerPleatedSkirtUniform.label>
+  <Lilly_RedCloudPatternCapeCloak.label>빨강 구름무늬 케이프 클록</Lilly_RedCloudPatternCapeCloak.label>
+  <Lilly_RedCreamEmbroideredLongDress.label>빨강 크림 자수 롱 드레스</Lilly_RedCreamEmbroideredLongDress.label>
+  <Lilly_RedHoodedCapeJacketSet.label>빨강 후드 케이프 재킷 세트</Lilly_RedHoodedCapeJacketSet.label>
+  <Lilly_RedIdolSideBow.label>빨강 아이돌 사이드 리본</Lilly_RedIdolSideBow.label>
+  <Lilly_RedPlaidBowJumperDressSet.label>빨강 체크 리본 점퍼 드레스 세트</Lilly_RedPlaidBowJumperDressSet.label>
+  <Lilly_RedSantaBunnyDress.label>빨강 산타 토끼 드레스</Lilly_RedSantaBunnyDress.label>
+  <Lilly_RedSantaBunnyEars.label>빨강 산타 토끼 귀</Lilly_RedSantaBunnyEars.label>
+  <Lilly_RedSantaFurDress.label>빨강 산타 퍼 드레스</Lilly_RedSantaFurDress.label>
+  <Lilly_RedSantaFurHat.label>빨강 산타 퍼 모자</Lilly_RedSantaFurHat.label>
+  <Lilly_RedWhiteApronMaidDress.label>빨강 흰색 앞치마 메이드 드레스</Lilly_RedWhiteApronMaidDress.label>
+  <Lilly_RedWhiteFurSantaCorsetDress.label>빨강 흰색 퍼 산타 코르셋 드레스</Lilly_RedWhiteFurSantaCorsetDress.label>
+  <Lilly_RoyalBlueBlackHairRibbon.label>로열블루 검정 헤어 리본</Lilly_RoyalBlueBlackHairRibbon.label>
+  <Lilly_RoyalBlueBlackLolitaDress.label>로열블루 검정 로리타 드레스</Lilly_RoyalBlueBlackLolitaDress.label>
+  <Lilly_SkyBlueBowBonnet.label>하늘색 리본 보닛</Lilly_SkyBlueBowBonnet.label>
+  <Lilly_SkyBlueBowLolitaDress.label>하늘색 리본 로리타 드레스</Lilly_SkyBlueBowLolitaDress.label>
+  <Lilly_SkyBlueFrillSummerDress.label>하늘색 프릴 여름 드레스</Lilly_SkyBlueFrillSummerDress.label>
+  <Lilly_SkyBlueFrillSummerHat.label>하늘색 프릴 여름 모자</Lilly_SkyBlueFrillSummerHat.label>
+  <Lilly_SkyBlueGoldCap.label>하늘색 금색 캡</Lilly_SkyBlueGoldCap.label>
+  <Lilly_SkyBlueLaceLolitaLongDress.label>하늘색 레이스 로리타 롱 드레스</Lilly_SkyBlueLaceLolitaLongDress.label>
+  <Lilly_SkyBlueLongCoatUniform.label>하늘색 롱 코트 유니폼</Lilly_SkyBlueLongCoatUniform.label>
+  <Lilly_SkyBlueSailorCollarLolitaDress.label>하늘색 세일러 칼라 로리타 드레스</Lilly_SkyBlueSailorCollarLolitaDress.label>
+  <Lilly_SkyBowOffShoulderKnitSet.label>하늘 리본 오프숄더 니트 세트</Lilly_SkyBowOffShoulderKnitSet.label>
+  <Lilly_SkyPinkBowHairRibbon.label>하늘 핑크 리본 헤어 리본</Lilly_SkyPinkBowHairRibbon.label>
+  <Lilly_SkyPinkBowIdolDress.label>하늘 핑크 리본 아이돌 드레스</Lilly_SkyPinkBowIdolDress.label>
+  <Lilly_SkyPlaidBeret.label>하늘 체크 베레모</Lilly_SkyPlaidBeret.label>
+  <Lilly_SkyPlaidJumperDress.label>하늘 체크 점퍼 드레스</Lilly_SkyPlaidJumperDress.label>
+  <Lilly_SkySailorCoatDress.label>하늘 세일러 코트 드레스</Lilly_SkySailorCoatDress.label>
+  <Lilly_SkyWhiteFrillBonnet.label>하늘 흰색 프릴 보닛</Lilly_SkyWhiteFrillBonnet.label>
+  <Lilly_SkyWhiteFrillLolitaDress.label>하늘 흰색 프릴 로리타 드레스</Lilly_SkyWhiteFrillLolitaDress.label>
+  <Lilly_SkyWhiteFrillSummerDress.label>하늘 흰색 프릴 여름 드레스</Lilly_SkyWhiteFrillSummerDress.label>
+  <Lilly_SkyWhiteFurHeadband.label>하늘 흰색 퍼 머리띠</Lilly_SkyWhiteFurHeadband.label>
+  <Lilly_SkyWhiteFurIdolDress.label>하늘 흰색 퍼 아이돌 드레스</Lilly_SkyWhiteFurIdolDress.label>
+  <Lilly_SkyWhiteIdolUniformSet.label>하늘 흰색 아이돌 유니폼 세트</Lilly_SkyWhiteIdolUniformSet.label>
+  <Lilly_SkyWhiteStrawHat.label>하늘 흰색 밀짚 모자</Lilly_SkyWhiteStrawHat.label>
+  <Lilly_TealCapeWhiteFrillDress.label>청록 케이프 흰색 프릴 드레스</Lilly_TealCapeWhiteFrillDress.label>
+  <Lilly_TealPinkGradientPetalDress.label>청록 핑크 그라데이션 꽃잎 드레스</Lilly_TealPinkGradientPetalDress.label>
+  <Lilly_WhiteBeretCoatDressSet.label>흰색 베레모 코트 드레스 세트</Lilly_WhiteBeretCoatDressSet.label>
+  <Lilly_WhiteBlackFrillIdolDress.label>흰색 검정 프릴 아이돌 드레스</Lilly_WhiteBlackFrillIdolDress.label>
+  <Lilly_WhiteBlackLongCoatDress.label>흰색 검정 롱 코트 드레스</Lilly_WhiteBlackLongCoatDress.label>
+  <Lilly_WhiteBlackLongMaidDress.label>흰색 검정 롱 메이드 드레스</Lilly_WhiteBlackLongMaidDress.label>
+  <Lilly_WhiteBlackPianoDress.label>흰색 검정 피아노 드레스</Lilly_WhiteBlackPianoDress.label>
+  <Lilly_WhiteBlackRedCorsetDress.label>흰색 검정 빨강 코르셋 드레스</Lilly_WhiteBlackRedCorsetDress.label>
+  <Lilly_WhiteBlackRedRibbonUniformSet.label>흰색 검정 빨강 리본 유니폼 세트</Lilly_WhiteBlackRedRibbonUniformSet.label>
+  <Lilly_WhiteBlackSailorCardiganSet.label>흰색 검정 세일러 가디건 세트</Lilly_WhiteBlackSailorCardiganSet.label>
+  <Lilly_WhiteBlackTrimBeret.label>흰색 검정 트림 베레모</Lilly_WhiteBlackTrimBeret.label>
+  <Lilly_WhiteBlackTrimSailorDress.label>흰색 검정 트림 세일러 드레스</Lilly_WhiteBlackTrimSailorDress.label>
+  <Lilly_WhiteBlazerPinkPlaidSkirtUniform.label>흰색 블레이저 핑크 체크 스커트 유니폼</Lilly_WhiteBlazerPinkPlaidSkirtUniform.label>
+  <Lilly_WhiteBlouseBlackCorsetTieredSkirtSet.label>흰색 블라우스 검정 코르셋 티어드 스커트 세트</Lilly_WhiteBlouseBlackCorsetTieredSkirtSet.label>
+  <Lilly_WhiteBlouseBlackSkirtSet.label>흰색 블라우스 검정 스커트 세트</Lilly_WhiteBlouseBlackSkirtSet.label>
+  <Lilly_WhiteBlouseBlackTieredSkirtSet.label>흰색 블라우스 검정 티어드 스커트 세트</Lilly_WhiteBlouseBlackTieredSkirtSet.label>
+  <Lilly_WhiteBlouseBurgundyLongSkirtSet.label>흰색 블라우스 버건디 롱 스커트 세트</Lilly_WhiteBlouseBurgundyLongSkirtSet.label>
+  <Lilly_WhiteBlouseBurgundySkirtSet.label>흰색 블라우스 버건디 스커트 세트</Lilly_WhiteBlouseBurgundySkirtSet.label>
+  <Lilly_WhiteBlouseDarkFrillSkirtSet.label>흰색 블라우스 다크 프릴 스커트 세트</Lilly_WhiteBlouseDarkFrillSkirtSet.label>
+  <Lilly_WhiteBlouseRedPlaidSkirtSet.label>흰색 블라우스 빨강 체크 스커트 세트</Lilly_WhiteBlouseRedPlaidSkirtSet.label>
+  <Lilly_WhiteBlouseTealLongSkirtSet.label>흰색 블라우스 청록 롱 스커트 세트</Lilly_WhiteBlouseTealLongSkirtSet.label>
+  <Lilly_WhiteBlueGoldIdolDress.label>흰색 파랑 금색 아이돌 드레스</Lilly_WhiteBlueGoldIdolDress.label>
+  <Lilly_WhiteBlueGoldIdolRibbon.label>흰색 파랑 금색 아이돌 리본</Lilly_WhiteBlueGoldIdolRibbon.label>
+  <Lilly_WhiteBlueMarineUniformDress.label>흰색 파랑 마린 유니폼 드레스</Lilly_WhiteBlueMarineUniformDress.label>
+  <Lilly_WhiteBlueOversizedJacketSet.label>흰색 파랑 오버사이즈 재킷 세트</Lilly_WhiteBlueOversizedJacketSet.label>
+  <Lilly_WhiteBowBeret.label>흰색 리본 베레모</Lilly_WhiteBowBeret.label>
+  <Lilly_WhiteBowCapeCoat.label>흰색 리본 케이프 코트</Lilly_WhiteBowCapeCoat.label>
+  <Lilly_WhiteBrownFurCapeletDress.label>흰색 갈색 퍼 케이플릿 드레스</Lilly_WhiteBrownFurCapeletDress.label>
+  <Lilly_WhiteBrownMarineCap.label>흰색 갈색 마린 캡</Lilly_WhiteBrownMarineCap.label>
+  <Lilly_WhiteBrownSailorSuspenderDressSet.label>흰색 갈색 세일러 서스펜더 드레스 세트</Lilly_WhiteBrownSailorSuspenderDressSet.label>
+  <Lilly_WhiteBurgundySailorUniform.label>흰색 버건디 세일러 유니폼</Lilly_WhiteBurgundySailorUniform.label>
+  <Lilly_WhiteCableKnitSkirtSet.label>흰색 케이블 니트 스커트 세트</Lilly_WhiteCableKnitSkirtSet.label>
+  <Lilly_WhiteCapeFrillDress.label>흰색 케이프 프릴 드레스</Lilly_WhiteCapeFrillDress.label>
+  <Lilly_WhiteCardiganPlaidSkirtSet.label>흰색 가디건 체크 스커트 세트</Lilly_WhiteCardiganPlaidSkirtSet.label>
+  <Lilly_WhiteCardiganPleatedSkirtSet.label>흰색 가디건 플리츠 스커트 세트</Lilly_WhiteCardiganPleatedSkirtSet.label>
+  <Lilly_WhiteCatEarHeadband.label>흰색 고양이귀 머리띠</Lilly_WhiteCatEarHeadband.label>
+  <Lilly_WhiteCoatNavyPolkaBowSet.label>흰색 코트 네이비 도트 리본 세트</Lilly_WhiteCoatNavyPolkaBowSet.label>
+  <Lilly_WhiteDoubleBreastedCoatDress.label>흰색 더블버튼 코트 드레스</Lilly_WhiteDoubleBreastedCoatDress.label>
+  <Lilly_WhiteFoxEars.label>흰색 여우 귀</Lilly_WhiteFoxEars.label>
+  <Lilly_WhiteFrillCapeCoatDress.label>흰색 프릴 케이프 코트 드레스</Lilly_WhiteFrillCapeCoatDress.label>
+  <Lilly_WhiteFurCapeletBlackDress.label>흰색 퍼 케이플릿 검정 드레스</Lilly_WhiteFurCapeletBlackDress.label>
+  <Lilly_WhiteGreySailorUniform.label>흰색 회색 세일러 유니폼</Lilly_WhiteGreySailorUniform.label>
+  <Lilly_WhiteHeadphones.label>흰색 헤드폰</Lilly_WhiteHeadphones.label>
+  <Lilly_WhiteHeartBeret.label>흰색 하트 베레모</Lilly_WhiteHeartBeret.label>
+  <Lilly_WhiteHoodieBluePlaidTieUniform.label>흰색 후드 파랑 체크 타이 유니폼</Lilly_WhiteHoodieBluePlaidTieUniform.label>
+  <Lilly_WhiteJacketBlackFrillSkirtSet.label>흰색 재킷 검정 프릴 스커트 세트</Lilly_WhiteJacketBlackFrillSkirtSet.label>
+  <Lilly_WhiteJacketNavySailorSkirtSet.label>흰색 재킷 네이비 세일러 스커트 세트</Lilly_WhiteJacketNavySailorSkirtSet.label>
+  <Lilly_WhiteKimonoBeret.label>흰색 기모노 베레모</Lilly_WhiteKimonoBeret.label>
+  <Lilly_WhiteLongFrillDress.label>흰색 롱 프릴 드레스</Lilly_WhiteLongFrillDress.label>
+  <Lilly_WhiteNavyCatEarDress.label>흰색 네이비 고양이귀 드레스</Lilly_WhiteNavyCatEarDress.label>
+  <Lilly_WhiteNavyChineseCapeDress.label>흰색 네이비 차이니즈 케이프 드레스</Lilly_WhiteNavyChineseCapeDress.label>
+  <Lilly_WhiteNavyQipaoLongDress.label>흰색 네이비 치파오 롱 드레스</Lilly_WhiteNavyQipaoLongDress.label>
+  <Lilly_WhiteNavySailorSkirtSet.label>흰색 네이비 세일러 스커트 세트</Lilly_WhiteNavySailorSkirtSet.label>
+  <Lilly_WhiteOffShoulderLaceDress.label>흰색 오프숄더 레이스 드레스</Lilly_WhiteOffShoulderLaceDress.label>
+  <Lilly_WhitePinkBowOffShoulderDress.label>흰색 핑크 리본 오프숄더 드레스</Lilly_WhitePinkBowOffShoulderDress.label>
+  <Lilly_WhitePinkGoldLongCoatDress.label>흰색 핑크 금색 롱 코트 드레스</Lilly_WhitePinkGoldLongCoatDress.label>
+  <Lilly_WhitePinkHeartMaidDress.label>흰색 핑크 하트 메이드 드레스</Lilly_WhitePinkHeartMaidDress.label>
+  <Lilly_WhitePinkKimonoMaidDress.label>흰색 핑크 기모노 메이드 드레스</Lilly_WhitePinkKimonoMaidDress.label>
+  <Lilly_WhitePinkKimonoMaidHeaddress.label>흰색 핑크 기모노 메이드 헤드드레스</Lilly_WhitePinkKimonoMaidHeaddress.label>
+  <Lilly_WhitePinkMoonKimono.label>흰색 핑크 달 기모노</Lilly_WhitePinkMoonKimono.label>
+  <Lilly_WhitePinkPrincessCapeDress.label>흰색 핑크 프린세스 케이프 드레스</Lilly_WhitePinkPrincessCapeDress.label>
+  <Lilly_WhitePinkRibbonOffShoulderDress.label>흰색 핑크 리본 오프숄더 드레스</Lilly_WhitePinkRibbonOffShoulderDress.label>
+  <Lilly_WhitePinkSailorIdolDress.label>흰색 핑크 세일러 아이돌 드레스</Lilly_WhitePinkSailorIdolDress.label>
+  <Lilly_WhitePurpleFurHat.label>흰색 보라 퍼 모자</Lilly_WhitePurpleFurHat.label>
+  <Lilly_WhitePurpleFurSleeveSet.label>흰색 보라 퍼 소매 세트</Lilly_WhitePurpleFurSleeveSet.label>
+  <Lilly_WhiteRedPurpleLayeredIdolDress.label>흰색 빨강 보라 레이어드 아이돌 드레스</Lilly_WhiteRedPurpleLayeredIdolDress.label>
+  <Lilly_WhiteRedRoseCorsetDress.label>흰색 빨강 장미 코르셋 드레스</Lilly_WhiteRedRoseCorsetDress.label>
+  <Lilly_WhiteRibbonCardiganPlaidSkirtSet.label>흰색 리본 가디건 체크 스커트 세트</Lilly_WhiteRibbonCardiganPlaidSkirtSet.label>
+  <Lilly_WhiteRoseCollarLongCoat.label>흰색 장미 칼라 롱 코트</Lilly_WhiteRoseCollarLongCoat.label>
+  <Lilly_WhiteRuffleBlouseGreySkirtSet.label>흰색 러플 블라우스 회색 스커트 세트</Lilly_WhiteRuffleBlouseGreySkirtSet.label>
+  <Lilly_WhiteSailorCollarCoatDress.label>흰색 세일러 칼라 코트 드레스</Lilly_WhiteSailorCollarCoatDress.label>
+  <Lilly_WhiteSailorGreyPlaidSkirtSet.label>흰색 세일러 회색 체크 스커트 세트</Lilly_WhiteSailorGreyPlaidSkirtSet.label>
+  <Lilly_WhiteSailorGreyPlaidSkirtUniform.label>흰색 세일러 회색 체크 스커트 유니폼</Lilly_WhiteSailorGreyPlaidSkirtUniform.label>
+  <Lilly_WhiteSailorPinkPlaidSkirtSet.label>흰색 세일러 핑크 체크 스커트 세트</Lilly_WhiteSailorPinkPlaidSkirtSet.label>
+  <Lilly_WhiteShirtBlackSkirtUniformSet.label>흰색 셔츠 검정 스커트 유니폼 세트</Lilly_WhiteShirtBlackSkirtUniformSet.label>
+  <Lilly_WhiteShirtBurgundySkirtUniform.label>흰색 셔츠 버건디 스커트 유니폼</Lilly_WhiteShirtBurgundySkirtUniform.label>
+  <Lilly_WhiteShirtGreyPlaidSkirtUniform.label>흰색 셔츠 회색 체크 스커트 유니폼</Lilly_WhiteShirtGreyPlaidSkirtUniform.label>
+  <Lilly_WhiteSkyCatEars.label>흰색 하늘 고양이 귀</Lilly_WhiteSkyCatEars.label>
+  <Lilly_WhiteSkyCatMaidDress.label>흰색 하늘 고양이 메이드 드레스</Lilly_WhiteSkyCatMaidDress.label>
+  <Lilly_WhiteSkyFrillDress.label>흰색 하늘 프릴 드레스</Lilly_WhiteSkyFrillDress.label>
+  <Lilly_WhiteSkyFrillIdolDress.label>흰색 하늘 프릴 아이돌 드레스</Lilly_WhiteSkyFrillIdolDress.label>
+  <Lilly_WhiteSkyFrillRibbonDress.label>흰색 하늘 프릴 리본 드레스</Lilly_WhiteSkyFrillRibbonDress.label>
+  <Lilly_WhiteSkyRibbonFrillDress.label>흰색 하늘 리본 프릴 드레스</Lilly_WhiteSkyRibbonFrillDress.label>
+  <Lilly_WhiteSkyTechJacketSet.label>흰색 하늘 테크 재킷 세트</Lilly_WhiteSkyTechJacketSet.label>
+  <Lilly_WhiteSweaterBluePlaidSkirtSet.label>흰색 스웨터 파랑 체크 스커트 세트</Lilly_WhiteSweaterBluePlaidSkirtSet.label>
+  <Lilly_WhiteSweaterPlaidSkirtSet.label>흰색 스웨터 체크 스커트 세트</Lilly_WhiteSweaterPlaidSkirtSet.label>
+  <Lilly_WhiteTieredCoatDress.label>흰색 티어드 코트 드레스</Lilly_WhiteTieredCoatDress.label>
+  <Lilly_WineFurCollarCoatDress.label>와인 퍼 칼라 코트 드레스</Lilly_WineFurCollarCoatDress.label>
+  <Lilly_WineMaidBigBow.label>와인 메이드 큰 리본</Lilly_WineMaidBigBow.label>
+  <Lilly_YellowKimonoDress.label>노랑 기모노 드레스</Lilly_YellowKimonoDress.label>
+  <Lilly_YellowKimonoMaidDress.label>노랑 기모노 메이드 드레스</Lilly_YellowKimonoMaidDress.label>
+  <Lilly_NavyWhiteNeckerchiefSailorDress.label>남색 흰 스카프 세일러 드레스</Lilly_NavyWhiteNeckerchiefSailorDress.label>
+  <Lilly_BlackOffShoulderBowMiniDress.label>검정 오프숄더 리본 미니 드레스</Lilly_BlackOffShoulderBowMiniDress.label>
+  <Lilly_BlackStraplessCorsetRuffleDress.label>검정 스트랩리스 코르셋 프릴 드레스</Lilly_BlackStraplessCorsetRuffleDress.label>
+  <Lilly_WhiteBabydollNightDress.label>흰색 베이비돌 나이트 드레스</Lilly_WhiteBabydollNightDress.label>
+  <Lilly_BlackWhiteFrillOffShoulderDress.label>검정 흰 프릴 오프숄더 드레스</Lilly_BlackWhiteFrillOffShoulderDress.label>
+  <Lilly_PinkApronMaidDress.label>핑크 에이프런 메이드 드레스</Lilly_PinkApronMaidDress.label>
+  <Lilly_SkyBlueRuffleCropTopSet.label>하늘색 프릴 크롭탑 세트</Lilly_SkyBlueRuffleCropTopSet.label>
+  <Lilly_WhiteSideRibbonHeadband.label>흰색 옆 리본 헤드밴드</Lilly_WhiteSideRibbonHeadband.label>
+  <Lilly_WhiteCatEarPinkBowHeaddress.label>흰색 고양이귀 핑크 리본 헤드드레스</Lilly_WhiteCatEarPinkBowHeaddress.label>
+  <Lilly_PinkFrillMaidHeaddress.label>핑크 프릴 메이드 헤드드레스</Lilly_PinkFrillMaidHeaddress.label>
+  <Lilly_PinkObiKimonoMaidDress.label>분홍 오비 기모노 메이드 드레스</Lilly_PinkObiKimonoMaidDress.label>
+  <Lilly_NavySleevelessJumperDress.label>남색 민소매 점퍼 드레스</Lilly_NavySleevelessJumperDress.label>
+  <Lilly_GreyHoodieSailorDressSet.label>회색 후드 세일러 드레스 세트</Lilly_GreyHoodieSailorDressSet.label>
+  <Lilly_LavenderBowFurCapeCoat.label>라벤더 리본 퍼 케이프 코트</Lilly_LavenderBowFurCapeCoat.label>
+  <Lilly_BurgundyOffShoulderLongKimono.label>버건디 오프숄더 롱 기모노</Lilly_BurgundyOffShoulderLongKimono.label>
+  <Lilly_PinkSakuraLongKimono.label>핑크 벚꽃 롱 기모노</Lilly_PinkSakuraLongKimono.label>
+  <Lilly_PalePinkOffShoulderShortKimono.label>연핑크 오프숄더 숏 기모노</Lilly_PalePinkOffShoulderShortKimono.label>
+  <Lilly_RedSakuraOffShoulderShortKimono.label>빨강 벚꽃 오프숄더 숏 기모노</Lilly_RedSakuraOffShoulderShortKimono.label>
+  <Lilly_DarkGreenWitchLongDress.label>짙은 초록 마녀 롱드레스</Lilly_DarkGreenWitchLongDress.label>
+  <Lilly_DarkGreenLeafBikiniSarongSet.label>짙은 초록 잎 비키니 사롱 세트</Lilly_DarkGreenLeafBikiniSarongSet.label>
+  <Lilly_MintOffShoulderCardiganSkirtSet.label>민트 오프숄더 가디건 스커트 세트</Lilly_MintOffShoulderCardiganSkirtSet.label>
+  <Lilly_SkyBlueStraplessBowSlitDress.label>하늘색 튜브탑 리본 슬릿 드레스</Lilly_SkyBlueStraplessBowSlitDress.label>
+  <Lilly_PinkOffShoulderFrillSkirtSet.label>핑크 오프숄더 프릴 스커트 세트</Lilly_PinkOffShoulderFrillSkirtSet.label>
+  <Lilly_YellowOversizedJacketShortsSet.label>노랑 오버사이즈 재킷 쇼츠 세트</Lilly_YellowOversizedJacketShortsSet.label>
+  <Lilly_RedOffShoulderApronMaidDress.label>빨강 오프숄더 앞치마 메이드 드레스</Lilly_RedOffShoulderApronMaidDress.label>
+  <Lilly_DarkGreenLeafWitchHat.label>짙은 초록 잎 마녀 모자</Lilly_DarkGreenLeafWitchHat.label>
+  <Lilly_SkyBlueAnimalEarHeadband.label>하늘색 동물귀 머리띠</Lilly_SkyBlueAnimalEarHeadband.label>
+  <Lilly_DustyPinkFloralLongDress.label>더스티 핑크 꽃무늬 롱드레스</Lilly_DustyPinkFloralLongDress.label>
+  <Lilly_WhiteOffShoulderLongMaidDress.label>하양 오프숄더 롱 메이드 드레스</Lilly_WhiteOffShoulderLongMaidDress.label>
+  <Lilly_SkyBlueFurTrimFloralDress.label>하늘색 퍼 트림 꽃무늬 드레스</Lilly_SkyBlueFurTrimFloralDress.label>
+  <Lilly_RedSantaMaidApronDress.label>빨강 산타 메이드 앞치마 드레스</Lilly_RedSantaMaidApronDress.label>
+  <Lilly_BlackWhiteCrisscrossTieDress.label>검하양 크로스 리본 타이 드레스</Lilly_BlackWhiteCrisscrossTieDress.label>
+  <Lilly_BlackWhiteOffShoulderBowDress.label>검하양 오프숄더 리본 드레스</Lilly_BlackWhiteOffShoulderBowDress.label>
+  <Lilly_BlackPurpleCorsetFrillDress.label>검보라 코르셋 프릴 드레스</Lilly_BlackPurpleCorsetFrillDress.label>
+  <Lilly_BlackPurpleWitchTightDress.label>검보라 마녀 타이트 드레스</Lilly_BlackPurpleWitchTightDress.label>
+  <Lilly_PinkBunnyEarHeadband.label>분홍 토끼귀 머리띠</Lilly_PinkBunnyEarHeadband.label>
+  <Lilly_WhiteBunnyEarPurpleBowHeadband.label>하양 토끼귀 보라 리본 머리띠</Lilly_WhiteBunnyEarPurpleBowHeadband.label>
+  <Lilly_SkyBlueTieCropPlaidSkirtSet.label>하늘색 리본 크롭 체크 스커트 세트</Lilly_SkyBlueTieCropPlaidSkirtSet.label>
+  <Lilly_BlackTurtleneckSuitSet.label>검정 터틀넥 정장 세트</Lilly_BlackTurtleneckSuitSet.label>
+  <Lilly_WhiteOffShoulderBurgundySkirtSet.label>화이트 오프숄더 버건디 스커트 세트</Lilly_WhiteOffShoulderBurgundySkirtSet.label>
+  <Lilly_SkyBlueBlackObiKimonoDress.label>하늘색 검정 오비 기모노 드레스</Lilly_SkyBlueBlackObiKimonoDress.label>
+  <Lilly_CreamFloralOffShoulderKimonoCoat.label>크림 꽃무늬 오프숄더 기모노 코트</Lilly_CreamFloralOffShoulderKimonoCoat.label>
+  <Lilly_WhiteSkyRibbonOffShoulderDress.label>화이트 하늘 리본 오프숄더 드레스</Lilly_WhiteSkyRibbonOffShoulderDress.label>
+  <Lilly_RedWhiteLaceOffShoulderCorsetDress.label>빨강 화이트 레이스 오프숄더 코르셋 드레스</Lilly_RedWhiteLaceOffShoulderCorsetDress.label>
+  <Lilly_PinkWhiteBowFrillMaidDress.label>핑크 화이트 리본 프릴 메이드 드레스</Lilly_PinkWhiteBowFrillMaidDress.label>
+  <Lilly_WhiteRedMaidHeaddress.label>화이트 빨강 메이드 헤드드레스</Lilly_WhiteRedMaidHeaddress.label>
+  <Lilly_CreamBrownFoxEars.label>크림 갈색 여우귀</Lilly_CreamBrownFoxEars.label>
+  <Lilly_PinkOneShoulderTieredFrillDress.label>핑크 원숄더 티어드 프릴 드레스</Lilly_PinkOneShoulderTieredFrillDress.label>
+  <Lilly_PinkOffShoulderApronMaidDress.label>핑크 오프숄더 앞치마 메이드 드레스</Lilly_PinkOffShoulderApronMaidDress.label>
+  <Lilly_BlackCoatRedPlaidSkirtSet.label>블랙 코트 레드 플래드 스커트 세트</Lilly_BlackCoatRedPlaidSkirtSet.label>
+  <Lilly_BlackSkyApronMaidDress.label>블랙 하늘 앞치마 메이드 드레스</Lilly_BlackSkyApronMaidDress.label>
+  <Lilly_LavenderAsymmetricRuffleTrainDress.label>라벤더 비대칭 러플 트레인 드레스</Lilly_LavenderAsymmetricRuffleTrainDress.label>
+  <Lilly_SkyBlueTwinRibbonHeaddress.label>하늘색 트윈 리본 헤드드레스</Lilly_SkyBlueTwinRibbonHeaddress.label>
+  <Lilly_WhiteRoseBridalGown.label>흰 장미 웨딩 가운</Lilly_WhiteRoseBridalGown.label>
+  <Lilly_NavyStraplessPleatedDress.label>남색 오프숄더 플리츠 드레스</Lilly_NavyStraplessPleatedDress.label>
+  <Lilly_IndigoOffShoulderMaidDress.label>남보라 오프숄더 메이드 드레스</Lilly_IndigoOffShoulderMaidDress.label>
+  <Lilly_BlackOffShoulderZigzagMaidDress.label>검정 오프숄더 지그재그 메이드 드레스</Lilly_BlackOffShoulderZigzagMaidDress.label>
+  <Lilly_WhiteMermaidRedScarfGown.label>흰 머메이드 붉은 스카프 가운</Lilly_WhiteMermaidRedScarfGown.label>
+  <Lilly_SilverTiaraRoseVeil.label>은색 티아라 장미 베일</Lilly_SilverTiaraRoseVeil.label>
+  <Lilly_WhiteFrillMaidHeaddressPurpleFlower.label>보라 꽃 흰 프릴 메이드 헤드드레스</Lilly_WhiteFrillMaidHeaddressPurpleFlower.label>
+  <Lilly_SnowflakeFrillMaidHeaddress.label>눈꽃 프릴 메이드 헤드드레스</Lilly_SnowflakeFrillMaidHeaddress.label>
+  <Lilly_NavyTealBowSlitSkirtSet.label>남색 청록 리본 슬릿 스커트 세트</Lilly_NavyTealBowSlitSkirtSet.label>
+  <Lilly_NavyWhiteFluffyCatEars.label>남색 흰색 복슬 고양이귀</Lilly_NavyWhiteFluffyCatEars.label>
+  <Lilly_WhiteBlueFrillDetachedSleeveDress.label>백청 프릴 분리 소매 드레스</Lilly_WhiteBlueFrillDetachedSleeveDress.label>
+  <Lilly_WhiteBlueFloralVeilHeaddress.label>백청 꽃 베일 헤드드레스</Lilly_WhiteBlueFloralVeilHeaddress.label>
+  <Lilly_WhiteLaceOffShoulderLongGown.label>흰 레이스 오프숄더 롱 가운</Lilly_WhiteLaceOffShoulderLongGown.label>
+  <Lilly_WhiteLongBridalVeilHeaddress.label>흰 롱 웨딩 베일 헤드드레스</Lilly_WhiteLongBridalVeilHeaddress.label>
+  <Lilly_WhiteSakuraBlackObiKimonoSet.label>흰 사쿠라 검정 오비 기모노 세트</Lilly_WhiteSakuraBlackObiKimonoSet.label>
+  <Lilly_PaleBlueFloralNavyObiKimonoGown.label>연청 꽃무늬 남색 오비 기모노 가운</Lilly_PaleBlueFloralNavyObiKimonoGown.label>
+  <Lilly_NavyBlazerMermaidLongGown.label>남색 블레이저 머메이드 롱 가운</Lilly_NavyBlazerMermaidLongGown.label>
+  <Lilly_WhiteRedBowOffShoulderFrillDress.label>흰색 붉은 리본 오프숄더 프릴 드레스</Lilly_WhiteRedBowOffShoulderFrillDress.label>
+  <Lilly_BlackRedLinedWideWitchHat.label>검정 붉은 안감 와이드 마녀 모자</Lilly_BlackRedLinedWideWitchHat.label>
+  <Lilly_WhiteShirtRedBowPlaidSkirtSet.label>흰 셔츠 붉은 리본 플래드 스커트 세트</Lilly_WhiteShirtRedBowPlaidSkirtSet.label>
+  <Lilly_CreamFurCollarOversizedSweaterDress.label>크림 퍼 칼라 오버핏 스웨터 드레스</Lilly_CreamFurCollarOversizedSweaterDress.label>
+  <Lilly_WhiteBlackCorsetSlitLongDress.label>백흑 코르셋 슬릿 롱 드레스</Lilly_WhiteBlackCorsetSlitLongDress.label>
+  <Lilly_BlackRedGemWitchHat.label>검정 붉은 보석 마녀 모자</Lilly_BlackRedGemWitchHat.label>
+  <Lilly_BlackRedBowFrillOffShoulderDress.label>검정 붉은 리본 프릴 오프숄더 드레스</Lilly_BlackRedBowFrillOffShoulderDress.label>
+  <Lilly_SkyBlueFloralNavyObiShortKimono.label>하늘색 꽃무늬 남색 오비 숏 기모노</Lilly_SkyBlueFloralNavyObiShortKimono.label>
+  <Lilly_WhiteStraplessPuffBowBridalDress.label>흰 스트랩리스 퍼프 리본 웨딩 드레스</Lilly_WhiteStraplessPuffBowBridalDress.label>
+  <Lilly_WhiteBlackRibbonOffShoulderFrillDress.label>흰 검정 리본 오프숄더 프릴 드레스</Lilly_WhiteBlackRibbonOffShoulderFrillDress.label>
+  <Lilly_BlackGlossyStraplessMaidDress.label>검정 광택 스트랩리스 메이드 드레스</Lilly_BlackGlossyStraplessMaidDress.label>
+  <Lilly_BlackGlossyNavyJacketPencilDress.label>검정 광택 남색 재킷 펜슬 드레스</Lilly_BlackGlossyNavyJacketPencilDress.label>
+  <Lilly_WhiteSideBowHeadband.label>흰 옆 리본 머리띠</Lilly_WhiteSideBowHeadband.label>
+  <Lilly_WhiteBlueTrimBeret.label>흰 파란 테두리 베레</Lilly_WhiteBlueTrimBeret.label>
+  <Lilly_WhiteRoseSideFlowerOrnament.label>흰 장미 옆 꽃 장식</Lilly_WhiteRoseSideFlowerOrnament.label>
+  <Lilly_BlackSideBowHeadband.label>검정 옆 리본 머리띠</Lilly_BlackSideBowHeadband.label>
+  <Lilly_WhiteGreyCatEarHeadband.label>백회색 고양이귀 머리띠</Lilly_WhiteGreyCatEarHeadband.label>
+  <Lilly_PurpleSpiderwebWitchDress.label>보라 거미줄 마녀 드레스</Lilly_PurpleSpiderwebWitchDress.label>
+  <Lilly_PurpleOrangeBowWitchHat.label>보라 주황 리본 마녀 모자</Lilly_PurpleOrangeBowWitchHat.label>
+  <Lilly_PinkFrillApronMaidDress.label>핑크 프릴 에이프런 메이드 드레스</Lilly_PinkFrillApronMaidDress.label>
+  <Lilly_WhitePinkRibbonMaidHeaddress.label>흰 핑크 리본 메이드 헤드드레스</Lilly_WhitePinkRibbonMaidHeaddress.label>
+  <Lilly_RedPlaidOffShoulderMaidDress.label>적 체크 오프숄더 메이드 드레스</Lilly_RedPlaidOffShoulderMaidDress.label>
+  <Lilly_NavyPinkBunnyMaidDress.label>네이비 핑크 토끼 메이드 드레스</Lilly_NavyPinkBunnyMaidDress.label>
+  <Lilly_PinkBunnyEarMaidHeaddress.label>핑크 토끼귀 메이드 헤드드레스</Lilly_PinkBunnyEarMaidHeaddress.label>
+  <Lilly_RedWhiteCorsetPleatedDress.label>빨강·흰 코르셋 플리츠 드레스</Lilly_RedWhiteCorsetPleatedDress.label>
+  <Lilly_NavyPinkMaidApronDress.label>남색·분홍 메이드 앞치마 드레스</Lilly_NavyPinkMaidApronDress.label>
+  <Lilly_WhiteGoldWingPleatedDress.label>흰·금빛 날개 플리츠 드레스</Lilly_WhiteGoldWingPleatedDress.label>
+  <Lilly_SilverBlueBeltedWrapDress.label>은청 벨트 랩 드레스</Lilly_SilverBlueBeltedWrapDress.label>
+  <Lilly_WhiteRedCordWrapDress.label>흰·빨간 끈 랩 드레스</Lilly_WhiteRedCordWrapDress.label>
+  <Lilly_WhiteSilverFloralGloveDress.label>흰·은빛 꽃 장갑 드레스</Lilly_WhiteSilverFloralGloveDress.label>
+  <Lilly_BlackBlueBowMaidApronDress.label>검정·파란 리본 메이드 앞치마 드레스</Lilly_BlackBlueBowMaidApronDress.label>
+  <Lilly_RedPinkFrillWitchDress.label>빨강·분홍 프릴 마녀 드레스</Lilly_RedPinkFrillWitchDress.label>
+  <Lilly_RedPleatedSideBow.label>빨간 플리츠 옆 리본</Lilly_RedPleatedSideBow.label>
+  <Lilly_NavyBandWhiteFrillMaidHeaddress.label>남색 밴드 흰 프릴 메이드 헤드드레스</Lilly_NavyBandWhiteFrillMaidHeaddress.label>
+  <Lilly_NavySilverRibbonBeret.label>남색 은장식 리본 베레</Lilly_NavySilverRibbonBeret.label>
+  <Lilly_WhiteSideRibbonHeaddress.label>흰 옆 리본 헤드드레스</Lilly_WhiteSideRibbonHeaddress.label>
+  <Lilly_BlackBandWhiteFrillMaidHeaddress.label>검정 밴드 흰 프릴 메이드 헤드드레스</Lilly_BlackBandWhiteFrillMaidHeaddress.label>
+  <Lilly_RedBlueBowWitchHat.label>빨강 파란 리본 마녀 모자</Lilly_RedBlueBowWitchHat.label>
+  <Lilly_WhiteCapeTieLongSlitSkirtSet.label>하얀 케이프 리본 롱 슬릿 스커트 세트</Lilly_WhiteCapeTieLongSlitSkirtSet.label>
+  <Lilly_WhiteOffShoulderCollarMiniDress.label>하얀 오프숄더 칼라 미니 드레스</Lilly_WhiteOffShoulderCollarMiniDress.label>
+  <Lilly_AquaPinkGoldTrimRibbonDress.label>아쿠아 분홍 금테 리본 드레스</Lilly_AquaPinkGoldTrimRibbonDress.label>
+  <Lilly_TealWhiteFloralDarkObiKimono.label>청록 흰 꽃 어두운 오비 기모노</Lilly_TealWhiteFloralDarkObiKimono.label>
+  <Lilly_AzureWhiteApronMaidDress.label>하늘색 하얀 앞치마 메이드 드레스</Lilly_AzureWhiteApronMaidDress.label>
+  <Lilly_NavyRedRibbonJumperDress.label>남색 빨간 리본 점퍼 드레스</Lilly_NavyRedRibbonJumperDress.label>
+  <Lilly_YellowFlowerSideHairClip.label>노란 꽃 옆머리 핀</Lilly_YellowFlowerSideHairClip.label>
+  <Lilly_TealPlaidLargeSideBow.label>청록 체크 큰 옆 리본</Lilly_TealPlaidLargeSideBow.label>
+  <Lilly_SkyBluePlaidSideBow.label>하늘색 체크 옆 리본</Lilly_SkyBluePlaidSideBow.label>
+  <Lilly_BlackLargeBackBow.label>검은 큰 뒷 리본</Lilly_BlackLargeBackBow.label>
+  <Lilly_WhiteMagentaTrimBeltedDress.label>마젠타 장식 화이트 벨트 드레스</Lilly_WhiteMagentaTrimBeltedDress.label>
+  <Lilly_WhitePinkBowTieredMiniDress.label>핑크 리본 화이트 티어드 미니 드레스</Lilly_WhitePinkBowTieredMiniDress.label>
+  <Lilly_TealDiamondCutoutShawlDress.label>다이아 컷아웃 청록 숄 드레스</Lilly_TealDiamondCutoutShawlDress.label>
+  <Lilly_BlackGoldGradientShawlDress.label>그라데이션 숄 블랙 골드 드레스</Lilly_BlackGoldGradientShawlDress.label>
+  <Lilly_WhiteGoldDiamondSlitGown.label>골드 다이아 슬릿 화이트 가운</Lilly_WhiteGoldDiamondSlitGown.label>
+  <Lilly_BlackBowCreamCardiganLongDress.label>크림 가디건 블랙 리본 롱 드레스</Lilly_BlackBowCreamCardiganLongDress.label>
+  <Lilly_PinkBigBowHairRibbon.label>핑크 빅 리본 헤어 리본</Lilly_PinkBigBowHairRibbon.label>
+  <Lilly_GoldLatticeHeadband.label>골드 격자 머리띠</Lilly_GoldLatticeHeadband.label>
+  <Lilly_GoldTwinHornHeaddress.label>골드 쌍뿔 머리 장식</Lilly_GoldTwinHornHeaddress.label>
+  <Lilly_BlackBigBowBeret.label>블랙 빅 리본 베레</Lilly_BlackBigBowBeret.label>
+  <Lilly_WhiteLavenderCorsetBodysuit.label>흰색 라벤더 코르셋 바디수트</Lilly_WhiteLavenderCorsetBodysuit.label>
+  <Lilly_SilverLavenderBowHairpin.label>은색 라벤더 리본 헤어핀</Lilly_SilverLavenderBowHairpin.label>
+  <Lilly_WhiteHeartGemStraplessBridalDress.label>흰색 하트 보석 스트랩리스 웨딩드레스</Lilly_WhiteHeartGemStraplessBridalDress.label>
+  <Lilly_SilverGemFeatherVeilHeaddress.label>은색 보석 깃털 베일 머리장식</Lilly_SilverGemFeatherVeilHeaddress.label>
+  <Lilly_WhiteBlueCraneObiOffShoulderSet.label>백청 학 오비 오프숄더 세트</Lilly_WhiteBlueCraneObiOffShoulderSet.label>
+  <Lilly_WhitePinkWingFlowerHairOrnament.label>백핑크 날개꽃 머리장식</Lilly_WhitePinkWingFlowerHairOrnament.label>
+  <Lilly_WhiteOffShoulderBowBridalDress.label>화이트 오프숄더 리본 브라이덜 드레스</Lilly_WhiteOffShoulderBowBridalDress.label>
+  <Lilly_WhiteFloralLaceBridalVeil.label>화이트 플로럴 레이스 브라이덜 베일</Lilly_WhiteFloralLaceBridalVeil.label>
+  <Lilly_PurpleOffShoulderCorsetApronDress.label>보라 오프숄더 코르셋 에이프런 드레스</Lilly_PurpleOffShoulderCorsetApronDress.label>
+  <Lilly_PurpleRoseFrillBonnet.label>보라 장미 프릴 보닛</Lilly_PurpleRoseFrillBonnet.label>
+  <Lilly_RedGoldHalterQipaoLongDress.label>붉은 금자수 홀터 치파오 롱드레스</Lilly_RedGoldHalterQipaoLongDress.label>
+  <Lilly_PaleBlueOffShoulderBellSleeveSlitGown.label>연파랑 오프숄더 벨소매 슬릿 가운</Lilly_PaleBlueOffShoulderBellSleeveSlitGown.label>
+  <Lilly_WhiteLaceCamisoleBlueSkirtSet.label>흰 레이스 캐미솔 파란 스커트 세트</Lilly_WhiteLaceCamisoleBlueSkirtSet.label>
+  <Lilly_BeigeOffShoulderOversizedJacket.label>베이지 오프숄더 오버사이즈 재킷</Lilly_BeigeOffShoulderOversizedJacket.label>
+  <Lilly_BlueFeatherBlackHairpin.label>파란 깃털 검정 헤어핀</Lilly_BlueFeatherBlackHairpin.label>
+  <Lilly_BlackTealTrimFrillMaidDress.label>검정 청록 장식 프릴 메이드 드레스</Lilly_BlackTealTrimFrillMaidDress.label>
+  <Lilly_BlackBearBlueEyeHairpin.label>검정 곰 파란 눈 헤어핀</Lilly_BlackBearBlueEyeHairpin.label>
+</LanguageData>
