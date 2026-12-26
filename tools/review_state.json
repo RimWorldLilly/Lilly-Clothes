@@ -360,155 +360,26 @@
   "WhiteJacketNavySailorSkirtSet",
   "WhiteKnitOffShoulderDress",
   "WhiteNavyQipaoLongDress",
-  "WhiteNavyBowDress"
+  "WhiteNavyBowDress",
+  "WhiteNavyChineseCapeDress",
+  "WhiteNavySailorSkirtSet",
+  "WhitePinkBowOffShoulderDress",
+  "WhitePinkGoldLongCoatDress",
+  "WhitePinkRibbonOffShoulderDress",
+  "WhiteRedCatSailorUniform",
+  "WhiteRedPurpleLayeredIdolDress",
+  "WhiteRibbonCardiganPlaidSkirtSet",
+  "WhiteShirtBlackSkirtUniformSet",
+  "WhiteShirtBurgundySkirtUniform",
+  "WhiteSkyFrillIdolDress",
+  "WhiteSkyFrillRibbonDress",
+  "WhiteSkyRibbonFrillDress",
+  "WhiteSkyTechJacketSet",
+  "WhiteSweaterBluePlaidSkirtSet",
+  "WhiteSweaterPlaidSkirtSet"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "WhitePinkSailorIdolDress",
-   "kind": "clothing",
-   "time": 1798270336.0193477
-  },
-  {
-   "name": "WhiteRedCatSailorUniform",
-   "kind": "clothing",
-   "time": 1798270337.6350858
-  },
-  {
-   "name": "WhiteRedPurpleLayeredIdolDress",
-   "kind": "clothing",
-   "time": 1798270339.2026355
-  },
-  {
-   "name": "WhiteRibbonCardiganPlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798270339.786912
-  },
-  {
-   "name": "WhiteSailorGreyPlaidSkirtUniform",
-   "kind": "clothing",
-   "time": 1798270341.0507498
-  },
-  {
-   "name": "WhiteShirtBlackSkirtUniformSet",
-   "kind": "clothing",
-   "time": 1798270341.9311903
-  },
-  {
-   "name": "WhiteShirtBurgundySkirtUniform",
-   "kind": "clothing",
-   "time": 1798270342.3629835
-  },
-  {
-   "name": "WhiteSkyCatMaidDress",
-   "kind": "clothing",
-   "time": 1798270343.6353087
-  },
-  {
-   "name": "WhiteSkyFrillIdolDress",
-   "kind": "clothing",
-   "time": 1798270343.9948974
-  },
-  {
-   "name": "WhiteSkyFrillRibbonDress",
-   "kind": "clothing",
-   "time": 1798270344.4428725
-  },
-  {
-   "name": "WhiteSkyRibbonFrillDress",
-   "kind": "clothing",
-   "time": 1798270344.8910725
-  },
-  {
-   "name": "WhiteSkyTechJacketSet",
-   "kind": "clothing",
-   "time": 1798270345.738924
-  },
-  {
-   "name": "WhiteSweaterBluePlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798270346.667185
-  },
-  {
-   "name": "WhiteSweaterPlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798270347.2594926
-  },
-  {
-   "name": "WhiteTieredCoatDress",
-   "kind": "clothing",
-   "time": 1798270347.7549021
-  },
-  {
-   "name": "WhiteWeddingDress",
-   "kind": "clothing",
-   "time": 1798270348.3788583
-  },
-  {
-   "name": "WineCapeDress",
-   "kind": "clothing",
-   "time": 1798270349.9389026
-  },
-  {
-   "name": "WineSailorDress",
-   "kind": "clothing",
-   "time": 1798270350.7632473
-  },
-  {
-   "name": "BlackBigBowBeret",
-   "kind": "headwear",
-   "time": 1798270360.7631235
-  },
-  {
-   "name": "BlackLargeBackBow",
-   "kind": "headwear",
-   "time": 1798270364.71518
-  },
-  {
-   "name": "BlackPinkWitchHat",
-   "kind": "headwear",
-   "time": 1798270366.6111171
-  },
-  {
-   "name": "BlackSideBowHeadband",
-   "kind": "headwear",
-   "time": 1798270371.3159614
-  },
-  {
-   "name": "BlackStripedBowHat",
-   "kind": "headwear",
-   "time": 1798270372.9395173
-  },
-  {
-   "name": "BlueFeatherBlackHairpin",
-   "kind": "headwear",
-   "time": 1798270387.7636967
-  },
-  {
-   "name": "BurgundyBigBow",
-   "kind": "headwear",
-   "time": 1798270397.9237056
-  },
-  {
-   "name": "GreyPlaidBeret",
-   "kind": "headwear",
-   "time": 1798270410.627914
-  },
-  {
-   "name": "HeartCatMaidHeaddress",
-   "kind": "headwear",
-   "time": 1798270411.8599732
-  },
-  {
-   "name": "NavyPurpleBowHeaddress",
-   "kind": "headwear",
-   "time": 1798270413.2760906
-  },
-  {
-   "name": "OffShoulderMaidHeaddress",
-   "kind": "headwear",
-   "time": 1798270416.9884365
-  },
   {
    "name": "PinkCheckSailorBeret",
    "kind": "headwear",
@@ -968,6 +839,16 @@
    "name": "WhiteNavyCatEarDress",
    "kind": "clothing",
    "time": 1798292977.2707732
+  },
+  {
+   "name": "WhitePinkHeartMaidDress",
+   "kind": "clothing",
+   "time": 1798294485.2192435
+  },
+  {
+   "name": "WhitePinkSailorIdolDress",
+   "kind": "clothing",
+   "time": 1798294589.500785
   }
  ],
  "instructions": [],
@@ -15465,6 +15346,235 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798293201.7642906
+  },
+  {
+   "action": "pass",
+   "name": "WhiteNavyChineseCapeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteNavyChineseCapeDress",
+    "docs\\previews\\clothing\\WhiteNavyChineseCapeDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294337.8618815
+  },
+  {
+   "action": "pass",
+   "name": "WhiteNavySailorSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteNavySailorSkirtSet",
+    "docs\\previews\\clothing\\WhiteNavySailorSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294369.21034
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkBowOffShoulderDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkBowOffShoulderDress",
+    "docs\\previews\\clothing\\WhitePinkBowOffShoulderDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294428.050992
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkGoldLongCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkGoldLongCoatDress",
+    "docs\\previews\\clothing\\WhitePinkGoldLongCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294468.9303644
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkHeartMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798294485.2192447
+  },
+  {
+   "action": "instruction",
+   "name": "WhitePinkKimonoMaidDress",
+   "kind": "clothing",
+   "text": "치마가 안예뻐",
+   "was_failed": false,
+   "time": 1798294538.3483896
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkRibbonOffShoulderDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkRibbonOffShoulderDress",
+    "docs\\previews\\clothing\\WhitePinkRibbonOffShoulderDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294586.6187346
+  },
+  {
+   "action": "remake",
+   "name": "WhitePinkSailorIdolDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798294589.5007865
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRedCatSailorUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRedCatSailorUniform",
+    "docs\\previews\\clothing\\WhiteRedCatSailorUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294621.3263347
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRedPurpleLayeredIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRedPurpleLayeredIdolDress",
+    "docs\\previews\\clothing\\WhiteRedPurpleLayeredIdolDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294649.7860086
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRibbonCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRibbonCardiganPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteRibbonCardiganPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294670.0081587
+  },
+  {
+   "action": "delete",
+   "name": "WhiteSailorGreyPlaidSkirtUniform",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261226-231821_WhiteSailorGreyPlaidSkirtUniform",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSailorGreyPlaidSkirtUniform",
+    "docs\\previews\\clothing\\WhiteSailorGreyPlaidSkirtUniform.png"
+   ],
+   "injected": {},
+   "time": 1798294701.7589188
+  },
+  {
+   "action": "pass",
+   "name": "WhiteShirtBlackSkirtUniformSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteShirtBlackSkirtUniformSet",
+    "docs\\previews\\clothing\\WhiteShirtBlackSkirtUniformSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294718.4042685
+  },
+  {
+   "action": "pass",
+   "name": "WhiteShirtBurgundySkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteShirtBurgundySkirtUniform",
+    "docs\\previews\\clothing\\WhiteShirtBurgundySkirtUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294734.9122522
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSkyFrillIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSkyFrillIdolDress",
+    "docs\\previews\\clothing\\WhiteSkyFrillIdolDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294798.4864345
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSkyFrillRibbonDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSkyFrillRibbonDress",
+    "docs\\previews\\clothing\\WhiteSkyFrillRibbonDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294822.2869234
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSkyRibbonFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSkyRibbonFrillDress",
+    "docs\\previews\\clothing\\WhiteSkyRibbonFrillDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294840.5367832
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSkyTechJacketSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSkyTechJacketSet",
+    "docs\\previews\\clothing\\WhiteSkyTechJacketSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294864.444854
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSweaterBluePlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSweaterBluePlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteSweaterBluePlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798294878.2991588
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSweaterPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSweaterPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteSweaterPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798295598.4537854
   }
  ],
  "coord_done": [
