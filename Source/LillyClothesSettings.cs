@@ -538,6 +538,8 @@ public sealed class LillyClothesSettings : ModSettings
         {
             Id = item.Id,
             Description = item.Description,
+            ApplyTargetDefNames = new List<string>(item.ApplyTargetDefNames ?? new List<string>()),
+            ApplyTargetSelectionInitialized = item.ApplyTargetSelectionInitialized,
             OverrideDescription = item.OverrideDescription,
             CustomDescription = item.CustomDescription,
             AppendLabelSuffix = item.AppendLabelSuffix,
