@@ -1548,6 +1548,9 @@ def audit_all(root, write_previews=True):
                             issues.append(f"{d} 폭 {width:.0f} 좁음")
                         if abs(center - 128) > 8:
                             issues.append(f"{d} 중심 x{center:.0f} 치우침")
+                    if d == "east" and abs(center - 119) > 10:
+                        # 세운 몸통(중심 x126.5)을 기울인 게임 몸통 중심 x119 기준
+                        issues.append(f"east 중심 x{center:.0f} 몸통 중심 x119에서 치우침")
                 elif item.kind == "hair":
                     if img.size != (256, 256):
                         issues.append(
@@ -2259,6 +2262,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh("좌표 보정 완료")
             return
         item, cand = coord["cands"][coord["index"]]
+        if not all(item.tex_path(d).exists() for d in DIRS):
+            coord["index"] += 1  # 삭제/이동된 후보 건너뜀
+            load_coord()
+            return
         w = cand["width"]
         transforms = {}
         for d in DIRS:

@@ -310,25 +310,13 @@
   "BlackBlazerPlaidVestUniform",
   "BlackGoldMilitaryCapeDress",
   "NavySailorTieUniform",
-  "NavySweaterScarfPlaidSkirtSet"
+  "NavySweaterScarfPlaidSkirtSet",
+  "NavyWhiteApronLongDress",
+  "PinkBearFurCoat",
+  "PinkBlouseBlackSkirtSet"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "PinkBearFurCoat",
-   "kind": "clothing",
-   "time": 1798270048.8550434
-  },
-  {
-   "name": "PinkBlouseBlackSkirtSet",
-   "kind": "clothing",
-   "time": 1798270049.935174
-  },
-  {
-   "name": "PinkBlouseGreyPlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798270050.4066677
-  },
   {
    "name": "PinkBlueIdolDress",
    "kind": "clothing",
@@ -14922,6 +14910,45 @@
    "kind": "clothing",
    "was_failed": false,
    "time": 1798287450.8645246
+  },
+  {
+   "action": "pass",
+   "name": "NavyWhiteApronLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyWhiteApronLongDress",
+    "Defs\\Apparel\\General\\Apparel_NavyWhiteApronLongDress.xml",
+    "docs\\previews\\clothing\\NavyWhiteApronLongDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798287790.6844068
+  },
+  {
+   "action": "pass",
+   "name": "PinkBearFurCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBearFurCoat",
+    "Defs\\Apparel\\General\\Apparel_PinkBearFurCoat.xml",
+    "docs\\previews\\clothing\\PinkBearFurCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798287799.2195988
+  },
+  {
+   "action": "pass",
+   "name": "PinkBlouseBlackSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBlouseBlackSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_PinkBlouseBlackSkirtSet.xml",
+    "docs\\previews\\clothing\\PinkBlouseBlackSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798287807.3865018
   }
  ],
  "coord_done": [
