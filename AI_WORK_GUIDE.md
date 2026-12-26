@@ -472,15 +472,14 @@
 - 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).
 
 
-## Random Texture Apparel configuration
+## Random Apparel add-on integration
 
-- The single random apparel Def is `LillyClothes_RandomTextureApparel`.
-- `LillyClothesSettings.RandomTextureSourceDefNames` stores source apparel DefNames selected in Mod Options. Sample entries are seeded once after Def loading; an intentionally empty pool stays empty.
-- `RandomTextureComp` stores the selected source DefName per Thing and serializes it. It must never roll again during rendering or after reloading a save.
-- The picker has a mod filter at left, apparel texture tile grid at right, and direction switches above the grid. Source changes affect only newly created items.
-- Reuse only source apparel graphics. Never copy source stats, recipe maker, materials, apparel layers, comps, or other Def properties. Configure the random apparel's stats through the existing Lilly Framework apparel preset manager.
-- Preview and worn path resolution uses the source `wornGraphicPath`, preferring the pawn body type suffix, then Thin, when directional textures exist.
-- Dye permissions use clickable full apparel tiles with selected highlighting, not child checkboxes.
+- Random apparel runtime code, its ThingDef, source pool, item component, and worn-graphic patch are owned by the separate repository Lilly Random Apparel (PackageId: Lilly.RandomApparel).
+- The legacy fields RandomTextureSourceDefNames and RandomTextureSourceDefsInitialized remain serialized only so the add-on can migrate settings from older Lilly-Clothes ModSettings. Do not initialize or edit the pool in this repository.
+- The random apparel ThingDef keeps the legacy DefName LillyClothes_RandomTextureApparel so saved item references remain valid when the add-on is installed.
+- The add-on keeps the item Scribe keys lillyRandomTextureSourceDefName and lillyRandomTexturePath. Do not change them without a migration.
+- The Framework host exposes the add-on's UI through the public EquipmentSettingsTab custom-tab API using reflection. Do not add a hard project reference to the random apparel assembly or modify Lilly Framework for this consumer-specific integration.
+- The add-on's source pool manager is shown as a tab in the Lilly-Clothes Apparel Preset Manager. Its preview body type and direction controls share one top row and refresh the full tile grid. These preview selections must not change the random source pool or saved appearance of existing items.
 
 ## Remove all Lilly-Clothes recipe Bills
 
