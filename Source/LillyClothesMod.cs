@@ -24,7 +24,6 @@ public sealed class LillyClothesMod : Mod
     {
         Settings.CopyFrom(source);
         Settings.EnsureDefaults();
-        Settings.EnsureRandomTextureSourceDefaults(Content);
         Settings.EnsureColorableApparelDefaults(Content);
         LillyClothesFrameworkPresetMigration.MigrateIfNeeded(Settings, Content);
         frameworkSettingsHost.ApplyTargets(frameworkSettingsHost.GetTargets().ToList());
@@ -43,12 +42,11 @@ public sealed class LillyClothesMod : Mod
         LongEventHandler.ExecuteWhenFinished(() =>
         {
             Settings.EnsureDefaults();
-            bool randomTextureDefaultsInitialized = Settings.EnsureRandomTextureSourceDefaults(Content);
             bool colorSettingsMigrated = Settings.EnsureColorableApparelDefaults(Content);
             bool migrated = LillyClothesFrameworkPresetMigration.MigrateIfNeeded(Settings, Content);
             List<ThingDef> apparel = frameworkSettingsHost.GetTargets().ToList();
             frameworkSettingsHost.ApplyTargets(apparel);
-            if (randomTextureDefaultsInitialized || colorSettingsMigrated || migrated || apparel.Count > 0)
+            if (colorSettingsMigrated || migrated || apparel.Count > 0)
                 WriteSettings();
         });
     }
@@ -192,17 +190,6 @@ public sealed class LillyClothesMod : Mod
             Find.WindowStack.Add(new ApparelColorSettingsWindow(this));
         }
 
-        toolButtonY += toolButtonHeight + toolButtonGap;
-        UnityEngine.Rect randomTextureButtonRect = new(
-            toolsContent.x, toolButtonY, toolsContent.width, toolButtonHeight);
-        TooltipHandler.TipRegion(randomTextureButtonRect,
-            "LillyClothes_OpenRandomTextureSettingsTooltip".Translate());
-        if (Widgets.ButtonText(randomTextureButtonRect,
-            "LillyClothes_OpenRandomTextureSettings".Translate()))
-        {
-            Find.WindowStack.Add(new RandomTextureSettingsWindow(this));
-        }
-
         // Global actions are outside the three columns and span the full settings width.
         float footerY = inRect.yMax - actionButtonHeight;
         float halfButtonWidth = (inRect.width - actionButtonGap) * 0.5f;
@@ -258,11 +245,6 @@ public sealed class LillyClothesMod : Mod
     private void SetBulkRecipeBillMode(LillyClothesBulkRecipeBillMode mode)
     {
         Settings.BulkRecipeBillMode = mode;
-        WriteSettings();
-    }
-
-    internal void SaveRandomTextureSettings()
-    {
         WriteSettings();
     }
 
