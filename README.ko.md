@@ -40,7 +40,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 ## Lilly Framework 공통 의상 설정
 
-공통 의상 설정 창은 필수 의존성 [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework)의 `EquipmentSettingsWindow`를 사용합니다. Stats는 독립 탭에 배치되며 General, Thing Categories, Trade Tags, Crafting Materials, Crafting Options, Recipe Worktables, Apparel Tags, Body Parts, Apparel Layers, Apparel Appearance 탭을 제공합니다. 기존 프리셋·대상 할당·분류·스탯·탭/목록/공통 스탯 템플릿은 첫 실행 시 Framework 프리셋 라이브러리로 자동 이관됩니다.
+공통 의상 설정 창은 필수 의존성 [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework)의 `EquipmentSettingsWindow`를 사용합니다. **적용 대상**은 좌우 분할 패널이 아닌 Framework 공통 탭으로 제공되며, 같은 전체 너비 화면에서 대상 선택 탭과 의상 설정 탭을 전환합니다. Stats는 독립 탭에 배치되며 General, Thing Categories, Trade Tags, Crafting Materials, Crafting Options, Recipe Worktables, Apparel Tags, Body Parts, Apparel Layers, Apparel Appearance 탭을 제공합니다. 기존 프리셋·대상 할당·분류·스탯·탭/목록/공통 스탯 템플릿은 첫 실행 시 Framework 프리셋 라이브러리로 자동 이관됩니다.
 
 모든 의류·헤드웨어에 `LillyClothes_PresetCategory`를 런타임에도 보장하고 저장고 카테고리 하위 항목과 캐시를 갱신합니다.
 

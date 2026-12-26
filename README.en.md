@@ -40,7 +40,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 
 ## Lilly Framework apparel settings
 
-The shared settings window uses the required [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework) `EquipmentSettingsWindow`. Stats have a dedicated tab, separate from General, Thing Categories, Trade Tags, Crafting Materials, Crafting Options, Recipe Worktables, Apparel Tags, Body Parts, Apparel Layers, and Apparel Appearance. Existing presets, target assignments, categories, stats, and tab/list/common-stat templates are migrated to the Framework preset library on first launch.
+The shared settings window uses the required [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework) `EquipmentSettingsWindow`. **Targets** is a Framework tab rather than a side-by-side panel, so target selection and apparel settings share the full-width window and are switched through tabs. Stats have a dedicated tab, separate from General, Thing Categories, Trade Tags, Crafting Materials, Crafting Options, Recipe Worktables, Apparel Tags, Body Parts, Apparel Layers, and Apparel Appearance. Existing presets, target assignments, categories, stats, and tab/list/common-stat templates are migrated to the Framework preset library on first launch.
 
 Every Lilly-Clothes apparel and headwear Def retains `LillyClothes_PresetCategory` at runtime, followed by a refresh of category children and storage caches.
 

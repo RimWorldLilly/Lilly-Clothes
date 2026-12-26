@@ -282,6 +282,7 @@
 ### 적용 범위 및 구조
 
 - 프리셋 편집 UI는 `Source/UI/ApparelPresetEditorWindow.cs`다. 기존 단일 공통 설정 UI `Source/UI/ApparelSettingsWindow.cs`는 호환을 위해 파일을 유지하지만 Mod Settings에서 새 프리셋 편집 창을 연다.
+- 공통 설정의 적용 대상 선택은 Lilly Framework의 `EquipmentSettingsTabIds.TargetPicker` 탭에서 제공한다. 좌우 분할 UI를 Clothes 쪽에 별도로 구현하지 말고 Framework의 공통 탭 동작을 유지한다.
 - 프리셋 모델과 목록·탭·공통 스탯 템플릿은 `Source/Settings/LillyClothesApparelPreset.cs` (또는 같은 namespace의 모델 파일) 및 `Source/LillyClothesSettings.cs`에 둔다. 프리셋 원본 복원과 Def 적용은 `Source/Generation/LillyClothesApparelSettingsApplier.cs`가 담당한다.
 - 적용대상은 `ThingDef.apparel != null`이고 `ThingDef.modContentPack == LillyClothesMod.ContentPack`인 현재 Lilly-Clothes Def만 포함한다. 헤어스타일 `HairDef`, 타 모드의 의류 및 별도 복제 Def는 절대로 대상에 넣지 않는다.
 - 이 기능은 기존 ThingDef를 직접 수정한다. 새로운 ThingDef를 생성하거나 DefName을 바꾸거나 의류를 복제하지 않는다. 복제 모드에서 쓰던 DefName 접두사는 이 UI에서 제외한다.
