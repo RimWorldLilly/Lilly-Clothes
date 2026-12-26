@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Lilly.Clothes.Patches;
 using RimWorld;
 using UnityEngine;
 using Verse;
