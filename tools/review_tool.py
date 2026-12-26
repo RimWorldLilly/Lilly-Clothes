@@ -38,10 +38,16 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            옷 위에, 모자는 샘플 헤어 위에 그려서 보여준다. 헤어 항목
            판정 때는 후보 헤어 자체를 숨겼다 보여준다. 샘플 헤어는
            화면 합성에만 쓰고 저장되는 프리뷰에는 넣지 않는다.
-  O        설정창: 유사도 해시 크기와 검사 거리값(기준 이내 비율)을
-           바꿔 tools/review_settings.json 에 저장한다. 다음 실행 때도
-           저장된 값을 쓴다. 해시 캐시는 크기별로 따로 보관되므로,
-           예전 크기로 되돌리면 그때 캐시를 다시 쓴다.
+  O        설정창: 유사도 해시 크기, 검사 거리값(기준 이내 비율),
+           헤어 투명도와 바디 투명도를 각각 바꿔
+           tools/review_settings.json 에 저장한다. 다음 실행 때도
+           저장된 값을 쓴다. 투명도는 화면 합성에만 적용되고 저장되는
+           프리뷰에는 적용되지 않는다 (0% 불투명, 100% 완전 투명).
+           헤어 투명도는 샘플 헤어와 헤어 항목에, 바디 투명도는
+           몸/얼굴 기준 png에 적용된다. 아래 절반의 기존 몸 반투명
+           25%에는 바디 투명도가 추가로 곱해진다.
+           해시 캐시는 크기별로 따로 보관되므로, 예전 크기로
+           되돌리면 그때 캐시를 다시 쓴다.
   [판정 모드]
   S        통과/성공: 반영 전에 본 폴더 기존 항목(같은 종류)과 이미지
            해시로 비교해, 기준 이내로 비슷한 항목이 있으면 그 프리뷰를
@@ -83,9 +89,23 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
   ESC      편집-이동 모드로
 실행: py -3 tools\\review_tool.py   (Pillow 필요: py -3 -m pip install Pillow)
 상태 파일: tools/review_state.json
+판정 프리뷰 오른쪽에는 원본 이미지를 함께 보여준다. 원본은
+tools/original_sources.tsv (항목명<TAB>파일명 또는 절대경로) 매핑으로
+C:\\Users\\lilly\\Downloads\\dress 와 그 bak 하위 폴더에서 찾고,
+매핑이 없으면 docs/originals/<항목명>.* 를 찾는다. 못 찾으면
+오른쪽에 "원본 없음"으로 표시한다. 새 항목을 만들 때는 이 매핑에
+원본 파일명을 한 줄 추가하면 된다.
+옷/모자/헤어를 만들 때는 시작할 때
+  py -3 tools\review_tool.py --creation-start <이름>
+끝날 때
+  py -3 tools\review_tool.py --creation-finish <이름>
+으로 걸린 시간을 tools/creation_times.json 에 기록한다. 직접 초를
+알면 --record-creation-time <이름> <초> 로 기록할 수 있다.
+기록된 제작 시간은 판정/편집창 상단 상태 줄에 표시된다.
 """
 import argparse
 import colorsys
+import datetime
 import json
 import os
 import re
@@ -115,12 +135,22 @@ SIMILARITY_THRESHOLD = 0.20
 DEFAULT_HASH_SIZE = 8
 HASH_SIZE_CHOICES = (4, 8, 12, 16, 20, 24, 32)
 HASH_CACHE_VERSION = 3
+# 화면 합성용 불투명도 기본값 (1=불투명). 설정창에서는 투명도 %로
+# 보여준다 (투명도 0% = 불투명도 1, 투명도 100% = 불투명도 0).
+DEFAULT_HAIR_OPACITY = 1.0
+DEFAULT_BODY_OPACITY = 1.0
 SETTINGS_FILENAME = "review_settings.json"
+ORIGINAL_SOURCES_FILENAME = "original_sources.tsv"
+CREATION_TIMES_FILENAME = "creation_times.json"
+ORIGINAL_DIRS = (Path(r"C:\Users\lilly\Downloads\dress"),
+                 Path(r"C:\Users\lilly\Downloads\dress\bak"))
 
 
 def default_settings():
     return {"hash_size": DEFAULT_HASH_SIZE,
-            "similarity_threshold": SIMILARITY_THRESHOLD}
+            "similarity_threshold": SIMILARITY_THRESHOLD,
+            "hair_opacity": DEFAULT_HAIR_OPACITY,
+            "body_opacity": DEFAULT_BODY_OPACITY}
 
 
 def normalize_settings(data):
@@ -141,6 +171,14 @@ def normalize_settings(data):
         threshold = SIMILARITY_THRESHOLD
     if 0 <= threshold <= 1:
         settings["similarity_threshold"] = threshold
+    for key, default in (("hair_opacity", DEFAULT_HAIR_OPACITY),
+                         ("body_opacity", DEFAULT_BODY_OPACITY)):
+        try:
+            opacity = float(data.get(key, default))
+        except (TypeError, ValueError):
+            opacity = default
+        if 0 <= opacity <= 1:
+            settings[key] = round(opacity, 4)
     return settings
 
 
@@ -164,6 +202,138 @@ def save_settings(path, settings):
     path.write_text(json.dumps(normalized, ensure_ascii=False, indent=1),
                     encoding="utf-8")
     return normalized
+
+
+# ---------------------------------------------------------------- 제작 시간
+def creation_times_path(root):
+    return Path(root) / "tools" / CREATION_TIMES_FILENAME
+
+
+def load_creation_times(root):
+    """tools/creation_times.json 의 제작 시간 기록.
+
+    {"items": {이름: {"seconds": 초, "recorded_at": ISO시각}},
+     "pending": {이름: 시작 ISO시각}}
+    """
+    path = creation_times_path(root)
+    data = {"items": {}, "pending": {}}
+    if path.exists():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            loaded = None
+        if isinstance(loaded, dict):
+            if isinstance(loaded.get("items"), dict):
+                data["items"] = loaded["items"]
+            if isinstance(loaded.get("pending"), dict):
+                data["pending"] = loaded["pending"]
+    return data
+
+
+def save_creation_times(root, data):
+    path = creation_times_path(root)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1),
+                    encoding="utf-8")
+    return path
+
+
+def format_duration(seconds):
+    """초를 '1시간 2분 3초' 식으로. 기록이 없으면 '기록 없음'."""
+    try:
+        total = int(round(float(seconds)))
+    except (TypeError, ValueError):
+        return "기록 없음"
+    if total < 0:
+        return "기록 없음"
+    hours, rest = divmod(total, 3600)
+    minutes, secs = divmod(rest, 60)
+    parts = []
+    if hours:
+        parts.append(f"{hours}시간")
+    if minutes:
+        parts.append(f"{minutes}분")
+    if secs or not parts:
+        parts.append(f"{secs}초")
+    return " ".join(parts)
+
+
+def creation_time_text(root, name):
+    entry = load_creation_times(root)["items"].get(name)
+    if not isinstance(entry, dict):
+        return "기록 없음"
+    return format_duration(entry.get("seconds"))
+
+
+def record_creation_time(root, name, seconds):
+    seconds = float(seconds)
+    if seconds < 0:
+        raise ValueError("제작 시간은 0초 이상이어야 합니다")
+    data = load_creation_times(root)
+    data["items"][name] = {
+        "seconds": round(seconds, 1),
+        "recorded_at": datetime.datetime.now().astimezone().isoformat(
+            timespec="seconds"),
+    }
+    data["pending"].pop(name, None)
+    save_creation_times(root, data)
+    return data["items"][name]["seconds"]
+
+
+def start_creation(root, name):
+    data = load_creation_times(root)
+    data["pending"][name] = datetime.datetime.now().astimezone().isoformat(
+        timespec="seconds")
+    save_creation_times(root, data)
+    return data["pending"][name]
+
+
+def finish_creation(root, name):
+    data = load_creation_times(root)
+    started = data["pending"].get(name)
+    if not started:
+        raise ValueError(f"시작 기록 없음: {name} "
+                         "(--creation-start 를 먼저 실행)")
+    start = datetime.datetime.fromisoformat(started)
+    seconds = (datetime.datetime.now().astimezone() - start).total_seconds()
+    return record_creation_time(root, name, max(0.0, seconds))
+
+
+# ---------------------------------------------------------------- 원본 이미지
+def load_original_sources(root):
+    """tools/original_sources.tsv 의 항목명 -> 원본 파일명/경로 매핑."""
+    path = Path(root) / "tools" / ORIGINAL_SOURCES_FILENAME
+    sources = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8",
+                                   errors="ignore").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "\t" not in line:
+                continue
+            name, source = line.split("\t", 1)
+            sources[name.strip()] = source.strip()
+    return sources
+
+
+def find_original(item, sources):
+    """항목의 원본 이미지 경로. 못 찾으면 None."""
+    source = sources.get(item.name)
+    if source:
+        candidate = Path(source)
+        if candidate.is_absolute():
+            if candidate.exists():
+                return candidate
+        else:
+            for folder in ORIGINAL_DIRS:
+                if (folder / candidate.name).exists():
+                    return folder / candidate.name
+    for base in (item.root, Path(item.root).parent / "Lilly-Clothes"):
+        folder = base / "docs" / "originals"
+        if folder.is_dir():
+            for ext in (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"):
+                if (folder / f"{item.name}{ext}").exists():
+                    return folder / f"{item.name}{ext}"
+    return None
 
 
 # ---------------------------------------------------------------- 항목 탐색
@@ -1089,10 +1259,19 @@ def tilt_pivot(item, direction, size):
     return (w / 2, w * frac)
 
 
-def ghost(img):
+def with_opacity(img, opacity):
+    """알파에 불투명도(0~1)를 곱한 복사본. 1이면 그대로 돌려준다."""
+    opacity = max(0.0, min(1.0, float(opacity)))
     img = img.convert("RGBA")
-    img.putalpha(img.getchannel("A").point(lambda v: round(v * GHOST)))
+    if opacity >= 0.999:
+        return img
+    img.putalpha(img.getchannel("A").point(
+        lambda v: round(v * opacity)))
     return img
+
+
+def ghost(img, factor=GHOST):
+    return with_opacity(img, factor)
 
 
 class Composer:
@@ -1122,17 +1301,25 @@ class Composer:
         return self._load(path) if path.exists() else None
 
     def panel(self, item, direction, transform, bottom,
-              hair_visible=True, sample_hair=False):
+              hair_visible=True, sample_hair=False,
+              hair_opacity=DEFAULT_HAIR_OPACITY,
+              body_opacity=DEFAULT_BODY_OPACITY):
         """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선).
 
         sample_hair=True면 Matriarch 샘플 헤어를 화면 합성에만 얹는다
         (옷 위 / 모자 아래). hair_visible=False면 샘플 헤어를 숨기고,
         헤어 항목이면 후보 헤어 자체를 숨긴다.
+        hair_opacity는 샘플 헤어와 헤어 항목에, body_opacity는
+        몸/얼굴 기준 png에 곱해진다. 아래 절반은 기존 반투명
+        GHOST에 body_opacity가 추가로 곱해진다. 저장 프리뷰는
+        기본값(둘 다 불투명)으로 만들어 규격이 바뀌지 않는다.
         """
         cloth = Image.open(item.tex_path(direction)).convert("RGBA")
         if transform is not None and transform.changed:
             cloth = transform.apply_to_image(
                 cloth, pivot=tilt_pivot(item, direction, cloth.size))
+        if item.kind == "hair":
+            cloth = with_opacity(cloth, hair_opacity)
         s = cloth.width
         body, head = self.body(direction), self.head(direction)
         if s != 128:
@@ -1148,6 +1335,8 @@ class Composer:
             sample = self.sample_hair(direction)
             if sample is not None and sample.width != s:
                 sample = sample.resize((s, s), Image.LANCZOS)
+            if sample is not None:
+                sample = with_opacity(sample, hair_opacity)
         show_item = hair_visible or item.kind != "hair"
         panel = Image.new("RGBA", (s, int(s * 1.5)), (0, 0, 0, 0))
         if bottom:  # 아이템 뒤, 몸/머리 앞 반투명
@@ -1157,11 +1346,15 @@ class Composer:
                 panel.alpha_composite(cloth, (0, item_y))
             if sample is not None and item.kind != "headwear":
                 panel.alpha_composite(sample, (0, hy))   # 옷 위
-            panel.alpha_composite(ghost(body), (0, y))
-            panel.alpha_composite(ghost(head), (0, hy))
+            panel.alpha_composite(
+                ghost(body, GHOST * body_opacity), (0, y))
+            panel.alpha_composite(
+                ghost(head, GHOST * body_opacity), (0, hy))
         else:       # 몸/머리 뒤 불투명, 아이템 앞 불투명
-            panel.alpha_composite(body, (0, y))
-            panel.alpha_composite(head, (0, hy))
+            panel.alpha_composite(with_opacity(body, body_opacity),
+                                  (0, y))
+            panel.alpha_composite(with_opacity(head, body_opacity),
+                                  (0, hy))
             if sample is not None and item.kind == "headwear":
                 panel.alpha_composite(sample, (0, hy))   # 모자 아래
             if show_item:
@@ -1172,7 +1365,9 @@ class Composer:
         return panel.resize((192, 288), resize)
 
     def compose(self, item, transforms, hair_visible=True,
-                sample_hair=False):
+                sample_hair=False,
+                hair_opacity=DEFAULT_HAIR_OPACITY,
+                body_opacity=DEFAULT_BODY_OPACITY):
         """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선).
 
         기본값은 저장 프리뷰용이라 샘플 헤어를 넣지 않는다. 판정
@@ -1184,12 +1379,16 @@ class Composer:
             canvas.alpha_composite(
                 self.panel(item, d, t, bottom=False,
                            hair_visible=hair_visible,
-                           sample_hair=sample_hair),
+                           sample_hair=sample_hair,
+                           hair_opacity=hair_opacity,
+                           body_opacity=body_opacity),
                 (i * 192, 0))
             canvas.alpha_composite(
                 self.panel(item, d, t, bottom=True,
                            hair_visible=hair_visible,
-                           sample_hair=sample_hair),
+                           sample_hair=sample_hair,
+                           hair_opacity=hair_opacity,
+                           body_opacity=body_opacity),
                 (i * 192, 288))
         return canvas
 
@@ -1372,7 +1571,7 @@ def show_settings_dialog(parent, settings):
     settings = normalize_settings(settings)
     result = {"settings": None}
     dlg = tk.Toplevel(parent)
-    dlg.title("설정 - 유사 비교")
+    dlg.title("설정 - 유사 비교 / 투명도")
     dlg.configure(bg="#22242c")
     dlg.transient(parent)
     dlg.resizable(False, False)
@@ -1381,7 +1580,7 @@ def show_settings_dialog(parent, settings):
     threshold_var = tk.StringVar(
         value=f"{settings['similarity_threshold'] * 100:g}")
 
-    tk.Label(dlg, text="유사 비교 설정", bg="#22242c", fg="#ffffff",
+    tk.Label(dlg, text="유사 비교 / 투명도 설정", bg="#22242c", fg="#ffffff",
              font=("Malgun Gothic", 13, "bold"), anchor="w").pack(
                  fill="x", padx=14, pady=(12, 8))
 
@@ -1466,6 +1665,65 @@ def show_settings_dialog(parent, settings):
                   "값이 클수록 더 많이 비슷한 항목으로 잡힙니다.").pack(
                       fill="x", padx=14, pady=(0, 8))
 
+    # 투명도: 화면에는 투명도 %(0=불투명, 100=완전 투명)로 보여주고
+    # 저장값은 불투명도(1-투명도/100)로 바꾼다.
+    def opacity_controls(label_text, opacity):
+        transparency = (1 - opacity) * 100
+        var = tk.StringVar(value=f"{transparency:g}")
+        row = tk.Frame(dlg, bg="#22242c")
+        row.pack(fill="x", padx=14, pady=4)
+        tk.Label(row, text=label_text, bg="#22242c", fg="#ffffff",
+                 font=("Malgun Gothic", 11), width=18,
+                 anchor="w").pack(side="left")
+        spin = tk.Spinbox(row, from_=0, to=100, increment=1,
+                          textvariable=var, width=8,
+                          font=("Malgun Gothic", 11), justify="center")
+        spin.pack(side="left")
+        var.set(f"{transparency:g}")
+        tk.Label(row, text="% (0=불투명, 100=완전 투명)",
+                 bg="#22242c", fg="#8b8fa3",
+                 font=("Malgun Gothic", 10),
+                 anchor="w").pack(side="left", padx=(8, 0))
+        scale_var = tk.DoubleVar(value=transparency)
+        syncing = {"on": False}
+
+        def scale_changed(value):
+            if syncing["on"]:
+                return
+            syncing["on"] = True
+            var.set(f"{float(value):g}")
+            syncing["on"] = False
+
+        def var_changed(*_args):
+            if syncing["on"]:
+                return
+            try:
+                value = float(var.get())
+            except ValueError:
+                return
+            syncing["on"] = True
+            scale_var.set(max(0.0, min(100.0, value)))
+            syncing["on"] = False
+
+        var.trace_add("write", var_changed)
+        tk.Scale(dlg, from_=0, to=100, resolution=1,
+                 orient="horizontal", variable=scale_var,
+                 command=scale_changed, bg="#22242c", fg="#ffffff",
+                 highlightthickness=0, troughcolor="#343742",
+                 length=340).pack(fill="x", padx=14, pady=(0, 4))
+        return var, spin
+
+    hair_transparency_var, hair_spin = opacity_controls(
+        "헤어 투명도", settings["hair_opacity"])
+    body_transparency_var, body_spin = opacity_controls(
+        "바디 투명도", settings["body_opacity"])
+    tk.Label(dlg, bg="#22242c", fg="#8b8fa3", anchor="w", justify="left",
+             font=("Malgun Gothic", 10),
+             text="헤어 투명도는 샘플 헤어와 헤어 항목에, 바디 투명도는\n"
+                  "몸/얼굴에 적용됩니다. 화면에만 적용되고 저장 프리뷰는\n"
+                  "기존 규격(위 불투명 / 아래 몸 25%) 그대로입니다.").pack(
+                      fill="x", padx=14, pady=(0, 8))
+
     def choose_save():
         try:
             hash_size = int(hash_var.get())
@@ -1489,15 +1747,39 @@ def show_settings_dialog(parent, settings):
                 parent=dlg)
             threshold_spin.focus_set()
             return
+        transparencies = {}
+        for key, var, spin, label_text in (
+                ("hair_opacity", hair_transparency_var, hair_spin,
+                 "헤어 투명도"),
+                ("body_opacity", body_transparency_var, body_spin,
+                 "바디 투명도")):
+            try:
+                transparency = float(var.get())
+            except ValueError:
+                transparency = -1
+            if not 0 <= transparency <= 100:
+                messagebox.showerror(
+                    "설정 오류",
+                    f"{label_text}는 0~100% 사이여야 합니다.",
+                    parent=dlg)
+                spin.focus_set()
+                return
+            transparencies[key] = round(1 - transparency / 100, 4)
         result["settings"] = {
             "hash_size": hash_size,
-            "similarity_threshold": threshold_percent / 100}
+            "similarity_threshold": threshold_percent / 100,
+            "hair_opacity": transparencies["hair_opacity"],
+            "body_opacity": transparencies["body_opacity"]}
         dlg.destroy()
 
     def choose_default():
         defaults = default_settings()
         hash_var.set(str(defaults["hash_size"]))
         threshold_var.set(f"{defaults['similarity_threshold'] * 100:g}")
+        hair_transparency_var.set(
+            f"{(1 - defaults['hair_opacity']) * 100:g}")
+        body_transparency_var.set(
+            f"{(1 - defaults['body_opacity']) * 100:g}")
 
     buttons = tk.Frame(dlg, bg="#22242c")
     buttons.pack(fill="x", padx=14, pady=(4, 12))
@@ -1535,6 +1817,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         settings["hash_size"] = hash_size
     settings = normalize_settings(settings)
     composer = Composer(root)
+    original_sources = load_original_sources(root)
     queue = core.queue()
     state = {"index": 0, "mode": "judge",   # judge | move | size_x | size_y
              "dir": "south",
@@ -1571,9 +1854,24 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                          justify="left")
         label.pack(side="left", expand=True, fill="x")
         adjust_labels[d] = label
-    canvas = tk.Canvas(win, width=576, height=576, bg="#343742",
+    main_frame = tk.Frame(win, bg="#22242c")
+    main_frame.pack(padx=10, pady=6)
+    canvas = tk.Canvas(main_frame, width=576, height=576, bg="#343742",
                        highlightthickness=0)
-    canvas.pack(padx=10, pady=6)
+    canvas.pack(side="left")
+    original_frame = tk.Frame(main_frame, bg="#22242c")
+    original_frame.pack(side="left", padx=(10, 0))
+    original_title = tk.Label(original_frame, text="원본", bg="#22242c",
+                              fg="#ffffff", font=("Malgun Gothic", 11, "bold"),
+                              anchor="w")
+    original_title.pack(fill="x")
+    original_canvas = tk.Canvas(original_frame, width=576, height=576,
+                                bg="#343742", highlightthickness=0)
+    original_canvas.pack()
+    original_name = tk.Label(original_frame, text="", bg="#22242c",
+                             fg="#8b8fa3", font=("Malgun Gothic", 10),
+                             anchor="w")
+    original_name.pack(fill="x")
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · D 삭제 · F 실패/편집 · "
@@ -1586,7 +1884,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
         ("common", "[공통] 1/2/3 정/후/측면 선택 · Tab 샘플 헤어 표시/숨김 · "
                    "R 다시 만들기 · Q 지시 입력(처리 후 다음) · "
-                   "O 설정(해시 크기/검사 거리)"),
+                   "O 설정(해시 크기/검사 거리/헤어·바디 투명도)"),
     ]
     help_labels = {}
     for group, text in help_lines:
@@ -1596,7 +1894,45 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         label.pack(fill="x", padx=10)
         help_labels[group] = label
     tk.Frame(win, bg="#22242c", height=8).pack(fill="x")
-    photo = {"img": None}
+    photo = {"img": None, "original": None, "original_key": None}
+
+    def refresh_original(item):
+        """오른쪽 원본 패널 갱신. 같은 원본이면 다시 읽지 않는다."""
+        path = find_original(item, original_sources) if item else None
+        key = None
+        if path is not None:
+            try:
+                stat = path.stat()
+                key = (str(path), stat.st_mtime_ns, stat.st_size)
+            except OSError:
+                path = None
+        if key == photo["original_key"]:
+            return
+        photo["original_key"] = key
+        original_canvas.delete("all")
+        if path is None:
+            photo["original"] = None
+            original_name.config(
+                text="원본 없음 (tools/original_sources.tsv 에 매핑 없음)")
+            original_canvas.create_text(
+                288, 288, text="원본 없음", fill="#8b8fa3",
+                font=("Malgun Gothic", 16, "bold"))
+            return
+        try:
+            with Image.open(path) as src:
+                img = src.convert("RGB")
+        except Exception:
+            photo["original"] = None
+            original_name.config(text=f"원본 열기 실패: {path}")
+            original_canvas.create_text(
+                288, 288, text="원본 열기 실패", fill="#8b8fa3",
+                font=("Malgun Gothic", 16, "bold"))
+            return
+        img.thumbnail((576, 576), Image.LANCZOS)
+        photo["original"] = ImageTk.PhotoImage(img)
+        original_canvas.create_image(288, 288, anchor="center",
+                                     image=photo["original"])
+        original_name.config(text=str(path))
 
     def current():
         return queue[state["index"]] if queue else None
@@ -1616,6 +1952,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 label.config(fg=mode_colors["judge"] if group == "judge"
                              else "#8b8fa3")
             canvas.delete("all")
+            refresh_original(None)
             return
         failed = " [실패 표시됨]" if item.name in core.state["failed"] else ""
         mode = {"judge": "판정", "move": "편집-이동",
@@ -1626,7 +1963,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         status.config(
             fg=mode_colors[state["mode"]],
             text=f"모드: {mode} · 선택: {DIR_LABEL[state['dir']]}"
+                 f" · 제작 시간 {creation_time_text(root, item.name)}"
                  f" · 샘플 헤어 {'표시' if state['show_hair'] else '숨김'}"
+                 f" · 헤어 투명도 "
+                 f"{(1 - state['settings']['hair_opacity']):.0%}"
+                 f" · 바디 투명도 "
+                 f"{(1 - state['settings']['body_opacity']):.0%}"
                  + (f" · {msg}" if msg else ""))
         for d in DIRS:
             selected = d == state["dir"]
@@ -1645,9 +1987,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else "#8b8fa3",
                 font=("Malgun Gothic", 10, "bold") if group == active_group
                 else ("Malgun Gothic", 10))
-        img = composer.compose(item, state["transforms"],
-                               hair_visible=state["show_hair"],
-                               sample_hair=True)
+        img = composer.compose(
+            item, state["transforms"],
+            hair_visible=state["show_hair"], sample_hair=True,
+            hair_opacity=state["settings"]["hair_opacity"],
+            body_opacity=state["settings"]["body_opacity"])
         photo["img"] = ImageTk.PhotoImage(img)
         canvas.delete("all")
         canvas.create_image(0, 0, anchor="nw", image=photo["img"])
@@ -1657,6 +2001,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                                     outline=mode_colors[state["mode"]],
                                     width=2)
         canvas.create_line(0, 288, 576, 288, fill="#22242c", width=2)
+        refresh_original(item)
 
     def reset_transforms():
         state["transforms"] = {d: Transform() for d in DIRS}
@@ -1696,7 +2041,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         n = state["settings"]["hash_size"]
         refresh(f"설정 저장: 해시 크기 {n} (각 {n * n}비트) · "
                 f"검사 거리 {state['settings']['similarity_threshold']:.1%} "
-                f"이내 (tools/{SETTINGS_FILENAME})")
+                f"이내 · 헤어 투명도 "
+                f"{(1 - state['settings']['hair_opacity']):.0%} · "
+                f"바디 투명도 "
+                f"{(1 - state['settings']['body_opacity']):.0%} "
+                f"(tools/{SETTINGS_FILENAME})")
 
     def confirm_similar(item, transforms=None):
         """반영 전 유사 비교. 비슷한 기존 항목이 있으면 프리뷰를 전부
@@ -2167,6 +2516,16 @@ def main():
                         help="유사도 해시 크기 (방향마다 각 크기x크기 비트). "
                              "안 주면 저장된 설정"
                              f"(없으면 {DEFAULT_HASH_SIZE}) 사용")
+    parser.add_argument("--creation-start", metavar="이름",
+                        help="제작 시작 시각 기록 "
+                             f"(tools/{CREATION_TIMES_FILENAME})")
+    parser.add_argument("--creation-finish", metavar="이름",
+                        help="제작 종료: 시작부터 걸린 시간 기록")
+    parser.add_argument("--record-creation-time", nargs=2,
+                        metavar=("이름", "초"),
+                        help="제작 시간을 초 단위로 직접 기록")
+    parser.add_argument("--list-creation-times", action="store_true",
+                        help="기록된 제작 시간 목록 출력")
     parser.add_argument("--check-similar", metavar="이름",
                         help="그 항목과 비슷한 본 폴더 기존 항목 목록 출력 "
                              "(해시 캐시도 갱신)")
@@ -2176,6 +2535,37 @@ def main():
     if not (root / "Textures").is_dir():
         print(f"모드 루트를 찾을 수 없습니다: {root}")
         return 1
+    if args.creation_start:
+        print(f"제작 시작 기록: {args.creation_start} "
+              f"{start_creation(root, args.creation_start)}")
+        return 0
+    if args.creation_finish:
+        try:
+            seconds = finish_creation(root, args.creation_finish)
+        except ValueError as exc:
+            print(exc)
+            return 1
+        print(f"제작 시간 기록: {args.creation_finish} "
+              f"{format_duration(seconds)} ({seconds:.1f}초)")
+        return 0
+    if args.record_creation_time:
+        name, seconds_text = args.record_creation_time
+        try:
+            seconds = record_creation_time(root, name, float(seconds_text))
+        except ValueError:
+            print("--record-creation-time 초는 0 이상의 숫자여야 합니다")
+            return 1
+        print(f"제작 시간 기록: {name} {format_duration(seconds)} "
+              f"({seconds:.1f}초)")
+        return 0
+    if args.list_creation_times:
+        items = load_creation_times(root)["items"]
+        for name in sorted(items):
+            entry = items[name] if isinstance(items[name], dict) else {}
+            print(f"{name}\t{format_duration(entry.get('seconds'))}"
+                  f"\t{entry.get('recorded_at', '')}")
+        print(f"제작 시간 기록 {len(items)}개")
+        return 0
     if args.migrate:
         ReviewCore(root).migrate_unpassed(assume_yes=args.yes)
         return 0
