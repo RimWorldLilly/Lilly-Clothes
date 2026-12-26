@@ -431,36 +431,17 @@
   "BurgundyBigBow",
   "PinkFloralLolitaHat",
   "GreyPlaidBeret",
-  "PinkSkyFrillHeaddress"
+  "PinkSkyFrillHeaddress",
+  "BeigeBowKnitPlaidSkirtSet",
+  "BlackSparkleFurCollarCoatDress",
+  "BlackWhiteChineseMaidDress",
+  "BrownLaceCardiganPinkDressSet",
+  "CreamAsymmetricBoleroBlueFloralDressSet",
+  "CreamFurCollarLaceRuffleLongCoat",
+  "CreamFuzzyBowSweaterLaceShortsSet"
  ],
  "failed": [],
- "remake": [
-  {
-   "name": "WhiteBlueGoldIdolRibbon",
-   "kind": "headwear",
-   "time": 1798298492.4995577
-  },
-  {
-   "name": "WhiteBlueTrimBeret",
-   "kind": "headwear",
-   "time": 1798299491.7217293
-  },
-  {
-   "name": "SkyBlueFrillSummerHat",
-   "kind": "headwear",
-   "time": 1798299734.4606485
-  },
-  {
-   "name": "HighTwinTailLongHair",
-   "kind": "hair",
-   "time": 1798301387.8281434
-  },
-  {
-   "name": "HimeCutHair",
-   "kind": "hair",
-   "time": 1798301389.7559242
-  }
- ],
+ "remake": [],
  "instructions": [],
  "history": [
   {
@@ -16506,6 +16487,173 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798307381.8038125
+  },
+  {
+   "action": "remake",
+   "name": "WhiteBlueGoldIdolRibbon",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798314540.663538
+  },
+  {
+   "action": "remake",
+   "name": "WhiteBlueTrimBeret",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798314543.1625278
+  },
+  {
+   "action": "remake",
+   "name": "HighTwinTailLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798314545.7604344
+  },
+  {
+   "action": "remake",
+   "name": "HimeCutHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798314554.7935243
+  },
+  {
+   "action": "delete",
+   "name": "SkyBlueFrillSummerHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-044918_SkyBlueFrillSummerHat",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueFrillSummerHat",
+    "docs\\previews\\headwear\\SkyBlueFrillSummerHat.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBlueFrillSummerHat.xml"
+   ],
+   "injected": {},
+   "time": 1798314558.215489
+  },
+  {
+   "action": "pass",
+   "name": "BeigeBowKnitPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BeigeBowKnitPlaidSkirtSet",
+    "docs\\previews\\clothing\\BeigeBowKnitPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314738.4074054
+  },
+  {
+   "action": "delete",
+   "name": "BlackPearlChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-045255_BlackPearlChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPearlChoker",
+    "docs\\previews\\clothing\\BlackPearlChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BlackPearlChoker.xml"
+   ],
+   "injected": {},
+   "time": 1798314775.2629995
+  },
+  {
+   "action": "pass",
+   "name": "BlackSparkleFurCollarCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSparkleFurCollarCoatDress",
+    "docs\\previews\\clothing\\BlackSparkleFurCollarCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314790.110211
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteChineseMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteChineseMaidDress",
+    "docs\\previews\\clothing\\BlackWhiteChineseMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314796.3649757
+  },
+  {
+   "action": "pass",
+   "name": "BrownLaceCardiganPinkDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownLaceCardiganPinkDressSet",
+    "docs\\previews\\clothing\\BrownLaceCardiganPinkDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314808.9272785
+  },
+  {
+   "action": "delete",
+   "name": "BrownOffShoulderCableKnitSweaterSet",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-045333_BrownOffShoulderCableKnitSweaterSet",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownOffShoulderCableKnitSweaterSet",
+    "docs\\previews\\clothing\\BrownOffShoulderCableKnitSweaterSet.png",
+    "Defs\\Apparel\\General\\Apparel_BrownOffShoulderCableKnitSweaterSet.xml"
+   ],
+   "injected": {},
+   "time": 1798314813.3651998
+  },
+  {
+   "action": "pass",
+   "name": "CreamAsymmetricBoleroBlueFloralDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamAsymmetricBoleroBlueFloralDressSet",
+    "docs\\previews\\clothing\\CreamAsymmetricBoleroBlueFloralDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314828.8462567
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurCollarLaceRuffleLongCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurCollarLaceRuffleLongCoat",
+    "docs\\previews\\clothing\\CreamFurCollarLaceRuffleLongCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314856.0440333
+  },
+  {
+   "action": "pass",
+   "name": "CreamFuzzyBowSweaterLaceShortsSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFuzzyBowSweaterLaceShortsSet",
+    "docs\\previews\\clothing\\CreamFuzzyBowSweaterLaceShortsSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798314869.72094
   }
  ],
  "coord_done": [

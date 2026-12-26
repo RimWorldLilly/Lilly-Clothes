@@ -381,4 +381,24 @@
     <apparel>
       <wornGraphicPath>Apparel/General/BurgundyBigBow/BurgundyBigBow</wornGraphicPath>
     </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BeigeBowKnitPlaidSkirtSet</defName>
+    <label>beige bow knit plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BeigeBowKnitPlaidSkirtSet/BeigeBowKnitPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BeigeBowKnitPlaidSkirtSet/BeigeBowKnitPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BrownLaceCardiganPinkDressSet</defName>
+    <label>brown lace cardigan pink dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/BrownLaceCardiganPinkDressSet/BrownLaceCardiganPinkDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BrownLaceCardiganPinkDressSet/BrownLaceCardiganPinkDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

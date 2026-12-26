@@ -304,4 +304,24 @@
       <wornGraphicPath>Apparel/General/BlackGreyGothicLongDress/BlackGreyGothicLongDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSparkleFurCollarCoatDress</defName>
+    <label>black sparkle fur collar coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSparkleFurCollarCoatDress/BlackSparkleFurCollarCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSparkleFurCollarCoatDress/BlackSparkleFurCollarCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteChineseMaidDress</defName>
+    <label>black white chinese maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteChineseMaidDress/BlackWhiteChineseMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteChineseMaidDress/BlackWhiteChineseMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

@@ -501,4 +501,34 @@
       <wornGraphicPath>Apparel/General/GreyPlaidBeret/GreyPlaidBeret</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamAsymmetricBoleroBlueFloralDressSet</defName>
+    <label>cream asymmetric bolero blue floral dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamAsymmetricBoleroBlueFloralDressSet/CreamAsymmetricBoleroBlueFloralDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamAsymmetricBoleroBlueFloralDressSet/CreamAsymmetricBoleroBlueFloralDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamFurCollarLaceRuffleLongCoat</defName>
+    <label>cream fur collar lace ruffle long coat</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamFurCollarLaceRuffleLongCoat/CreamFurCollarLaceRuffleLongCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamFurCollarLaceRuffleLongCoat/CreamFurCollarLaceRuffleLongCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamFuzzyBowSweaterLaceShortsSet</defName>
+    <label>cream fuzzy bow sweater lace shorts set</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamFuzzyBowSweaterLaceShortsSet/CreamFuzzyBowSweaterLaceShortsSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamFuzzyBowSweaterLaceShortsSet/CreamFuzzyBowSweaterLaceShortsSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

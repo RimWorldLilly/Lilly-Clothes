@@ -45276,6 +45276,594 @@
      0.3175
     ]
    }
+  },
+  "8/clothing/WhitePinkHeartMaidDress/south": {
+   "mtime_ns": 1798306430187866200,
+   "size": 29199,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d8e868e",
+     "0008304d554c0eb2"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0128,
+     0.1795,
+     0.0385,
+     0.0128,
+     0.0897,
+     0.0,
+     0.3462,
+     0.3205
+    ]
+   }
+  },
+  "8/clothing/WhitePinkHeartMaidDress/north": {
+   "mtime_ns": 1798306430185866500,
+   "size": 25826,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d8e868e",
+     "00000812144c8e96"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1951,
+     0.1159,
+     0.0,
+     0.0,
+     0.0122,
+     0.0,
+     0.3232,
+     0.3537
+    ]
+   }
+  },
+  "8/clothing/WhitePinkHeartMaidDress/east": {
+   "mtime_ns": 1798306498803785000,
+   "size": 25840,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814004d0d190d0d",
+     "000830484c1a2c60"
+    ],
+    "hist": [
+     0.0074,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0148,
+     0.1481,
+     0.0222,
+     0.0,
+     0.037,
+     0.0,
+     0.3704,
+     0.4
+    ]
+   }
+  },
+  "8/clothing/BeigeBowKnitPlaidSkirtSet/south": {
+   "mtime_ns": 1798314738322887100,
+   "size": 24016,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008224d8e8e4d00",
+     "000020558eb2320c"
+    ],
+    "hist": [
+     0.2791,
+     0.7209,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BeigeBowKnitPlaidSkirtSet/north": {
+   "mtime_ns": 1798314738329887100,
+   "size": 21873,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008224d8e8e4d00",
+     "0008304d0cb2320c"
+    ],
+    "hist": [
+     0.3,
+     0.7,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BeigeBowKnitPlaidSkirtSet/east": {
+   "mtime_ns": 1798314738340413000,
+   "size": 19275,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d9d9a04",
+     "000010484c506418"
+    ],
+    "hist": [
+     0.3232,
+     0.6768,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BlackSparkleFurCollarCoatDress/south": {
+   "mtime_ns": 1798310915382882600,
+   "size": 28284,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0c004c4d4d8e8e4d",
+     "100c32b2326971b2"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0179,
+     0.0,
+     0.8274,
+     0.0,
+     0.1548
+    ]
+   }
+  },
+  "8/clothing/BlackSparkleFurCollarCoatDress/north": {
+   "mtime_ns": 1798310915398612500,
+   "size": 24876,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0c000c4d4d8e8e4d",
+     "100c32b2b26971b2"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.8994,
+     0.0,
+     0.1006
+    ]
+   }
+  },
+  "8/clothing/BlackSparkleFurCollarCoatDress/east": {
+   "mtime_ns": 1798314790042477700,
+   "size": 23449,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "18041a0d4d1d0d8d",
+     "201824b23260e272"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0069,
+     0.0,
+     0.8483,
+     0.0,
+     0.1448
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteChineseMaidDress/south": {
+   "mtime_ns": 1798309655327177900,
+   "size": 26510,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814004d0e8e8e0e",
+     "0008304d964c6996"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.087,
+     0.1988,
+     0.7143
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteChineseMaidDress/north": {
+   "mtime_ns": 1798309655333730000,
+   "size": 19172,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814004d0e8e8e0e",
+     "0004324d96b26996"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0621,
+     0.2484,
+     0.6894
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteChineseMaidDress/east": {
+   "mtime_ns": 1798314796292550100,
+   "size": 18203,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800180e4d9d8d0c",
+     "0000104c5a4c6098"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.16,
+     0.12,
+     0.72
+    ]
+   }
+  },
+  "8/clothing/BrownLaceCardiganPinkDressSet/south": {
+   "mtime_ns": 1798309128263278900,
+   "size": 27309,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008144d4d8e0f4d",
+     "000430682a696932"
+    ],
+    "hist": [
+     0.7808,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1781,
+     0.0274,
+     0.0137,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BrownLaceCardiganPinkDressSet/north": {
+   "mtime_ns": 1798309128257279500,
+   "size": 27880,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "04000c4d8e868e4d",
+     "0008203270696932"
+    ],
+    "hist": [
+     0.9235,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0765,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BrownLaceCardiganPinkDressSet/east": {
+   "mtime_ns": 1798314808851853000,
+   "size": 20318,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08041a4d4d9a9d0c",
+     "000830a4a4646070"
+    ],
+    "hist": [
+     0.9126,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0388,
+     0.0485,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/CreamAsymmetricBoleroBlueFloralDressSet/south": {
+   "mtime_ns": 1798314457338937500,
+   "size": 26872,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004204d0e968e0c",
+     "0008304c4e968e4c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5329,
+     0.4671
+    ]
+   }
+  },
+  "8/clothing/CreamAsymmetricBoleroBlueFloralDressSet/north": {
+   "mtime_ns": 1798314457348966100,
+   "size": 25086,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814224d0e968e0c",
+     "0004304d4e968e4c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6011,
+     0.3989
+    ]
+   }
+  },
+  "8/clothing/CreamAsymmetricBoleroBlueFloralDressSet/east": {
+   "mtime_ns": 1798314828775508900,
+   "size": 23237,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d989d0d",
+     "0000104c4d9a9c0c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4068,
+     0.5932
+    ]
+   }
+  },
+  "8/clothing/CreamFurCollarLaceRuffleLongCoat/south": {
+   "mtime_ns": 1798313530207229300,
+   "size": 30549,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d8e8696",
+     "0000284d55969616"
+    ],
+    "hist": [
+     0.0667,
+     0.2278,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4333,
+     0.2722
+    ]
+   }
+  },
+  "8/clothing/CreamFurCollarLaceRuffleLongCoat/north": {
+   "mtime_ns": 1798313530220233400,
+   "size": 23805,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d8e860e",
+     "0000304d4d8e8e0c"
+    ],
+    "hist": [
+     0.0,
+     0.2778,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5611,
+     0.1611
+    ]
+   }
+  },
+  "8/clothing/CreamFurCollarLaceRuffleLongCoat/east": {
+   "mtime_ns": 1798314855965515200,
+   "size": 24896,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d8d9a1a",
+     "0010084c4a8a9a9a"
+    ],
+    "hist": [
+     0.0916,
+     0.2595,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0076,
+     0.4198,
+     0.2214
+    ]
+   }
   }
  }
 }
