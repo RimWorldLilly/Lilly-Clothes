@@ -48,16 +48,34 @@ def main():
     if not apply:
         print("미리보기입니다. 실제 복사는 --apply")
         return
+    locked = []
     if staging.exists():
-        shutil.rmtree(staging)
+        def onexc(func, path, exc):
+            # Assets.zip처럼 게임이 잠근 파일은 지우지 않고 넘어간다.
+            locked.append(path)
+        shutil.rmtree(staging, onexc=onexc)
+    done = 0
     for rel in copied:
         dest = staging / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.exists():
+            # 잠겨서 못 지운 기존 파일이 남아 있으면 건너뛴다.
+            locked.append(str(dest))
+            continue
         try:
             os.link(root / rel, dest)  # 하드링크: 즉시, 수정 반영
         except OSError:
-            shutil.copy2(root / rel, dest)  # 다른 드라이브 등 fallback
-    print(f"완료: {staging} ({len(copied)}개 파일)")
+            try:
+                shutil.copy2(root / rel, dest)  # 다른 드라이브 등 fallback
+            except OSError:
+                locked.append(str(dest))
+                continue
+        done += 1
+    if locked:
+        print(f"잠겨서 건너뜀 {len(locked)}개:")
+        for p in locked:
+            print(f"  {p}")
+    print(f"완료: {staging} ({done}개 파일)")
     print("창작마당 업로드는 이 폴더에서 하세요.")
 
 

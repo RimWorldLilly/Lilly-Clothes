@@ -12,11 +12,14 @@
         <compClass>CompColorable</compClass>
       </li>
     </comps>
-    <!-- 공통 제작 기본값: 필요한 개별 아이템은 자식 Def에서 재정의 가능 -->
-    <costStuffCount>45</costStuffCount>
+    <!-- 공통 제작 기본값: 필요한 개별 아이템은 자식 Def에서 재정의 가능 -->    
+    <costList>
+      <Cloth>1</Cloth>
+    </costList>
+    <!-- <costStuffCount>45</costStuffCount>
     <stuffCategories>
       <li>Fabric</li>
-    </stuffCategories>
+    </stuffCategories> -->
     <statBases>
       <!-- Ground apparel should not reduce room beauty. -->
       <Beauty>0</Beauty>

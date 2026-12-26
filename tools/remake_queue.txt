@@ -3,20 +3,6 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
-clothing	WhiteGreySailorUniform
-clothing	WhiteJacketBeigeCardiganUniform
-clothing	WhiteJacketNavySailorSkirtSet
-clothing	WhiteKnitOffShoulderDress
-clothing	WhiteNavyBowDress
-clothing	WhiteNavyCatEarDress
-clothing	WhiteNavyChineseCapeDress
-clothing	WhiteNavyQipaoLongDress
-clothing	WhiteNavySailorSkirtSet
-clothing	WhitePinkBowOffShoulderDress
-clothing	WhitePinkGoldLongCoatDress
-clothing	WhitePinkHeartMaidDress
-clothing	WhitePinkKimonoMaidDress
-clothing	WhitePinkRibbonOffShoulderDress
 clothing	WhitePinkSailorIdolDress
 clothing	WhiteRedCatSailorUniform
 clothing	WhiteRedPurpleLayeredIdolDress
@@ -137,3 +123,4 @@ clothing	NavyStarryKimono
 clothing	PinkCherryBlossomKimono
 clothing	SkyWhiteIdolUniformSet
 clothing	RedSantaBunnyDress
+clothing	WhiteNavyCatEarDress

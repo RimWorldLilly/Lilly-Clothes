@@ -354,80 +354,16 @@
   "WhiteBurgundySailorUniform",
   "WhiteCardiganPlaidSkirtSet",
   "WhiteCoatNavyPolkaBowSet",
-  "WhiteGreenCoatDress"
+  "WhiteGreenCoatDress",
+  "WhiteGreySailorUniform",
+  "WhiteJacketBeigeCardiganUniform",
+  "WhiteJacketNavySailorSkirtSet",
+  "WhiteKnitOffShoulderDress",
+  "WhiteNavyQipaoLongDress",
+  "WhiteNavyBowDress"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "WhiteGreySailorUniform",
-   "kind": "clothing",
-   "time": 1798270287.6899257
-  },
-  {
-   "name": "WhiteJacketBeigeCardiganUniform",
-   "kind": "clothing",
-   "time": 1798270289.0904415
-  },
-  {
-   "name": "WhiteJacketNavySailorSkirtSet",
-   "kind": "clothing",
-   "time": 1798270289.674231
-  },
-  {
-   "name": "WhiteKnitOffShoulderDress",
-   "kind": "clothing",
-   "time": 1798270290.218318
-  },
-  {
-   "name": "WhiteNavyBowDress",
-   "kind": "clothing",
-   "time": 1798270294.2823346
-  },
-  {
-   "name": "WhiteNavyCatEarDress",
-   "kind": "clothing",
-   "time": 1798270295.5625827
-  },
-  {
-   "name": "WhiteNavyChineseCapeDress",
-   "kind": "clothing",
-   "time": 1798270297.0023835
-  },
-  {
-   "name": "WhiteNavyQipaoLongDress",
-   "kind": "clothing",
-   "time": 1798270298.498248
-  },
-  {
-   "name": "WhiteNavySailorSkirtSet",
-   "kind": "clothing",
-   "time": 1798270299.2422218
-  },
-  {
-   "name": "WhitePinkBowOffShoulderDress",
-   "kind": "clothing",
-   "time": 1798270303.3544517
-  },
-  {
-   "name": "WhitePinkGoldLongCoatDress",
-   "kind": "clothing",
-   "time": 1798270331.634756
-  },
-  {
-   "name": "WhitePinkHeartMaidDress",
-   "kind": "clothing",
-   "time": 1798270332.850826
-  },
-  {
-   "name": "WhitePinkKimonoMaidDress",
-   "kind": "clothing",
-   "time": 1798270334.0270793
-  },
-  {
-   "name": "WhitePinkRibbonOffShoulderDress",
-   "kind": "clothing",
-   "time": 1798270335.490733
-  },
   {
    "name": "WhitePinkSailorIdolDress",
    "kind": "clothing",
@@ -1027,6 +963,11 @@
    "name": "RedSantaBunnyDress",
    "kind": "clothing",
    "time": 1798291162.3725195
+  },
+  {
+   "name": "WhiteNavyCatEarDress",
+   "kind": "clothing",
+   "time": 1798292977.2707732
   }
  ],
  "instructions": [],
@@ -15437,6 +15378,93 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798292117.1790679
+  },
+  {
+   "action": "pass",
+   "name": "WhiteGreySailorUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteGreySailorUniform",
+    "docs\\previews\\clothing\\WhiteGreySailorUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292864.004469
+  },
+  {
+   "action": "pass",
+   "name": "WhiteJacketBeigeCardiganUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteJacketBeigeCardiganUniform",
+    "docs\\previews\\clothing\\WhiteJacketBeigeCardiganUniform.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292884.1503572
+  },
+  {
+   "action": "pass",
+   "name": "WhiteJacketNavySailorSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteJacketNavySailorSkirtSet",
+    "docs\\previews\\clothing\\WhiteJacketNavySailorSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292905.4117625
+  },
+  {
+   "action": "pass",
+   "name": "WhiteKnitOffShoulderDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteKnitOffShoulderDress",
+    "docs\\previews\\clothing\\WhiteKnitOffShoulderDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798292947.2413056
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteNavyBowDress",
+   "kind": "clothing",
+   "text": "측면 이상해",
+   "was_failed": false,
+   "time": 1798292962.3189151
+  },
+  {
+   "action": "remake",
+   "name": "WhiteNavyCatEarDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798292977.2707763
+  },
+  {
+   "action": "pass",
+   "name": "WhiteNavyQipaoLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteNavyQipaoLongDress",
+    "docs\\previews\\clothing\\WhiteNavyQipaoLongDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798293175.030994
+  },
+  {
+   "action": "pass",
+   "name": "WhiteNavyBowDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteNavyBowDress",
+    "docs\\previews\\clothing\\WhiteNavyBowDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798293201.7642906
   }
  ],
  "coord_done": [
