@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- GothicBlackLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GothicBlackLolitaDress</defName>
+    <label>gothic black lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/Harajuku/GothicBlackLolitaDress/GothicBlackLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Harajuku/GothicBlackLolitaDress/GothicBlackLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- Harajuku Lolita Dress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_HarajukuLolitaDress</defName>
+    <label>harajuku lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/Harajuku/LolitaDress/HarajukuLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Harajuku/LolitaDress/HarajukuLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- SweetPinkLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SweetPinkLolitaDress</defName>
+    <label>sweet pink lolita dress</label>
+
+    <graphicData>
+      <texPath>Apparel/Harajuku/SweetPinkLolitaDress/SweetPinkLolitaDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/Harajuku/SweetPinkLolitaDress/SweetPinkLolitaDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Santa Cape Dress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SantaCapeDress</defName>
+    <label>santa cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SantaCapeDress/SantaCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SantaCapeDress/SantaCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <!-- SheepHornHeaddress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SheepHornHeaddress</defName>
+    <label>sheep horn headdress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SheepHornHeaddress/SheepHornHeaddress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SheepHornHeaddress/SheepHornHeaddress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueBlackObiKimonoDress</defName>
+    <label>sky-blue black obi kimono dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueBlackObiKimonoDress/SkyBlueBlackObiKimonoDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueBlackObiKimonoDress/SkyBlueBlackObiKimonoDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- SkyBlueBowCapeCoat: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueBowCapeCoat</defName>
+    <label>sky-blue bow cape coat</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueBowCapeCoat/SkyBlueBowCapeCoat</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueBowCapeCoat/SkyBlueBowCapeCoat</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueLongCoatUniform</defName>
+    <label>sky blue long coat uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueLongCoatUniform/SkyBlueLongCoatUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueLongCoatUniform/SkyBlueLongCoatUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueSailorCollarLolitaDress</defName>
+    <label>sky blue sailor collar lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueSailorCollarLolitaDress/SkyBlueSailorCollarLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueSailorCollarLolitaDress/SkyBlueSailorCollarLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- SkyBlueSnowFurCapeDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueSnowFurCapeDress</defName>
+    <label>sky-blue snow fur cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueSnowFurCapeDress/SkyBlueSnowFurCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueSnowFurCapeDress/SkyBlueSnowFurCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <!-- SkyBlueSnowFurCoatSet: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueSnowFurCoatSet</defName>
+    <label>sky-blue snow fur coat set</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueSnowFurCoatSet/SkyBlueSnowFurCoatSet</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueSnowFurCoatSet/SkyBlueSnowFurCoatSet</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyCheckSailorDress</defName>
+    <label>sky check sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyCheckSailorDress/SkyCheckSailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyCheckSailorDress/SkyCheckSailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyFurHoodCoat</defName>
+    <label>sky fur hood coat</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyFurHoodCoat/SkyFurHoodCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyFurHoodCoat/SkyFurHoodCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyPinkBowIdolDress</defName>
+    <label>sky pink bow idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyPinkBowIdolDress/SkyPinkBowIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyPinkBowIdolDress/SkyPinkBowIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SkyPlaidBeret</defName>
+    <label>sky plaid beret</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyPlaidBeret/SkyPlaidBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyPlaidBeret/SkyPlaidBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyPlaidJumperDress</defName>
+    <label>sky plaid jumper dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyPlaidJumperDress/SkyPlaidJumperDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyPlaidJumperDress/SkyPlaidJumperDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkySailorCoatDress</defName>
+    <label>sky sailor coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkySailorCoatDress/SkySailorCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkySailorCoatDress/SkySailorCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkySailorDress</defName>
+    <label>sky sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkySailorDress/SkySailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkySailorDress/SkySailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyWhiteFrillLolitaDress</defName>
+    <label>sky white frill lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyWhiteFrillLolitaDress/SkyWhiteFrillLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyWhiteFrillLolitaDress/SkyWhiteFrillLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyWhiteFurIdolDress</defName>
+    <label>sky white fur idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyWhiteFurIdolDress/SkyWhiteFurIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyWhiteFurIdolDress/SkyWhiteFurIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

@@ -714,35 +714,98 @@ class ReviewCore:
 
     # -- 항목 파일/번역 이동 (bak <-> 본 폴더 공통)
     def def_index(self, root):
+        """항목명 -> 그 항목 Def가 들어 있는 파일 목록 (병합 파일 포함)."""
         root = Path(root)
         if root not in self._def_index:
             index = {}
             defs = root / "Defs"
             if defs.is_dir():
                 for xml in sorted(defs.rglob("*.xml")):
+                    try:
+                        text = xml.read_text(encoding="utf-8",
+                                             errors="ignore")
+                    except OSError:
+                        continue
+                    for m in re.finditer(r"<defName>([^<]+)</defName>",
+                                         text):
+                        dn = m.group(1)
+                        for key in {dn, dn.rsplit("_", 1)[-1]}:
+                            if xml not in index.setdefault(key, []):
+                                index[key].append(xml)
                     for prefix in ("Apparel_", "Hair_"):
                         if xml.name.startswith(prefix):
-                            index.setdefault(xml.name[len(prefix):-4],
-                                             []).append(xml)
-                            break
-                    else:
-                        try:
-                            text = xml.read_text(encoding="utf-8",
-                                                 errors="ignore")
-                        except OSError:
-                            continue
-                        for m in re.finditer(r"<defName>([^<]+)</defName>",
-                                             text):
-                            index.setdefault(m.group(1), []).append(xml)
+                            key = xml.name[len(prefix):-4]
+                            if xml not in index.setdefault(key, []):
+                                index[key].append(xml)
             self._def_index[root] = index
         return self._def_index[root]
+
+    @staticmethod
+    def _def_blocks(text):
+        """<Defs> 안 최상위 Def 블록 [(defName, 블록텍스트)] 목록."""
+        blocks = []
+        for m in re.finditer(
+                r"[ \t]*<(\w+Def)(?:\s[^>]*)?>.*?</\1>\n?",
+                text, re.S):
+            block = m.group(0)
+            dn = re.search(r"<defName>([^<]+)</defName>", block)
+            if dn:
+                blocks.append((dn.group(1), block))
+        return blocks
+
+    def _extract_defs(self, root, name):
+        """root Defs에서 항목 Def 블록을 빼내 [(상대경로, 블록)] 반환.
+
+        병합 파일에서는 해당 블록만 제거하고, 파일이 비면 파일 삭제.
+        """
+        root = Path(root)
+        taken = []
+        for xml in list(self.def_index(root).get(name, [])):
+            if not xml.exists():
+                continue
+            text = xml.read_text(encoding="utf-8", errors="ignore")
+            kept = text
+            for dn, block in self._def_blocks(text):
+                if dn == name or dn.endswith("_" + name):
+                    taken.append((str(xml.relative_to(root)), block))
+                    kept = kept.replace(block, "", 1)
+            if kept != text:
+                if self._def_blocks(kept):
+                    xml.write_text(kept, encoding="utf-8")
+                else:
+                    xml.unlink()
+        self._def_index = {}
+        return taken
+
+    def _insert_defs(self, root, taken):
+        """_extract_defs 결과를 root 쪽 같은 상대 경로 파일에 넣는다."""
+        root = Path(root)
+        inserted = []
+        for rel, block in taken:
+            xml = root / rel
+            dn = re.search(r"<defName>([^<]+)</defName>", block).group(1)
+            if xml.exists():
+                text = xml.read_text(encoding="utf-8", errors="ignore")
+                if f"<defName>{dn}</defName>" in text:
+                    continue
+                if "</Defs>" in text:
+                    text = text.replace("</Defs>", block + "</Defs>", 1)
+                else:
+                    text = text.rstrip() + "\n" + block
+            else:
+                xml.parent.mkdir(parents=True, exist_ok=True)
+                text = ('<?xml version="1.0" encoding="utf-8"?>\n'
+                        '<Defs>\n' + block + '</Defs>\n')
+            xml.write_text(text, encoding="utf-8")
+            inserted.append(rel)
+        self._def_index = {}
+        return inserted
 
     def item_targets(self, item):
         """항목 파일 목록 (텍스처 폴더, Def, 프리뷰). item.root 기준."""
         targets = []
         if item.texdir.is_dir():
             targets.append(item.texdir)
-        targets += self.def_index(item.root).get(item.name, [])
         preview = item.preview_path()
         if preview.exists():
             targets.append(preview)
@@ -756,6 +819,19 @@ class ReviewCore:
             dest = dst_root / target.relative_to(item.root)
             if dest.exists():
                 raise FileExistsError(f"이동 대상에 이미 있음: {dest}")
+        # Def 충돌 먼저 확인 (병합 파일에 같은 defName이 있으면 중단)
+        src_defs = []
+        for xml in self.def_index(item.root).get(item.name, []):
+            if xml.exists():
+                text = xml.read_text(encoding="utf-8", errors="ignore")
+                for dn, _b in self._def_blocks(text):
+                    if dn == item.name or dn.endswith("_" + item.name):
+                        src_defs.append((xml.relative_to(item.root), dn))
+        for rel, dn in src_defs:
+            dest = dst_root / rel
+            if dest.exists() and f"<defName>{dn}</defName>" in \
+                    dest.read_text(encoding="utf-8", errors="ignore"):
+                raise FileExistsError(f"이동 대상 Def에 이미 있음: {dn}")
         moved = []
         for target in targets:
             rel = target.relative_to(item.root)
@@ -763,6 +839,8 @@ class ReviewCore:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(target), str(dest))
             moved.append(str(rel))
+        taken = self._extract_defs(item.root, item.name)
+        moved += self._insert_defs(dst_root, taken)
         item.texdir = dst_root / item.texdir.relative_to(item.root)
         item.root = dst_root
         self._def_index = {}
@@ -1005,6 +1083,17 @@ class ReviewCore:
             dest = bundle / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(target), str(dest))
+            moved.append(str(rel))
+        taken = self._extract_defs(source_root, item.name)
+        if taken:
+            prefix = "Hair_" if item.kind == "hair" else "Apparel_"
+            rel = Path(taken[0][0]).parent / f"{prefix}{item.name}.xml"
+            dest = bundle / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(
+                '<?xml version="1.0" encoding="utf-8"?>\n<Defs>\n'
+                + "".join(b for _r, b in taken) + '</Defs>\n',
+                encoding="utf-8")
             moved.append(str(rel))
         injected = self.extract_injected(source_root, {item.name})
         was_passed = item.name in self.state["passed"]
@@ -1548,6 +1637,27 @@ def audit_all(root, write_previews=True):
                             issues.append(f"{d} 폭 {width:.0f} 좁음")
                         if abs(center - 128) > 8:
                             issues.append(f"{d} 중심 x{center:.0f} 치우침")
+                    if d == "east":
+                        # 몸통 덮임: 기울인 몸통 마스크 중 옷이 덮은 비율
+                        body_path = (root / "docs" / "body-reference"
+                                     / "Naked_Thin_east.png")
+                        if body_path.exists():
+                            body = Image.open(body_path).convert("RGBA").resize(
+                                (256, 256), Image.LANCZOS)
+                            cloth = img.resize((256, 256), Image.LANCZOS) \
+                                if img.size != (256, 256) else img
+                            ba = body.getchannel("A").load()
+                            ca = cloth.getchannel("A").load()
+                            tot = cov = 0
+                            for yy in range(84, 220, 2):
+                                for xx in range(60, 200, 2):
+                                    if ba[xx, yy] > 128:
+                                        tot += 1
+                                        if ca[xx, yy] > 128:
+                                            cov += 1
+                            if tot and cov / tot < 0.92:
+                                issues.append(
+                                    f"east 몸통 덮임 {cov / tot:.0%} 부족")
                     if d == "east" and abs(center - 119) > 10:
                         # 세운 몸통(중심 x126.5)을 기울인 게임 몸통 중심 x119 기준
                         issues.append(f"east 중심 x{center:.0f} 몸통 중심 x119에서 치우침")

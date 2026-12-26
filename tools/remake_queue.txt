@@ -3,40 +3,6 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
-clothing	PinkBlueIdolDress
-clothing	PinkCherryBlossomKimono
-clothing	PinkFloralLolitaDress
-clothing	PinkJacketBlackSkirtUniform
-clothing	PinkJacketPlaidSkirtUniform
-clothing	PinkKnitBurgundyBowSweaterDress
-clothing	PinkKnitLaceSkirtSet
-clothing	PinkLaceCoatLolitaDress
-clothing	PinkOffShoulderApronMaidDress
-clothing	PinkOffShoulderFrillSkirtSet
-clothing	PinkSailorDress
-clothing	PinkSailorJacketSkirtSet
-clothing	PinkWhiteMageDress
-clothing	PurpleCoatPlaidSkirtSet
-clothing	PurpleKimonoObiDress
-clothing	PurpleOffShoulderCorsetApronDress
-clothing	PurplePlaidBlazerUniform
-clothing	RedBlazerPleatedSkirtUniform
-clothing	RedCloudPatternCapeCloak
-clothing	RedOffShoulderApronMaidDress
-clothing	RedPlaidBowJumperDressSet
-clothing	RedPlaidOffShoulderMaidDress
-clothing	RedSantaBunnyDress
-clothing	RedWhiteFurSantaCorsetDress
-clothing	RedWhiteStrawberryMaidDress
-clothing	SkyBlueBowLolitaDress
-clothing	SkyBlueFrillSummerDress
-clothing	SkyBlueLaceLolitaLongDress
-clothing	SkyBowOffShoulderKnitSet
-clothing	SkyFurCapeCoat
-clothing	SkySailorUniform
-clothing	SkyStripeSailorDress
-clothing	SkyWhiteFrillSummerDress
-clothing	SkyWhiteIdolUniformSet
 clothing	WhiteBeretCoatDressSet
 clothing	WhiteBlackBunnySailorUniform
 clothing	WhiteBlackLongMaidDress
@@ -180,3 +146,5 @@ clothing	NavyMoonStarCapeDressSet
 hair	OmbreLongWaveHair
 clothing	NavyRedRibbonSchoolUniform
 clothing	NavyStarryKimono
+clothing	PinkCherryBlossomKimono
+clothing	SkyWhiteIdolUniformSet

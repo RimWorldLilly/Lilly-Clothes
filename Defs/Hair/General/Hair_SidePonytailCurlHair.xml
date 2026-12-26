@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_SidePonytailCurlHair</defName>
-    <label>side ponytail curl hair</label>
-    <texPath>Hair/General/SidePonytailCurlHair/SidePonytailCurlHair</texPath>
-  </HairDef>
-</Defs>

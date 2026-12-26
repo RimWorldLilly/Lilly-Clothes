@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_PinkGradientWavyBobHair</defName>
-    <label>pink gradient wavy bob hair</label>
-    <texPath>Hair/General/PinkGradientWavyBobHair/PinkGradientWavyBobHair</texPath>
-  </HairDef>
-</Defs>

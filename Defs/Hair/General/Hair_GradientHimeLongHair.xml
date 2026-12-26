@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- GradientHimeLongHair: hairstyle, tinted by pawn hair color. -->
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_GradientHimeLongHair</defName>
-    <label>gradient hime long hair</label>
-    <texPath>Hair/General/GradientHimeLongHair/GradientHimeLongHair</texPath>
-  </HairDef>
-</Defs>

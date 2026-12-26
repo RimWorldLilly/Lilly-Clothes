@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_TwoToneGradientLongHair</defName>
-    <label>two-tone gradient long hair</label>
-    <texPath>Hair/General/TwoToneGradientLongHair/TwoToneGradientLongHair</texPath>
-  </HairDef>
-</Defs>

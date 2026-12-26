@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BowTwoToneLongHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BowTwoToneLongHair</defName>
+    <label>bow long hair</label>
+    <texPath>Hair/General/BowTwoToneLongHair/BowTwoToneLongHair</texPath>
+  </HairDef>
+  <!-- BraidBobHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BraidBobHair</defName>
+    <label>braid bob hair</label>
+    <texPath>Hair/General/BraidBobHair/BraidBobHair</texPath>
+  </HairDef>
+  <!-- GradientHimeLongHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_GradientHimeLongHair</defName>
+    <label>gradient hime long hair</label>
+    <texPath>Hair/General/GradientHimeLongHair/GradientHimeLongHair</texPath>
+  </HairDef>
+  <!-- HalfUpLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_HalfUpLongHair</defName>
+    <label>half-up long hair</label>
+    <texPath>Hair/General/HalfUpLongHair/HalfUpLongHair</texPath>
+  </HairDef>
+  <!-- HighPonytailHimeHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_HighPonytailHimeHair</defName>
+    <label>high ponytail hime hair</label>
+    <texPath>Hair/General/HighPonytailHimeHair/HighPonytailHimeHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LavenderStreakCatEarLongHair</defName>
+    <label>lavender streak cat ear long hair</label>
+    <texPath>Hair/General/LavenderStreakCatEarLongHair/LavenderStreakCatEarLongHair</texPath>
+  </HairDef>
+  <!-- LongWaveSideLockHair: long wavy hair with bangs and side locks, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LongWaveSideLockHair</defName>
+    <label>long wavy side-lock hair</label>
+    <texPath>Hair/General/LongWaveSideLockHair/LongWaveSideLockHair</texPath>
+  </HairDef>
+  <!-- LooseCurlLongHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LooseCurlLongHair</defName>
+    <label>loose curl long hair</label>
+    <texPath>Hair/General/LooseCurlLongHair/LooseCurlLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_MediumWaveHair</defName>
+    <label>medium wave hair</label>
+    <texPath>Hair/General/MediumWaveHair/MediumWaveHair</texPath>
+  </HairDef>
+  <!-- PearlClipLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_PearlClipLongHair</defName>
+    <label>pearl clip long hair</label>
+    <texPath>Hair/General/PearlClipLongHair/PearlClipLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_PinkGradientWavyBobHair</defName>
+    <label>pink gradient wavy bob hair</label>
+    <texPath>Hair/General/PinkGradientWavyBobHair/PinkGradientWavyBobHair</texPath>
+  </HairDef>
+  <!-- RoseBunHalfUpLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_RoseBunHalfUpLongHair</defName>
+    <label>rose bun half-up long hair</label>
+    <texPath>Hair/General/RoseBunHalfUpLongHair/RoseBunHalfUpLongHair</texPath>
+  </HairDef>
+  <!-- ShortBobHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_ShortBobHair</defName>
+    <label>short bob hair</label>
+    <texPath>Hair/General/ShortBobHair/ShortBobHair</texPath>
+  </HairDef>
+  <!-- SideLoopLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SideLoopLongHair</defName>
+    <label>side loop long hair</label>
+    <texPath>Hair/General/SideLoopLongHair/SideLoopLongHair</texPath>
+  </HairDef>
+  <!-- SidePartLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SidePartLongHair</defName>
+    <label>side-part long hair</label>
+    <texPath>Hair/General/SidePartLongHair/SidePartLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SidePonytailCurlHair</defName>
+    <label>side ponytail curl hair</label>
+    <texPath>Hair/General/SidePonytailCurlHair/SidePonytailCurlHair</texPath>
+  </HairDef>
+  <!-- StraightLongHair: chest-length hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_StraightLongHair</defName>
+    <label>straight long hair</label>
+    <texPath>Hair/General/StraightLongHair/StraightLongHair</texPath>
+  </HairDef>
+  <!-- TwinBraidLongHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinBraidLongHair</defName>
+    <label>twin braid long hair</label>
+    <texPath>Hair/General/TwinBraidLongHair/TwinBraidLongHair</texPath>
+  </HairDef>
+  <!-- TwinBunLongTailHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinBunLongTailHair</defName>
+    <label>twin bun long tail hair</label>
+    <texPath>Hair/General/TwinBunLongTailHair/TwinBunLongTailHair</texPath>
+  </HairDef>
+  <!-- TwinCurlBobHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinCurlBobHair</defName>
+    <label>twin curl bob hair</label>
+    <texPath>Hair/General/TwinCurlBobHair/TwinCurlBobHair</texPath>
+  </HairDef>
+  <!-- TwinCurlLongHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinCurlLongHair</defName>
+    <label>twin curl long hair</label>
+    <texPath>Hair/General/TwinCurlLongHair/TwinCurlLongHair</texPath>
+  </HairDef>
+  <!-- TwinTailWaveHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwinTailWaveHair</defName>
+    <label>twin tail wave hair</label>
+    <texPath>Hair/General/TwinTailWaveHair/TwinTailWaveHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_TwoToneGradientLongHair</defName>
+    <label>two-tone gradient long hair</label>
+    <texPath>Hair/General/TwoToneGradientLongHair/TwoToneGradientLongHair</texPath>
+  </HairDef>
+</Defs>

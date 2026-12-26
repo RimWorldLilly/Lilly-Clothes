@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- BowTwoToneLongHair: hairstyle, tinted by pawn hair color. -->
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_BowTwoToneLongHair</defName>
-    <label>bow long hair</label>
-    <texPath>Hair/General/BowTwoToneLongHair/BowTwoToneLongHair</texPath>
-  </HairDef>
-</Defs>

@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackHeartJacketPlaidSkirtSet</defName>
+    <label>black heart jacket plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackHeartJacketPlaidSkirtSet/BlackHeartJacketPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackHeartJacketPlaidSkirtSet/BlackHeartJacketPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackHoodedCapeDress</defName>
+    <label>black hooded cape dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackHoodedCapeDress/BlackHoodedCapeDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackHoodedCapeDress/BlackHoodedCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackJacketTealSkirtSet: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackJacketTealSkirtSet</defName>
+    <label>black jacket teal skirt set</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackJacketTealSkirtSet/BlackJacketTealSkirtSet</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackJacketTealSkirtSet/BlackJacketTealSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackJumperWhiteCapeletDress</defName>
+    <label>black jumper white capelet dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackJumperWhiteCapeletDress/BlackJumperWhiteCapeletDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackJumperWhiteCapeletDress/BlackJumperWhiteCapeletDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackJumperWhiteFrillBlouseDress</defName>
+    <label>black jumper white frill blouse dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackJumperWhiteFrillBlouseDress/BlackJumperWhiteFrillBlouseDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackJumperWhiteFrillBlouseDress/BlackJumperWhiteFrillBlouseDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackKimonoMaidLongDress</defName>
+    <label>black kimono maid long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackKimonoMaidLongDress/BlackKimonoMaidLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackKimonoMaidLongDress/BlackKimonoMaidLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackLaceCapeLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLaceCapeLolitaDress</defName>
+    <label>black lace cape lolita dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackLaceCapeLolitaDress/BlackLaceCapeLolitaDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLaceCapeLolitaDress/BlackLaceCapeLolitaDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLavenderVestDress</defName>
+    <label>black lavender vest dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLavenderVestDress/BlackLavenderVestDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLavenderVestDress/BlackLavenderVestDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLolitaWhiteLaceDress</defName>
+    <label>black lolita white lace dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLolitaWhiteLaceDress/BlackLolitaWhiteLaceDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLolitaWhiteLaceDress/BlackLolitaWhiteLaceDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLongCapeCoatSet</defName>
+    <label>black long cape coat set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLongCapeCoatSet/BlackLongCapeCoatSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLongCapeCoatSet/BlackLongCapeCoatSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLongSkirtWhiteBlouseSet</defName>
+    <label>black long skirt white blouse set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLongSkirtWhiteBlouseSet/BlackLongSkirtWhiteBlouseSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLongSkirtWhiteBlouseSet/BlackLongSkirtWhiteBlouseSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackMiniTopHat</defName>
+    <label>black mini top hat</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackMiniTopHat/BlackMiniTopHat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackMiniTopHat/BlackMiniTopHat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPinkFloralCapeCoatDress</defName>
+    <label>black pink floral cape coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPinkFloralCapeCoatDress/BlackPinkFloralCapeCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPinkFloralCapeCoatDress/BlackPinkFloralCapeCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackPinkMilitaryDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPinkMilitaryDress</defName>
+    <label>black pink military dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackPinkMilitaryDress/BlackPinkMilitaryDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPinkMilitaryDress/BlackPinkMilitaryDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPinkSailorMaidDress</defName>
+    <label>black pink sailor maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPinkSailorMaidDress/BlackPinkSailorMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPinkSailorMaidDress/BlackPinkSailorMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPinkWitchCapeCoat</defName>
+    <label>black pink witch cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPinkWitchCapeCoat/BlackPinkWitchCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPinkWitchCapeCoat/BlackPinkWitchCapeCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPinstripeBlazerSet</defName>
+    <label>black pinstripe blazer set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPinstripeBlazerSet/BlackPinstripeBlazerSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPinstripeBlazerSet/BlackPinstripeBlazerSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPlaidBowBlouseSkirtSet</defName>
+    <label>black plaid bow blouse skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPlaidBowBlouseSkirtSet/BlackPlaidBowBlouseSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPlaidBowBlouseSkirtSet/BlackPlaidBowBlouseSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPurpleCapeDress</defName>
+    <label>black purple cape dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPurpleCapeDress/BlackPurpleCapeDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPurpleCapeDress/BlackPurpleCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPurplePinkTieIdolDress</defName>
+    <label>black purple pink tie idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPurplePinkTieIdolDress/BlackPurplePinkTieIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPurplePinkTieIdolDress/BlackPurplePinkTieIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackRedShawlCapeDress</defName>
+    <label>black red shawl cape dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackRedShawlCapeDress/BlackRedShawlCapeDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackRedShawlCapeDress/BlackRedShawlCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackRibbonBeret</defName>
+    <label>black ribbon beret</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackRibbonBeret/BlackRibbonBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackRibbonBeret/BlackRibbonBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorCardiganSkirtSet</defName>
+    <label>black sailor cardigan skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSailorCardiganSkirtSet/BlackSailorCardiganSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSailorCardiganSkirtSet/BlackSailorCardiganSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorCoatDress</defName>
+    <label>black sailor coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSailorCoatDress/BlackSailorCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSailorCoatDress/BlackSailorCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackSailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorDress</defName>
+    <label>black sailor dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackSailorDress/BlackSailorDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSailorDress/BlackSailorDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSkyRibbonLolitaDress</defName>
+    <label>black sky ribbon lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSkyRibbonLolitaDress/BlackSkyRibbonLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSkyRibbonLolitaDress/BlackSkyRibbonLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackTealWitchDress</defName>
+    <label>black teal witch dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackTealWitchDress/BlackTealWitchDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackTealWitchDress/BlackTealWitchDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackTieredGothicDress</defName>
+    <label>black tiered gothic dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackTieredGothicDress/BlackTieredGothicDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackTieredGothicDress/BlackTieredGothicDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackTurtleneckCreamSkirtSet</defName>
+    <label>black turtleneck cream skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackTurtleneckCreamSkirtSet/BlackTurtleneckCreamSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackTurtleneckCreamSkirtSet/BlackTurtleneckCreamSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackVestBlazerPlaidSkirtUniform</defName>
+    <label>black vest blazer plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackVestBlazerPlaidSkirtUniform/BlackVestBlazerPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackVestBlazerPlaidSkirtUniform/BlackVestBlazerPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackVestGreyTieredSkirtSet</defName>
+    <label>black vest grey tiered skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackVestGreyTieredSkirtSet/BlackVestGreyTieredSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackVestGreyTieredSkirtSet/BlackVestGreyTieredSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackVestPlaidSkirtUniform</defName>
+    <label>black vest plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackVestPlaidSkirtUniform/BlackVestPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackVestPlaidSkirtUniform/BlackVestPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackVestWhiteTieredDress</defName>
+    <label>black vest white tiered dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackVestWhiteTieredDress/BlackVestWhiteTieredDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackVestWhiteTieredDress/BlackVestWhiteTieredDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteApronMaidDress</defName>
+    <label>black white apron maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteApronMaidDress/BlackWhiteApronMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteApronMaidDress/BlackWhiteApronMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteAsymmetricGothicDress</defName>
+    <label>black white asymmetric gothic dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteAsymmetricGothicDress/BlackWhiteAsymmetricGothicDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteAsymmetricGothicDress/BlackWhiteAsymmetricGothicDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteBowMaidDress</defName>
+    <label>black white bow maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteBowMaidDress/BlackWhiteBowMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteBowMaidDress/BlackWhiteBowMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteCollarDress</defName>
+    <label>black white collar dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteCollarDress/BlackWhiteCollarDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteCollarDress/BlackWhiteCollarDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteCorsetLolitaDress</defName>
+    <label>black white corset lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteCorsetLolitaDress/BlackWhiteCorsetLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteCorsetLolitaDress/BlackWhiteCorsetLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteCrossMaidDress</defName>
+    <label>black white cross maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteCrossMaidDress/BlackWhiteCrossMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteCrossMaidDress/BlackWhiteCrossMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackWhiteFloralBeret</defName>
+    <label>black white floral beret</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteFloralBeret/BlackWhiteFloralBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteFloralBeret/BlackWhiteFloralBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteFloralSleeveDress</defName>
+    <label>black white floral sleeve dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteFloralSleeveDress/BlackWhiteFloralSleeveDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteFloralSleeveDress/BlackWhiteFloralSleeveDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackWhiteFrillCatMaidDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteFrillCatMaidDress</defName>
+    <label>black white frill cat maid dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteFrillCatMaidDress/BlackWhiteFrillCatMaidDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteFrillCatMaidDress/BlackWhiteFrillCatMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackWhiteFrillDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteFrillDress</defName>
+    <label>black white frill dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteFrillDress/BlackWhiteFrillDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteFrillDress/BlackWhiteFrillDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteFrillHemDress</defName>
+    <label>black white frill hem dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteFrillHemDress/BlackWhiteFrillHemDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteFrillHemDress/BlackWhiteFrillHemDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteGothicFrillDress</defName>
+    <label>black white gothic frill dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteGothicFrillDress/BlackWhiteGothicFrillDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteGothicFrillDress/BlackWhiteGothicFrillDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteHalterMaidDress</defName>
+    <label>black white halter maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteHalterMaidDress/BlackWhiteHalterMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteHalterMaidDress/BlackWhiteHalterMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteLaceCorsetDress</defName>
+    <label>black white lace corset dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteLaceCorsetDress/BlackWhiteLaceCorsetDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteLaceCorsetDress/BlackWhiteLaceCorsetDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackWhiteMaidLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteMaidLolitaDress</defName>
+    <label>black white maid lolita dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteMaidLolitaDress/BlackWhiteMaidLolitaDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteMaidLolitaDress/BlackWhiteMaidLolitaDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteNunDress</defName>
+    <label>black white nun dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteNunDress/BlackWhiteNunDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteNunDress/BlackWhiteNunDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackWhiteNunSailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteNunSailorDress</defName>
+    <label>black white nun sailor dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteNunSailorDress/BlackWhiteNunSailorDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteNunSailorDress/BlackWhiteNunSailorDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhitePawMaidDress</defName>
+    <label>black white paw maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhitePawMaidDress/BlackWhitePawMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhitePawMaidDress/BlackWhitePawMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhitePlaidJumperDress</defName>
+    <label>black white plaid jumper dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhitePlaidJumperDress/BlackWhitePlaidJumperDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhitePlaidJumperDress/BlackWhitePlaidJumperDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- BlackWhiteRibbonMaidDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteRibbonMaidDress</defName>
+    <label>black white ribbon maid dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteRibbonMaidDress/BlackWhiteRibbonMaidDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteRibbonMaidDress/BlackWhiteRibbonMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteRibbonSchoolUniform</defName>
+    <label>black white ribbon school uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteRibbonSchoolUniform/BlackWhiteRibbonSchoolUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteRibbonSchoolUniform/BlackWhiteRibbonSchoolUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWhiteRoseGothicLolitaDress</defName>
+    <label>black white rose gothic lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteRoseGothicLolitaDress/BlackWhiteRoseGothicLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteRoseGothicLolitaDress/BlackWhiteRoseGothicLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackWideSleeveCapeDressSet</defName>
+    <label>black wide sleeve cape dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWideSleeveCapeDressSet/BlackWideSleeveCapeDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWideSleeveCapeDressSet/BlackWideSleeveCapeDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

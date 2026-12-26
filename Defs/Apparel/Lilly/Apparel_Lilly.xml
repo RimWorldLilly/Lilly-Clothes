@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_Lilly_BlueDress</defName>
+    <label>lilly blue dress</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_BlueDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_BlueDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_Lilly_BlueDress2Variant</defName>
+    <label>lilly blue dress 2</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_BlueDress2</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_BlueDress2</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_Lilly_BlueHeadDress</defName>
+    <label>lilly blue headdress</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_BlueHeadDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_BlueHeadDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_Lilly_BlueHeadDress2Variant</defName>
+    <label>lilly blue headdress 2</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_BlueHeadDress2</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_BlueHeadDress2</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_Lilly_Dress</defName>
+    <label>lilly dress</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_Dress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_Dress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_Lilly_GreenDress</defName>
+    <label>lilly green dress</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_GreenDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_GreenDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_Lilly_RedDress</defName>
+    <label>lilly red dress</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_RedDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_RedDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_Lilly_RedDress2Variant</defName>
+    <label>lilly red dress 2</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_RedDress2</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_RedDress2</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_Lilly_RedHeadDress</defName>
+    <label>lilly red headdress</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_RedHeadDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_Lilly_RedHeadDress2Variant</defName>
+    <label>lilly red headdress 2</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_RedHeadDress2</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress2</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_Lilly_RedHeadDress3Variant</defName>
+    <label>lilly red headdress 3</label>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_RedHeadDress3</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_RedHeadDress3</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

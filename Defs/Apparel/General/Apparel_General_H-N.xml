@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- LavenderCatFurCapeCoat: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderCatFurCapeCoat</defName>
+    <label>lavender cat fur cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/LavenderCatFurCapeCoat/LavenderCatFurCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LavenderCatFurCapeCoat/LavenderCatFurCapeCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- LavenderGradientLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderGradientLolitaDress</defName>
+    <label>lavender gradient lolita dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/LavenderGradientLolitaDress/LavenderGradientLolitaDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/LavenderGradientLolitaDress/LavenderGradientLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderHalterMaidDress</defName>
+    <label>lavender halter maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/LavenderHalterMaidDress/LavenderHalterMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LavenderHalterMaidDress/LavenderHalterMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderLaceCollarLolitaDress</defName>
+    <label>lavender lace collar lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/LavenderLaceCollarLolitaDress/LavenderLaceCollarLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LavenderLaceCollarLolitaDress/LavenderLaceCollarLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- LavenderSailorLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderSailorLolitaDress</defName>
+    <label>lavender sailor lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/LavenderSailorLolitaDress/LavenderSailorLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LavenderSailorLolitaDress/LavenderSailorLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- LavenderWhiteTieredGown: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderWhiteTieredGown</defName>
+    <label>lavender white tiered gown</label>
+
+    <graphicData>
+      <texPath>Apparel/General/LavenderWhiteTieredGown/LavenderWhiteTieredGown</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/LavenderWhiteTieredGown/LavenderWhiteTieredGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightPinkFrillCoatDress</defName>
+    <label>light pink frill coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/LightPinkFrillCoatDress/LightPinkFrillCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LightPinkFrillCoatDress/LightPinkFrillCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightPinkFurCapeCoat</defName>
+    <label>light pink fur cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/LightPinkFurCapeCoat/LightPinkFurCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LightPinkFurCapeCoat/LightPinkFurCapeCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightPinkLaceTieredDress</defName>
+    <label>light pink lace tiered dress</label>
+    <graphicData>
+      <texPath>Apparel/General/LightPinkLaceTieredDress/LightPinkLaceTieredDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LightPinkLaceTieredDress/LightPinkLaceTieredDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_MauveJacketBeigeSkirtSet</defName>
+    <label>mauve jacket beige skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/MauveJacketBeigeSkirtSet/MauveJacketBeigeSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/MauveJacketBeigeSkirtSet/MauveJacketBeigeSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_MintKimonoMaidDress</defName>
+    <label>mint kimono maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/MintKimonoMaidDress/MintKimonoMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/MintKimonoMaidDress/MintKimonoMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- MintSailorCapeDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_MintSailorCapeDress</defName>
+    <label>mint sailor cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/MintSailorCapeDress/MintSailorCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/MintSailorCapeDress/MintSailorCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_MustardKimonoPurpleHakamaSet</defName>
+    <label>mustard kimono purple hakama set</label>
+    <graphicData>
+      <texPath>Apparel/General/MustardKimonoPurpleHakamaSet/MustardKimonoPurpleHakamaSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/MustardKimonoPurpleHakamaSet/MustardKimonoPurpleHakamaSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavyBeretSailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyBeretSailorDress</defName>
+    <label>navy beret sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyBeretSailorDress/NavyBeretSailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyBeretSailorDress/NavyBeretSailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyBlazerBluePlaidSkirtUniform</defName>
+    <label>navy blazer blue plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyBlazerBluePlaidSkirtUniform/NavyBlazerBluePlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyBlazerBluePlaidSkirtUniform/NavyBlazerBluePlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyBlueMaidUniformDress</defName>
+    <label>navy blue maid uniform dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyBlueMaidUniformDress/NavyBlueMaidUniformDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyBlueMaidUniformDress/NavyBlueMaidUniformDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavyCapeCoat: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCapeCoat</defName>
+    <label>navy cape coat</label>
+
+    <graphicData>
+      <texPath>Apparel/General/NavyCapeCoat/NavyCapeCoat</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCapeCoat/NavyCapeCoat</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCapeUniform</defName>
+    <label>navy cape uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyCapeUniform/NavyCapeUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCapeUniform/NavyCapeUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCatEarCoatDress</defName>
+    <label>navy cat-ear coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyCatEarCoatDress/NavyCatEarCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCatEarCoatDress/NavyCatEarCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCoatRedPlaidSkirtSet</defName>
+    <label>navy coat red plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyCoatRedPlaidSkirtSet/NavyCoatRedPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCoatRedPlaidSkirtSet/NavyCoatRedPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavyCreamClassicLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCreamClassicLolitaDress</defName>
+    <label>navy cream classic lolita dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/NavyCreamClassicLolitaDress/NavyCreamClassicLolitaDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCreamClassicLolitaDress/NavyCreamClassicLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavyCreamPrinceDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCreamPrinceDress</defName>
+    <label>navy cream prince dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyCreamPrinceDress/NavyCreamPrinceDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCreamPrinceDress/NavyCreamPrinceDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyFurCapeCoat</defName>
+    <label>navy fur cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyFurCapeCoat/NavyFurCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyFurCapeCoat/NavyFurCapeCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavyGoldCapeLolitaDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGoldCapeLolitaDress</defName>
+    <label>navy gold cape lolita dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/NavyGoldCapeLolitaDress/NavyGoldCapeLolitaDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGoldCapeLolitaDress/NavyGoldCapeLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGoldCatMaidDress</defName>
+    <label>navy gold cat maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyGoldCatMaidDress/NavyGoldCatMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGoldCatMaidDress/NavyGoldCatMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGoldMusicianDress</defName>
+    <label>navy gold musician dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyGoldMusicianDress/NavyGoldMusicianDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGoldMusicianDress/NavyGoldMusicianDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGoldPrinceCapeDress</defName>
+    <label>navy gold prince cape dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyGoldPrinceCapeDress/NavyGoldPrinceCapeDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGoldPrinceCapeDress/NavyGoldPrinceCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGoldTrimCapeCoatDress</defName>
+    <label>navy gold trim cape coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyGoldTrimCapeCoatDress/NavyGoldTrimCapeCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGoldTrimCapeCoatDress/NavyGoldTrimCapeCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavyHeartSailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyHeartSailorDress</defName>
+    <label>navy heart sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyHeartSailorDress/NavyHeartSailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyHeartSailorDress/NavyHeartSailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyLongCoatSailorDress</defName>
+    <label>navy long coat sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyLongCoatSailorDress/NavyLongCoatSailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyLongCoatSailorDress/NavyLongCoatSailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyPinstripeJumperDressSet</defName>
+    <label>navy pinstripe jumper dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyPinstripeJumperDressSet/NavyPinstripeJumperDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyPinstripeJumperDressSet/NavyPinstripeJumperDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyPurpleFloralKimono</defName>
+    <label>navy purple floral kimono</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyPurpleFloralKimono/NavyPurpleFloralKimono</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyPurpleFloralKimono/NavyPurpleFloralKimono</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyPurplePrincessLongDress</defName>
+    <label>navy purple princess long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyPurplePrincessLongDress/NavyPurplePrincessLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyPurplePrincessLongDress/NavyPurplePrincessLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyRobeSchoolUniform</defName>
+    <label>navy robe school uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyRobeSchoolUniform/NavyRobeSchoolUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyRobeSchoolUniform/NavyRobeSchoolUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <!-- NavySailorDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavySailorDress</defName>
+    <label>navy sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavySailorDress/NavySailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavySailorDress/NavySailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavySailorKimonoDress</defName>
+    <label>navy sailor kimono dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavySailorKimonoDress/NavySailorKimonoDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavySailorKimonoDress/NavySailorKimonoDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavySailorLongDress</defName>
+    <label>navy sailor long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavySailorLongDress/NavySailorLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavySailorLongDress/NavySailorLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavySailorPinkTrimDress</defName>
+    <label>navy sailor pink trim dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavySailorPinkTrimDress/NavySailorPinkTrimDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavySailorPinkTrimDress/NavySailorPinkTrimDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavySailorTieUniform</defName>
+    <label>navy sailor tie uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavySailorTieUniform/NavySailorTieUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavySailorTieUniform/NavySailorTieUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavySweaterScarfPlaidSkirtSet</defName>
+    <label>navy sweater scarf plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/NavySweaterScarfPlaidSkirtSet/NavySweaterScarfPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavySweaterScarfPlaidSkirtSet/NavySweaterScarfPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWhiteAcademyUniform</defName>
+    <label>navy white academy uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyWhiteAcademyUniform/NavyWhiteAcademyUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWhiteApronLongDress</defName>
+    <label>navy white apron long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyWhiteApronLongDress/NavyWhiteApronLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyWhiteApronLongDress/NavyWhiteApronLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWhiteCapeDress</defName>
+    <label>navy white cape dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyWhiteCapeDress/NavyWhiteCapeDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyWhiteCapeDress/NavyWhiteCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyZigzagCorsetGown</defName>
+    <label>navy zigzag corset gown</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyZigzagCorsetGown/NavyZigzagCorsetGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

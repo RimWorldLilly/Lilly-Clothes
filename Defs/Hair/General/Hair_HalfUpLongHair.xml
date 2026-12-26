@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Defs>
-  <!-- HalfUpLongHair: chest-length hairstyle, tinted by pawn hair color. -->
-  <HairDef ParentName="LillyClothes_HairBase">
-    <defName>LillyClothes_Hair_HalfUpLongHair</defName>
-    <label>half-up long hair</label>
-    <texPath>Hair/General/HalfUpLongHair/HalfUpLongHair</texPath>
-  </HairDef>
-</Defs>
