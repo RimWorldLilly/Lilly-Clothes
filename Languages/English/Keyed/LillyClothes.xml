@@ -49,8 +49,8 @@
   <LillyClothes_BulkBillRepeatCount>Number of production runs</LillyClothes_BulkBillRepeatCount>
   <LillyClothes_BulkBillForeverDescription>New Bills will keep producing without a repeat limit.</LillyClothes_BulkBillForeverDescription>
   <LillyClothes_BulkBillIncludeEquipped>Include equipped items in target counts</LillyClothes_BulkBillIncludeEquipped>
-  <LillyClothes_BulkBillIncludeEquippedDescription>When enabled, Lilly-Clothes products worn, equipped, or directly carried by colonists count toward TargetCount. This applies to both existing and new Bills. Changing the option updates existing Bills on loaded workbenches immediately, and Bills are synchronized again when a save is loaded. Other Bill settings are preserved.</LillyClothes_BulkBillIncludeEquippedDescription>
-  <LillyClothes_BulkBillPolicyDescription>Repeat mode and production amount are applied when a new Bill is added. The equipped-item counting option is synchronized separately for existing and new Lilly-Clothes Bills. TargetCount is measured using finished products on that map.</LillyClothes_BulkBillPolicyDescription>
+  <LillyClothes_BulkBillIncludeEquippedDescription>When enabled, Lilly-Clothes products worn, equipped, or directly carried by colonists count toward TargetCount for newly registered Bills. Existing Bills keep their individual equipped-item setting, including after loading a save.</LillyClothes_BulkBillIncludeEquippedDescription>
+  <LillyClothes_BulkBillPolicyDescription>Repeat mode, production amount, and equipped-item counting are applied as defaults only when a new Bill is registered. Existing Bills retain their individual settings. TargetCount is measured using finished products on that map.</LillyClothes_BulkBillPolicyDescription>
   <LillyClothes_RegisterAllCurrentModRecipes>Register all recipes and Bills on placed workbenches</LillyClothes_RegisterAllCurrentModRecipes>
   <LillyClothes_RegisterAllCurrentModRecipesTooltip>Enables every Lilly-Clothes apparel and headwear recipe, then adds a missing Bill for each recipe to every currently spawned colonist-owned Lilly-Clothes tailoring bench on loaded maps. Existing Bills for the same RecipeDef are not duplicated or modified. TargetCount is evaluated independently on each map. After building another bench, press this button again to add its missing Bills.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
   <LillyClothes_AllCurrentModRecipesRegistered>Enabled {0} recipes. Added {1} new Bills to {2} placed workbenches; kept {3} existing Bills unchanged. Used RepeatCount for {4} Bills that cannot count products and skipped {5} unsupported Bills.</LillyClothes_AllCurrentModRecipesRegistered>
@@ -124,5 +124,4 @@
   <LillyClothes_SettingsAppliedPlural>Shared settings applied: {0} apparel Defs, {1} implied recipes</LillyClothes_SettingsAppliedPlural>
   <LillyClothes_OpenApparelSettings>Apparel Preset Manager</LillyClothes_OpenApparelSettings>
   <LillyClothes_EnableGeneralLogs>Enable general logs</LillyClothes_EnableGeneralLogs>
-  <LillyClothes_EquippedItemSettingApplied>Applied the equipped-item counting option to {0} existing Lilly-Clothes Bills. Other Bill settings were preserved.</LillyClothes_EquippedItemSettingApplied>
 </LanguageData>
