@@ -427,30 +427,14 @@
   "RedSantaBunnyDress",
   "WhiteNavyCatEarDress",
   "WhitePinkSailorIdolDress",
-  "WhitePinkHeartMaidDress"
+  "WhitePinkHeartMaidDress",
+  "BurgundyBigBow",
+  "PinkFloralLolitaHat",
+  "GreyPlaidBeret",
+  "PinkSkyFrillHeaddress"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "PinkFloralLolitaHat",
-   "kind": "headwear",
-   "time": 1798297485.5811315
-  },
-  {
-   "name": "PinkHairBows",
-   "kind": "headwear",
-   "time": 1798297486.6371927
-  },
-  {
-   "name": "PinkSailorBeret",
-   "kind": "headwear",
-   "time": 1798297487.5570738
-  },
-  {
-   "name": "PinkSkyFrillHeaddress",
-   "kind": "headwear",
-   "time": 1798297488.3495088
-  },
   {
    "name": "WhiteBlueGoldIdolRibbon",
    "kind": "headwear",
@@ -16414,6 +16398,114 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798306498.8801224
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyBigBow",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyBigBow",
+    "docs\\previews\\headwear\\BurgundyBigBow.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798307023.3937066
+  },
+  {
+   "action": "instruction",
+   "name": "PinkCheckSailorBeret",
+   "kind": "headwear",
+   "text": "색이 다른데",
+   "was_failed": false,
+   "time": 1798307045.7804658
+  },
+  {
+   "action": "pass",
+   "name": "PinkFloralLolitaHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFloralLolitaHat",
+    "docs\\previews\\headwear\\PinkFloralLolitaHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798307064.4326591
+  },
+  {
+   "action": "delete",
+   "name": "PinkHairBows",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-024426_PinkHairBows",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkHairBows",
+    "docs\\previews\\headwear\\PinkHairBows.png",
+    "Defs\\Apparel\\General\\Apparel_PinkHairBows.xml"
+   ],
+   "injected": {},
+   "time": 1798307066.265068
+  },
+  {
+   "action": "pass",
+   "name": "GreyPlaidBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyPlaidBeret",
+    "docs\\previews\\headwear\\GreyPlaidBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798307102.1555715
+  },
+  {
+   "action": "delete",
+   "name": "PinkSailorBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-024724_PinkSailorBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkSailorBeret",
+    "docs\\previews\\headwear\\PinkSailorBeret.png",
+    "Defs\\Apparel\\General\\Apparel_PinkSailorBeret.xml"
+   ],
+   "injected": {},
+   "time": 1798307244.5158157
+  },
+  {
+   "action": "delete",
+   "name": "PinkCheckSailorBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-024742_PinkCheckSailorBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCheckSailorBeret",
+    "docs\\previews\\headwear\\PinkCheckSailorBeret.png",
+    "Defs\\Apparel\\General\\Apparel_PinkCheckSailorBeret.xml"
+   ],
+   "injected": {},
+   "time": 1798307262.305334
+  },
+  {
+   "action": "pass",
+   "name": "PinkSkyFrillHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkSkyFrillHeaddress",
+    "docs\\previews\\headwear\\PinkSkyFrillHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798307381.8038125
   }
  ],
  "coord_done": [

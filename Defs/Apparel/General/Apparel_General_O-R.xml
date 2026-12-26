@@ -732,4 +732,24 @@
       <wornGraphicPath>Apparel/General/RedSantaBunnyDress/RedSantaBunnyDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_PinkFloralLolitaHat</defName>
+    <label>pink floral lolita hat</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkFloralLolitaHat/PinkFloralLolitaHat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PinkFloralLolitaHat/PinkFloralLolitaHat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_PinkSkyFrillHeaddress</defName>
+    <label>pink sky frill headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkSkyFrillHeaddress/PinkSkyFrillHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PinkSkyFrillHeaddress/PinkSkyFrillHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

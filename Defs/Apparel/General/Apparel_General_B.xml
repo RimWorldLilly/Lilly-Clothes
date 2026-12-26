@@ -370,4 +370,15 @@
       <wornGraphicPath>Apparel/General/BlueWhiteOffShoulderIdolDress/BlueWhiteOffShoulderIdolDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BurgundyBigBow</defName>
+    <label>burgundy big bow</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BurgundyBigBow/BurgundyBigBow</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BurgundyBigBow/BurgundyBigBow</wornGraphicPath>
+    </apparel></ThingDef>
 </Defs>

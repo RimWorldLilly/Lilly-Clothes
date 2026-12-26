@@ -491,4 +491,14 @@
       <wornGraphicPath>Apparel/General/CreamBrownLongMaidDress/CreamBrownLongMaidDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_GreyPlaidBeret</defName>
+    <label>grey plaid beret</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyPlaidBeret/GreyPlaidBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyPlaidBeret/GreyPlaidBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
