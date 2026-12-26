@@ -188,4 +188,9 @@
     <label>wavy floor-length hair</label>
     <texPath>Hair/General/WavyFloorLengthHair/WavyFloorLengthHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_LoopBunHimeLongHair</defName>
+    <label>loop bun hime long hair</label>
+    <texPath>Hair/General/LoopBunHimeLongHair/LoopBunHimeLongHair</texPath>
+  </HairDef>
 </Defs>

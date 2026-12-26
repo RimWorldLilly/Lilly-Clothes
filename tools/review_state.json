@@ -411,20 +411,11 @@
   "TwinBunCurlHair",
   "TwinTailHair",
   "WavyFloorLengthHair",
-  "BlackGreyGothicLongDress"
+  "BlackGreyGothicLongDress",
+  "LoopBunHimeLongHair"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "BlackWhiteQipaoMaidDress",
-   "kind": "clothing",
-   "time": 1798282448.067603
-  },
-  {
-   "name": "CreamBlouseGreyPlaidSkirtSet",
-   "kind": "clothing",
-   "time": 1798282878.8024635
-  },
   {
    "name": "NavyWideSleeveRobeDress",
    "kind": "clothing",
@@ -16323,6 +16314,19 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798303198.5114224
+  },
+  {
+   "action": "pass",
+   "name": "LoopBunHimeLongHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\LoopBunHimeLongHair",
+    "docs\\previews\\hair\\LoopBunHimeLongHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798303410.609049
   }
  ],
  "coord_done": [
