@@ -1,3 +1,9 @@
+v0.241.236
+- [분리] 랜덤 의상 Def, 컴포넌트, 외형 Harmony 패치와 텍스처 리소스를 Lilly Random Apparel로 이전
+- [UI] 랜덤 텍스처 풀 관리 UI를 의류 프리셋 관리 창의 확장 탭으로 연결
+- [저장/이전] 기존 랜덤 의상 DefName 및 아이템별 외형 저장 키를 유지하고, 기존 풀 설정을 새 모드로 이전
+- [정리] Lilly-Clothes 자체 랜덤 의상 옵션 버튼, UI, Def 및 중복 코드를 제거
+
 v0.241.235
 - [Bill] 장착품 개수 포함 옵션을 신규 Bill 등록 시 기본값으로만 적용하도록 변경
 - [수정/저장] Game.FinalizeInit에서 기존 Bill의 includeEquipped를 강제 동기화하던 패치 제거
