@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Lilly.Framework;
 using Lilly.Framework.Application;
 using Lilly.Framework.Integration;
 using Lilly.Framework.Settings;
+using Lilly.Framework.UI;
 using Verse;
 
 namespace Lilly.Clothes;
@@ -13,6 +15,10 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
 {
     private readonly LillyClothesMod mod;
     private readonly Dictionary<ThingDef, List<CompProperties>> originalColorableComponents = new();
+    private const string RandomApparelPackageId = "Lilly.RandomApparel";
+    private const string RandomApparelDefName = "LillyClothes_RandomTextureApparel";
+    private static bool customTabsLoaded;
+    private static List<EquipmentSettingsTab> randomApparelTabs = new();
 
     public LillyClothesFrameworkSettingsHost(LillyClothesMod mod)
     {
@@ -28,13 +34,49 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         EquipmentSettingsFeatures.Apparel | EquipmentSettingsFeatures.ApparelAppearance;
 
     public override IEnumerable<ThingDef> GetTargets() =>
-        DefDatabase<ThingDef>.AllDefsListForReading.Where(def =>
-            def != null && def.apparel != null && def.modContentPack == Content);
+        DefDatabase<ThingDef>.AllDefsListForReading.Where(IsSupportedTarget);
+
+    public override IEnumerable<EquipmentSettingsTab> GetCustomTabs()
+    {
+        if (!customTabsLoaded)
+        {
+            customTabsLoaded = true;
+            try
+            {
+                Type providerType = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(assembly => assembly.GetType(
+                        "Lilly.RandomApparel.RandomApparelSettingsTabProvider", false))
+                    .FirstOrDefault(type => type != null);
+                MethodInfo createTabs = providerType?.GetMethod(
+                    "CreateTabs", BindingFlags.Public | BindingFlags.Static);
+                if (createTabs?.Invoke(null, null) is IEnumerable<EquipmentSettingsTab> tabs)
+                    randomApparelTabs = tabs.Where(tab => tab != null).ToList();
+            }
+            catch (Exception exception)
+            {
+                Log.Warning("[Lilly-Clothes] Could not load the optional Lilly Random Apparel tab: " + exception);
+            }
+        }
+
+        return randomApparelTabs;
+    }
+
+    private bool IsSupportedTarget(ThingDef def)
+    {
+        if (def?.apparel == null)
+            return false;
+        if (def.modContentPack == Content)
+            return true;
+
+        return def.defName == RandomApparelDefName
+            && string.Equals(def.modContentPack?.PackageId, RandomApparelPackageId,
+                StringComparison.OrdinalIgnoreCase);
+    }
 
     public override void ApplyTargets(IReadOnlyList<ThingDef> targets)
     {
         List<ThingDef> selected = (targets ?? new List<ThingDef>())
-            .Where(def => def != null && def.apparel != null && def.modContentPack == Content)
+            .Where(IsSupportedTarget)
             .Distinct().ToList();
 
         foreach (ThingDef def in selected)
