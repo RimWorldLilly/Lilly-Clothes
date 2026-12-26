@@ -167,11 +167,13 @@ Enable **Hide base body when wearing Lilly-Clothes apparel** in Mod Settings to 
 - The setting also applies to pawn portraits.
 
 
-## Random Texture Apparel
+## Random Apparel add-on
 
-- The single Def is `LillyClothes_RandomTextureApparel`. Each created item stores the chosen source apparel DefName in its ThingComp, so changing the pool later does not change existing items.
-- Use **Manage random apparel texture pool** in Mod Options. The left pane filters by mod; the right pane displays clickable apparel texture tiles from compatible apparel Defs across loaded mods. North, East, South, and West worn-texture previews are available.
-- Only the source apparel's worn and ground graphics are borrowed. Its stats, recipes, materials, layers, and components are not copied. Configure the Random Texture Apparel Def's Stat Base / Factor / Offset independently in the **Apparel Preset Manager**.
+The random apparel Def, appearance selection, and source texture pool are provided by the separate [Lilly Random Apparel](https://github.com/RimWorldLilly/Lilly-Random-Apparel) mod. It retains the existing DefName and per-item Scribe keys for compatibility with existing saved random apparel items.
+
+Its texture-pool manager appears as a **Random Apparel Texture** tab in this mod's **Apparel Preset Manager**. The body-type dropdown and four direction buttons are placed on one top row. Changing either preview option refreshes the full apparel tile grid.
+
+Without Lilly Random Apparel, this mod provides regular apparel, headwear, and apparel preset features only.
 
 ## Remove Lilly-Clothes recipes from all workbenches
 
