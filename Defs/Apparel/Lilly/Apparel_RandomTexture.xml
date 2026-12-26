@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>LillyClothes_RandomTextureApparel</defName>
+    <label>random texture apparel</label>
+    <description>Decorative apparel with a randomly selected appearance. Its appearance is fixed when the item is created.</description>
+    <graphicData>
+      <texPath>Apparel/Lilly/Lilly_Dress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/Lilly/Lilly_Dress</wornGraphicPath>
+    </apparel>
+    <comps>
+      <li Class="Lilly.Clothes.RandomTextureCompProperties">
+        <!-- 텍스처를 추가하려면 아래 목록에 경로를 추가하세요. 확장자는 쓰지 않습니다.
+             각 경로에 아이콘 .png 및 _Thin_north/east/south.png가 필요합니다.
+             아래는 기존 의상 텍스처를 재사용하는 샘플입니다. -->
+        <paths>
+          <li>Apparel/Lilly/Lilly_Dress</li>
+          <li>Apparel/Lilly/Lilly_BlueDress</li>
+          <li>Apparel/Lilly/Lilly_RedDress</li>
+          <li>Apparel/Lilly/Lilly_GreenDress</li>
+          <!-- <li>Apparel/RandomTexture/YourDress</li> -->
+        </paths>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
