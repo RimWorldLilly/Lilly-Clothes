@@ -2,4 +2,4 @@
 # 아래 지시를 처리한 뒤, 아래 명령으로 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-instruction <이름>
 # 형식: 종류<TAB>이름<TAB>지시
-
+headwear	WhiteBunnyEarPurpleBowHeadband	측면 띠가 자꾸 정수리 앞뒤로 그리고 있어

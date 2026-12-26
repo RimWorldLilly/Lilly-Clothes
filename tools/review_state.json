@@ -297,30 +297,13 @@
   "WhiteRoseSideFlowerOrnament",
   "LavenderStreakCatEarLongHair",
   "MediumWaveHair",
-  "TwoToneGradientLongHair"
+  "TwoToneGradientLongHair",
+  "GreyTieredGothicDress",
+  "BeigeFurCollarLongCoat",
+  "BlackBatWingGothicDress"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "AquaPinkGoldTrimRibbonDress",
-   "kind": "clothing",
-   "time": 1798269806.379856
-  },
-  {
-   "name": "AzureWhiteApronMaidDress",
-   "kind": "clothing",
-   "time": 1798269807.123589
-  },
-  {
-   "name": "BeigeFurCollarLongCoat",
-   "kind": "clothing",
-   "time": 1798269808.9875946
-  },
-  {
-   "name": "BlackBatWingGothicDress",
-   "kind": "clothing",
-   "time": 1798269809.84329
-  },
   {
    "name": "BlackBlazerPlaidVestUniform",
    "kind": "clothing",
@@ -1720,20 +1703,24 @@
    "name": "WavyFloorLengthHair",
    "kind": "hair",
    "time": 1798270717.0163398
+  },
+  {
+   "name": "AquaPinkGoldTrimRibbonDress",
+   "kind": "clothing",
+   "time": 1798274271.450609
+  },
+  {
+   "name": "AzureWhiteApronMaidDress",
+   "kind": "clothing",
+   "time": 1798274381.012189
   }
  ],
  "instructions": [
   {
    "name": "WhiteBunnyEarPurpleBowHeadband",
    "kind": "headwear",
-   "text": "측면 이상했어. 전부 다시",
-   "time": 1798270570.0574868
-  },
-  {
-   "name": "GreyTieredGothicDress",
-   "kind": "clothing",
-   "text": "측면 텍스쳐 깨졌어. 전부다 다시해.",
-   "time": 1798273233.2702904
+   "text": "측면 띠가 자꾸 정수리 앞뒤로 그리고 있어",
+   "time": 1798274654.3942876
   }
  ],
  "history": [
@@ -12354,6 +12341,101 @@
    "text": "측면 텍스쳐 깨졌어. 전부다 다시해.",
    "was_failed": false,
    "time": 1798273233.2702923
+  },
+  {
+   "action": "remake",
+   "name": "AquaPinkGoldTrimRibbonDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798274271.4506104
+  },
+  {
+   "action": "fail",
+   "name": "GreyTieredGothicDress",
+   "kind": "clothing",
+   "time": 1798274279.4182563
+  },
+  {
+   "action": "pass",
+   "name": "GreyTieredGothicDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyTieredGothicDress",
+    "Defs\\Apparel\\General\\Apparel_GreyTieredGothicDress.xml",
+    "docs\\previews\\clothing\\GreyTieredGothicDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798274294.7184896
+  },
+  {
+   "action": "remake",
+   "name": "AzureWhiteApronMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798274381.01219
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBunnyEarPurpleBowHeadband",
+   "kind": "headwear",
+   "text": "측면 다시 한거 맞아? 띠부분이 어색해",
+   "was_failed": false,
+   "time": 1798274411.4312272
+  },
+  {
+   "action": "instruction",
+   "name": "BeigeFurCollarLongCoat",
+   "kind": "clothing",
+   "text": "정후면 폭이 두꺼워",
+   "was_failed": false,
+   "time": 1798274473.8156507
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBunnyEarPurpleBowHeadband",
+   "kind": "headwear",
+   "text": "측면 띠가 자꾸 정수리 앞뒤로 그리고 있어",
+   "was_failed": false,
+   "time": 1798274654.3942885
+  },
+  {
+   "action": "fail",
+   "name": "BeigeFurCollarLongCoat",
+   "kind": "clothing",
+   "time": 1798274662.0632184
+  },
+  {
+   "action": "pass",
+   "name": "BeigeFurCollarLongCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BeigeFurCollarLongCoat",
+    "Defs\\Apparel\\General\\Apparel_BeigeFurCollarLongCoat.xml",
+    "docs\\previews\\clothing\\BeigeFurCollarLongCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798274676.3963778
+  },
+  {
+   "action": "fail",
+   "name": "BlackBatWingGothicDress",
+   "kind": "clothing",
+   "time": 1798274688.575935
+  },
+  {
+   "action": "pass",
+   "name": "BlackBatWingGothicDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBatWingGothicDress",
+    "Defs\\Apparel\\General\\Apparel_BlackBatWingGothicDress.xml",
+    "docs\\previews\\clothing\\BlackBatWingGothicDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798274701.5314484
   }
  ]
 }

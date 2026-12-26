@@ -3,10 +3,6 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
-clothing	AquaPinkGoldTrimRibbonDress
-clothing	AzureWhiteApronMaidDress
-clothing	BeigeFurCollarLongCoat
-clothing	BlackBatWingGothicDress
 clothing	BlackBlazerPlaidVestUniform
 clothing	BlackBlueBowMaidApronDress
 clothing	BlackBlueWitchCapeDress
@@ -287,3 +283,5 @@ hair	SideRoseBunWavyLongHair
 hair	TwinBunCurlHair
 hair	TwinTailHair
 hair	WavyFloorLengthHair
+clothing	AquaPinkGoldTrimRibbonDress
+clothing	AzureWhiteApronMaidDress

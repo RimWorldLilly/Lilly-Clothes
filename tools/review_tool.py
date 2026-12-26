@@ -557,9 +557,44 @@ class ReviewCore:
         for key in ("passed", "failed", "remake", "instructions",
                     "history"):
             self.state.setdefault(key, [])
+        self._state_mtime_ns = self._state_file_mtime()
         self._sweep_deleted_to_bak()
         self.items = discover_items(self.staging)    # 판정 큐는 bak 기준
         self.by_name = {it.name: it for it in self.items}
+
+    def _state_file_mtime(self):
+        try:
+            return self.state_path.stat().st_mtime_ns
+        except OSError:
+            return None
+
+    def reload_state_if_changed(self):
+        """외부(Muse 등)가 review_state.json을 고쳤으면 다시 읽는다.
+
+        판정 툴이 열려 있는 동안 큐를 비워 판정 큐로 되돌린 항목이
+        다음 판정 저장 때 옛 상태로 덮어써지지 않게 한다.
+        """
+        mtime = self._state_file_mtime()
+        if mtime is None or mtime == self._state_mtime_ns:
+            return False
+        try:
+            loaded = json.loads(
+                self.state_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            return False
+        if not isinstance(loaded, dict):
+            return False
+        state = {"passed": [], "failed": [], "remake": [],
+                 "instructions": [], "history": []}
+        state.update(loaded)
+        for key in ("passed", "failed", "remake", "instructions",
+                    "history"):
+            if not isinstance(state.get(key), list):
+                state[key] = []
+        self.state = state
+        self._state_mtime_ns = mtime
+        self.refresh_items()
+        return True
 
     def refresh_items(self):
         self.items = discover_items(self.staging)
@@ -616,6 +651,7 @@ class ReviewCore:
             encoding="utf-8")
         self._write_remake_queue()
         self._write_instruction_queue()
+        self._state_mtime_ns = self._state_file_mtime()
 
     def _write_remake_queue(self):
         """R로 표시한 다시 만들기 대기 목록을 사람이 읽을 파일로 남긴다."""
@@ -2479,7 +2515,28 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 return
             refresh()
 
+    def poll_external_state():
+        # 외부에서 큐를 비웠으면 판정 큐를 다시 만든다 (현재 항목 유지)
+        try:
+            if core.reload_state_if_changed():
+                cur = current()
+                cur_name = cur.name if cur else None
+                queue[:] = core.queue()
+                if cur_name:
+                    names = [it.name for it in queue]
+                    state["index"] = (names.index(cur_name)
+                                      if cur_name in names else
+                                      min(state["index"],
+                                          max(len(queue) - 1, 0)))
+                else:
+                    state["index"] = 0
+                refresh("외부 큐 변경 반영")
+        except Exception:
+            pass
+        win.after(1000, poll_external_state)
+
     win.bind("<Key>", on_key)
+    win.after(1000, poll_external_state)
     win.focus_force()
     win.after(100, win.focus_force)
     refresh(f"bak 판정 대기 {len(queue)}개 · 해시 "
