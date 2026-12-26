@@ -418,55 +418,19 @@
   "ClassicBlackLolitaDress",
   "CreamBrownLongMaidDress",
   "NavyGreyCatFrillDress",
-  "NavyMoonStarCapeDressSet"
+  "NavyMoonStarCapeDressSet",
+  "NavyCatMaidDress",
+  "NavyRedRibbonSchoolUniform",
+  "NavyStarryKimono",
+  "PinkCherryBlossomKimono",
+  "SkyWhiteIdolUniformSet",
+  "RedSantaBunnyDress",
+  "WhiteNavyCatEarDress",
+  "WhitePinkSailorIdolDress",
+  "WhitePinkHeartMaidDress"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "PinkCherryBlossomKimono",
-   "kind": "clothing",
-   "time": 1798290279.9760368
-  },
-  {
-   "name": "SkyWhiteIdolUniformSet",
-   "kind": "clothing",
-   "time": 1798290366.0173326
-  },
-  {
-   "name": "RedSantaBunnyDress",
-   "kind": "clothing",
-   "time": 1798291162.3725195
-  },
-  {
-   "name": "WhiteNavyCatEarDress",
-   "kind": "clothing",
-   "time": 1798292977.2707732
-  },
-  {
-   "name": "WhitePinkHeartMaidDress",
-   "kind": "clothing",
-   "time": 1798294485.2192435
-  },
-  {
-   "name": "WhitePinkSailorIdolDress",
-   "kind": "clothing",
-   "time": 1798294589.500785
-  },
-  {
-   "name": "BurgundyBigBow",
-   "kind": "headwear",
-   "time": 1798297149.9923756
-  },
-  {
-   "name": "GreyPlaidBeret",
-   "kind": "headwear",
-   "time": 1798297151.6963832
-  },
-  {
-   "name": "PinkCheckSailorBeret",
-   "kind": "headwear",
-   "time": 1798297483.35717
-  },
   {
    "name": "PinkFloralLolitaHat",
    "kind": "headwear",
@@ -513,14 +477,7 @@
    "time": 1798301389.7559242
   }
  ],
- "instructions": [
-  {
-   "name": "NavyStarryKimono",
-   "kind": "clothing",
-   "text": "측면 뭉개졌음",
-   "time": 1798305523.920606
-  }
- ],
+ "instructions": [],
  "history": [
   {
    "action": "remake",
@@ -16332,6 +16289,131 @@
    "text": "측면 뭉개졌음",
    "was_failed": false,
    "time": 1798305523.9206076
+  },
+  {
+   "action": "pass",
+   "name": "NavyCatMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyCatMaidDress",
+    "docs\\previews\\clothing\\NavyCatMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305783.906246
+  },
+  {
+   "action": "pass",
+   "name": "NavyRedRibbonSchoolUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyRedRibbonSchoolUniform",
+    "docs\\previews\\clothing\\NavyRedRibbonSchoolUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305792.6093934
+  },
+  {
+   "action": "pass",
+   "name": "NavyStarryKimono",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyStarryKimono",
+    "docs\\previews\\clothing\\NavyStarryKimono.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305807.8277018
+  },
+  {
+   "action": "pass",
+   "name": "PinkCherryBlossomKimono",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCherryBlossomKimono",
+    "docs\\previews\\clothing\\PinkCherryBlossomKimono.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305980.2308247
+  },
+  {
+   "action": "pass",
+   "name": "SkyWhiteIdolUniformSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyWhiteIdolUniformSet",
+    "docs\\previews\\clothing\\SkyWhiteIdolUniformSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798305987.760458
+  },
+  {
+   "action": "pass",
+   "name": "RedSantaBunnyDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedSantaBunnyDress",
+    "docs\\previews\\clothing\\RedSantaBunnyDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798306257.3665595
+  },
+  {
+   "action": "pass",
+   "name": "WhiteNavyCatEarDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteNavyCatEarDress",
+    "docs\\previews\\clothing\\WhiteNavyCatEarDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798306267.5135474
+  },
+  {
+   "action": "instruction",
+   "name": "WhitePinkHeartMaidDress",
+   "kind": "clothing",
+   "text": "퀄리티가 아쉬움",
+   "was_failed": false,
+   "time": 1798306285.3772535
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkSailorIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkSailorIdolDress",
+    "docs\\previews\\clothing\\WhitePinkSailorIdolDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798306492.9986718
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkHeartMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkHeartMaidDress",
+    "docs\\previews\\clothing\\WhitePinkHeartMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798306498.8801224
   }
  ],
  "coord_done": [

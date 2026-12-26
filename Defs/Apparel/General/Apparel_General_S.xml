@@ -201,4 +201,14 @@
     <apparel>
       <wornGraphicPath>Apparel/General/StrawberryHat/StrawberryHat</wornGraphicPath>
     </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyWhiteIdolUniformSet</defName>
+    <label>sky white idol uniform set</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyWhiteIdolUniformSet/SkyWhiteIdolUniformSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyWhiteIdolUniformSet/SkyWhiteIdolUniformSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

@@ -502,4 +502,34 @@
       <wornGraphicPath>Apparel/General/NavyMoonStarCapeDressSet/NavyMoonStarCapeDressSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyCatMaidDress</defName>
+    <label>navy cat maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyCatMaidDress/NavyCatMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyCatMaidDress/NavyCatMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyRedRibbonSchoolUniform</defName>
+    <label>navy red ribbon school uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyRedRibbonSchoolUniform/NavyRedRibbonSchoolUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyRedRibbonSchoolUniform/NavyRedRibbonSchoolUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyStarryKimono</defName>
+    <label>navy starry kimono</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyStarryKimono/NavyStarryKimono</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyStarryKimono/NavyStarryKimono</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

@@ -823,4 +823,34 @@
       <wornGraphicPath>Apparel/General/WineMaidBigBow/WineMaidBigBow</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteNavyCatEarDress</defName>
+    <label>white navy cat ear dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteNavyCatEarDress/WhiteNavyCatEarDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteNavyCatEarDress/WhiteNavyCatEarDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkSailorIdolDress</defName>
+    <label>white pink sailor idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkSailorIdolDress/WhitePinkSailorIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkSailorIdolDress/WhitePinkSailorIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkHeartMaidDress</defName>
+    <label>white-pink heart maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkHeartMaidDress/WhitePinkHeartMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkHeartMaidDress/WhitePinkHeartMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

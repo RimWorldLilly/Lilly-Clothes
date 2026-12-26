@@ -1340,11 +1340,12 @@ class Transform:
         self.sy = 1.0
         self.angle = 0.0
         self.shear = 0.0  # 비틀기(전단): y에 비례해 x 이동
+        self.flip = False  # 좌우 반전 (H 키 / 버튼)
 
     @property
     def changed(self):
         return (self.dx or self.dy or self.sx != 1.0 or self.sy != 1.0
-                or self.angle != 0.0 or self.shear != 0.0)
+                or self.angle != 0.0 or self.shear != 0.0 or self.flip)
 
     def apply_to_image(self, img, pivot=None):
         """원본 캔버스 크기 그대로 확대/축소 + 이동 + 기울인 이미지.
@@ -1354,6 +1355,8 @@ class Transform:
         실제 텍스처가 일치한다 (tilt_pivot 참고).
         """
         w, h = img.size
+        if self.flip:
+            img = img.transpose(Image.FLIP_LEFT_RIGHT)
         nw = max(1, round(w * self.sx))
         nh = max(1, round(h * self.sy))
         resized = img.resize((nw, nh), Image.LANCZOS) \
@@ -1378,7 +1381,8 @@ class Transform:
     def describe(self):
         return (f"이동 {self.dx:+d},{self.dy:+d}px  "
                 f"가로 {self.sx * 100:.0f}%  세로 {self.sy * 100:.0f}%  "
-                f"기울기 {self.angle:+g}°  비틀기 {self.shear:+.2f}")
+                f"기울기 {self.angle:+g}°  비틀기 {self.shear:+.2f}"
+                + ("  좌우 반전" if self.flip else ""))
 
     def describe_compact(self, include_angle=False):
         text = (f"이동 {self.dx:+d},{self.dy:+d}px · "
@@ -1387,6 +1391,8 @@ class Transform:
             text += f" · 기울기 {self.angle:+g}°"
         if self.shear:
             text += f" · 비틀기 {self.shear:+.2f}"
+        if self.flip:
+            text += " · 좌우 반전"
         return text
 
 
@@ -2509,13 +2515,25 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                   font=("Malgun Gothic", 10),
                   command=lambda a=axis, d=delta, ad=all_dirs:
                   adjust_size(a, d, ad)).pack(side="left", padx=2)
+    def toggle_flip():
+        if state["mode"] == "judge":
+            state["mode"] = "move"
+        t = state["transforms"][state["dir"]]
+        t.flip = not t.flip
+        refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
+                + ("켜짐" if t.flip else "꺼짐"))
+        win.focus_force()
+
+    tk.Button(size_button_frame, text="좌우 반전(H)",
+              font=("Malgun Gothic", 10),
+              command=toggle_flip).pack(side="left", padx=2)
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · Delete 삭제 · F 실패/편집 · "
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
         ("move", "[편집-이동] 방향키 이동 · A/D 기울기(정/후/측면, A 반시계/D 시계, "
                  "Shift 5°) · X 사이즈 조정 모드 · "
-                 "W 반영 · S 반영+통과 · ESC 판정"),
+                 "H 좌우 반전 · W 반영 · S 반영+통과 · ESC 판정"),
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
@@ -3203,6 +3221,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         elif key == "f":
             core.mark_fail(item)
             refresh("실패 표시")
+        elif key == "h":
+            # 좌우 반전 토글 (선택 방향만). 다시 누르면 원래대로.
+            t.flip = not t.flip
+            refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
+                    + ("켜짐" if t.flip else "꺼짐"))
         elif key in ("v", "b"):
             step = 0.10 if shift else 0.02
             t.shear = max(-1.0, min(1.0, t.shear + (step if key == "b" else -step)))
