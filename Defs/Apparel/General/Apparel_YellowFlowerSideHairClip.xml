@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_YellowFlowerSideHairClip</defName>
+    <label>yellow flower side hair clip</label>
+    <graphicData>
+      <texPath>Apparel/General/YellowFlowerSideHairClip/YellowFlowerSideHairClip</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/YellowFlowerSideHairClip/YellowFlowerSideHairClip</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>

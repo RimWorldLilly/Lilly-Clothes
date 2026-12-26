@@ -11,3 +11,5 @@ clothing	NavyBlazerBluePlaidSkirtUniform	흰색버전으로 변경
 clothing	NavySweaterScarfPlaidSkirtSet	팔 제거로 다시그리기
 hair	LavenderStreakCatEarLongHair	너무커
 hair	MediumWaveHair	정면 외각선에 계단현상 보여
+headwear	SilverLavenderBowHairpin	측면 다시. 악세는 꼭 z축 회전할 필요가 없음. 예쁘게 보이는게 중요.
+hair	TwoToneGradientLongHair	정면 헤어의 뒷머리가 앞으로 나오면 이상해지지

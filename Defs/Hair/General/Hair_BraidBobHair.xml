@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BraidBobHair: hairstyle, tinted by pawn hair color. -->
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BraidBobHair</defName>
+    <label>braid bob hair</label>
+    <texPath>Hair/General/BraidBobHair/BraidBobHair</texPath>
+  </HairDef>
+</Defs>

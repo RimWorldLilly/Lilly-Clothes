@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- SheepHornHeaddress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SheepHornHeaddress</defName>
+    <label>sheep horn headdress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SheepHornHeaddress/SheepHornHeaddress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SheepHornHeaddress/SheepHornHeaddress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

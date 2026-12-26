@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SkyPlaidBeret</defName>
+    <label>sky plaid beret</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyPlaidBeret/SkyPlaidBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyPlaidBeret/SkyPlaidBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+</Defs>
