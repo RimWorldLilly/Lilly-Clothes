@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- DarkFloralKimonoDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_DarkFloralKimonoDress</defName>
+    <label>dark floral kimono dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/DarkFloralKimonoDress/DarkFloralKimonoDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/DarkFloralKimonoDress/DarkFloralKimonoDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

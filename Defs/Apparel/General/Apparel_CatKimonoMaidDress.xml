@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Cat Kimono Maid Dress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CatKimonoMaidDress</defName>
+    <label>cat kimono maid dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/CatKimonoMaidDress/CatKimonoMaidDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/CatKimonoMaidDress/CatKimonoMaidDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

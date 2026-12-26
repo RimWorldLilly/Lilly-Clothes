@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- BurgundyTweedFurCapeDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BurgundyTweedFurCapeDress</defName>
+    <label>burgundy tweed fur cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/BurgundyTweedFurCapeDress/BurgundyTweedFurCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/BurgundyTweedFurCapeDress/BurgundyTweedFurCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>

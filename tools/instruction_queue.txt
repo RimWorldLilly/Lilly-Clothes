@@ -4,3 +4,6 @@
 # 형식: 종류<TAB>이름<TAB>지시
 clothing	BeigeFurCollarLongCoat	정면 목 부분이 얼굴 뒤까지 그려짐.
 clothing	BlackBatWingGothicDress	상체 크기가 작아, 전부 다시해
+clothing	CreamBeltedCoatDress	팔 지워진 버전으로 아예 다시그려
+clothing	CreamKnitBlackSkirtSet	목부분 장식 뺀걸로 다시 그려
+clothing	GreyTieredGothicDress	상체폭 너무 좁음

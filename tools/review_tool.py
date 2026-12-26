@@ -51,6 +51,8 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            저장값보다 우선한다.
            목록만 확인: --check-similar <이름>
   D        삭제 (확인 창) -> 다음 항목. 파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관
+           (본 폴더 tools/review_deleted/ 에 옛 삭제본이 남아 있으면
+           시작할 때 bak 쪽으로 쓸어 옮긴다)
   F        실패 + 편집-이동 모드 진입 (bak에 그대로 둠)
   Z        이전 판정 복원 (통과는 bak로 되돌리고, 삭제/실패/다시 만들기도 복원)
   PgDn/PgUp 다음 / 이전 항목 (N/P와 동일, 판정 없이 이동)
@@ -69,6 +71,7 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
   A / D    측면(east) 선택 시 기울기 조정 (위와 동일)
   W        편집 반영
   S        편집 반영 후 통과
+  X        가로 사이즈 모드에서 다시 누르면 편집-이동 모드로
   ESC      편집-이동 모드로
 실행: py -3 tools\\review_tool.py   (Pillow 필요: py -3 -m pip install Pillow)
 상태 파일: tools/review_state.json
@@ -376,6 +379,7 @@ class ReviewCore:
         for key in ("passed", "failed", "remake", "instructions",
                     "history"):
             self.state.setdefault(key, [])
+        self._sweep_deleted_to_bak()
         self.items = discover_items(self.staging)    # 판정 큐는 bak 기준
         self.by_name = {it.name: it for it in self.items}
 
@@ -383,6 +387,43 @@ class ReviewCore:
         self.items = discover_items(self.staging)
         self.by_name = {it.name: it for it in self.items}
         self._def_index = {}
+
+    def _sweep_deleted_to_bak(self):
+        """본 폴더에 남은 옛 삭제 보관을 bak로 옮긴다.
+
+        삭제 보관은 Lilly-Clothes bak/tools/review_deleted/ 가 기준이다.
+        옛 코드로 실행 중이던 프로그램이 본 폴더
+        tools/review_deleted/ 에 만든 삭제본이 있으면, 다음 시작 때
+        여기로 쓸어 옮겨 본 폴더에 남지 않게 한다. 이름이 겹치면
+        뒤에 _2, _3 을 붙인다. 옮긴 뒤 본 폴더 쪽이 비면 폴더도 지운다.
+        """
+        src_dir = self.root / "tools" / "review_deleted"
+        dst_dir = self.staging / "tools" / "review_deleted"
+        try:
+            if not src_dir.is_dir() or \
+                    src_dir.resolve() == dst_dir.resolve():
+                return []
+        except OSError:
+            return []
+        moved = []
+        for entry in sorted(src_dir.iterdir()):
+            dest = dst_dir / entry.name
+            if dest.exists():
+                n = 2
+                while (dst_dir / f"{entry.name}_{n}").exists():
+                    n += 1
+                dest = dst_dir / f"{entry.name}_{n}"
+            try:
+                dst_dir.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(entry), str(dest))
+            except OSError:
+                continue
+            moved.append(entry.name)
+        try:
+            src_dir.rmdir()     # 비었을 때만 지워진다
+        except OSError:
+            pass
+        return moved
 
     # -- 설정 저장 (유사도 해시 크기 / 검사 거리값)
     def save_settings(self, settings):
@@ -1430,7 +1471,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                  "W 반영 · S 반영+통과 · ESC 판정"),
         ("size", "[편집-사이즈] 방향키 크기(↓← 축소 ↑→ 확대) · "
                  "Shift+방향키 이동 조정 · A/D 측면 기울기 · "
-                 "W 반영 · S 반영+통과 · ESC 이동"),
+                 "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
         ("common", "[공통] 1/2/3 정/후/측면 선택 · R 다시 만들기 · "
                    "Q 지시 입력(처리 후 다음) · O 설정(해시 크기/검사 거리)"),
     ]
@@ -1515,7 +1556,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         reset_transforms()
         refresh(msg)
 
-    def preview_thumb(item, size=176):
+    def preview_thumb(item, size=352):
         """프리뷰 썸네일. 프리뷰 파일이 없으면 합성해서 만든다."""
         path = item.preview_path()
         if path.exists():
@@ -1559,13 +1600,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         photos = []
         top = tk.Frame(dlg, bg="#22242c")
         top.pack(fill="x", padx=10, pady=8)
-        cand = preview_thumb(item, 144)
+        cand = preview_thumb(item, 288)
         photos.append(cand)
         left = tk.Frame(top, bg="#22242c")
         left.pack(side="left")
         tk.Label(left, image=cand, bg="#22242c").pack()
         tk.Label(left, text=f"반영 후보\n{item.name}",
-                 bg="#22242c", fg="#ffd479", wraplength=150,
+                 bg="#22242c", fg="#ffd479", wraplength=300,
                  font=("Malgun Gothic", 10, "bold")).pack()
         right = tk.Frame(top, bg="#22242c")
         right.pack(side="left", fill="both", expand=True, padx=(12, 0))
@@ -1598,7 +1639,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         frame = tk.Frame(dlg, bg="#22242c")
         frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
         grid_canvas = tk.Canvas(frame, bg="#22242c", highlightthickness=0,
-                                width=780, height=430)
+                                width=740, height=640)
         scrollbar = tk.Scrollbar(frame, orient="vertical",
                                  command=grid_canvas.yview)
         grid_canvas.configure(yscrollcommand=scrollbar.set)
@@ -1614,12 +1655,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             if state["similar_dialog"] else None)
         for i, (dist, other) in enumerate(results):
             cell = tk.Frame(grid, bg="#2c2f3a")
-            cell.grid(row=i // 4, column=i % 4, padx=4, pady=4,
+            cell.grid(row=i // 2, column=i % 2, padx=4, pady=4,
                       sticky="n")
             thumb = preview_thumb(other)
             photos.append(thumb)
             tk.Label(cell, image=thumb, bg="#2c2f3a").pack()
-            tk.Label(cell, bg="#2c2f3a", fg="#ffffff", wraplength=176,
+            tk.Label(cell, bg="#2c2f3a", fg="#ffffff", wraplength=352,
                      font=("Malgun Gothic", 9),
                      text=f"{other.name}\n유사도 {1 - dist:.1%} "
                           f"(거리 {dist:.1%})").pack(pady=(2, 4))
@@ -1829,7 +1870,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else "judge"
             refresh()
         elif key == "x":
-            state["mode"] = "size_x"
+            # 가로 사이즈 모드에서 X를 다시 누르면 이동 모드로 돌아간다
+            state["mode"] = "move" if state["mode"] == "size_x" else "size_x"
             refresh()
         elif key == "c":
             state["mode"] = "size_y"

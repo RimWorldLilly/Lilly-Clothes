@@ -83,7 +83,47 @@
   "BurgundyCorsetSkirtSet",
   "BurgundyHeartPrintJumperDress",
   "BurgundyJumperWhiteBlouseDress",
-  "BurgundyRabbitScarfCoat"
+  "BurgundyRabbitScarfCoat",
+  "BurgundyTweedFurCapeDress",
+  "BurgundyWhiteLolitaDress",
+  "BurgundyWitchDress",
+  "CatKimonoMaidDress",
+  "ChristmasPlaidDress",
+  "CreamBlouseBlackCorsetSkirtSet",
+  "CreamBlouseBlackSkirtSet",
+  "CreamBlouseGreyPlaidSkirtSet",
+  "CreamBlouseRedSkirtSet",
+  "CreamCapeBlouseBlackSkirtSet",
+  "CreamCardiganPlaidSkirtSet",
+  "CreamDuffleCoatRedCheckDress",
+  "CreamFloralOffShoulderKimonoCoat",
+  "CreamFurCollarLongCoat",
+  "CreamFurDuffleCoat",
+  "CreamKnitBlackPleatedSkirtSet",
+  "CreamLaceRedBowDress",
+  "CreamLaceTieredDress",
+  "CreamSailorCapeFloralSkirtSet",
+  "DarkFloralKimonoDress",
+  "DarkPurpleSkirtBlouseSet",
+  "DarkTweedCoatRedScarfSet",
+  "DustyPinkSailorCollarLolitaDress",
+  "GothicBlackLolitaDress",
+  "GreenPlaidJumperDress",
+  "GreyBluePlaidStarUniformSet",
+  "GreyCardiganBlackSkirtSet",
+  "GreyCheckBigRibbonDress",
+  "GreyCoatPlaidSkirtSet",
+  "GreyFurCapeCoat",
+  "GreyPinkBowLolitaDress",
+  "GreyPlaidIdolDress",
+  "GreySailorDress",
+  "LavenderCatFurCapeCoat",
+  "LavenderGradientLolitaDress",
+  "LavenderLaceCollarLolitaDress",
+  "LavenderSailorLolitaDress",
+  "LightPinkFrillCoatDress",
+  "LightPinkFurCapeCoat",
+  "LightPinkLaceTieredDress"
  ],
  "failed": [],
  "remake": [
@@ -261,6 +301,111 @@
    "name": "BurgundyRedPlaidUniformSet",
    "kind": "clothing",
    "time": 1798260892.1676333
+  },
+  {
+   "name": "CreamBlazerPleatedSkirtSet",
+   "kind": "clothing",
+   "time": 1798261587.144842
+  },
+  {
+   "name": "CreamBrownLongMaidDress",
+   "kind": "clothing",
+   "time": 1798261598.4251037
+  },
+  {
+   "name": "CreamFurCollarOversizedSweaterDress",
+   "kind": "clothing",
+   "time": 1798261612.0173848
+  },
+  {
+   "name": "CreamRibbonSweaterSkirtSet",
+   "kind": "clothing",
+   "time": 1798261770.4680948
+  },
+  {
+   "name": "CreamSweatshirtFrillSkirtSet",
+   "kind": "clothing",
+   "time": 1798261805.7639847
+  },
+  {
+   "name": "DarkGreenLeafBikiniSarongSet",
+   "kind": "clothing",
+   "time": 1798261808.3480375
+  },
+  {
+   "name": "DarkGreenWitchLongDress",
+   "kind": "clothing",
+   "time": 1798261808.9479067
+  },
+  {
+   "name": "DustyPinkFloralLongDress",
+   "kind": "clothing",
+   "time": 1798261823.1725729
+  },
+  {
+   "name": "GreyBowBeltCoat",
+   "kind": "clothing",
+   "time": 1798261838.4843934
+  },
+  {
+   "name": "GreyCapePlaidDress",
+   "kind": "clothing",
+   "time": 1798261840.9409325
+  },
+  {
+   "name": "GreyHoodieSailorDressSet",
+   "kind": "clothing",
+   "time": 1798261855.0448751
+  },
+  {
+   "name": "GreyLavenderPlaidUniformSet",
+   "kind": "clothing",
+   "time": 1798261856.26098
+  },
+  {
+   "name": "GreySweaterBlackSkirtSet",
+   "kind": "clothing",
+   "time": 1798261883.3811147
+  },
+  {
+   "name": "GreyVestFrillSkirtUniform",
+   "kind": "clothing",
+   "time": 1798261901.3333514
+  },
+  {
+   "name": "GreyWhiteTatteredDress",
+   "kind": "clothing",
+   "time": 1798261909.59738
+  },
+  {
+   "name": "HanbokWeddingDress",
+   "kind": "clothing",
+   "time": 1798261912.6296422
+  },
+  {
+   "name": "IndigoOffShoulderMaidDress",
+   "kind": "clothing",
+   "time": 1798261913.4135253
+  },
+  {
+   "name": "LavenderAsymmetricRuffleTrainDress",
+   "kind": "clothing",
+   "time": 1798261914.0055132
+  },
+  {
+   "name": "LavenderBowFurCapeCoat",
+   "kind": "clothing",
+   "time": 1798261914.6379416
+  },
+  {
+   "name": "LavenderHalterMaidDress",
+   "kind": "clothing",
+   "time": 1798261919.7976706
+  },
+  {
+   "name": "LavenderWhiteTieredGown",
+   "kind": "clothing",
+   "time": 1798261927.214004
   }
  ],
  "instructions": [
@@ -275,6 +420,24 @@
    "kind": "clothing",
    "text": "상체 크기가 작아, 전부 다시해",
    "time": 1798259321.3151383
+  },
+  {
+   "name": "CreamBeltedCoatDress",
+   "kind": "clothing",
+   "text": "팔 지워진 버전으로 아예 다시그려",
+   "time": 1798261572.5389695
+  },
+  {
+   "name": "CreamKnitBlackSkirtSet",
+   "kind": "clothing",
+   "text": "목부분 장식 뺀걸로 다시 그려",
+   "time": 1798261752.1130404
+  },
+  {
+   "name": "GreyTieredGothicDress",
+   "kind": "clothing",
+   "text": "상체폭 너무 좁음",
+   "time": 1798261897.5989585
   }
  ],
  "history": [
@@ -1704,6 +1867,741 @@
    "kind": "clothing",
    "was_failed": false,
    "time": 1798260892.1676352
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyTweedFurCapeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyTweedFurCapeDress",
+    "Defs\\Apparel\\General\\Apparel_BurgundyTweedFurCapeDress.xml",
+    "docs\\previews\\clothing\\BurgundyTweedFurCapeDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261533.2682753
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyWhiteLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyWhiteLolitaDress",
+    "Defs\\Apparel\\General\\Apparel_BurgundyWhiteLolitaDress.xml",
+    "docs\\previews\\clothing\\BurgundyWhiteLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261540.4550428
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyWitchDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyWitchDress",
+    "Defs\\Apparel\\General\\Apparel_BurgundyWitchDress.xml",
+    "docs\\previews\\clothing\\BurgundyWitchDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261542.4155877
+  },
+  {
+   "action": "pass",
+   "name": "CatKimonoMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CatKimonoMaidDress",
+    "Defs\\Apparel\\General\\Apparel_CatKimonoMaidDress.xml",
+    "docs\\previews\\clothing\\CatKimonoMaidDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261544.702522
+  },
+  {
+   "action": "pass",
+   "name": "ChristmasPlaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\ChristmasPlaidDress",
+    "Defs\\Apparel\\General\\Apparel_ChristmasPlaidDress.xml",
+    "docs\\previews\\clothing\\ChristmasPlaidDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261547.2315116
+  },
+  {
+   "action": "pass",
+   "name": "ClassicBlackLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\Gothic\\ClassicBlackLolitaDress",
+    "Defs\\Apparel\\Gothic\\Apparel_ClassicBlackLolitaDress.xml",
+    "docs\\previews\\clothing\\ClassicBlackLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261549.7833426
+  },
+  {
+   "action": "instruction",
+   "name": "CreamBeltedCoatDress",
+   "kind": "clothing",
+   "text": "팔 지워진 버전으로 아예 다시그려",
+   "was_failed": false,
+   "time": 1798261572.538971
+  },
+  {
+   "action": "delete",
+   "name": "CreamBlackSailorDress",
+   "kind": "clothing",
+   "bundle": "tools\\review_deleted\\20261226-140624_CreamBlackSailorDress",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlackSailorDress",
+    "Defs\\Apparel\\General\\Apparel_CreamBlackSailorDress.xml",
+    "docs\\previews\\clothing\\CreamBlackSailorDress.png"
+   ],
+   "injected": {},
+   "time": 1798261584.0370977
+  },
+  {
+   "action": "remake",
+   "name": "CreamBlazerPleatedSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261587.1448438
+  },
+  {
+   "action": "pass",
+   "name": "CreamBlouseBlackCorsetSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlouseBlackCorsetSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamBlouseBlackCorsetSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamBlouseBlackCorsetSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261589.8799148
+  },
+  {
+   "action": "pass",
+   "name": "CreamBlouseBlackSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlouseBlackSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamBlouseBlackSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamBlouseBlackSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261591.2635543
+  },
+  {
+   "action": "pass",
+   "name": "CreamBlouseGreyPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlouseGreyPlaidSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamBlouseGreyPlaidSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamBlouseGreyPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261595.3132567
+  },
+  {
+   "action": "pass",
+   "name": "CreamBlouseRedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlouseRedSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamBlouseRedSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamBlouseRedSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261597.2317598
+  },
+  {
+   "action": "remake",
+   "name": "CreamBrownLongMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261598.425105
+  },
+  {
+   "action": "pass",
+   "name": "CreamCapeBlouseBlackSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCapeBlouseBlackSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamCapeBlouseBlackSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamCapeBlouseBlackSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261599.5195963
+  },
+  {
+   "action": "pass",
+   "name": "CreamCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCardiganPlaidSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamCardiganPlaidSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamCardiganPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261601.1762567
+  },
+  {
+   "action": "pass",
+   "name": "CreamDuffleCoatRedCheckDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamDuffleCoatRedCheckDress",
+    "Defs\\Apparel\\General\\Apparel_CreamDuffleCoatRedCheckDress.xml",
+    "docs\\previews\\clothing\\CreamDuffleCoatRedCheckDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261602.4895725
+  },
+  {
+   "action": "pass",
+   "name": "CreamFloralOffShoulderKimonoCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFloralOffShoulderKimonoCoat",
+    "Defs\\Apparel\\General\\Apparel_CreamFloralOffShoulderKimonoCoat.xml",
+    "docs\\previews\\clothing\\CreamFloralOffShoulderKimonoCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261606.1290572
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurCollarLongCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurCollarLongCoat",
+    "Defs\\Apparel\\General\\Apparel_CreamFurCollarLongCoat.xml",
+    "docs\\previews\\clothing\\CreamFurCollarLongCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261611.0159106
+  },
+  {
+   "action": "remake",
+   "name": "CreamFurCollarOversizedSweaterDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261612.0173862
+  },
+  {
+   "action": "fail",
+   "name": "CreamFurDuffleCoat",
+   "kind": "clothing",
+   "time": 1798261617.3616867
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurDuffleCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurDuffleCoat",
+    "Defs\\Apparel\\General\\Apparel_CreamFurDuffleCoat.xml",
+    "docs\\previews\\clothing\\CreamFurDuffleCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261627.4339278
+  },
+  {
+   "action": "fail",
+   "name": "CreamKnitBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "time": 1798261632.145608
+  },
+  {
+   "action": "pass",
+   "name": "CreamKnitBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamKnitBlackPleatedSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamKnitBlackPleatedSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamKnitBlackPleatedSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261683.237179
+  },
+  {
+   "action": "instruction",
+   "name": "CreamKnitBlackSkirtSet",
+   "kind": "clothing",
+   "text": "목부분 장식 뺀걸로 다시 그려",
+   "was_failed": false,
+   "time": 1798261752.1130424
+  },
+  {
+   "action": "pass",
+   "name": "CreamLaceRedBowDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamLaceRedBowDress",
+    "Defs\\Apparel\\General\\Apparel_CreamLaceRedBowDress.xml",
+    "docs\\previews\\clothing\\CreamLaceRedBowDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261757.667124
+  },
+  {
+   "action": "pass",
+   "name": "CreamLaceTieredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamLaceTieredDress",
+    "Defs\\Apparel\\General\\Apparel_CreamLaceTieredDress.xml",
+    "docs\\previews\\clothing\\CreamLaceTieredDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261767.9838438
+  },
+  {
+   "action": "remake",
+   "name": "CreamRibbonSweaterSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261770.4680963
+  },
+  {
+   "action": "pass",
+   "name": "CreamSailorCapeFloralSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamSailorCapeFloralSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_CreamSailorCapeFloralSkirtSet.xml",
+    "docs\\previews\\clothing\\CreamSailorCapeFloralSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261782.7219684
+  },
+  {
+   "action": "remake",
+   "name": "CreamSweatshirtFrillSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261805.7639859
+  },
+  {
+   "action": "pass",
+   "name": "DarkFloralKimonoDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\DarkFloralKimonoDress",
+    "Defs\\Apparel\\General\\Apparel_DarkFloralKimonoDress.xml",
+    "docs\\previews\\clothing\\DarkFloralKimonoDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261807.4613197
+  },
+  {
+   "action": "remake",
+   "name": "DarkGreenLeafBikiniSarongSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261808.3480394
+  },
+  {
+   "action": "remake",
+   "name": "DarkGreenWitchLongDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261808.9479084
+  },
+  {
+   "action": "pass",
+   "name": "DarkPurpleSkirtBlouseSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\DarkPurpleSkirtBlouseSet",
+    "Defs\\Apparel\\General\\Apparel_DarkPurpleSkirtBlouseSet.xml",
+    "docs\\previews\\clothing\\DarkPurpleSkirtBlouseSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261813.0287688
+  },
+  {
+   "action": "pass",
+   "name": "DarkTweedCoatRedScarfSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\DarkTweedCoatRedScarfSet",
+    "Defs\\Apparel\\General\\Apparel_DarkTweedCoatRedScarfSet.xml",
+    "docs\\previews\\clothing\\DarkTweedCoatRedScarfSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261818.9478564
+  },
+  {
+   "action": "remake",
+   "name": "DustyPinkFloralLongDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261823.1725743
+  },
+  {
+   "action": "pass",
+   "name": "DustyPinkSailorCollarLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\DustyPinkSailorCollarLolitaDress",
+    "Defs\\Apparel\\General\\Apparel_DustyPinkSailorCollarLolitaDress.xml",
+    "docs\\previews\\clothing\\DustyPinkSailorCollarLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261828.3416722
+  },
+  {
+   "action": "pass",
+   "name": "GothicBlackLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\Harajuku\\GothicBlackLolitaDress",
+    "Defs\\Apparel\\Harajuku\\Apparel_GothicBlackLolitaDress.xml",
+    "docs\\previews\\clothing\\GothicBlackLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261832.4938939
+  },
+  {
+   "action": "pass",
+   "name": "GreenPlaidJumperDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreenPlaidJumperDress",
+    "Defs\\Apparel\\General\\Apparel_GreenPlaidJumperDress.xml",
+    "docs\\previews\\clothing\\GreenPlaidJumperDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261835.6611712
+  },
+  {
+   "action": "pass",
+   "name": "GreyBluePlaidStarUniformSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyBluePlaidStarUniformSet",
+    "Defs\\Apparel\\General\\Apparel_GreyBluePlaidStarUniformSet.xml",
+    "docs\\previews\\clothing\\GreyBluePlaidStarUniformSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261837.1251943
+  },
+  {
+   "action": "remake",
+   "name": "GreyBowBeltCoat",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261838.484395
+  },
+  {
+   "action": "remake",
+   "name": "GreyCapePlaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261840.9409342
+  },
+  {
+   "action": "pass",
+   "name": "GreyCardiganBlackSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyCardiganBlackSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_GreyCardiganBlackSkirtSet.xml",
+    "docs\\previews\\clothing\\GreyCardiganBlackSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261843.4290912
+  },
+  {
+   "action": "pass",
+   "name": "GreyCheckBigRibbonDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyCheckBigRibbonDress",
+    "Defs\\Apparel\\General\\Apparel_GreyCheckBigRibbonDress.xml",
+    "docs\\previews\\clothing\\GreyCheckBigRibbonDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261848.0485764
+  },
+  {
+   "action": "pass",
+   "name": "GreyCoatPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyCoatPlaidSkirtSet",
+    "Defs\\Apparel\\General\\Apparel_GreyCoatPlaidSkirtSet.xml",
+    "docs\\previews\\clothing\\GreyCoatPlaidSkirtSet.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261852.2776577
+  },
+  {
+   "action": "pass",
+   "name": "GreyFurCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyFurCapeCoat",
+    "Defs\\Apparel\\General\\Apparel_GreyFurCapeCoat.xml",
+    "docs\\previews\\clothing\\GreyFurCapeCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261854.0886202
+  },
+  {
+   "action": "remake",
+   "name": "GreyHoodieSailorDressSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261855.0448768
+  },
+  {
+   "action": "remake",
+   "name": "GreyLavenderPlaidUniformSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261856.2609813
+  },
+  {
+   "action": "pass",
+   "name": "GreyPinkBowLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyPinkBowLolitaDress",
+    "Defs\\Apparel\\General\\Apparel_GreyPinkBowLolitaDress.xml",
+    "docs\\previews\\clothing\\GreyPinkBowLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261859.8150897
+  },
+  {
+   "action": "pass",
+   "name": "GreyPlaidIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyPlaidIdolDress",
+    "Defs\\Apparel\\General\\Apparel_GreyPlaidIdolDress.xml",
+    "docs\\previews\\clothing\\GreyPlaidIdolDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261861.078277
+  },
+  {
+   "action": "fail",
+   "name": "GreySailorDress",
+   "kind": "clothing",
+   "time": 1798261866.2369733
+  },
+  {
+   "action": "pass",
+   "name": "GreySailorDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreySailorDress",
+    "Defs\\Apparel\\General\\Apparel_GreySailorDress.xml",
+    "docs\\previews\\clothing\\GreySailorDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261882.336522
+  },
+  {
+   "action": "remake",
+   "name": "GreySweaterBlackSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261883.3811162
+  },
+  {
+   "action": "instruction",
+   "name": "GreyTieredGothicDress",
+   "kind": "clothing",
+   "text": "상체폭 너무 좁음",
+   "was_failed": false,
+   "time": 1798261897.59896
+  },
+  {
+   "action": "remake",
+   "name": "GreyVestFrillSkirtUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261901.333353
+  },
+  {
+   "action": "remake",
+   "name": "GreyWhiteTatteredDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261909.597381
+  },
+  {
+   "action": "remake",
+   "name": "HanbokWeddingDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261912.6296434
+  },
+  {
+   "action": "remake",
+   "name": "IndigoOffShoulderMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261913.4135268
+  },
+  {
+   "action": "remake",
+   "name": "LavenderAsymmetricRuffleTrainDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261914.005515
+  },
+  {
+   "action": "remake",
+   "name": "LavenderBowFurCapeCoat",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261914.6379428
+  },
+  {
+   "action": "pass",
+   "name": "LavenderCatFurCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderCatFurCapeCoat",
+    "Defs\\Apparel\\General\\Apparel_LavenderCatFurCapeCoat.xml",
+    "docs\\previews\\clothing\\LavenderCatFurCapeCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261916.36113
+  },
+  {
+   "action": "pass",
+   "name": "LavenderGradientLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderGradientLolitaDress",
+    "Defs\\Apparel\\General\\Apparel_LavenderGradientLolitaDress.xml",
+    "docs\\previews\\clothing\\LavenderGradientLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261918.0715008
+  },
+  {
+   "action": "remake",
+   "name": "LavenderHalterMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261919.7976723
+  },
+  {
+   "action": "pass",
+   "name": "LavenderLaceCollarLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderLaceCollarLolitaDress",
+    "Defs\\Apparel\\General\\Apparel_LavenderLaceCollarLolitaDress.xml",
+    "docs\\previews\\clothing\\LavenderLaceCollarLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261923.1204553
+  },
+  {
+   "action": "pass",
+   "name": "LavenderSailorLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderSailorLolitaDress",
+    "Defs\\Apparel\\General\\Apparel_LavenderSailorLolitaDress.xml",
+    "docs\\previews\\clothing\\LavenderSailorLolitaDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261925.0957103
+  },
+  {
+   "action": "remake",
+   "name": "LavenderWhiteTieredGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798261927.2140057
+  },
+  {
+   "action": "pass",
+   "name": "LightPinkFrillCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightPinkFrillCoatDress",
+    "Defs\\Apparel\\General\\Apparel_LightPinkFrillCoatDress.xml",
+    "docs\\previews\\clothing\\LightPinkFrillCoatDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261929.1930513
+  },
+  {
+   "action": "pass",
+   "name": "LightPinkFurCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightPinkFurCapeCoat",
+    "Defs\\Apparel\\General\\Apparel_LightPinkFurCapeCoat.xml",
+    "docs\\previews\\clothing\\LightPinkFurCapeCoat.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261934.5615144
+  },
+  {
+   "action": "pass",
+   "name": "LightPinkLaceTieredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightPinkLaceTieredDress",
+    "Defs\\Apparel\\General\\Apparel_LightPinkLaceTieredDress.xml",
+    "docs\\previews\\clothing\\LightPinkLaceTieredDress.png"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798261938.5547113
   }
  ]
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- ChristmasPlaidDress: cosmetic apparel for female pawns. -->
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_ChristmasPlaidDress</defName>
+    <label>christmas plaid dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/ChristmasPlaidDress/ChristmasPlaidDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/ChristmasPlaidDress/ChristmasPlaidDress</wornGraphicPath>
+    </apparel></ThingDef>
+</Defs>
