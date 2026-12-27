@@ -193,4 +193,24 @@
     <label>loop bun hime long hair</label>
     <texPath>Hair/General/LoopBunHimeLongHair/LoopBunHimeLongHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_AhogeBangsGradientFloorWaveHair</defName>
+    <label>ahoge bangs gradient floor wave hair</label>
+    <texPath>Hair/General/AhogeBangsGradientFloorWaveHair/AhogeBangsGradientFloorWaveHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_AhogeHalfUpLongStraightHair</defName>
+    <label>ahoge half up long straight hair</label>
+    <texPath>Hair/General/AhogeHalfUpLongStraightHair/AhogeHalfUpLongStraightHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BluntBangsBobLongBraidHair</defName>
+    <label>blunt bangs bob long braid hair</label>
+    <texPath>Hair/General/BluntBangsBobLongBraidHair/BluntBangsBobLongBraidHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BluntBangsHighPonytailCurlHair</defName>
+    <label>blunt bangs high ponytail curl hair</label>
+    <texPath>Hair/General/BluntBangsHighPonytailCurlHair/BluntBangsHighPonytailCurlHair</texPath>
+  </HairDef>
 </Defs>

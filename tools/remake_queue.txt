@@ -29,3 +29,5 @@ clothing	RedStraplessFrillBowMiniDress
 clothing	RedVelvetFurTrimLaceUpCorsetTulleSkirtDress
 clothing	SkyBlueStraplessCorsetWhiteApronMaidDress
 clothing	WhiteBlueTrimStraplessDress
+hair	AhogeSideBraidLongHair
+hair	AhogeSideFlipLowTwinTailHair

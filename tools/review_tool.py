@@ -115,7 +115,7 @@ import time
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageTk
+    from PIL import Image, ImageDraw, ImageTk
 except ImportError:
     print("Pillow가 필요합니다: py -3 -m pip install Pillow")
     raise SystemExit(1)
@@ -1476,7 +1476,7 @@ class Composer:
     def panel(self, item, direction, transform, bottom,
               hair_visible=True, sample_hair=False,
               hair_opacity=DEFAULT_HAIR_OPACITY,
-              body_opacity=DEFAULT_BODY_OPACITY):
+              body_opacity=DEFAULT_BODY_OPACITY, show_clip=False):
         """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선).
 
         sample_hair=True면 Matriarch 샘플 헤어를 화면 합성에만 얹는다
@@ -1557,13 +1557,24 @@ class Composer:
                     panel.alpha_composite(cloth, (cx, item_y + cx))
             if sample is not None and item.kind != "headwear":
                 panel.alpha_composite(sample, (hx, hy + hx))   # 옷 위
+        if show_clip:
+            # 텍스처 캔버스 밖(잘리는 영역)을 붉게 표시
+            x0, y0 = cx, item_y + cx
+            x1, y1 = x0 + cloth.width, y0 + cloth.height
+            shade = Image.new("RGBA", panel.size, (255, 40, 40, 46))
+            ImageDraw.Draw(shade).rectangle(
+                [x0, y0, x1 - 1, y1 - 1], fill=(0, 0, 0, 0))
+            panel.alpha_composite(shade)
+            ImageDraw.Draw(panel).rectangle(
+                [x0, y0, x1 - 1, y1 - 1], outline=(255, 60, 60, 255),
+                width=max(1, s // 128))
         resize = Image.NEAREST if s == 128 else Image.LANCZOS
         return panel.resize((192, 288), resize)
 
     def compose(self, item, transforms, hair_visible=True,
                 sample_hair=False,
                 hair_opacity=DEFAULT_HAIR_OPACITY,
-                body_opacity=DEFAULT_BODY_OPACITY):
+                body_opacity=DEFAULT_BODY_OPACITY, show_clip=False):
         """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선).
 
         기본값은 저장 프리뷰용이라 샘플 헤어를 넣지 않는다. 판정
@@ -1577,14 +1588,14 @@ class Composer:
                            hair_visible=hair_visible,
                            sample_hair=sample_hair,
                            hair_opacity=hair_opacity,
-                           body_opacity=body_opacity),
+                           body_opacity=body_opacity, show_clip=show_clip),
                 (i * 192, 0))
             canvas.alpha_composite(
                 self.panel(item, d, t, bottom=True,
                            hair_visible=hair_visible,
                            sample_hair=sample_hair,
                            hair_opacity=hair_opacity,
-                           body_opacity=body_opacity),
+                           body_opacity=body_opacity, show_clip=show_clip),
                 (i * 192, 288))
         return canvas
 
@@ -1610,6 +1621,11 @@ class Composer:
 #   256·아이콘·방향 존재·south=north 동일만 본다.
 # - 헤어: 256 정사각(west 있으면 같이), 경계 닿음 금지,
 #   돔 윗단 y40~80, 중심 x128±10, 회색조.
+#   내용 폭 (2026-12-27 분포 측정: bak 표준 152, 통과 p90 168,
+#   통과 최대 227은 바닥까지 퍼지는 웨이브): south/north/west
+#   170 초과 메모, 235 초과 문제(머리 2배급). east 160 초과
+#   메모, 175 초과 문제(통과 최대 173). east 중심 x95~140
+#   (통과 101~131, 긴 뒷머리 때문에 왼쪽 치우침은 정상).
 # - 헤드웨어: 방향 존재, south=north 동일 금지,
 #   south 밑단 y160 초과면 얼굴 가림/커튼 의심,
 #   north 밑단이 south보다 낮지 않으면 정면 높게·후면 낮게 위반.
@@ -1959,6 +1975,17 @@ def audit_item(item, body_ref_dir=None, layers=None, composer=None,
                 issues.append(f"{d} 돔 윗단 y{top:.0f} 너무 낮음")
             if d in ("south", "north") and abs(center - 128) > 10:
                 issues.append(f"{d} 중심 x{center:.0f} 치우침")
+            hard, soft = (175, 160) if d == "east" else (235, 170)
+            if width > hard:
+                issues.append(f"{d} 폭 {width:.0f} 넓음 (최대 {hard}, "
+                              f"머리보다 크게 만든 것 의심)")
+            elif width > soft:
+                notes.append(f"{d} 폭 {width:.0f} 표준보다 넓음 "
+                             f"(바닥 웨이브 등 디자인상 넓으면 허용, "
+                             f"돔 크기 확인)")
+            if d == "east" and not 95 <= center <= 140:
+                issues.append(f"east 중심 x{center:.0f} 배치 어긋남 "
+                              f"(정상 x95~140)")
             small = img.resize((32, 32))
             px = [c for c in small.getdata() if c[3] > 128]
             if px:
@@ -2773,6 +2800,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
              "dir": "south",
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
+             "instruction_dialog": False,
              "show_hair": True,   # Tab으로 샘플 헤어 표시/숨김
              "coord": None,       # 좌표 보정 모드 {cands, index}
              "layer_filter": None,  # 레이어 필터 (None=전체)
@@ -3200,7 +3228,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             item, state["transforms"],
             hair_visible=state["show_hair"], sample_hair=True,
             hair_opacity=state["settings"]["hair_opacity"],
-            body_opacity=state["settings"]["body_opacity"])
+            body_opacity=state["settings"]["body_opacity"],
+            show_clip=True)
         photo["img"] = ImageTk.PhotoImage(img)
         canvas.delete("all")
         canvas.create_image(0, 0, anchor="nw", image=photo["img"])
@@ -3436,7 +3465,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         return result["choice"]
 
     def on_key(event):
-        if state["similar_dialog"] or state["settings_dialog"]:
+        if (state["similar_dialog"] or state["settings_dialog"]
+                or state.get("instruction_dialog")):
             return    # 모달 창이 떠 있는 동안 본 창 키는 무시
         key = event.keysym.lower()
         if getattr(event, "char", "") in ("+", "-"):
@@ -3567,15 +3597,21 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             # 지시 입력창이 뜨면 한글 모드로, 닫히면 영문으로 되돌린다
             for _delay in (150, 400, 900):
                 win.after(_delay, lambda: switch_to_korean_input(win))
-            text = simpledialog.askstring(
+            state["instruction_dialog"] = True
+            try:
+                text = simpledialog.askstring(
                 f"지시 - {item.name}",
                 "지시를 입력하세요. 처리 후 다음 항목으로 넘어갑니다.\n"
                 "예: 정면 가로 10% 줄여 / 측면 오른쪽 3px / "
                 "전후면 좌우 절반\n"
                 "예: 팔까지 그려 / 좌우 두께 좁게 다시그려 "
                 "(기록 후 다음)",
-                parent=win)
+                    parent=win)
+            finally:
+                state["instruction_dialog"] = False
             switch_to_english_input(win)
+            win.focus_force()
+            win.focus_set()
             if not text or not text.strip():
                 refresh("지시 취소")
                 return
@@ -3894,7 +3930,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             pass
         win.after(1000, poll_external_state)
 
-    win.bind("<Key>", on_key)
+    win.bind_all("<Key>", on_key)  # 버튼 포커스에도 키 먹게
 
     def on_window_focus_in(event):
         # 편집창이 다시 활성화되면 영문키로 전환 (단축키가 한글 모드에

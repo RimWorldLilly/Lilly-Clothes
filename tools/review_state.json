@@ -669,7 +669,20 @@
   "WhiteCapeletBlouseNavyPinstripeJumperDress",
   "WhiteChokerCollarCrossBackBowRuffleMiniDress",
   "WhiteCowlCamisoleSideBowTulleMiniDress",
-  "WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet"
+  "WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet",
+  "AhogeBangsGradientFloorWaveHair",
+  "AhogeHalfUpLongStraightHair",
+  "BluntBangsBobLongBraidHair",
+  "BluntBangsHighPonytailCurlHair",
+  "WhiteElvenCapeGown",
+  "WhiteFrillApronOrangeBowRedPlaidSkirtDress",
+  "WhiteFurCapeBowCoat",
+  "WhiteFurCuffRibKnitCardiganTieredRuffleSkirtSet",
+  "WhiteFurShawlCollarBeltCapePleatedSkirtSet",
+  "WhiteFurShawlCollarBeltFlaredCoatDress",
+  "WhiteFurTrimCapeletBowCuffCoatDress",
+  "WhiteHalfZipHoodieBrownPlaidSkirtSet",
+  "WhiteHalterBowOrganzaLayeredTrapezeDress"
  ],
  "failed": [],
  "remake": [
@@ -802,141 +815,19 @@
    "name": "WhiteBlueTrimStraplessDress",
    "kind": "clothing",
    "time": 1798361647.9381945
+  },
+  {
+   "name": "AhogeSideBraidLongHair",
+   "kind": "hair",
+   "time": 1798362764.258107
+  },
+  {
+   "name": "AhogeSideFlipLowTwinTailHair",
+   "kind": "hair",
+   "time": 1798362766.258165
   }
  ],
  "instructions": [
-  {
-   "name": "BlackBuckleChoker",
-   "kind": "clothing",
-   "text": "측면 다시",
-   "time": 1798344991.2546713
-  },
-  {
-   "name": "BlackChokerPurpleGemPendant",
-   "kind": "clothing",
-   "text": "측면 두꺼워",
-   "time": 1798347987.0050242
-  },
-  {
-   "name": "BlackChokerRoundPendantNecklace",
-   "kind": "clothing",
-   "text": "측면 두꺼워",
-   "time": 1798347994.0509446
-  },
-  {
-   "name": "BlackColdShoulderWhiteLaceSleeveSideLaceUpDress",
-   "kind": "clothing",
-   "text": "측면에 어깨 흰색부분이 불필요하게 그려진거 같아",
-   "time": 1798348064.0851822
-  },
-  {
-   "name": "BlackGlossyStraplessPencilNavyJacketDress",
-   "kind": "clothing",
-   "text": "측면 외투가 어색한 위치",
-   "time": 1798348168.7983854
-  },
-  {
-   "name": "BlackKimonoSleeveMaidDress",
-   "kind": "clothing",
-   "text": "생성 이미지에서 잘라낼때 잘못 잘라냈어",
-   "time": 1798348726.0391128
-  },
-  {
-   "name": "BlackLacePinkPurpleCraneKimonoDress",
-   "kind": "clothing",
-   "text": "생성 이미지에서 잘못 잘라냄",
-   "time": 1798348828.8398917
-  },
-  {
-   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
-   "kind": "clothing",
-   "text": "등에도 리본 달자",
-   "time": 1798348905.6653483
-  },
-  {
-   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
-   "kind": "clothing",
-   "text": "생성 이미지에서 잘못 잘라냄",
-   "time": 1798348915.6135137
-  },
-  {
-   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
-   "kind": "clothing",
-   "text": "측면 어깨 부분이 비정상적으로 두꺼워",
-   "time": 1798348939.6344512
-  },
-  {
-   "name": "BlackOffShoulderWhiteBowPlaidSkirtSet",
-   "kind": "clothing",
-   "text": "리본은 정면에 있어",
-   "time": 1798349011.8508918
-  },
-  {
-   "name": "BlackStraplessRedPlaidSkirtCoatSet",
-   "kind": "clothing",
-   "text": "후면 외투 이상함",
-   "time": 1798349351.199905
-  },
-  {
-   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
-   "kind": "clothing",
-   "text": "잘못 자름",
-   "time": 1798349373.2389505
-  },
-  {
-   "name": "CreamBowCorsetTieredRuffleDress",
-   "kind": "clothing",
-   "text": "안예뻐",
-   "time": 1798351259.7936947
-  },
-  {
-   "name": "CreamCableKnitPlaidSkirtSet",
-   "kind": "clothing",
-   "text": "기존 디자인과 비슷한게 존재해서 상의 디자인 바꾸자.",
-   "time": 1798351331.266319
-  },
-  {
-   "name": "WhiteFrillJabotBlouse",
-   "kind": "clothing",
-   "text": "측면에 하의가 남음",
-   "time": 1798352744.4515905
-  },
-  {
-   "name": "WhiteHalterRuffleCollarBlouse",
-   "kind": "clothing",
-   "text": "제대로 분리 안됨",
-   "time": 1798352757.1115608
-  },
-  {
-   "name": "CreamFuzzyStraplessMiniDressLongCardiganSet",
-   "kind": "clothing",
-   "text": "외투는 어께를 보이게 흘러내린 모습으로 바꿔",
-   "time": 1798352979.9404814
-  },
-  {
-   "name": "CreamOffShoulderRibKnitFlaredJeansSet",
-   "kind": "clothing",
-   "text": "바지는 치마로 바꿔",
-   "time": 1798353340.0955417
-  },
-  {
-   "name": "CreamRuffleCapeKnitMiniDress",
-   "kind": "clothing",
-   "text": "특면 다시",
-   "time": 1798353384.4422612
-  },
-  {
-   "name": "GreyLaceHalterFrillShortsSet",
-   "kind": "clothing",
-   "text": "하의는 치마로 바꿔",
-   "time": 1798355364.9966977
-  },
-  {
-   "name": "GreyOffShoulderBalloonSleeveWideDenimPantsSet",
-   "kind": "clothing",
-   "text": "치마버전만 만들어. 바지 버전은 지워",
-   "time": 1798355381.3813107
-  },
   {
    "name": "GreyOffShoulderBeltSweaterSet",
    "kind": "clothing",
@@ -1026,6 +917,24 @@
    "kind": "clothing",
    "text": "팔　빼",
    "time": 1798360966.0188642
+  },
+  {
+   "name": "AhogeLongWaveHair",
+   "kind": "hair",
+   "text": "정후면 아래가 너무 벌어졌어",
+   "time": 1798362760.8133454
+  },
+  {
+   "name": "BluntBangsFlipTwinFrontLockHair",
+   "kind": "hair",
+   "text": "측면 눈 가림",
+   "time": 1798362808.9966948
+  },
+  {
+   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
+   "kind": "clothing",
+   "text": "바지를　치마로　바꿔",
+   "time": 1798363249.704179
   }
  ],
  "history": [
@@ -20848,6 +20757,229 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798361796.3760343
+  },
+  {
+   "action": "pass",
+   "name": "AhogeBangsGradientFloorWaveHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\AhogeBangsGradientFloorWaveHair",
+    "docs\\previews\\hair\\AhogeBangsGradientFloorWaveHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362679.7918453
+  },
+  {
+   "action": "pass",
+   "name": "AhogeHalfUpLongStraightHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\AhogeHalfUpLongStraightHair",
+    "docs\\previews\\hair\\AhogeHalfUpLongStraightHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362690.2909353
+  },
+  {
+   "action": "instruction",
+   "name": "AhogeLongWaveHair",
+   "kind": "hair",
+   "text": "정후면 아래가 너무 벌어졌어",
+   "was_failed": false,
+   "time": 1798362760.8133473
+  },
+  {
+   "action": "remake",
+   "name": "AhogeSideBraidLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798362764.2581089
+  },
+  {
+   "action": "remake",
+   "name": "AhogeSideFlipLowTwinTailHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798362766.2581668
+  },
+  {
+   "action": "pass",
+   "name": "BluntBangsBobLongBraidHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BluntBangsBobLongBraidHair",
+    "docs\\previews\\hair\\BluntBangsBobLongBraidHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362783.1272197
+  },
+  {
+   "action": "instruction",
+   "name": "BluntBangsFlipTwinFrontLockHair",
+   "kind": "hair",
+   "text": "측면 눈 가림",
+   "was_failed": false,
+   "time": 1798362808.9966974
+  },
+  {
+   "action": "pass",
+   "name": "BluntBangsHighPonytailCurlHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BluntBangsHighPonytailCurlHair",
+    "docs\\previews\\hair\\BluntBangsHighPonytailCurlHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362825.4021857
+  },
+  {
+   "action": "pass",
+   "name": "WhiteElvenCapeGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteElvenCapeGown",
+    "docs\\previews\\clothing\\WhiteElvenCapeGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362884.6410797
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFrillApronOrangeBowRedPlaidSkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFrillApronOrangeBowRedPlaidSkirtDress",
+    "docs\\previews\\clothing\\WhiteFrillApronOrangeBowRedPlaidSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362894.1235328
+  },
+  {
+   "action": "delete",
+   "name": "WhiteFrillJabotBlouseBlackTieredRuffleSkirtSet",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-181516_WhiteFrillJabotBlouseBlackTieredRuffleSkirtSet",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFrillJabotBlouseBlackTieredRuffleSkirtSet",
+    "docs\\previews\\clothing\\WhiteFrillJabotBlouseBlackTieredRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteFrillJabotBlouseBlackTieredRuffleSkirtSet.xml"
+   ],
+   "injected": {},
+   "time": 1798362916.2599375
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurCapeBowCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurCapeBowCoat",
+    "docs\\previews\\clothing\\WhiteFurCapeBowCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362927.8665464
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurCuffRibKnitCardiganTieredRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurCuffRibKnitCardiganTieredRuffleSkirtSet",
+    "docs\\previews\\clothing\\WhiteFurCuffRibKnitCardiganTieredRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362943.1364636
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurShawlCollarBeltCapePleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurShawlCollarBeltCapePleatedSkirtSet",
+    "docs\\previews\\clothing\\WhiteFurShawlCollarBeltCapePleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798362960.8398402
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurShawlCollarBeltFlaredCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurShawlCollarBeltFlaredCoatDress",
+    "docs\\previews\\clothing\\WhiteFurShawlCollarBeltFlaredCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798363208.0160775
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurTrimCapeletBowCuffCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurTrimCapeletBowCuffCoatDress",
+    "docs\\previews\\clothing\\WhiteFurTrimCapeletBowCuffCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798363215.1441507
+  },
+  {
+   "action": "pass",
+   "name": "WhiteHalfZipHoodieBrownPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteHalfZipHoodieBrownPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteHalfZipHoodieBrownPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798363223.5640316
+  },
+  {
+   "action": "pass",
+   "name": "WhiteHalterBowOrganzaLayeredTrapezeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteHalterBowOrganzaLayeredTrapezeDress",
+    "docs\\previews\\clothing\\WhiteHalterBowOrganzaLayeredTrapezeDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798363239.6581316
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
+   "kind": "clothing",
+   "text": "바지를　치마로　바꿔",
+   "was_failed": false,
+   "time": 1798363249.7041805
   }
  ],
  "coord_done": [
