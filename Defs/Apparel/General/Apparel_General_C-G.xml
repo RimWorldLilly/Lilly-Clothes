@@ -1133,4 +1133,74 @@
       <wornGraphicPath>Apparel/General/GreyDoubleBreastedCoat/GreyDoubleBreastedCoat</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyOffShoulderBowSweatshirtPleatedSkirtSet</defName>
+    <label>grey off-shoulder bow sweatshirt pleated skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyOffShoulderBowSweatshirtPleatedSkirtSet/GreyOffShoulderBowSweatshirtPleatedSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyOffShoulderBowSweatshirtPleatedSkirtSet/GreyOffShoulderBowSweatshirtPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyOffShoulderBrownBowCableKnitRuffleSkirtSet</defName>
+    <label>grey off-shoulder brown bow cable knit ruffle skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyOffShoulderBrownBowCableKnitRuffleSkirtSet/GreyOffShoulderBrownBowCableKnitRuffleSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyOffShoulderBrownBowCableKnitRuffleSkirtSet/GreyOffShoulderBrownBowCableKnitRuffleSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyOffShoulderCatPatchSweaterDress</defName>
+    <label>grey off-shoulder cat patch sweater dress</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyOffShoulderCatPatchSweaterDress/GreyOffShoulderCatPatchSweaterDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyOffShoulderCatPatchSweaterDress/GreyOffShoulderCatPatchSweaterDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyOffShoulderRibbonKnitRuffleDress</defName>
+    <label>grey off-shoulder ribbon knit ruffle dress</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyOffShoulderRibbonKnitRuffleDress/GreyOffShoulderRibbonKnitRuffleDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyOffShoulderRibbonKnitRuffleDress/GreyOffShoulderRibbonKnitRuffleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyPinstripeBlackBoleroMiniDress</defName>
+    <label>grey pinstripe black bolero mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyPinstripeBlackBoleroMiniDress/GreyPinstripeBlackBoleroMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyPinstripeBlackBoleroMiniDress/GreyPinstripeBlackBoleroMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyWrapCrossKnitBlackRuffleSkirtSet</defName>
+    <label>grey wrap cross knit black ruffle skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyWrapCrossKnitBlackRuffleSkirtSet/GreyWrapCrossKnitBlackRuffleSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyWrapCrossKnitBlackRuffleSkirtSet/GreyWrapCrossKnitBlackRuffleSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyZipHoodieTiePlaidSkirtUniform</defName>
+    <label>grey zip hoodie tie plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyZipHoodieTiePlaidSkirtUniform/GreyZipHoodieTiePlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyZipHoodieTiePlaidSkirtUniform/GreyZipHoodieTiePlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

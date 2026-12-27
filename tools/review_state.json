@@ -574,7 +574,37 @@
   "GreyBlazerCamelCardiganPlaidSkirtUniform",
   "GreyBlazerPinkBowPlaidSkirtUniform",
   "GreyCapeCoatPlaidSkirtSet",
-  "GreyDoubleBreastedCoat"
+  "GreyDoubleBreastedCoat",
+  "GreyOffShoulderBowSweatshirtPleatedSkirtSet",
+  "GreyOffShoulderBrownBowCableKnitRuffleSkirtSet",
+  "GreyOffShoulderCatPatchSweaterDress",
+  "GreyOffShoulderRibbonKnitRuffleDress",
+  "GreyPinstripeBlackBoleroMiniDress",
+  "GreyWrapCrossKnitBlackRuffleSkirtSet",
+  "GreyZipHoodieTiePlaidSkirtUniform",
+  "IvoryFunnelCollarCapeBrownMiniSkirtSet",
+  "IvoryOffShoulderDrapedBowMermaidGown",
+  "IvoryOffShoulderRuchedTieredRuffleMermaidGown",
+  "IvoryRoseBubbleDress",
+  "IvoryStraplessRuchedBigBowSleeveGown",
+  "LavenderCapeletWhiteSleevePleatedDress",
+  "LightBlueFloralOffShoulderKimonoNavyObiMiniDress",
+  "LightBlueOffShoulderTieFrontNavyPlaidSkirtSet",
+  "LightGreyCableKnitCapePonchoBlackSkirtSet",
+  "LightGreyOffShoulderCapeletFlaredDress",
+  "LilacOffShoulderKnitLaceSkirtSet",
+  "NavyHoodedBlazerPlaidTieSkirtUniform",
+  "NavyJumperWhiteOffShoulderFrillBlouseDress",
+  "NavyOffShoulderPinkBowMaidApronDress",
+  "NavyOffShoulderSailorJacketAquaBowLongSkirtSet",
+  "NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress",
+  "NavyPinstripeWhiteBlouseCapeletJumperDress",
+  "NavyWhiteLaceFlutterSleeveBigBowTieredDress",
+  "NavyWhiteSailorCollarRuffleHemDress",
+  "OversizedLavenderShirtPlaidSkirtUniform",
+  "PaleBlueOffShoulderFloralKimonoNavyObiLongGown",
+  "PaleBlueOffShoulderWrapBeltPanelDress",
+  "PalePinkBowFurCuffCoatDress"
  ],
  "failed": [],
  "remake": [
@@ -627,6 +657,46 @@
    "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
    "kind": "clothing",
    "time": 1798354569.022448
+  },
+  {
+   "name": "IvoryOffShoulderGiantBackBowMermaidGown",
+   "kind": "clothing",
+   "time": 1798355523.9879353
+  },
+  {
+   "name": "LightBlueStraplessBackBowSlitGown",
+   "kind": "clothing",
+   "time": 1798355603.564733
+  },
+  {
+   "name": "NavyGreyFurCollarCapeletCoatDress",
+   "kind": "clothing",
+   "time": 1798355917.9214005
+  },
+  {
+   "name": "NavyOffShoulderWhiteNeckerchiefSailorDress",
+   "kind": "clothing",
+   "time": 1798356030.2429035
+  },
+  {
+   "name": "NavyPinstripeWhiteYokeDoubleButtonLongDress",
+   "kind": "clothing",
+   "time": 1798356043.1951258
+  },
+  {
+   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
+   "kind": "clothing",
+   "time": 1798356066.1230888
+  },
+  {
+   "name": "NavyStraplessWhiteApronBlueBackBowMaidDress",
+   "kind": "clothing",
+   "time": 1798356070.099557
+  },
+  {
+   "name": "NavyWitchSailorDress",
+   "kind": "clothing",
+   "time": 1798356150.6042624
   }
  ],
  "instructions": [
@@ -749,6 +819,54 @@
    "kind": "clothing",
    "text": "특면 다시",
    "time": 1798353384.4422612
+  },
+  {
+   "name": "GreyLaceHalterFrillShortsSet",
+   "kind": "clothing",
+   "text": "하의는 치마로 바꿔",
+   "time": 1798355364.9966977
+  },
+  {
+   "name": "GreyOffShoulderBalloonSleeveWideDenimPantsSet",
+   "kind": "clothing",
+   "text": "치마버전만 만들어. 바지 버전은 지워",
+   "time": 1798355381.3813107
+  },
+  {
+   "name": "GreyOffShoulderBeltSweaterSet",
+   "kind": "clothing",
+   "text": "하의는 제거해",
+   "time": 1798355394.2928271
+  },
+  {
+   "name": "IvoryOffShoulderDrapedFoldBackBowMermaidGown",
+   "kind": "clothing",
+   "text": "몸통이 너무 작아",
+   "time": 1798355516.9349499
+  },
+  {
+   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "림월드 몸통에 어울리게 다시",
+   "time": 1798355576.6465735
+  },
+  {
+   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
+   "kind": "clothing",
+   "text": "림월드는 다리를 안그리니, 그에맞게 치마도 조정해서 그려",
+   "time": 1798355905.0926924
+  },
+  {
+   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
+   "kind": "clothing",
+   "text": "팔 제거해",
+   "time": 1798355965.4871423
+  },
+  {
+   "name": "PaleBlueOffShoulderBellSleeveSashLongGown",
+   "kind": "clothing",
+   "text": "측면 치마가 기우임 가정 안함",
+   "time": 1798356208.2461267
   }
  ],
  "history": [
@@ -18992,6 +19110,596 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798354724.8435194
+  },
+  {
+   "action": "instruction",
+   "name": "GreyLaceHalterFrillShortsSet",
+   "kind": "clothing",
+   "text": "하의는 치마로 바꿔",
+   "was_failed": false,
+   "time": 1798355364.9966996
+  },
+  {
+   "action": "instruction",
+   "name": "GreyOffShoulderBalloonSleeveWideDenimPantsSet",
+   "kind": "clothing",
+   "text": "치마버전만 만들어. 바지 버전은 지워",
+   "was_failed": false,
+   "time": 1798355381.3813126
+  },
+  {
+   "action": "instruction",
+   "name": "GreyOffShoulderBeltSweaterSet",
+   "kind": "clothing",
+   "text": "하의는 제거해",
+   "was_failed": false,
+   "time": 1798355394.2928283
+  },
+  {
+   "action": "pass",
+   "name": "GreyOffShoulderBowSweatshirtPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyOffShoulderBowSweatshirtPleatedSkirtSet",
+    "docs\\previews\\clothing\\GreyOffShoulderBowSweatshirtPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355400.0056164
+  },
+  {
+   "action": "pass",
+   "name": "GreyOffShoulderBrownBowCableKnitRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyOffShoulderBrownBowCableKnitRuffleSkirtSet",
+    "docs\\previews\\clothing\\GreyOffShoulderBrownBowCableKnitRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355404.285193
+  },
+  {
+   "action": "pass",
+   "name": "GreyOffShoulderCatPatchSweaterDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyOffShoulderCatPatchSweaterDress",
+    "docs\\previews\\clothing\\GreyOffShoulderCatPatchSweaterDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355414.381732
+  },
+  {
+   "action": "pass",
+   "name": "GreyOffShoulderRibbonKnitRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyOffShoulderRibbonKnitRuffleDress",
+    "docs\\previews\\clothing\\GreyOffShoulderRibbonKnitRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355422.9846902
+  },
+  {
+   "action": "pass",
+   "name": "GreyPinstripeBlackBoleroMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyPinstripeBlackBoleroMiniDress",
+    "docs\\previews\\clothing\\GreyPinstripeBlackBoleroMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355429.2445767
+  },
+  {
+   "action": "pass",
+   "name": "GreyWrapCrossKnitBlackRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyWrapCrossKnitBlackRuffleSkirtSet",
+    "docs\\previews\\clothing\\GreyWrapCrossKnitBlackRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355456.6026106
+  },
+  {
+   "action": "pass",
+   "name": "GreyZipHoodieTiePlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyZipHoodieTiePlaidSkirtUniform",
+    "docs\\previews\\clothing\\GreyZipHoodieTiePlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355469.302075
+  },
+  {
+   "action": "pass",
+   "name": "IvoryFunnelCollarCapeBrownMiniSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryFunnelCollarCapeBrownMiniSkirtSet",
+    "docs\\previews\\clothing\\IvoryFunnelCollarCapeBrownMiniSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355475.9201229
+  },
+  {
+   "action": "pass",
+   "name": "IvoryOffShoulderDrapedBowMermaidGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryOffShoulderDrapedBowMermaidGown",
+    "docs\\previews\\clothing\\IvoryOffShoulderDrapedBowMermaidGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355496.385292
+  },
+  {
+   "action": "instruction",
+   "name": "IvoryOffShoulderDrapedFoldBackBowMermaidGown",
+   "kind": "clothing",
+   "text": "몸통이 너무 작아",
+   "was_failed": false,
+   "time": 1798355516.9349513
+  },
+  {
+   "action": "remake",
+   "name": "IvoryOffShoulderGiantBackBowMermaidGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798355523.9879365
+  },
+  {
+   "action": "pass",
+   "name": "IvoryOffShoulderRuchedTieredRuffleMermaidGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryOffShoulderRuchedTieredRuffleMermaidGown",
+    "docs\\previews\\clothing\\IvoryOffShoulderRuchedTieredRuffleMermaidGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355537.3898976
+  },
+  {
+   "action": "pass",
+   "name": "IvoryRoseBubbleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryRoseBubbleDress",
+    "docs\\previews\\clothing\\IvoryRoseBubbleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355548.4391172
+  },
+  {
+   "action": "pass",
+   "name": "IvoryStraplessRuchedBigBowSleeveGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryStraplessRuchedBigBowSleeveGown",
+    "docs\\previews\\clothing\\IvoryStraplessRuchedBigBowSleeveGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355554.8509505
+  },
+  {
+   "action": "pass",
+   "name": "LavenderCapeletWhiteSleevePleatedDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderCapeletWhiteSleevePleatedDress",
+    "docs\\previews\\clothing\\LavenderCapeletWhiteSleevePleatedDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355560.1080546
+  },
+  {
+   "action": "instruction",
+   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "림월드 몸통에 어울리게 다시",
+   "was_failed": false,
+   "time": 1798355576.6465757
+  },
+  {
+   "action": "pass",
+   "name": "LightBlueFloralOffShoulderKimonoNavyObiMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightBlueFloralOffShoulderKimonoNavyObiMiniDress",
+    "docs\\previews\\clothing\\LightBlueFloralOffShoulderKimonoNavyObiMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355585.037398
+  },
+  {
+   "action": "pass",
+   "name": "LightBlueOffShoulderTieFrontNavyPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightBlueOffShoulderTieFrontNavyPlaidSkirtSet",
+    "docs\\previews\\clothing\\LightBlueOffShoulderTieFrontNavyPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355596.9026096
+  },
+  {
+   "action": "remake",
+   "name": "LightBlueStraplessBackBowSlitGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798355603.5647347
+  },
+  {
+   "action": "pass",
+   "name": "LightGreyCableKnitCapePonchoBlackSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightGreyCableKnitCapePonchoBlackSkirtSet",
+    "docs\\previews\\clothing\\LightGreyCableKnitCapePonchoBlackSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355613.6118376
+  },
+  {
+   "action": "pass",
+   "name": "LightGreyOffShoulderCapeletFlaredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightGreyOffShoulderCapeletFlaredDress",
+    "docs\\previews\\clothing\\LightGreyOffShoulderCapeletFlaredDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355629.750466
+  },
+  {
+   "action": "pass",
+   "name": "LilacOffShoulderKnitLaceSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LilacOffShoulderKnitLaceSkirtSet",
+    "docs\\previews\\clothing\\LilacOffShoulderKnitLaceSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355642.6174245
+  },
+  {
+   "action": "instruction",
+   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
+   "kind": "clothing",
+   "text": "림월드는 다리를 안그리니, 그에맞게 치마도 조정해서 그려",
+   "was_failed": false,
+   "time": 1798355905.092694
+  },
+  {
+   "action": "delete",
+   "name": "NavyCapeletWhiteShirtPleatedSkirtDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-161835_NavyCapeletWhiteShirtPleatedSkirtDress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyCapeletWhiteShirtPleatedSkirtDress",
+    "docs\\previews\\clothing\\NavyCapeletWhiteShirtPleatedSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_NavyCapeletWhiteShirtPleatedSkirtDress.xml"
+   ],
+   "injected": {},
+   "time": 1798355915.5783854
+  },
+  {
+   "action": "remake",
+   "name": "NavyGreyFurCollarCapeletCoatDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798355917.9214025
+  },
+  {
+   "action": "pass",
+   "name": "NavyHoodedBlazerPlaidTieSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyHoodedBlazerPlaidTieSkirtUniform",
+    "docs\\previews\\clothing\\NavyHoodedBlazerPlaidTieSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355928.1988242
+  },
+  {
+   "action": "pass",
+   "name": "NavyJumperWhiteOffShoulderFrillBlouseDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyJumperWhiteOffShoulderFrillBlouseDress",
+    "docs\\previews\\clothing\\NavyJumperWhiteOffShoulderFrillBlouseDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355936.4063332
+  },
+  {
+   "action": "pass",
+   "name": "NavyOffShoulderPinkBowMaidApronDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyOffShoulderPinkBowMaidApronDress",
+    "docs\\previews\\clothing\\NavyOffShoulderPinkBowMaidApronDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355948.907049
+  },
+  {
+   "action": "instruction",
+   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
+   "kind": "clothing",
+   "text": "팔 제거해",
+   "was_failed": false,
+   "time": 1798355965.4871442
+  },
+  {
+   "action": "pass",
+   "name": "NavyOffShoulderSailorJacketAquaBowLongSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyOffShoulderSailorJacketAquaBowLongSkirtSet",
+    "docs\\previews\\clothing\\NavyOffShoulderSailorJacketAquaBowLongSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798355990.1786113
+  },
+  {
+   "action": "pass",
+   "name": "NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress",
+    "docs\\previews\\clothing\\NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356006.1908526
+  },
+  {
+   "action": "delete",
+   "name": "NavyOffShoulderWhiteFrillDetachedSleeveMaidDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-162025_NavyOffShoulderWhiteFrillDetachedSleeveMaidDress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyOffShoulderWhiteFrillDetachedSleeveMaidDress",
+    "docs\\previews\\clothing\\NavyOffShoulderWhiteFrillDetachedSleeveMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_NavyOffShoulderWhiteFrillDetachedSleeveMaidDress.xml"
+   ],
+   "injected": {},
+   "time": 1798356025.869424
+  },
+  {
+   "action": "remake",
+   "name": "NavyOffShoulderWhiteNeckerchiefSailorDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798356030.242905
+  },
+  {
+   "action": "pass",
+   "name": "NavyPinstripeWhiteBlouseCapeletJumperDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyPinstripeWhiteBlouseCapeletJumperDress",
+    "docs\\previews\\clothing\\NavyPinstripeWhiteBlouseCapeletJumperDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356040.234745
+  },
+  {
+   "action": "remake",
+   "name": "NavyPinstripeWhiteYokeDoubleButtonLongDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798356043.1951272
+  },
+  {
+   "action": "delete",
+   "name": "NavyPointedSailorCapeCollarDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-162102_NavyPointedSailorCapeCollarDress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyPointedSailorCapeCollarDress",
+    "docs\\previews\\clothing\\NavyPointedSailorCapeCollarDress.png",
+    "Defs\\Apparel\\General\\Apparel_NavyPointedSailorCapeCollarDress.xml"
+   ],
+   "injected": {},
+   "time": 1798356062.167327
+  },
+  {
+   "action": "remake",
+   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798356066.1230896
+  },
+  {
+   "action": "remake",
+   "name": "NavyStraplessWhiteApronBlueBackBowMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798356070.099558
+  },
+  {
+   "action": "pass",
+   "name": "NavyWhiteLaceFlutterSleeveBigBowTieredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyWhiteLaceFlutterSleeveBigBowTieredDress",
+    "docs\\previews\\clothing\\NavyWhiteLaceFlutterSleeveBigBowTieredDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356095.8170238
+  },
+  {
+   "action": "pass",
+   "name": "NavyWhiteSailorCollarRuffleHemDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyWhiteSailorCollarRuffleHemDress",
+    "docs\\previews\\clothing\\NavyWhiteSailorCollarRuffleHemDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356103.4138417
+  },
+  {
+   "action": "remake",
+   "name": "NavyWitchSailorDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798356150.6042638
+  },
+  {
+   "action": "pass",
+   "name": "OversizedLavenderShirtPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\OversizedLavenderShirtPlaidSkirtUniform",
+    "docs\\previews\\clothing\\OversizedLavenderShirtPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356159.6316218
+  },
+  {
+   "action": "instruction",
+   "name": "PaleBlueOffShoulderBellSleeveSashLongGown",
+   "kind": "clothing",
+   "text": "측면 치마가 기우임 가정 안함",
+   "was_failed": false,
+   "time": 1798356208.2461278
+  },
+  {
+   "action": "pass",
+   "name": "PaleBlueOffShoulderFloralKimonoNavyObiLongGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PaleBlueOffShoulderFloralKimonoNavyObiLongGown",
+    "docs\\previews\\clothing\\PaleBlueOffShoulderFloralKimonoNavyObiLongGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356224.9233258
+  },
+  {
+   "action": "pass",
+   "name": "PaleBlueOffShoulderWrapBeltPanelDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PaleBlueOffShoulderWrapBeltPanelDress",
+    "docs\\previews\\clothing\\PaleBlueOffShoulderWrapBeltPanelDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356241.963645
+  },
+  {
+   "action": "delete",
+   "name": "PaleLavenderOffShoulderFrillPinkBowChemiseDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-162406_PaleLavenderOffShoulderFrillPinkBowChemiseDress",
+   "moved": [
+    "Textures\\Apparel\\General\\PaleLavenderOffShoulderFrillPinkBowChemiseDress",
+    "docs\\previews\\clothing\\PaleLavenderOffShoulderFrillPinkBowChemiseDress.png",
+    "Defs\\Apparel\\General\\Apparel_PaleLavenderOffShoulderFrillPinkBowChemiseDress.xml"
+   ],
+   "injected": {},
+   "time": 1798356246.560221
+  },
+  {
+   "action": "delete",
+   "name": "PaleLavenderStraplessBowDetachedPuffSleeveDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-162409_PaleLavenderStraplessBowDetachedPuffSleeveDress",
+   "moved": [
+    "Textures\\Apparel\\General\\PaleLavenderStraplessBowDetachedPuffSleeveDress",
+    "docs\\previews\\clothing\\PaleLavenderStraplessBowDetachedPuffSleeveDress.png",
+    "Defs\\Apparel\\General\\Apparel_PaleLavenderStraplessBowDetachedPuffSleeveDress.xml"
+   ],
+   "injected": {},
+   "time": 1798356249.5604455
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkBowFurCuffCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkBowFurCuffCoatDress",
+    "docs\\previews\\clothing\\PalePinkBowFurCuffCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356259.7009647
   }
  ],
  "coord_done": [

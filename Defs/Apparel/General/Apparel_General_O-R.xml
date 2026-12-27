@@ -752,4 +752,36 @@
       <wornGraphicPath>Apparel/General/PinkSkyFrillHeaddress/PinkSkyFrillHeaddress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_OversizedLavenderShirtPlaidSkirtUniform</defName>
+    <label>oversized lavender shirt plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/OversizedLavenderShirtPlaidSkirtUniform/OversizedLavenderShirtPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/OversizedLavenderShirtPlaidSkirtUniform/OversizedLavenderShirtPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PaleBlueOffShoulderFloralKimonoNavyObiLongGown</defName>
+    <label>pale blue off-shoulder floral kimono navy obi long gown</label>
+    <graphicData><texPath>Apparel/General/PaleBlueOffShoulderFloralKimonoNavyObiLongGown/PaleBlueOffShoulderFloralKimonoNavyObiLongGown</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PaleBlueOffShoulderFloralKimonoNavyObiLongGown/PaleBlueOffShoulderFloralKimonoNavyObiLongGown</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PaleBlueOffShoulderWrapBeltPanelDress</defName>
+    <label>pale blue off-shoulder wrap belt panel dress</label>
+    <graphicData><texPath>Apparel/General/PaleBlueOffShoulderWrapBeltPanelDress/PaleBlueOffShoulderWrapBeltPanelDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PaleBlueOffShoulderWrapBeltPanelDress/PaleBlueOffShoulderWrapBeltPanelDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkBowFurCuffCoatDress</defName>
+    <label>pale pink bow fur cuff coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/PalePinkBowFurCuffCoatDress/PalePinkBowFurCuffCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PalePinkBowFurCuffCoatDress/PalePinkBowFurCuffCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

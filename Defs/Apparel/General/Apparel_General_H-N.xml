@@ -532,4 +532,148 @@
       <wornGraphicPath>Apparel/General/NavyStarryKimono/NavyStarryKimono</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryFunnelCollarCapeBrownMiniSkirtSet</defName>
+    <label>ivory funnel collar cape brown mini skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/IvoryFunnelCollarCapeBrownMiniSkirtSet/IvoryFunnelCollarCapeBrownMiniSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/IvoryFunnelCollarCapeBrownMiniSkirtSet/IvoryFunnelCollarCapeBrownMiniSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryOffShoulderDrapedBowMermaidGown</defName>
+    <label>ivory off-shoulder draped bow mermaid gown</label>
+    <graphicData>
+      <texPath>Apparel/General/IvoryOffShoulderDrapedBowMermaidGown/IvoryOffShoulderDrapedBowMermaidGown</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/IvoryOffShoulderDrapedBowMermaidGown/IvoryOffShoulderDrapedBowMermaidGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryOffShoulderRuchedTieredRuffleMermaidGown</defName>
+    <label>ivory off-shoulder ruched tiered ruffle mermaid gown</label>
+    <graphicData><texPath>Apparel/General/IvoryOffShoulderRuchedTieredRuffleMermaidGown/IvoryOffShoulderRuchedTieredRuffleMermaidGown</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/IvoryOffShoulderRuchedTieredRuffleMermaidGown/IvoryOffShoulderRuchedTieredRuffleMermaidGown</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryRoseBubbleDress</defName>
+    <label>ivory rose bubble dress</label>
+    <graphicData>
+      <texPath>Apparel/General/IvoryRoseBubbleDress/IvoryRoseBubbleDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/IvoryRoseBubbleDress/IvoryRoseBubbleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryStraplessRuchedBigBowSleeveGown</defName>
+    <label>ivory strapless ruched big bow sleeve gown</label>
+    <graphicData>
+      <texPath>Apparel/General/IvoryStraplessRuchedBigBowSleeveGown/IvoryStraplessRuchedBigBowSleeveGown</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/IvoryStraplessRuchedBigBowSleeveGown/IvoryStraplessRuchedBigBowSleeveGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LavenderCapeletWhiteSleevePleatedDress</defName>
+    <label>lavender capelet white sleeve pleated dress</label>
+    <graphicData><texPath>Apparel/General/LavenderCapeletWhiteSleevePleatedDress/LavenderCapeletWhiteSleevePleatedDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/LavenderCapeletWhiteSleevePleatedDress/LavenderCapeletWhiteSleevePleatedDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightBlueFloralOffShoulderKimonoNavyObiMiniDress</defName>
+    <label>light blue floral off-shoulder kimono navy obi mini dress</label>
+    <graphicData><texPath>Apparel/General/LightBlueFloralOffShoulderKimonoNavyObiMiniDress/LightBlueFloralOffShoulderKimonoNavyObiMiniDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/LightBlueFloralOffShoulderKimonoNavyObiMiniDress/LightBlueFloralOffShoulderKimonoNavyObiMiniDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightBlueOffShoulderTieFrontNavyPlaidSkirtSet</defName>
+    <label>light blue off shoulder tie front navy plaid skirt set</label>
+    <graphicData><texPath>Apparel/General/LightBlueOffShoulderTieFrontNavyPlaidSkirtSet/LightBlueOffShoulderTieFrontNavyPlaidSkirtSet</texPath></graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LightBlueOffShoulderTieFrontNavyPlaidSkirtSet/LightBlueOffShoulderTieFrontNavyPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightGreyCableKnitCapePonchoBlackSkirtSet</defName>
+    <label>light grey cable knit cape poncho black skirt set</label>
+    <graphicData><texPath>Apparel/General/LightGreyCableKnitCapePonchoBlackSkirtSet/LightGreyCableKnitCapePonchoBlackSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/LightGreyCableKnitCapePonchoBlackSkirtSet/LightGreyCableKnitCapePonchoBlackSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightGreyOffShoulderCapeletFlaredDress</defName>
+    <label>light grey off-shoulder capelet flared dress</label>
+    <graphicData><texPath>Apparel/General/LightGreyOffShoulderCapeletFlaredDress/LightGreyOffShoulderCapeletFlaredDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/LightGreyOffShoulderCapeletFlaredDress/LightGreyOffShoulderCapeletFlaredDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LilacOffShoulderKnitLaceSkirtSet</defName>
+    <label>lilac off-shoulder knit lace skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/LilacOffShoulderKnitLaceSkirtSet/LilacOffShoulderKnitLaceSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/LilacOffShoulderKnitLaceSkirtSet/LilacOffShoulderKnitLaceSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyHoodedBlazerPlaidTieSkirtUniform</defName>
+    <label>navy hooded blazer plaid tie skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyHoodedBlazerPlaidTieSkirtUniform/NavyHoodedBlazerPlaidTieSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyHoodedBlazerPlaidTieSkirtUniform/NavyHoodedBlazerPlaidTieSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyJumperWhiteOffShoulderFrillBlouseDress</defName>
+    <label>navy jumper white off-shoulder frill blouse dress</label>
+    <graphicData><texPath>Apparel/General/NavyJumperWhiteOffShoulderFrillBlouseDress/NavyJumperWhiteOffShoulderFrillBlouseDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyJumperWhiteOffShoulderFrillBlouseDress/NavyJumperWhiteOffShoulderFrillBlouseDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyOffShoulderPinkBowMaidApronDress</defName>
+    <label>navy off-shoulder pink bow maid apron dress</label>
+    <graphicData><texPath>Apparel/General/NavyOffShoulderPinkBowMaidApronDress/NavyOffShoulderPinkBowMaidApronDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyOffShoulderPinkBowMaidApronDress/NavyOffShoulderPinkBowMaidApronDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyOffShoulderSailorJacketAquaBowLongSkirtSet</defName>
+    <label>navy off-shoulder sailor jacket aqua bow long skirt set</label>
+    <graphicData><texPath>Apparel/General/NavyOffShoulderSailorJacketAquaBowLongSkirtSet/NavyOffShoulderSailorJacketAquaBowLongSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyOffShoulderSailorJacketAquaBowLongSkirtSet/NavyOffShoulderSailorJacketAquaBowLongSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress</defName>
+    <label>navy off-shoulder white frill bow white pleated skirt dress</label>
+    <graphicData><texPath>Apparel/General/NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress/NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress/NavyOffShoulderWhiteFrillBowWhitePleatedSkirtDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyPinstripeWhiteBlouseCapeletJumperDress</defName>
+    <label>navy pinstripe white blouse capelet jumper dress</label>
+    <graphicData><texPath>Apparel/General/NavyPinstripeWhiteBlouseCapeletJumperDress/NavyPinstripeWhiteBlouseCapeletJumperDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyPinstripeWhiteBlouseCapeletJumperDress/NavyPinstripeWhiteBlouseCapeletJumperDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWhiteLaceFlutterSleeveBigBowTieredDress</defName>
+    <label>navy white lace flutter sleeve big bow tiered dress</label>
+    <graphicData><texPath>Apparel/General/NavyWhiteLaceFlutterSleeveBigBowTieredDress/NavyWhiteLaceFlutterSleeveBigBowTieredDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyWhiteLaceFlutterSleeveBigBowTieredDress/NavyWhiteLaceFlutterSleeveBigBowTieredDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWhiteSailorCollarRuffleHemDress</defName>
+    <label>navy white sailor collar ruffle hem dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyWhiteSailorCollarRuffleHemDress/NavyWhiteSailorCollarRuffleHemDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyWhiteSailorCollarRuffleHemDress/NavyWhiteSailorCollarRuffleHemDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

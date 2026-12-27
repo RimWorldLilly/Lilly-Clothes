@@ -22,3 +22,11 @@ clothing	WhiteHalterRuffleCollarBlouse	제대로 분리 안됨
 clothing	CreamFuzzyStraplessMiniDressLongCardiganSet	외투는 어께를 보이게 흘러내린 모습으로 바꿔
 clothing	CreamOffShoulderRibKnitFlaredJeansSet	바지는 치마로 바꿔
 clothing	CreamRuffleCapeKnitMiniDress	특면 다시
+clothing	GreyLaceHalterFrillShortsSet	하의는 치마로 바꿔
+clothing	GreyOffShoulderBalloonSleeveWideDenimPantsSet	치마버전만 만들어. 바지 버전은 지워
+clothing	GreyOffShoulderBeltSweaterSet	하의는 제거해
+clothing	IvoryOffShoulderDrapedFoldBackBowMermaidGown	몸통이 너무 작아
+clothing	LavenderStraplessRuffleTrainDetachedSleeveDress	림월드 몸통에 어울리게 다시
+clothing	NavyBlazerBowTieLongSkirtSheerTrainUniform	림월드는 다리를 안그리니, 그에맞게 치마도 조정해서 그려
+clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress	팔 제거해
+clothing	PaleBlueOffShoulderBellSleeveSashLongGown	측면 치마가 기우임 가정 안함
