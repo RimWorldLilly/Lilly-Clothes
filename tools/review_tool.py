@@ -2682,7 +2682,7 @@ def show_settings_dialog(parent, settings):
     return result["settings"]
 
 
-def switch_to_english_input(win):
+def switch_input_mode(win, korean=False, focus=True):
     """Q 지시 입력 후 IME를 영문 모드로 되돌린다 (Windows 전용).
 
     한글로 지시를 입력한 뒤 단축키(S/F/R 등)가 한글 모드라 안 먹는
@@ -2695,9 +2695,11 @@ def switch_to_english_input(win):
             return
         user32 = ctypes.windll.user32
         imm32 = ctypes.windll.imm32
-        win.focus_force()
+        if focus:
+            win.focus_force()
         win.update_idletasks()
-        hwnd = user32.GetForegroundWindow()
+        # IME 컨텍스트는 포커스 받은 입력 위젯 기준이라 GetFocus 우선
+        hwnd = user32.GetFocus() or user32.GetForegroundWindow()
         if not hwnd:
             hwnd = win.winfo_id()
         himc = imm32.ImmGetContext(hwnd)
@@ -2709,13 +2711,27 @@ def switch_to_english_input(win):
             if imm32.ImmGetConversionStatus(
                     himc, ctypes.byref(conv), ctypes.byref(sent)):
                 IME_CMODE_NATIVE = 0x0001
-                if conv.value & IME_CMODE_NATIVE:
+                if korean:
+                    imm32.ImmSetOpenStatus(himc, True)
+                    if not (conv.value & IME_CMODE_NATIVE):
+                        imm32.ImmSetConversionStatus(
+                            himc, conv.value | IME_CMODE_NATIVE, sent.value)
+                elif not korean and (conv.value & IME_CMODE_NATIVE):
                     imm32.ImmSetConversionStatus(
                         himc, conv.value & ~IME_CMODE_NATIVE, sent.value)
         finally:
             imm32.ImmReleaseContext(hwnd, himc)
     except Exception:
         pass
+
+
+def switch_to_english_input(win):
+    switch_input_mode(win, korean=False)
+
+
+def switch_to_korean_input(win):
+    # 입력창이 떠 있는 상태라 메인 창으로 포커스를 뺏으면 안 된다
+    switch_input_mode(win, korean=True, focus=False)
 
 
 def run_gui(root, similarity_threshold=None, hash_size=None):
@@ -3546,6 +3562,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else:
                     advance(msg)
 
+            # 지시 입력창이 뜨면 한글 모드로, 닫히면 영문으로 되돌린다
+            for _delay in (150, 400, 900):
+                win.after(_delay, lambda: switch_to_korean_input(win))
             text = simpledialog.askstring(
                 f"지시 - {item.name}",
                 "지시를 입력하세요. 처리 후 다음 항목으로 넘어갑니다.\n"

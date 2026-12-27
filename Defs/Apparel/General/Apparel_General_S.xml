@@ -211,4 +211,30 @@
       <wornGraphicPath>Apparel/General/SkyWhiteIdolUniformSet/SkyWhiteIdolUniformSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueCapeletBlackTrimBowCoatDress</defName>
+    <label>sky blue capelet black trim bow coat dress</label>
+    <graphicData><texPath>Apparel/General/SkyBlueCapeletBlackTrimBowCoatDress/SkyBlueCapeletBlackTrimBowCoatDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/SkyBlueCapeletBlackTrimBowCoatDress/SkyBlueCapeletBlackTrimBowCoatDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueFurCollarRibbonPompomFloralCoatDress</defName>
+    <label>sky blue fur collar ribbon pompom floral coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueFurCollarRibbonPompomFloralCoatDress/SkyBlueFurCollarRibbonPompomFloralCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueFurCollarRibbonPompomFloralCoatDress/SkyBlueFurCollarRibbonPompomFloralCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueOffShoulderCableKnitLaceSweaterDress</defName>
+    <label>sky blue off-shoulder cable knit lace sweater dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueOffShoulderCableKnitLaceSweaterDress/SkyBlueOffShoulderCableKnitLaceSweaterDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueOffShoulderCableKnitLaceSweaterDress/SkyBlueOffShoulderCableKnitLaceSweaterDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

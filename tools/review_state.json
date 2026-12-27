@@ -630,7 +630,27 @@
   "PinkOffShoulderNavyCorsetWhiteApronMaidDress",
   "PinkOffShoulderSailorCollarBlueRuffleDress",
   "PinkOffShoulderWhiteApronBowMaidDress",
-  "PinkSailorBunnyEarWhiteSkirtDress"
+  "PinkSailorBunnyEarWhiteSkirtDress",
+  "BlackBearBlueEyeHairpin",
+  "PinkStrawberryBowSailorUniform",
+  "PinkTieCardiganPolkaDotRuffleSkirtSet",
+  "PinkTweedBowBlouseDressSet",
+  "PinkWhiteFurCapeletBowCoatDress",
+  "PinkWrapBoleroFloralRuffleDressSet",
+  "PurpleLayeredFrillDress",
+  "PurplePinstripeBlackCorsetApronDress",
+  "PurpleSpiderwebWitchCapeDress",
+  "RedBlackLaceCorsetDress",
+  "RedCardiganWhiteRuffleCollarPlaidSkirtUniform",
+  "RedFurCollarCapeCoat",
+  "RedHalterGoldEmbroideryQipaoLongGown",
+  "RedSakuraOffShoulderKimonoYellowObiDress",
+  "RedVelvetColdShoulderFurTrimSantaDress",
+  "RedVelvetFurTrimSantaDress",
+  "RedVelvetHoodedCapeFurTrimLongDress",
+  "SkyBlueCapeletBlackTrimBowCoatDress",
+  "SkyBlueFurCollarRibbonPompomFloralCoatDress",
+  "SkyBlueOffShoulderCableKnitLaceSweaterDress"
  ],
  "failed": [],
  "remake": [
@@ -738,6 +758,21 @@
    "name": "PinkOffShoulderWhiteBowApronFlapMaidDress",
    "kind": "clothing",
    "time": 1798357864.2850196
+  },
+  {
+   "name": "RedOffShoulderWhiteFurApronMaidDress",
+   "kind": "clothing",
+   "time": 1798359478.435826
+  },
+  {
+   "name": "RedStraplessFrillBowMiniDress",
+   "kind": "clothing",
+   "time": 1798359501.2681906
+  },
+  {
+   "name": "RedVelvetFurTrimLaceUpCorsetTulleSkirtDress",
+   "kind": "clothing",
+   "time": 1798359510.1723773
   }
  ],
  "instructions": [
@@ -932,6 +967,30 @@
    "kind": "clothing",
    "text": "흰색으로 변경",
    "time": 1798357797.287384
+  },
+  {
+   "name": "AquaWhiteFlowerBowHat",
+   "kind": "headwear",
+   "text": "이미지의 모자는 기울어져있어",
+   "time": 1798358433.1448193
+  },
+  {
+   "name": "AquaWhiteLilyMiniHat",
+   "kind": "headwear",
+   "text": "이미지의 모자는 기울어져있음",
+   "time": 1798358447.766293
+  },
+  {
+   "name": "PurpleAquaGradientIdolDress",
+   "kind": "clothing",
+   "text": "보라색 버전과 파랑색 버전을 따로 만들어야지 분리해서 다시해",
+   "time": 1798359376.9339921
+  },
+  {
+   "name": "RedOffShoulderWhiteFrillDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "눈아파",
+   "time": 1798359473.2220972
   }
  ],
  "history": [
@@ -20156,6 +20215,335 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798357904.3754654
+  },
+  {
+   "action": "instruction",
+   "name": "AquaWhiteFlowerBowHat",
+   "kind": "headwear",
+   "text": "이미지의 모자는 기울어져있어",
+   "was_failed": false,
+   "time": 1798358433.1448207
+  },
+  {
+   "action": "instruction",
+   "name": "AquaWhiteLilyMiniHat",
+   "kind": "headwear",
+   "text": "이미지의 모자는 기울어져있음",
+   "was_failed": false,
+   "time": 1798358447.7662947
+  },
+  {
+   "action": "pass",
+   "name": "BlackBearBlueEyeHairpin",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBearBlueEyeHairpin",
+    "docs\\previews\\headwear\\BlackBearBlueEyeHairpin.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798358478.4050517
+  },
+  {
+   "action": "pass",
+   "name": "PinkStrawberryBowSailorUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkStrawberryBowSailorUniform",
+    "docs\\previews\\clothing\\PinkStrawberryBowSailorUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359218.1287427
+  },
+  {
+   "action": "pass",
+   "name": "PinkTieCardiganPolkaDotRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkTieCardiganPolkaDotRuffleSkirtSet",
+    "docs\\previews\\clothing\\PinkTieCardiganPolkaDotRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359226.4768052
+  },
+  {
+   "action": "pass",
+   "name": "PinkTweedBowBlouseDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkTweedBowBlouseDressSet",
+    "docs\\previews\\clothing\\PinkTweedBowBlouseDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359230.816858
+  },
+  {
+   "action": "pass",
+   "name": "PinkWhiteFurCapeletBowCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkWhiteFurCapeletBowCoatDress",
+    "docs\\previews\\clothing\\PinkWhiteFurCapeletBowCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359238.320519
+  },
+  {
+   "action": "pass",
+   "name": "PinkWrapBoleroFloralRuffleDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkWrapBoleroFloralRuffleDressSet",
+    "docs\\previews\\clothing\\PinkWrapBoleroFloralRuffleDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359249.1801722
+  },
+  {
+   "action": "instruction",
+   "name": "PurpleAquaGradientIdolDress",
+   "kind": "clothing",
+   "text": "보라색 버전과 파랑색 버전을 따로 만들어야지 분리해서 다시해",
+   "was_failed": false,
+   "time": 1798359376.933994
+  },
+  {
+   "action": "pass",
+   "name": "PurpleLayeredFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleLayeredFrillDress",
+    "docs\\previews\\clothing\\PurpleLayeredFrillDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359394.0314038
+  },
+  {
+   "action": "pass",
+   "name": "PurplePinstripeBlackCorsetApronDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PurplePinstripeBlackCorsetApronDress",
+    "docs\\previews\\clothing\\PurplePinstripeBlackCorsetApronDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359404.333724
+  },
+  {
+   "action": "pass",
+   "name": "PurpleSpiderwebWitchCapeDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleSpiderwebWitchCapeDress",
+    "docs\\previews\\clothing\\PurpleSpiderwebWitchCapeDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359417.045696
+  },
+  {
+   "action": "pass",
+   "name": "RedBlackLaceCorsetDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedBlackLaceCorsetDress",
+    "docs\\previews\\clothing\\RedBlackLaceCorsetDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359438.6280239
+  },
+  {
+   "action": "pass",
+   "name": "RedCardiganWhiteRuffleCollarPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedCardiganWhiteRuffleCollarPlaidSkirtUniform",
+    "docs\\previews\\clothing\\RedCardiganWhiteRuffleCollarPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359448.7158065
+  },
+  {
+   "action": "pass",
+   "name": "RedFurCollarCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedFurCollarCapeCoat",
+    "docs\\previews\\clothing\\RedFurCollarCapeCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359452.9087334
+  },
+  {
+   "action": "pass",
+   "name": "RedHalterGoldEmbroideryQipaoLongGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedHalterGoldEmbroideryQipaoLongGown",
+    "docs\\previews\\clothing\\RedHalterGoldEmbroideryQipaoLongGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359460.1234896
+  },
+  {
+   "action": "delete",
+   "name": "RedOffShoulderLaceUpWhiteApronMaidDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-171743_RedOffShoulderLaceUpWhiteApronMaidDress",
+   "moved": [
+    "Textures\\Apparel\\General\\RedOffShoulderLaceUpWhiteApronMaidDress",
+    "docs\\previews\\clothing\\RedOffShoulderLaceUpWhiteApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_RedOffShoulderLaceUpWhiteApronMaidDress.xml"
+   ],
+   "injected": {},
+   "time": 1798359463.974539
+  },
+  {
+   "action": "instruction",
+   "name": "RedOffShoulderWhiteFrillDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "눈아파",
+   "was_failed": false,
+   "time": 1798359473.2220995
+  },
+  {
+   "action": "remake",
+   "name": "RedOffShoulderWhiteFurApronMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798359478.435828
+  },
+  {
+   "action": "pass",
+   "name": "RedSakuraOffShoulderKimonoYellowObiDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedSakuraOffShoulderKimonoYellowObiDress",
+    "docs\\previews\\clothing\\RedSakuraOffShoulderKimonoYellowObiDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359493.032484
+  },
+  {
+   "action": "remake",
+   "name": "RedStraplessFrillBowMiniDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798359501.2681928
+  },
+  {
+   "action": "pass",
+   "name": "RedVelvetColdShoulderFurTrimSantaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedVelvetColdShoulderFurTrimSantaDress",
+    "docs\\previews\\clothing\\RedVelvetColdShoulderFurTrimSantaDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359507.8306985
+  },
+  {
+   "action": "remake",
+   "name": "RedVelvetFurTrimLaceUpCorsetTulleSkirtDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798359510.1723788
+  },
+  {
+   "action": "pass",
+   "name": "RedVelvetFurTrimSantaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedVelvetFurTrimSantaDress",
+    "docs\\previews\\clothing\\RedVelvetFurTrimSantaDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359523.3480954
+  },
+  {
+   "action": "pass",
+   "name": "RedVelvetHoodedCapeFurTrimLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedVelvetHoodedCapeFurTrimLongDress",
+    "docs\\previews\\clothing\\RedVelvetHoodedCapeFurTrimLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359528.7998967
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueCapeletBlackTrimBowCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueCapeletBlackTrimBowCoatDress",
+    "docs\\previews\\clothing\\SkyBlueCapeletBlackTrimBowCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359549.388189
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueFurCollarRibbonPompomFloralCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueFurCollarRibbonPompomFloralCoatDress",
+    "docs\\previews\\clothing\\SkyBlueFurCollarRibbonPompomFloralCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359556.927421
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueOffShoulderCableKnitLaceSweaterDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueOffShoulderCableKnitLaceSweaterDress",
+    "docs\\previews\\clothing\\SkyBlueOffShoulderCableKnitLaceSweaterDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798359570.526032
   }
  ],
  "coord_done": [

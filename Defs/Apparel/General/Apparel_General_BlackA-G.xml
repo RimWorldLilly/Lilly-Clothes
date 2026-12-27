@@ -514,4 +514,14 @@
       <wornGraphicPath>Apparel/General/BlackPolkaDotPianoWhiteBoleroDressSet/BlackPolkaDotPianoWhiteBoleroDressSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackBearBlueEyeHairpin</defName>
+    <label>black bear blue eye hairpin</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackBearBlueEyeHairpin/BlackBearBlueEyeHairpin</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackBearBlueEyeHairpin/BlackBearBlueEyeHairpin</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
