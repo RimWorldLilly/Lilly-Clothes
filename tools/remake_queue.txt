@@ -12,3 +12,4 @@ clothing	BlackOffShoulderRedBowWhiteFrillDress
 clothing	WhiteOffShoulderBlackRibbonTieSleeveBlouse
 clothing	BlackMiniSkirt
 clothing	DenimShorts
+clothing	DarkPurpleStraplessPeplumDetachedSleeveDress

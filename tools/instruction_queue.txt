@@ -20,3 +20,5 @@ clothing	CreamCableKnitPlaidSkirtSet	기존 디자인과 비슷한게 존재해�
 clothing	WhiteFrillJabotBlouse	측면에 하의가 남음
 clothing	WhiteHalterRuffleCollarBlouse	제대로 분리 안됨
 clothing	CreamFuzzyStraplessMiniDressLongCardiganSet	외투는 어께를 보이게 흘러내린 모습으로 바꿔
+clothing	CreamOffShoulderRibKnitFlaredJeansSet	바지는 치마로 바꿔
+clothing	CreamRuffleCapeKnitMiniDress	특면 다시

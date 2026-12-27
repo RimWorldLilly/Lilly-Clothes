@@ -627,4 +627,14 @@
     <graphicData><texPath>Apparel/General/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_DarkBrownBlazerPlaidSkirtUniform</defName>
+    <label>dark brown blazer plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/DarkBrownBlazerPlaidSkirtUniform/DarkBrownBlazerPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/DarkBrownBlazerPlaidSkirtUniform/DarkBrownBlazerPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
