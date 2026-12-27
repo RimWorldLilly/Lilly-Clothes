@@ -512,7 +512,42 @@
   "CamelDoubleBreastedBowBackCoatDress",
   "CharcoalOffShoulderBowKnitStripedRuffleDress",
   "CharcoalOffShoulderSweaterPlaidSkirtSet",
-  "CreamBigBowTieredLongDress"
+  "CreamBigBowTieredLongDress",
+  "CreamBlazerWineBowPlaidSkirtUniform",
+  "CreamBowCollarHeartButtonKnitPlaidRuffleSkirtSet",
+  "CreamCableKnitHoodCardiganPlaidSkirtSet",
+  "CreamCableKnitTiePlaidSkirtSet",
+  "CreamCapeletBrownPlaidSkirtSet",
+  "CreamCowlCollarCapeCoatLaceHemSet",
+  "CreamCrestBlazerPinkRibbonPlaidSkirtUniform",
+  "CreamDoubleBreastedPeplumJacketMiniSkirtSet",
+  "CreamDoubleBreastedShawlCollarLongCoatPinkLaceSkirtSet",
+  "CreamFloralJumperBurgundyBowRuffleSkirtDress",
+  "CreamFurCollarCapeletScallopCoatDress",
+  "CreamFurCrossoverShawlBlackDressSet",
+  "CreamFurShawlCollarBeltBowCoatDress",
+  "CreamFurShawlDoubleBreastedPearlButtonCoatDress",
+  "CreamHeartBroochPlaidSkirtSet",
+  "CreamHighCollarCapeBrownPlaidPleatedSkirtSet",
+  "CreamKnitPlaidJumperDressSet",
+  "CreamKnitPlaidLongSkirtSet",
+  "CreamLaceCapePinkBowCorduroyDress",
+  "CreamLaceKnitDenimSkirtSet",
+  "CreamOffShoulderArgyleKnitBlackPleatedSkirtSet",
+  "CreamOffShoulderBalloonSleeveRibKnitBlackPleatedSkirtSet",
+  "BlackTieredRuffleSkirt",
+  "CreamOffShoulderBigBowWaffleKnitSweater",
+  "CreamOffShoulderBlackBowTieredSkirtSet",
+  "CreamOffShoulderBlueBowTieredRuffleDress",
+  "CreamOffShoulderBowCableKnitPlaidSkirtSet",
+  "CreamOffShoulderButtonRibKnitBlackMiniSkirtSet",
+  "CreamOffShoulderCableKnitBlackTrimDress",
+  "CreamOffShoulderCableKnitRibbonLaceDress",
+  "CreamOffShoulderKnitNavyWrapSkirtSet",
+  "CreamOffShoulderLaceHemSweaterGreyPleatedSkirtSet",
+  "CreamOffShoulderLaceRibKnitSweater",
+  "CreamOffShoulderLaceUpSleeveCableKnitSweater",
+  "CreamOffShoulderPinkBowCableKnitDress"
  ],
  "failed": [],
  "remake": [
@@ -545,6 +580,21 @@
    "name": "BlackOffShoulderRedBowWhiteFrillDress",
    "kind": "clothing",
    "time": 1798348961.3750021
+  },
+  {
+   "name": "WhiteOffShoulderBlackRibbonTieSleeveBlouse",
+   "kind": "clothing",
+   "time": 1798352808.9734075
+  },
+  {
+   "name": "BlackMiniSkirt",
+   "kind": "clothing",
+   "time": 1798353060.5767388
+  },
+  {
+   "name": "DenimShorts",
+   "kind": "clothing",
+   "time": 1798353082.4891887
   }
  ],
  "instructions": [
@@ -625,6 +675,36 @@
    "kind": "clothing",
    "text": "잘못 자름",
    "time": 1798349373.2389505
+  },
+  {
+   "name": "CreamBowCorsetTieredRuffleDress",
+   "kind": "clothing",
+   "text": "안예뻐",
+   "time": 1798351259.7936947
+  },
+  {
+   "name": "CreamCableKnitPlaidSkirtSet",
+   "kind": "clothing",
+   "text": "기존 디자인과 비슷한게 존재해서 상의 디자인 바꾸자.",
+   "time": 1798351331.266319
+  },
+  {
+   "name": "WhiteFrillJabotBlouse",
+   "kind": "clothing",
+   "text": "측면에 하의가 남음",
+   "time": 1798352744.4515905
+  },
+  {
+   "name": "WhiteHalterRuffleCollarBlouse",
+   "kind": "clothing",
+   "text": "제대로 분리 안됨",
+   "time": 1798352757.1115608
+  },
+  {
+   "name": "CreamFuzzyStraplessMiniDressLongCardiganSet",
+   "kind": "clothing",
+   "text": "외투는 어께를 보이게 흘러내린 모습으로 바꿔",
+   "time": 1798352979.9404814
   }
  ],
  "history": [
@@ -17962,6 +18042,538 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798350436.1050158
+  },
+  {
+   "action": "pass",
+   "name": "CreamBlazerWineBowPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBlazerWineBowPlaidSkirtUniform",
+    "docs\\previews\\clothing\\CreamBlazerWineBowPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798351236.9998996
+  },
+  {
+   "action": "pass",
+   "name": "CreamBowCollarHeartButtonKnitPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBowCollarHeartButtonKnitPlaidRuffleSkirtSet",
+    "docs\\previews\\clothing\\CreamBowCollarHeartButtonKnitPlaidRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798351242.8324733
+  },
+  {
+   "action": "instruction",
+   "name": "CreamBowCorsetTieredRuffleDress",
+   "kind": "clothing",
+   "text": "안예뻐",
+   "was_failed": false,
+   "time": 1798351259.7936954
+  },
+  {
+   "action": "pass",
+   "name": "CreamCableKnitHoodCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCableKnitHoodCardiganPlaidSkirtSet",
+    "docs\\previews\\clothing\\CreamCableKnitHoodCardiganPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798351270.4220207
+  },
+  {
+   "action": "instruction",
+   "name": "CreamCableKnitPlaidSkirtSet",
+   "kind": "clothing",
+   "text": "기존 디자인과 비슷한게 존재해서 상의 디자인 바꾸자.",
+   "was_failed": false,
+   "time": 1798351331.2663214
+  },
+  {
+   "action": "pass",
+   "name": "CreamCableKnitTiePlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCableKnitTiePlaidSkirtSet",
+    "docs\\previews\\clothing\\CreamCableKnitTiePlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798351359.1442115
+  },
+  {
+   "action": "pass",
+   "name": "CreamCapeletBrownPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCapeletBrownPlaidSkirtSet",
+    "docs\\previews\\clothing\\CreamCapeletBrownPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798351366.1673367
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteFrillJabotBlouse",
+   "kind": "clothing",
+   "text": "측면에 하의가 남음",
+   "was_failed": false,
+   "time": 1798352744.451592
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteHalterRuffleCollarBlouse",
+   "kind": "clothing",
+   "text": "제대로 분리 안됨",
+   "was_failed": false,
+   "time": 1798352757.111563
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderBlackRibbonTieSleeveBlouse",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798352808.9734097
+  },
+  {
+   "action": "delete",
+   "name": "CreamChunkyKnitRuffleSkirtSet",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-152731_CreamChunkyKnitRuffleSkirtSet",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamChunkyKnitRuffleSkirtSet",
+    "docs\\previews\\clothing\\CreamChunkyKnitRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_CreamChunkyKnitRuffleSkirtSet.xml"
+   ],
+   "injected": {},
+   "time": 1798352851.314272
+  },
+  {
+   "action": "pass",
+   "name": "CreamCowlCollarCapeCoatLaceHemSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCowlCollarCapeCoatLaceHemSet",
+    "docs\\previews\\clothing\\CreamCowlCollarCapeCoatLaceHemSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352866.1714401
+  },
+  {
+   "action": "pass",
+   "name": "CreamCrestBlazerPinkRibbonPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCrestBlazerPinkRibbonPlaidSkirtUniform",
+    "docs\\previews\\clothing\\CreamCrestBlazerPinkRibbonPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352872.7668045
+  },
+  {
+   "action": "pass",
+   "name": "CreamDoubleBreastedPeplumJacketMiniSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamDoubleBreastedPeplumJacketMiniSkirtSet",
+    "docs\\previews\\clothing\\CreamDoubleBreastedPeplumJacketMiniSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352887.8266017
+  },
+  {
+   "action": "pass",
+   "name": "CreamDoubleBreastedShawlCollarLongCoatPinkLaceSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamDoubleBreastedShawlCollarLongCoatPinkLaceSkirtSet",
+    "docs\\previews\\clothing\\CreamDoubleBreastedShawlCollarLongCoatPinkLaceSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352905.9230459
+  },
+  {
+   "action": "pass",
+   "name": "CreamFloralJumperBurgundyBowRuffleSkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFloralJumperBurgundyBowRuffleSkirtDress",
+    "docs\\previews\\clothing\\CreamFloralJumperBurgundyBowRuffleSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352913.2577646
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurCollarCapeletScallopCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurCollarCapeletScallopCoatDress",
+    "docs\\previews\\clothing\\CreamFurCollarCapeletScallopCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352917.4809103
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurCrossoverShawlBlackDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurCrossoverShawlBlackDressSet",
+    "docs\\previews\\clothing\\CreamFurCrossoverShawlBlackDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352924.5240505
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurShawlCollarBeltBowCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurShawlCollarBeltBowCoatDress",
+    "docs\\previews\\clothing\\CreamFurShawlCollarBeltBowCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352933.5339775
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurShawlDoubleBreastedPearlButtonCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurShawlDoubleBreastedPearlButtonCoatDress",
+    "docs\\previews\\clothing\\CreamFurShawlDoubleBreastedPearlButtonCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352948.6452067
+  },
+  {
+   "action": "instruction",
+   "name": "CreamFuzzyStraplessMiniDressLongCardiganSet",
+   "kind": "clothing",
+   "text": "외투는 어께를 보이게 흘러내린 모습으로 바꿔",
+   "was_failed": false,
+   "time": 1798352979.940483
+  },
+  {
+   "action": "pass",
+   "name": "CreamHeartBroochPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamHeartBroochPlaidSkirtSet",
+    "docs\\previews\\clothing\\CreamHeartBroochPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352986.6262133
+  },
+  {
+   "action": "pass",
+   "name": "CreamHighCollarCapeBrownPlaidPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamHighCollarCapeBrownPlaidPleatedSkirtSet",
+    "docs\\previews\\clothing\\CreamHighCollarCapeBrownPlaidPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352989.676028
+  },
+  {
+   "action": "pass",
+   "name": "CreamKnitPlaidJumperDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamKnitPlaidJumperDressSet",
+    "docs\\previews\\clothing\\CreamKnitPlaidJumperDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798352998.3826451
+  },
+  {
+   "action": "pass",
+   "name": "CreamKnitPlaidLongSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamKnitPlaidLongSkirtSet",
+    "docs\\previews\\clothing\\CreamKnitPlaidLongSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353008.2510853
+  },
+  {
+   "action": "pass",
+   "name": "CreamLaceCapePinkBowCorduroyDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamLaceCapePinkBowCorduroyDress",
+    "docs\\previews\\clothing\\CreamLaceCapePinkBowCorduroyDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353020.4891036
+  },
+  {
+   "action": "pass",
+   "name": "CreamLaceKnitDenimSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamLaceKnitDenimSkirtSet",
+    "docs\\previews\\clothing\\CreamLaceKnitDenimSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353033.0259724
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderArgyleKnitBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderArgyleKnitBlackPleatedSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderArgyleKnitBlackPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353037.6212654
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderBalloonSleeveRibKnitBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderBalloonSleeveRibKnitBlackPleatedSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderBalloonSleeveRibKnitBlackPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353047.3247664
+  },
+  {
+   "action": "remake",
+   "name": "BlackMiniSkirt",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798353060.576743
+  },
+  {
+   "action": "pass",
+   "name": "BlackTieredRuffleSkirt",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackTieredRuffleSkirt",
+    "docs\\previews\\clothing\\BlackTieredRuffleSkirt.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353080.4937403
+  },
+  {
+   "action": "remake",
+   "name": "DenimShorts",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798353082.48919
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderBigBowWaffleKnitSweater",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderBigBowWaffleKnitSweater",
+    "docs\\previews\\clothing\\CreamOffShoulderBigBowWaffleKnitSweater.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353100.5187392
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderBlackBowTieredSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderBlackBowTieredSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderBlackBowTieredSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353109.576658
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderBlueBowTieredRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderBlueBowTieredRuffleDress",
+    "docs\\previews\\clothing\\CreamOffShoulderBlueBowTieredRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353120.2635276
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderBowCableKnitPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderBowCableKnitPlaidSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderBowCableKnitPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353136.8027759
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderButtonRibKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderButtonRibKnitBlackMiniSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderButtonRibKnitBlackMiniSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353159.9394627
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderCableKnitBlackTrimDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderCableKnitBlackTrimDress",
+    "docs\\previews\\clothing\\CreamOffShoulderCableKnitBlackTrimDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353169.0770295
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderCableKnitRibbonLaceDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderCableKnitRibbonLaceDress",
+    "docs\\previews\\clothing\\CreamOffShoulderCableKnitRibbonLaceDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353180.1430411
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderKnitNavyWrapSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderKnitNavyWrapSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderKnitNavyWrapSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353191.789387
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderLaceHemSweaterGreyPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderLaceHemSweaterGreyPleatedSkirtSet",
+    "docs\\previews\\clothing\\CreamOffShoulderLaceHemSweaterGreyPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353202.3019845
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderLaceRibKnitSweater",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderLaceRibKnitSweater",
+    "docs\\previews\\clothing\\CreamOffShoulderLaceRibKnitSweater.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353216.5773997
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderLaceUpSleeveCableKnitSweater",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderLaceUpSleeveCableKnitSweater",
+    "docs\\previews\\clothing\\CreamOffShoulderLaceUpSleeveCableKnitSweater.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353236.6984138
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderPinkBowCableKnitDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderPinkBowCableKnitDress",
+    "docs\\previews\\clothing\\CreamOffShoulderPinkBowCableKnitDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798353248.5082479
   }
  ],
  "coord_done": [

@@ -9,3 +9,6 @@ clothing	BlackBeadedPendantChoker
 clothing	BlackBowGoldBroochRibbonTie
 clothing	BlackGlossyStraplessWhiteFrillApronMaidDress
 clothing	BlackOffShoulderRedBowWhiteFrillDress
+clothing	WhiteOffShoulderBlackRibbonTieSleeveBlouse
+clothing	BlackMiniSkirt
+clothing	DenimShorts

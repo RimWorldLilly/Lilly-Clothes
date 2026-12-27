@@ -1713,6 +1713,12 @@ def item_kind_label(item):
     cover = "·".join(sorted(groups)) if groups else None
     if "EyeCover" in layers:
         return f"안경·마스크·귀걸이 악세 (EyeCover · 커버 {cover or 'Eyes'})"
+    if "LillyClothes_Layer_Top" in layers \
+            or parent == "LillyClothes_TopBase":
+        return f"상의 (LillyClothes_Layer_Top · 커버 {cover or 'Torso·Arms'})"
+    if "LillyClothes_Layer_Bottom" in layers \
+            or parent == "LillyClothes_BottomBase":
+        return f"하의 (LillyClothes_Layer_Bottom · 커버 {cover or 'Waist·Legs'})"
     if "LillyClothes_Layer_Belt" in layers:
         return (f"옷 장식품 (LillyClothes_Layer_Belt · "
                 f"커버 {cover or '부위 미지정'})")
@@ -1729,6 +1735,8 @@ def item_kind_label(item):
 LAYER_FILTERS = [
     (None, "전체"),
     ("outer", "옷 본체 Outer"),
+    ("top", "상의 Top"),
+    ("bottom", "하의 Bottom"),
     ("belt", "옷 장식품 Belt"),
     ("overhead", "모자·머리 Overhead"),
     ("eyecover", "안경·귀걸이 EyeCover"),
@@ -1745,6 +1753,12 @@ def item_layer_key(item):
     layers, parent = info.get("layers", set()), info.get("parent") or ""
     if "EyeCover" in layers:
         return "eyecover"
+    if "LillyClothes_Layer_Top" in layers \
+            or parent == "LillyClothes_TopBase":
+        return "top"
+    if "LillyClothes_Layer_Bottom" in layers \
+            or parent == "LillyClothes_BottomBase":
+        return "bottom"
     if "LillyClothes_Layer_Belt" in layers:
         return "belt"
     if "Overhead" in layers or parent == "LillyClothes_HeadwearBase":
@@ -1762,6 +1776,12 @@ BASE_APPAREL = {
         {"FullHead", "Neck", "Torso", "Shoulders", "Arms", "Hands",
          "LeftHand", "RightHand", "Waist", "Legs", "Feet"}),
     "LillyClothes_HeadwearBase": ({"Overhead"}, {"FullHead"}),
+    "LillyClothes_TopBase": (
+        {"LillyClothes_Layer_Top"},
+        {"Neck", "Torso", "Shoulders", "Arms", "Hands",
+         "LeftHand", "RightHand"}),
+    "LillyClothes_BottomBase": (
+        {"LillyClothes_Layer_Bottom"}, {"Waist", "Legs"}),
 }
 
 
@@ -1802,7 +1822,9 @@ def audit_item(item, body_ref_dir=None, layers=None, composer=None,
     """항목 하나 검사. {issues, notes, metrics, preview} 반환."""
     import hashlib
     layers = layers or set()
-    accessory = bool(layers & {"LillyClothes_Layer_Belt", "EyeCover"})
+    accessory = bool(layers & {"LillyClothes_Layer_Belt", "EyeCover",
+                                "LillyClothes_Layer_Top",
+                                "LillyClothes_Layer_Bottom"})
     issues, notes, metrics = [], [], {}
     hashes, hems, boxes = {}, {}, {}
     dirs = list(DIRS)
@@ -3634,6 +3656,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             return
         if key in ("1", "2", "3"):
             state["dir"] = DIRS[int(key) - 1]
+            state["all_dirs"] = False   # 방향 선택하면 동시 편집 자동 해제
             refresh()
             return
         if state["mode"] == "judge":

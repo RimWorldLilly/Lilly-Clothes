@@ -87,4 +87,37 @@
       </layers>
     </apparel>
   </ThingDef>
+
+  <!-- 상의 공통 추상 Def. 하의(Layer_Bottom) 위에 그려져 허리 겹침을 덮는다. -->
+  <ThingDef Name="LillyClothes_TopBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <description>외형 꾸미기용 상의입니다. 하의와 겹쳐 입을 수 있습니다.</description>
+    <apparel>
+      <bodyPartGroups>
+        <li>Neck</li>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Top</li>
+      </layers>
+    </apparel>
+  </ThingDef>
+
+  <!-- 하의 공통 추상 Def. 상의(Layer_Top) 아래에 그려진다. -->
+  <ThingDef Name="LillyClothes_BottomBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <description>외형 꾸미기용 하의입니다. 상의와 겹쳐 입을 수 있습니다.</description>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Bottom</li>
+      </layers>
+    </apparel>
+  </ThingDef>
 </Defs>

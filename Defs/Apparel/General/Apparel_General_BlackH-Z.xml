@@ -745,4 +745,10 @@
     <graphicData><texPath>Apparel/General/BlackWhiteWideSleeveLaceUpApronLongMaidDress/BlackWhiteWideSleeveLaceUpApronLongMaidDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackWhiteWideSleeveLaceUpApronLongMaidDress/BlackWhiteWideSleeveLaceUpApronLongMaidDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_BottomBase">
+    <defName>Lilly_BlackTieredRuffleSkirt</defName>
+    <label>black tiered ruffle skirt</label>
+    <graphicData><texPath>Apparel/General/BlackTieredRuffleSkirt/BlackTieredRuffleSkirt</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackTieredRuffleSkirt/BlackTieredRuffleSkirt</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>
