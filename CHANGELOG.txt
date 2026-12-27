@@ -1,3 +1,7 @@
+v0.241.238
+- [독립성] Lilly Random Apparel의 Def, 스탯, 전용 작업대 및 레시피는 새 모드 소유이며 Lilly-Clothes 프리셋 관리 대상에서 제외
+- [UI 통합] Lilly Random Apparel 설치 시 텍스처 풀 관리 화면만 의류 프리셋 창에 선택적으로 노출
+
 v0.241.237
 - [프리셋/호환] 분리된 Lilly Random Apparel의 랜덤 의상 Def를 프리셋 대상 유효 목록에 포함하여 기존 비기본 프리셋 할당을 보존
 
