@@ -35,7 +35,7 @@ Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 �
 
 주요 기능:
 • 전기가 필요 없는 1×1 전용 수동 재봉 작업대 및 자동 재봉 작업 연결
-• 랜덤 의상 외형 기능은 별도 모드 Lilly Random Apparel로 분리되었습니다: https://github.com/RimWorldLilly/Lilly-Random-Apparel
+• 랜덤 의류 Def, 스탯, 전용 작업대와 레시피, 텍스처 풀 관리는 독립 모드 Lilly Random Apparel에서 제공합니다. Lilly-Clothes는 함께 설치된 경우 프리셋 관리 창에 텍스처 관리 탭만 선택적으로 표시합니다: https://github.com/RimWorldLilly/Lilly-Random-Apparel
 • 의류별 염색 허용은 체크박스 대신 의상 아이콘 타일 전체 클릭으로 전환
 • 모든 작업대의 Lilly-Clothes 제작 Bill 일괄 제거 및 레시피 비활성 상태 저장 지원
 • Lilly Framework 기반 공통 의상 설정: Lilly-Clothes 소유 의류 Def를 직접 수정하며 검색·다중 선택 및 대상별 프리셋 연결 지원
@@ -57,7 +57,7 @@ Body-type note: The current apparel graphics are made for the Thin body type. Cl
 Recommended to use together with: https://steamcommunity.com/sharedfiles/filedetails/?id=3863534437
 
 Features:
-• Random apparel appearance and texture-pool management are provided by the separate Lilly Random Apparel mod: https://github.com/RimWorldLilly/Lilly-Random-Apparel
+• Random apparel Defs, stats, dedicated workbench and recipes, and texture-pool management are owned by the standalone Lilly Random Apparel mod. When both mods are installed, Lilly-Clothes optionally exposes only its texture manager tab in the apparel preset window: https://github.com/RimWorldLilly/Lilly-Random-Apparel
 • A dedicated manual 1×1 tailoring bench with automatic Tailoring work integration
 • Presets that directly modify Lilly-Clothes apparel Defs without creating cloned ThingDefs; searchable, multi-select apply targets whose selection persists per preset and in tab templates
 • Per-preset descriptions, labels, stack limits, ThingCategories, Trade/Apparel Tags, body parts, apparel layers, materials, Stuff, product counts, work amounts, and recipe worktables
@@ -85,5 +85,5 @@ English documentation: https://github.com/RimWorldLilly/Lilly-Clothes/blob/main/
 Source code:
 https://github.com/RimWorldLilly/Lilly-Clothes]]>
   </description>
-  <modVersion IgnoreIfNoMatchingField="True">0.241.237</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">0.241.238</modVersion>
 </ModMetaData>
