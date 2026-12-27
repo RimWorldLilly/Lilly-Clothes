@@ -30,3 +30,5 @@ clothing	LavenderStraplessRuffleTrainDetachedSleeveDress	림월드 몸통에 어
 clothing	NavyBlazerBowTieLongSkirtSheerTrainUniform	림월드는 다리를 안그리니, 그에맞게 치마도 조정해서 그려
 clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress	팔 제거해
 clothing	PaleBlueOffShoulderBellSleeveSashLongGown	측면 치마가 기우임 가정 안함
+clothing	PalePinkDoubleButtonCorsetWhiteRuffleDress	소매가 아니고 숄이야
+clothing	PalePinkHalterBlackBowBubbleHemDress	측면 팔 구멍나있어

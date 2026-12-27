@@ -604,7 +604,13 @@
   "OversizedLavenderShirtPlaidSkirtUniform",
   "PaleBlueOffShoulderFloralKimonoNavyObiLongGown",
   "PaleBlueOffShoulderWrapBeltPanelDress",
-  "PalePinkBowFurCuffCoatDress"
+  "PalePinkBowFurCuffCoatDress",
+  "PalePinkCableKnitBearBroochPlaidSkirtSet",
+  "PalePinkDoubleBreastedCoatWhiteKnitDressSet",
+  "PalePinkFurCollarBowButtonFlaredCoatDress",
+  "PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress",
+  "PalePinkLaceCapeCollarBowCoatDress",
+  "PalePinkOffShoulderBowWrapRibKnitDress"
  ],
  "failed": [],
  "remake": [
@@ -697,6 +703,11 @@
    "name": "NavyWitchSailorDress",
    "kind": "clothing",
    "time": 1798356150.6042624
+  },
+  {
+   "name": "PalePinkCapeletFurCollarBowCoatDress",
+   "kind": "clothing",
+   "time": 1798356830.0381067
   }
  ],
  "instructions": [
@@ -867,6 +878,18 @@
    "kind": "clothing",
    "text": "측면 치마가 기우임 가정 안함",
    "time": 1798356208.2461267
+  },
+  {
+   "name": "PalePinkDoubleButtonCorsetWhiteRuffleDress",
+   "kind": "clothing",
+   "text": "소매가 아니고 숄이야",
+   "time": 1798356862.4332247
+  },
+  {
+   "name": "PalePinkHalterBlackBowBubbleHemDress",
+   "kind": "clothing",
+   "text": "측면 팔 구멍나있어",
+   "time": 1798356911.2167914
   }
  ],
  "history": [
@@ -19700,6 +19723,107 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798356259.7009647
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkCableKnitBearBroochPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkCableKnitBearBroochPlaidSkirtSet",
+    "docs\\previews\\clothing\\PalePinkCableKnitBearBroochPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356817.001036
+  },
+  {
+   "action": "remake",
+   "name": "PalePinkCapeletFurCollarBowCoatDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798356830.038108
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkDoubleBreastedCoatWhiteKnitDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkDoubleBreastedCoatWhiteKnitDressSet",
+    "docs\\previews\\clothing\\PalePinkDoubleBreastedCoatWhiteKnitDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356840.524398
+  },
+  {
+   "action": "instruction",
+   "name": "PalePinkDoubleButtonCorsetWhiteRuffleDress",
+   "kind": "clothing",
+   "text": "소매가 아니고 숄이야",
+   "was_failed": false,
+   "time": 1798356862.4332263
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkFurCollarBowButtonFlaredCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkFurCollarBowButtonFlaredCoatDress",
+    "docs\\previews\\clothing\\PalePinkFurCollarBowButtonFlaredCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356878.5557437
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress",
+    "docs\\previews\\clothing\\PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356893.4348917
+  },
+  {
+   "action": "instruction",
+   "name": "PalePinkHalterBlackBowBubbleHemDress",
+   "kind": "clothing",
+   "text": "측면 팔 구멍나있어",
+   "was_failed": false,
+   "time": 1798356911.216793
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkLaceCapeCollarBowCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkLaceCapeCollarBowCoatDress",
+    "docs\\previews\\clothing\\PalePinkLaceCapeCollarBowCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356925.3031662
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkOffShoulderBowWrapRibKnitDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkOffShoulderBowWrapRibKnitDress",
+    "docs\\previews\\clothing\\PalePinkOffShoulderBowWrapRibKnitDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798356947.3009331
   }
  ],
  "coord_done": [

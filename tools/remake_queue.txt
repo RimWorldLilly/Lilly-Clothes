@@ -21,3 +21,4 @@ clothing	NavyPinstripeWhiteYokeDoubleButtonLongDress
 clothing	NavyStraplessBeltPleatedBlueSleeveDress
 clothing	NavyStraplessWhiteApronBlueBackBowMaidDress
 clothing	NavyWitchSailorDress
+clothing	PalePinkCapeletFurCollarBowCoatDress

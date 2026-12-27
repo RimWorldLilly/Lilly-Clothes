@@ -784,4 +784,48 @@
       <wornGraphicPath>Apparel/General/PalePinkBowFurCuffCoatDress/PalePinkBowFurCuffCoatDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkCableKnitBearBroochPlaidSkirtSet</defName>
+    <label>pale pink cable knit bear brooch plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/PalePinkCableKnitBearBroochPlaidSkirtSet/PalePinkCableKnitBearBroochPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PalePinkCableKnitBearBroochPlaidSkirtSet/PalePinkCableKnitBearBroochPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkDoubleBreastedCoatWhiteKnitDressSet</defName>
+    <label>pale pink double breasted coat white knit dress set</label>
+    <graphicData><texPath>Apparel/General/PalePinkDoubleBreastedCoatWhiteKnitDressSet/PalePinkDoubleBreastedCoatWhiteKnitDressSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PalePinkDoubleBreastedCoatWhiteKnitDressSet/PalePinkDoubleBreastedCoatWhiteKnitDressSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkFurCollarBowButtonFlaredCoatDress</defName>
+    <label>pale pink fur collar bow button flared coat dress</label>
+    <graphicData><texPath>Apparel/General/PalePinkFurCollarBowButtonFlaredCoatDress/PalePinkFurCollarBowButtonFlaredCoatDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PalePinkFurCollarBowButtonFlaredCoatDress/PalePinkFurCollarBowButtonFlaredCoatDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress</defName>
+    <label>pale pink fuzzy off-shoulder pearl strap bow pleated dress</label>
+    <graphicData><texPath>Apparel/General/PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress/PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress/PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkLaceCapeCollarBowCoatDress</defName>
+    <label>pale pink lace cape collar bow coat dress</label>
+    <graphicData><texPath>Apparel/General/PalePinkLaceCapeCollarBowCoatDress/PalePinkLaceCapeCollarBowCoatDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PalePinkLaceCapeCollarBowCoatDress/PalePinkLaceCapeCollarBowCoatDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkOffShoulderBowWrapRibKnitDress</defName>
+    <label>pale pink off-shoulder bow wrap rib knit dress</label>
+    <graphicData>
+      <texPath>Apparel/General/PalePinkOffShoulderBowWrapRibKnitDress/PalePinkOffShoulderBowWrapRibKnitDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PalePinkOffShoulderBowWrapRibKnitDress/PalePinkOffShoulderBowWrapRibKnitDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
