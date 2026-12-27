@@ -237,4 +237,85 @@
       <wornGraphicPath>Apparel/General/SkyBlueOffShoulderCableKnitLaceSweaterDress/SkyBlueOffShoulderCableKnitLaceSweaterDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueBowLolitaDress</defName>
+    <label>sky blue bow lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueBowLolitaDress/SkyBlueBowLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueBowLolitaDress/SkyBlueBowLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueFrillSummerDress</defName>
+    <label>sky blue frill summer dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueFrillSummerDress/SkyBlueFrillSummerDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueFrillSummerDress/SkyBlueFrillSummerDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueLaceLolitaLongDress</defName>
+    <label>sky blue lace lolita long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueLaceLolitaLongDress/SkyBlueLaceLolitaLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBlueLaceLolitaLongDress/SkyBlueLaceLolitaLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBowOffShoulderKnitSet</defName>
+    <label>sky bow off shoulder knit set</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBowOffShoulderKnitSet/SkyBowOffShoulderKnitSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyBowOffShoulderKnitSet/SkyBowOffShoulderKnitSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyFurCapeCoat</defName>
+    <label>sky fur cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyFurCapeCoat/SkyFurCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyFurCapeCoat/SkyFurCapeCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkySailorUniform</defName>
+    <label>sky sailor uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/SkySailorUniform/SkySailorUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkySailorUniform/SkySailorUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyStripeSailorDress</defName>
+    <label>sky stripe sailor dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/SkyStripeSailorDress/SkyStripeSailorDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyStripeSailorDress/SkyStripeSailorDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyWhiteFrillSummerDress</defName>
+    <label>sky white frill summer dress</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyWhiteFrillSummerDress/SkyWhiteFrillSummerDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/SkyWhiteFrillSummerDress/SkyWhiteFrillSummerDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

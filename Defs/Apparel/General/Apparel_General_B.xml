@@ -637,4 +637,14 @@
       <wornGraphicPath>Apparel/General/DarkBrownBlazerPlaidSkirtUniform/DarkBrownBlazerPlaidSkirtUniform</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlueFeatherBlackHairpin</defName>
+    <label>blue feather black hairpin</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueFeatherBlackHairpin/BlueFeatherBlackHairpin</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlueFeatherBlackHairpin/BlueFeatherBlackHairpin</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

@@ -751,4 +751,24 @@
     <graphicData><texPath>Apparel/General/BlackTieredRuffleSkirt/BlackTieredRuffleSkirt</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackTieredRuffleSkirt/BlackTieredRuffleSkirt</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackPinkWitchHat</defName>
+    <label>black pink witch hat</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPinkWitchHat/BlackPinkWitchHat</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPinkWitchHat/BlackPinkWitchHat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackSideBowHeadband</defName>
+    <label>black side bow headband</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSideBowHeadband/BlackSideBowHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSideBowHeadband/BlackSideBowHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

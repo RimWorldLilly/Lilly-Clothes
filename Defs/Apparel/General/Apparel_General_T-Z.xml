@@ -853,4 +853,409 @@
       <wornGraphicPath>Apparel/General/WhitePinkHeartMaidDress/WhitePinkHeartMaidDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBeretCoatDressSet</defName>
+    <label>white coat dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBeretCoatDressSet/WhiteBeretCoatDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBeretCoatDressSet/WhiteBeretCoatDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackBunnySailorUniform</defName>
+    <label>white black bunny sailor uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackBunnySailorUniform/WhiteBlackBunnySailorUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackBunnySailorUniform/WhiteBlackBunnySailorUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackLongMaidDress</defName>
+    <label>white black long maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackLongMaidDress/WhiteBlackLongMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackLongMaidDress/WhiteBlackLongMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackRedUniformDress</defName>
+    <label>white black red uniform dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackRedUniformDress/WhiteBlackRedUniformDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackRedUniformDress/WhiteBlackRedUniformDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlazerPinkPlaidSkirtUniform</defName>
+    <label>white blazer pink plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlazerPinkPlaidSkirtUniform/WhiteBlazerPinkPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlazerPinkPlaidSkirtUniform/WhiteBlazerPinkPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlouseBlackCorsetTieredSkirtSet</defName>
+    <label>white blouse black corset tiered skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlouseBlackCorsetTieredSkirtSet/WhiteBlouseBlackCorsetTieredSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlouseBlackCorsetTieredSkirtSet/WhiteBlouseBlackCorsetTieredSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlouseRedPlaidSkirtSet</defName>
+    <label>white blouse red plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlouseRedPlaidSkirtSet/WhiteBlouseRedPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlouseRedPlaidSkirtSet/WhiteBlouseRedPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlouseTealLongSkirtSet</defName>
+    <label>white blouse teal long skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlouseTealLongSkirtSet/WhiteBlouseTealLongSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlouseTealLongSkirtSet/WhiteBlouseTealLongSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBurgundySailorUniform</defName>
+    <label>white burgundy sailor uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBurgundySailorUniform/WhiteBurgundySailorUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBurgundySailorUniform/WhiteBurgundySailorUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteCardiganPlaidSkirtSet</defName>
+    <label>white cardigan plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteCardiganPlaidSkirtSet/WhiteCardiganPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteCardiganPlaidSkirtSet/WhiteCardiganPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteCoatNavyPolkaBowSet</defName>
+    <label>white coat navy polka bow set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteCoatNavyPolkaBowSet/WhiteCoatNavyPolkaBowSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteCoatNavyPolkaBowSet/WhiteCoatNavyPolkaBowSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteGreenCoatDress</defName>
+    <label>white green coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteGreenCoatDress/WhiteGreenCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteGreenCoatDress/WhiteGreenCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteGreySailorUniform</defName>
+    <label>white grey sailor uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteGreySailorUniform/WhiteGreySailorUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteGreySailorUniform/WhiteGreySailorUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteJacketBeigeCardiganUniform</defName>
+    <label>white jacket beige cardigan uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteJacketBeigeCardiganUniform/WhiteJacketBeigeCardiganUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteJacketBeigeCardiganUniform/WhiteJacketBeigeCardiganUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteJacketNavySailorSkirtSet</defName>
+    <label>white jacket navy sailor skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteJacketNavySailorSkirtSet/WhiteJacketNavySailorSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteJacketNavySailorSkirtSet/WhiteJacketNavySailorSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteKnitOffShoulderDress</defName>
+    <label>white knit off-shoulder dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteKnitOffShoulderDress/WhiteKnitOffShoulderDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteKnitOffShoulderDress/WhiteKnitOffShoulderDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteNavyBowDress</defName>
+    <label>white navy bow dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/WhiteNavyBowDress/WhiteNavyBowDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteNavyBowDress/WhiteNavyBowDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteNavyChineseCapeDress</defName>
+    <label>white navy chinese cape dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteNavyChineseCapeDress/WhiteNavyChineseCapeDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteNavyChineseCapeDress/WhiteNavyChineseCapeDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteNavyQipaoLongDress</defName>
+    <label>white navy qipao long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteNavyQipaoLongDress/WhiteNavyQipaoLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteNavyQipaoLongDress/WhiteNavyQipaoLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteNavySailorSkirtSet</defName>
+    <label>white navy sailor skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteNavySailorSkirtSet/WhiteNavySailorSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteNavySailorSkirtSet/WhiteNavySailorSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkBowOffShoulderDress</defName>
+    <label>white pink bow off-shoulder dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkBowOffShoulderDress/WhitePinkBowOffShoulderDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkBowOffShoulderDress/WhitePinkBowOffShoulderDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkGoldLongCoatDress</defName>
+    <label>white pink gold long coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkGoldLongCoatDress/WhitePinkGoldLongCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkGoldLongCoatDress/WhitePinkGoldLongCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkKimonoMaidDress</defName>
+    <label>white pink kimono maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkKimonoMaidDress/WhitePinkKimonoMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkKimonoMaidDress/WhitePinkKimonoMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkRibbonOffShoulderDress</defName>
+    <label>white pink ribbon off-shoulder dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkRibbonOffShoulderDress/WhitePinkRibbonOffShoulderDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkRibbonOffShoulderDress/WhitePinkRibbonOffShoulderDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteRedCatSailorUniform</defName>
+    <label>white red cat sailor uniform</label>
+
+    <graphicData>
+      <texPath>Apparel/General/WhiteRedCatSailorUniform/WhiteRedCatSailorUniform</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteRedCatSailorUniform/WhiteRedCatSailorUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteRedPurpleLayeredIdolDress</defName>
+    <label>white-red-purple layered idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteRedPurpleLayeredIdolDress/WhiteRedPurpleLayeredIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteRedPurpleLayeredIdolDress/WhiteRedPurpleLayeredIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteRibbonCardiganPlaidSkirtSet</defName>
+    <label>white ribbon cardigan plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteRibbonCardiganPlaidSkirtSet/WhiteRibbonCardiganPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteRibbonCardiganPlaidSkirtSet/WhiteRibbonCardiganPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSailorGreyPlaidSkirtUniform</defName>
+    <label>white sailor grey plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSailorGreyPlaidSkirtUniform/WhiteSailorGreyPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSailorGreyPlaidSkirtUniform/WhiteSailorGreyPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteShirtBlackSkirtUniformSet</defName>
+    <label>white shirt black skirt uniform set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteShirtBlackSkirtUniformSet/WhiteShirtBlackSkirtUniformSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteShirtBlackSkirtUniformSet/WhiteShirtBlackSkirtUniformSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteShirtBurgundySkirtUniform</defName>
+    <label>white shirt burgundy skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteShirtBurgundySkirtUniform/WhiteShirtBurgundySkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteShirtBurgundySkirtUniform/WhiteShirtBurgundySkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSkyCatMaidDress</defName>
+    <label>white sky cat maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSkyCatMaidDress/WhiteSkyCatMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSkyCatMaidDress/WhiteSkyCatMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSkyFrillIdolDress</defName>
+    <label>white sky frill idol dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSkyFrillIdolDress/WhiteSkyFrillIdolDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSkyFrillIdolDress/WhiteSkyFrillIdolDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSkyFrillRibbonDress</defName>
+    <label>white sky frill ribbon dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSkyFrillRibbonDress/WhiteSkyFrillRibbonDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSkyFrillRibbonDress/WhiteSkyFrillRibbonDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSkyRibbonFrillDress</defName>
+    <label>white sky ribbon frill dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSkyRibbonFrillDress/WhiteSkyRibbonFrillDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSkyRibbonFrillDress/WhiteSkyRibbonFrillDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSkyTechJacketSet</defName>
+    <label>white sky tech jacket set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSkyTechJacketSet/WhiteSkyTechJacketSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSkyTechJacketSet/WhiteSkyTechJacketSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSweaterBluePlaidSkirtSet</defName>
+    <label>white sweater blue plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSweaterBluePlaidSkirtSet/WhiteSweaterBluePlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSweaterBluePlaidSkirtSet/WhiteSweaterBluePlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSweaterPlaidSkirtSet</defName>
+    <label>white sweater plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSweaterPlaidSkirtSet/WhiteSweaterPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSweaterPlaidSkirtSet/WhiteSweaterPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteTieredCoatDress</defName>
+    <label>white tiered coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteTieredCoatDress/WhiteTieredCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteTieredCoatDress/WhiteTieredCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteWeddingDress</defName>
+    <label>white wedding dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/WhiteWeddingDress/WhiteWeddingDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteWeddingDress/WhiteWeddingDress</wornGraphicPath>
+    </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineCapeDress</defName>
+    <label>wine cape dress</label>
+
+    <graphicData>
+      <texPath>Apparel/General/WineCapeDress/WineCapeDress</texPath>
+    </graphicData>
+
+    <apparel>
+      <wornGraphicPath>Apparel/General/WineCapeDress/WineCapeDress</wornGraphicPath>
+    </apparel></ThingDef>
 </Defs>
