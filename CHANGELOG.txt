@@ -1,3 +1,7 @@
+v0.241.239
+- [분리 완료] Lilly-Clothes의 의류 프리셋 창에서 Lilly Random Apparel 텍스처 탭 등록 및 Reflection 연결 제거.
+- [UI/소유권] 랜덤 텍스처 풀 조회, 선택 필터, 일괄 추가·제외 및 적용 기능은 Lilly Random Apparel 자체 설정창에서만 제공.
+
 v0.241.238
 - [독립성] Lilly Random Apparel의 Def, 스탯, 전용 작업대 및 레시피는 새 모드 소유이며 Lilly-Clothes 프리셋 관리 대상에서 제외
 - [UI 통합] Lilly Random Apparel 설치 시 텍스처 풀 관리 화면만 의류 프리셋 창에 선택적으로 노출
