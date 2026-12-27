@@ -3,3 +3,8 @@
 # 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-remake <이름>
 # 형식: 종류<TAB>이름
+clothing	BaroquePearlChoker
+clothing	BeigeStripedNecktie
+clothing	BlackBeadedPendantChoker
+clothing	BlackBowGoldBroochRibbonTie
+clothing	BlackGlossyStraplessWhiteFrillApronMaidDress

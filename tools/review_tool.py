@@ -91,7 +91,7 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
 상태 파일: tools/review_state.json
 판정 프리뷰 오른쪽에는 원본 이미지를 함께 보여준다. 원본은
 tools/original_sources.tsv (항목명<TAB>파일명 또는 절대경로) 매핑으로
-C:\\Users\\lilly\\Downloads\\dress 와 그 bak 하위 폴더에서 찾고,
+D:\\dress 와 그 bak 하위 폴더에서 찾고,
 매핑이 없으면 docs/originals/<항목명>.* 를 찾는다. 못 찾으면
 오른쪽에 "원본 없음"으로 표시한다. 새 항목을 만들 때는 이 매핑에
 원본 파일명을 한 줄 추가하면 된다.
@@ -150,8 +150,8 @@ DEFAULT_BODY_OPACITY = 1.0
 SETTINGS_FILENAME = "review_settings.json"
 ORIGINAL_SOURCES_FILENAME = "original_sources.tsv"
 CREATION_TIMES_FILENAME = "creation_times.json"
-ORIGINAL_DIRS = (Path(r"C:\Users\lilly\Downloads\dress"),
-                 Path(r"C:\Users\lilly\Downloads\dress\bak"))
+ORIGINAL_DIRS = (Path(r"D:\dress"),
+                 Path(r"D:\dress\bak"))
 
 
 def default_settings():
@@ -324,17 +324,23 @@ def load_original_sources(root):
 
 
 def find_original(item, sources):
-    """항목의 원본 이미지 경로. 못 찾으면 None."""
+    """항목의 원본 이미지 경로. 못 찾으면 None.
+
+    매핑이 절대경로여도 파일이 dress에서 dress\\bak으로 옮겨졌으면
+    파일명만으로 두 폴더(와 dress 하위 폴더 한 단계)를 다시 찾는다.
+    """
     source = sources.get(item.name)
     if source:
         candidate = Path(source)
-        if candidate.is_absolute():
-            if candidate.exists():
-                return candidate
-        else:
-            for folder in ORIGINAL_DIRS:
-                if (folder / candidate.name).exists():
-                    return folder / candidate.name
+        if candidate.is_absolute() and candidate.exists():
+            return candidate
+        for folder in ORIGINAL_DIRS:
+            if (folder / candidate.name).exists():
+                return folder / candidate.name
+        dress = ORIGINAL_DIRS[0]
+        if dress.is_dir():
+            for hit in dress.glob(f"*/{candidate.name}"):
+                return hit
     for base in (item.root, Path(item.root).parent / "Lilly-Clothes"):
         folder = base / "docs" / "originals"
         if folder.is_dir():
@@ -1341,11 +1347,13 @@ class Transform:
         self.angle = 0.0
         self.shear = 0.0  # 비틀기(전단): y에 비례해 x 이동
         self.flip = False  # 좌우 반전 (H 키 / 버튼)
+        self.flip_y = False  # 상하 반전 (Shift+H / 버튼)
 
     @property
     def changed(self):
         return (self.dx or self.dy or self.sx != 1.0 or self.sy != 1.0
-                or self.angle != 0.0 or self.shear != 0.0 or self.flip)
+                or self.angle != 0.0 or self.shear != 0.0 or self.flip
+                or self.flip_y)
 
     def apply_to_image(self, img, pivot=None):
         """원본 캔버스 크기 그대로 확대/축소 + 이동 + 기울인 이미지.
@@ -1357,6 +1365,8 @@ class Transform:
         w, h = img.size
         if self.flip:
             img = img.transpose(Image.FLIP_LEFT_RIGHT)
+        if self.flip_y:
+            img = img.transpose(Image.FLIP_TOP_BOTTOM)
         nw = max(1, round(w * self.sx))
         nh = max(1, round(h * self.sy))
         resized = img.resize((nw, nh), Image.LANCZOS) \
@@ -1382,7 +1392,8 @@ class Transform:
         return (f"이동 {self.dx:+d},{self.dy:+d}px  "
                 f"가로 {self.sx * 100:.0f}%  세로 {self.sy * 100:.0f}%  "
                 f"기울기 {self.angle:+g}°  비틀기 {self.shear:+.2f}"
-                + ("  좌우 반전" if self.flip else ""))
+                + ("  좌우 반전" if self.flip else "")
+                + ("  상하 반전" if self.flip_y else ""))
 
     def describe_compact(self, include_angle=False):
         text = (f"이동 {self.dx:+d},{self.dy:+d}px · "
@@ -1393,6 +1404,8 @@ class Transform:
             text += f" · 비틀기 {self.shear:+.2f}"
         if self.flip:
             text += " · 좌우 반전"
+        if self.flip_y:
+            text += " · 상하 반전"
         return text
 
 
@@ -1570,20 +1583,344 @@ class Composer:
 
 
 
-def audit_all(root, write_previews=True):
-    """본 폴더+bak 전체 옷/장비/헤어 검사 + 프리뷰 재생성.
+# ---------------------------------------------------------------- 검사 (통일)
+# 검사 기준은 여기 한곳(audit_item)에만 둔다. 전체 검사(audit_all)와
+# 단일 항목 검사(--audit-item)가 같은 함수를 쓴다. 제작 브리프나
+# 작업 스크립트에서 따로 수치를 재검사하지 않는다 (프리뷰 눈 확인은 병행).
+# 기준 (2026-12-27 갱신):
+# - 옷(본체): 방향·아이콘 256, 윗단 y96~104(목장식 y88~95 허용 메모),
+#   밑단 y200~248(미니 200~216·보통 224~232·롱 240~248),
+#   south/north 폭 100~112(113~128 케이프·넓은 치마 허용 메모, 128 초과 실패),
+#   중심 x128±8, 방향별 밑단 차이 16 이내, east 중심 x119±10,
+#   east 몸통 덮임 92% 이상, south=north 동일 금지.
+# - 옷 장식품(Layer_Belt·EyeCover): 본체 좌표 기준 적용 안 함.
+#   256·아이콘·방향 존재·south=north 동일만 본다.
+# - 헤어: 256 정사각(west 있으면 같이), 경계 닿음 금지,
+#   돔 윗단 y40~80, 중심 x128±10, 회색조.
+# - 헤드웨어: 방향 존재, south=north 동일 금지,
+#   south 밑단 y160 초과면 얼굴 가림/커튼 의심,
+#   north 밑단이 south보다 낮지 않으면 정면 높게·후면 낮게 위반.
+def def_info(root):
+    """Def에서 항목명 -> {parent, layers, groups}. 분류 표시·장식품 판별용."""
+    import xml.etree.ElementTree as ET
+    out = {}
+    defs = Path(root) / "Defs"
+    if not defs.is_dir():
+        return out
+    for path in defs.rglob("*.xml"):
+        try:
+            tree = ET.parse(path)
+        except Exception:
+            continue
+        for node in tree.getroot().iter():
+            dn = node.findtext("defName")
+            if not dn:
+                continue
+            apparel = node.find("apparel")
+            layers, groups = set(), set()
+            layers_no_inherit = groups_no_inherit = False
+            if apparel is not None:
+                layers = {li.text.strip() for li in
+                          apparel.findall("layers/li")
+                          if li.text and li.text.strip()}
+                groups = {li.text.strip() for li in
+                          apparel.findall("bodyPartGroups/li")
+                          if li.text and li.text.strip()}
+                ln = apparel.find("layers")
+                gn = apparel.find("bodyPartGroups")
+                layers_no_inherit = bool(
+                    ln is not None and ln.get("Inherit") == "False")
+                groups_no_inherit = bool(
+                    gn is not None and gn.get("Inherit") == "False")
+            # defName 접두사가 Lilly_/LillyClothes_/Lilly_Lilly_로 갈려 있고
+            # 항목명(텍스처 폴더명)도 접두사가 있을 수 있어, 벗기는 단계마다
+            # 별칭으로 같은 정보를 등록한다.
+            aliases, name = [dn], dn
+            while name.startswith(("LillyClothes_", "Lilly_")):
+                name = name.split("_", 1)[1]
+                aliases.append(name)
+            info = None
+            for alias in aliases:
+                if alias in out:
+                    info = out[alias]
+                    break
+            if info is None:
+                info = {"parent": None, "layers": set(), "groups": set(),
+                        "layers_no_inherit": False,
+                        "groups_no_inherit": False}
+            for alias in aliases:
+                out[alias] = info
+            if node.get("ParentName"):
+                info["parent"] = node.get("ParentName")
+            info["layers"].update(layers)
+            info["groups"].update(groups)
+            info["layers_no_inherit"] |= layers_no_inherit
+            info["groups_no_inherit"] |= groups_no_inherit
+    return out
 
-    새 표준 전체 반영 (2026-12-26):
-    - 옷: 방향·아이콘 256, 윗단 y96~104(목장식 y88까지), 밑단
-      미니 y200~216·보통 y224~232·롱 y240~248, south 폭 108~128
-      (케이프·넓은 치마 144까지), 중심 x128, 전 방향 밑단 일치.
-    - 헤어: 256 정사각(세로 긴 캔버스 금지), 회색조, 경계 닿음,
-      돔 윗단 y45~75, 중심 x128.
-    - 장비: 방향 파일 존재, south=north 동일 금지.
-    머리 배치는 Thin headOffset 공식(위 29px·east 오른쪽 8px).
-    보고서는 tools/audit_report.txt에 남긴다.
+
+def def_layers(root):
+    return {name: info["layers"] for name, info in def_info(root).items()}
+
+
+# Def 분류 캐시: Def 파일이 바뀌면 다시 읽는다 (제작 중 새 항목 반영)
+_def_info_cache = {}
+
+
+def cached_def_info(root):
+    root = Path(root)
+    cached = _def_info_cache.get(str(root))
+    if cached and time.time() - cached[2] < 1.0:
+        return cached[1]
+    defs = root / "Defs"
+    sig = None
+    if defs.is_dir():
+        try:
+            sig = max((f.stat().st_mtime_ns for f in defs.rglob("*.xml")),
+                      default=None)
+        except OSError:
+            sig = None
+    if cached and cached[0] == sig:
+        _def_info_cache[str(root)] = (sig, cached[1], time.time())
+        return cached[1]
+    info = def_info(root)
+    _def_info_cache[str(root)] = (sig, info, time.time())
+    return info
+
+
+def item_kind_label(item):
+    """에디터 표시용 분류. 텍스처 접미사가 아니라 Def 레이어 기준.
+
+    장식품(타이·초커 등)은 _Thin 텍스처라 kind가 clothing으로 잡히므로,
+    레이어를 봐야 옷 본체와 구분된다.
     """
+    if item.kind == "hair":
+        return "헤어"
+    info = cached_def_info(item.root).get(item.name) or {}
+    layers, groups = info.get("layers", set()), info.get("groups", set())
+    parent = info.get("parent") or ""
+    cover = "·".join(sorted(groups)) if groups else None
+    if "EyeCover" in layers:
+        return f"안경·마스크·귀걸이 악세 (EyeCover · 커버 {cover or 'Eyes'})"
+    if "LillyClothes_Layer_Belt" in layers:
+        return (f"옷 장식품 (LillyClothes_Layer_Belt · "
+                f"커버 {cover or '부위 미지정'})")
+    if "Overhead" in layers or parent == "LillyClothes_HeadwearBase":
+        return f"모자·머리 악세 (Overhead · 커버 {cover or 'FullHead'})"
+    if "LillyClothes_Layer_Outer" in layers \
+            or parent == "LillyClothes_ClothingBase":
+        # ClothingBase 상속이면 전신 11부위라 이름 나열 대신 요약한다.
+        return (f"옷 본체 (LillyClothes_Layer_Outer · "
+                f"커버 {cover or '전신'})")
+    return f"{KIND_LABEL[item.kind]} (Def 레이어 없음)"
+
+
+LAYER_FILTERS = [
+    (None, "전체"),
+    ("outer", "옷 본체 Outer"),
+    ("belt", "옷 장식품 Belt"),
+    ("overhead", "모자·머리 Overhead"),
+    ("eyecover", "안경·귀걸이 EyeCover"),
+    ("hair", "헤어"),
+    ("unknown", "레이어 없음"),
+]
+
+
+def item_layer_key(item):
+    """레이어별 개수/필터용 분류 키. Def 착용 레이어 기준."""
+    if item.kind == "hair":
+        return "hair"
+    info = cached_def_info(item.root).get(item.name) or {}
+    layers, parent = info.get("layers", set()), info.get("parent") or ""
+    if "EyeCover" in layers:
+        return "eyecover"
+    if "LillyClothes_Layer_Belt" in layers:
+        return "belt"
+    if "Overhead" in layers or parent == "LillyClothes_HeadwearBase":
+        return "overhead"
+    if "LillyClothes_Layer_Outer" in layers \
+            or parent == "LillyClothes_ClothingBase":
+        return "outer"
+    return "unknown"
+
+
+# 추상 베이스의 레이어/커버파츠 (상속 병합 결과 계산용)
+BASE_APPAREL = {
+    "LillyClothes_ClothingBase": (
+        {"LillyClothes_Layer_Outer"},
+        {"FullHead", "Neck", "Torso", "Shoulders", "Arms", "Hands",
+         "LeftHand", "RightHand", "Waist", "Legs", "Feet"}),
+    "LillyClothes_HeadwearBase": ({"Overhead"}, {"FullHead"}),
+}
+
+
+def def_display_text(item):
+    """편집창 왼쪽 패널용 Def 레이어/커버파츠 상세. 커버는 복수 나열."""
+    if item.kind == "hair":
+        return "분류: 헤어 (HairDef, 착용 레이어 없음)"
+    info = cached_def_info(item.root).get(item.name)
+    if not info:
+        return "Def 정보 없음 (레이어/커버파츠 확인 불가)"
+    parent = info.get("parent") or ""
+    base_layers, base_groups = BASE_APPAREL.get(parent, (set(), set()))
+    layers, groups = info["layers"], info["groups"]
+    # 실제 적용값: Inherit=False면 자식만, 아니면 부모 베이스와 병합
+    eff_layers = layers if info.get("layers_no_inherit") \
+        else layers | base_layers
+    eff_groups = groups if info.get("groups_no_inherit") \
+        else groups | base_groups
+    lines = [f"분류: {item_kind_label(item)}",
+             f"부모 Def: {parent or '없음'}",
+             "레이어:"]
+    lines += [f"  · {x}" for x in sorted(eff_layers)] or ["  · 없음"]
+    lines.append(f"커버파츠 ({len(eff_groups)}개):")
+    lines += [f"  · {x}" for x in sorted(eff_groups)] or ["  · 없음"]
+    merged = []
+    if layers and not info.get("layers_no_inherit") and base_layers - layers:
+        merged.append("레이어")
+    if groups and not info.get("groups_no_inherit") and base_groups - groups:
+        merged.append("커버파츠")
+    if merged:
+        lines.append("주의: " + "·".join(merged) +
+                     "가 부모 베이스와 병합됨 (Inherit=False 없음)")
+    return "\n".join(lines)
+
+
+def audit_item(item, body_ref_dir=None, layers=None, composer=None,
+               write_preview=False):
+    """항목 하나 검사. {issues, notes, metrics, preview} 반환."""
     import hashlib
+    layers = layers or set()
+    accessory = bool(layers & {"LillyClothes_Layer_Belt", "EyeCover"})
+    issues, notes, metrics = [], [], {}
+    hashes, hems, boxes = {}, {}, {}
+    dirs = list(DIRS)
+    if item.tex_path("west").exists():
+        dirs.append("west")
+    for d in dirs:
+        path = item.tex_path(d)
+        if not path.exists():
+            issues.append(f"{d} 없음")
+            continue
+        data = path.read_bytes()
+        hashes[d] = hashlib.md5(data).hexdigest()
+        img = Image.open(path).convert("RGBA")
+        bb = img.getchannel("A").getbbox()
+        if bb is None:
+            issues.append(f"{d} 빈 텍스처")
+            continue
+        scale = 256 / img.width if img.width else 1
+        top, hem = bb[1] * scale, bb[3] * scale
+        width = (bb[2] - bb[0]) * scale
+        center = (bb[0] + bb[2]) / 2 * scale
+        hems[d], boxes[d] = hem, bb
+        metrics[d] = {"bbox": [round(v * scale) for v in bb],
+                      "width": round(width), "top": round(top),
+                      "hem": round(hem), "center": round(center, 1)}
+        if img.size != (256, 256):
+            issues.append(f"{d} 해상도 {img.width}x{img.height} (256x256 아님)")
+        if item.kind == "clothing" and not accessory:
+            if top < 88:
+                issues.append(f"{d} 윗단 y{top:.0f} 머리쪽으로 높음")
+            elif top < 96:
+                notes.append(f"{d} 윗단 y{top:.0f} 표준(96~104)보다 높음"
+                             f" (목장식이면 허용)")
+            elif top > 112:
+                issues.append(f"{d} 윗단 y{top:.0f} 표준보다 낮음")
+            if hem > 252:
+                issues.append(f"{d} 밑단 y{hem:.0f} 너무 김")
+            elif hem < 192:
+                issues.append(f"{d} 밑단 y{hem:.0f} 너무 짧음")
+            if d in ("south", "north"):
+                if width > 128:
+                    issues.append(f"{d} 폭 {width:.0f} 넓음 (최대 128)")
+                elif width > 112:
+                    notes.append(f"{d} 폭 {width:.0f} 표준(100~112) 초과"
+                                 f" (케이프·넓은 치마면 허용)")
+                elif width < 100:
+                    issues.append(f"{d} 폭 {width:.0f} 좁음 (표준 100~112)")
+                if abs(center - 128) > 8:
+                    issues.append(f"{d} 중심 x{center:.0f} 치우침")
+            if d == "east":
+                body_path = (Path(body_ref_dir) / "Naked_Thin_east.png"
+                             if body_ref_dir else None)
+                if body_path and body_path.exists():
+                    body = Image.open(body_path).convert("RGBA").resize(
+                        (256, 256), Image.LANCZOS)
+                    cloth = img.resize((256, 256), Image.LANCZOS) \
+                        if img.size != (256, 256) else img
+                    ba = body.getchannel("A").load()
+                    ca = cloth.getchannel("A").load()
+                    tot = cov = 0
+                    for yy in range(84, 220, 2):
+                        for xx in range(60, 200, 2):
+                            if ba[xx, yy] > 128:
+                                tot += 1
+                                if ca[xx, yy] > 128:
+                                    cov += 1
+                    if tot:
+                        metrics["east_coverage"] = round(cov / tot, 3)
+                        if cov / tot < 0.92:
+                            issues.append(
+                                f"east 몸통 덮임 {cov / tot:.0%} 부족 (92% 미만)")
+                else:
+                    issues.append("east 몸통 기준(Naked_Thin_east.png) 없음"
+                                  " - 덮임 검사 생략")
+                if abs(center - 119) > 10:
+                    issues.append(f"east 중심 x{center:.0f} 몸통 중심 x119에서 치우침")
+        elif item.kind == "hair":
+            if bb[0] <= 0 or bb[2] >= img.width or bb[1] <= 0 \
+                    or bb[3] >= img.height:
+                issues.append(f"{d} 캔버스 경계 닿음")
+            if top < 40:
+                issues.append(f"{d} 돔 윗단 y{top:.0f} 머리보다 높음")
+            elif top > 80:
+                issues.append(f"{d} 돔 윗단 y{top:.0f} 너무 낮음")
+            if d in ("south", "north") and abs(center - 128) > 10:
+                issues.append(f"{d} 중심 x{center:.0f} 치우침")
+            small = img.resize((32, 32))
+            px = [c for c in small.getdata() if c[3] > 128]
+            if px:
+                sat = sum(max(c[:3]) - min(c[:3]) for c in px) / len(px)
+                if sat > 18:
+                    issues.append(f"{d} 회색조 아님(채도 {sat:.0f})")
+    if item.kind == "clothing":
+        icon = item.texdir / f"{item.name}.png"
+        if not icon.exists():
+            issues.append("아이콘 없음")
+        else:
+            with Image.open(icon) as im:
+                if im.size != (256, 256):
+                    issues.append(f"아이콘 해상도 {im.width}x{im.height}"
+                                  f" (256x256 아님)")
+        if not accessory and len(hems) >= 3:
+            core = [hems[d] for d in DIRS if d in hems]
+            if len(core) == 3 and max(core) - min(core) > 16:
+                issues.append("방향별 밑단 불일치 "
+                              + "/".join(f"{d} y{hems[d]:.0f}" for d in DIRS))
+    if item.kind == "headwear":
+        if hems.get("south", 0) > 160:
+            issues.append(f"south 밑단 y{hems['south']:.0f} 얼굴 가림/커튼 의심")
+        if "south" in hems and "north" in hems \
+                and hems["north"] <= hems["south"]:
+            issues.append(f"north 밑단 y{hems['north']:.0f}가 south "
+                          f"y{hems['south']:.0f}보다 낮지 않음"
+                          f" (정면 높게·후면 낮게 위반)")
+    if hashes.get("south") and hashes.get("south") == hashes.get("north"):
+        issues.append("south=north 동일 파일")
+    preview = False
+    if write_preview and composer is not None and len(hashes) >= 3:
+        try:
+            composer.write_preview(item)
+            preview = True
+        except Exception as exc:
+            issues.append(f"프리뷰 실패 {exc}")
+    return {"issues": issues, "notes": notes, "metrics": metrics,
+            "preview": preview, "accessory": accessory}
+
+
+def audit_all(root, write_previews=True):
+    """본 폴더+bak 전체 검사 + 프리뷰 재생성. 기준은 audit_item."""
     roots = [root]
     bak = root.parent / (root.name + " bak")
     if bak.is_dir():
@@ -1593,127 +1930,21 @@ def audit_all(root, write_previews=True):
     totals = {"items": 0, "previews": 0, "issues": 0}
     by_kind = {}
     for r in roots:
+        layers_map = def_layers(r)
         for item in discover_items(r):
             totals["items"] += 1
             by_kind[item.kind] = by_kind.get(item.kind, 0) + 1
-            issues = []
-            hashes = {}
-            hems = {}
-            for d in DIRS:
-                path = item.tex_path(d)
-                if not path.exists():
-                    issues.append(f"{d} 없음")
-                    continue
-                data = path.read_bytes()
-                hashes[d] = hashlib.md5(data).hexdigest()
-                img = Image.open(path).convert("RGBA")
-                bb = img.getchannel("A").getbbox()
-                if bb is None:
-                    issues.append(f"{d} 빈 텍스처")
-                    continue
-                scale = 256 / img.width if img.width else 1
-                top, hem = bb[1] * scale, bb[3] * scale
-                width = (bb[2] - bb[0]) * scale
-                center = (bb[0] + bb[2]) / 2 * scale
-                hems[d] = hem
-                if item.kind == "clothing":
-                    if img.size != (256, 256):
-                        issues.append(
-                            f"{d} 해상도 {img.width}x{img.height} (256x256 아님)")
-                    if top < 88:
-                        issues.append(f"{d} 윗단 y{top:.0f} 머리쪽으로 높음")
-                    elif top < 96:
-                        issues.append(
-                            f"{d} 윗단 y{top:.0f} 표준(96~104)보다 높음"
-                            f" (목장식이면 허용)")
-                    elif top > 112:
-                        issues.append(f"{d} 윗단 y{top:.0f} 표준보다 낮음")
-                    if hem > 252:
-                        issues.append(f"{d} 밑단 y{hem:.0f} 너무 김")
-                    elif hem < 192:
-                        issues.append(f"{d} 밑단 y{hem:.0f} 너무 짧음")
-                    if d in ("south", "north"):
-                        if width > 144:
-                            issues.append(f"{d} 폭 {width:.0f} 넓음")
-                        elif width > 128:
-                            issues.append(
-                                f"{d} 폭 {width:.0f} 표준(108~128) 초과"
-                                f" (케이프·넓은 치마면 허용)")
-                        elif width < 96:
-                            issues.append(f"{d} 폭 {width:.0f} 좁음")
-                        if abs(center - 128) > 8:
-                            issues.append(f"{d} 중심 x{center:.0f} 치우침")
-                    if d == "east":
-                        # 몸통 덮임: 기울인 몸통 마스크 중 옷이 덮은 비율
-                        body_path = (root / "docs" / "body-reference"
-                                     / "Naked_Thin_east.png")
-                        if body_path.exists():
-                            body = Image.open(body_path).convert("RGBA").resize(
-                                (256, 256), Image.LANCZOS)
-                            cloth = img.resize((256, 256), Image.LANCZOS) \
-                                if img.size != (256, 256) else img
-                            ba = body.getchannel("A").load()
-                            ca = cloth.getchannel("A").load()
-                            tot = cov = 0
-                            for yy in range(84, 220, 2):
-                                for xx in range(60, 200, 2):
-                                    if ba[xx, yy] > 128:
-                                        tot += 1
-                                        if ca[xx, yy] > 128:
-                                            cov += 1
-                            if tot and cov / tot < 0.92:
-                                issues.append(
-                                    f"east 몸통 덮임 {cov / tot:.0%} 부족")
-                    if d == "east" and abs(center - 119) > 10:
-                        # 세운 몸통(중심 x126.5)을 기울인 게임 몸통 중심 x119 기준
-                        issues.append(f"east 중심 x{center:.0f} 몸통 중심 x119에서 치우침")
-                elif item.kind == "hair":
-                    if img.size != (256, 256):
-                        issues.append(
-                            f"{d} 캔버스 {img.width}x{img.height}"
-                            f" (256 정사각 아님)")
-                    if bb[0] <= 0 or bb[2] >= img.width or bb[1] <= 0 \
-                            or bb[3] >= img.height:
-                        issues.append(f"{d} 캔버스 경계 닿음")
-                    if top < 40:
-                        issues.append(f"{d} 돔 윗단 y{top:.0f} 머리보다 높음")
-                    elif top > 80:
-                        issues.append(f"{d} 돔 윗단 y{top:.0f} 너무 낮음")
-                    if d in ("south", "north") and abs(center - 128) > 10:
-                        issues.append(f"{d} 중심 x{center:.0f} 치우침")
-                    small = img.resize((32, 32))
-                    px = [c for c in small.getdata() if c[3] > 128]
-                    if px:
-                        sat = sum(max(c[:3]) - min(c[:3]) for c in px) / len(px)
-                        if sat > 18:
-                            issues.append(f"{d} 회색조 아님(채도 {sat:.0f})")
-            if item.kind == "clothing":
-                icon = item.texdir / f"{item.name}.png"
-                if not icon.exists():
-                    issues.append("아이콘 없음")
-                else:
-                    with Image.open(icon) as im:
-                        if im.size != (256, 256):
-                            issues.append(
-                                f"아이콘 해상도 {im.width}x{im.height}"
-                                f" (256x256 아님)")
-                if len(hems) == 3 and max(hems.values()) - min(hems.values()) > 16:
-                    issues.append(
-                        "방향별 밑단 불일치 "
-                        + "/".join(f"{d} y{hems[d]:.0f}" for d in DIRS))
-            if hashes.get("south") and hashes.get("south") == hashes.get("north"):
-                issues.append("south=north 동일 파일")
-            if write_previews and len(hashes) == 3:
-                try:
-                    composer.write_preview(item)
-                    totals["previews"] += 1
-                except Exception as exc:
-                    issues.append(f"프리뷰 실패 {exc}")
-            if issues:
-                totals["issues"] += 1
+            res = audit_item(item, root / "docs" / "body-reference",
+                             layers_map.get(item.name),
+                             composer, write_previews)
+            if res["preview"]:
+                totals["previews"] += 1
+            if res["issues"] or res["notes"]:
+                if res["issues"]:
+                    totals["issues"] += 1
                 where = "bak" if r == bak else "본"
                 lines.append(f"[{where}] {item.kind}\t{item.name}\t"
-                             + "; ".join(issues))
+                             + "; ".join(res["issues"] + res["notes"]))
     header = (f"전체 {totals['items']}개 "
               f"(옷 {by_kind.get('clothing', 0)} / 장비 {by_kind.get('headwear', 0)}"
               f" / 헤어 {by_kind.get('hair', 0)}), "
@@ -1726,6 +1957,59 @@ def audit_all(root, write_previews=True):
     print(header)
     print(f"보고서: {report}")
     return totals
+
+
+def audit_one(root, name, texdir=None, kind=None, accessory=False,
+              body_ref_dir=None):
+    """단일 항목 검사 (audit_all과 같은 audit_item 사용). 문제 있으면 1."""
+    item, layers = None, None
+    if texdir:
+        texdir = Path(texdir)
+        if not kind:
+            if (texdir / f"{name}_Thin_south.png").exists():
+                kind = "clothing"
+            elif "hair" in str(texdir).lower():
+                kind = "hair"
+            else:
+                kind = "headwear"
+        item = Item(name, kind, texdir, root)
+        layers = {"LillyClothes_Layer_Belt"} if accessory else set()
+    else:
+        for r in (root, root.parent / (root.name + " bak")):
+            if not r.is_dir():
+                continue
+            for it in discover_items(r):
+                if it.name == name:
+                    item = it
+                    layers = def_layers(r).get(name)
+                    break
+            if item:
+                break
+    if item is None:
+        print(f"항목을 찾을 수 없습니다: {name}")
+        return 1
+    if accessory:
+        layers = (layers or set()) | {"LillyClothes_Layer_Belt"}
+    res = audit_item(item, body_ref_dir or root / "docs" / "body-reference",
+                     layers)
+    print(f"{item.kind}\t{item.name}"
+          + ("\t장식품" if res["accessory"] else ""))
+    for d in DIRS + (["west"] if "west" in res["metrics"] else []):
+        m = res["metrics"].get(d)
+        if m:
+            print(f"{d} bbox {m['bbox']} 폭 {m['width']} "
+                  f"윗단 y{m['top']} 밑단 y{m['hem']} 중심 x{m['center']}")
+    if "east_coverage" in res["metrics"]:
+        print(f"east 몸통 덮임 {res['metrics']['east_coverage']:.1%}")
+    for note in res["notes"]:
+        print(f"메모: {note}")
+    if res["issues"]:
+        for issue in res["issues"]:
+            print(f"문제: {issue}")
+        return 1
+    print("검사 통과")
+    return 0
+
 
 def coordinate_candidate(item):
     """항목 하나의 좌표 보정안. 필요 없으면 None."""
@@ -2331,13 +2615,34 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     settings = normalize_settings(settings)
     composer = Composer(root)
     original_sources = load_original_sources(root)
+    try:
+        original_sources_mtime = [
+            (root / "tools" / ORIGINAL_SOURCES_FILENAME).stat().st_mtime_ns]
+    except OSError:
+        original_sources_mtime = [None]
+
+    def reload_original_sources_if_changed():
+        path = root / "tools" / ORIGINAL_SOURCES_FILENAME
+        try:
+            mtime = path.stat().st_mtime_ns
+        except OSError:
+            return False
+        if mtime == original_sources_mtime[0]:
+            return False
+        original_sources_mtime[0] = mtime
+        original_sources.clear()
+        original_sources.update(load_original_sources(root))
+        photo["original_key"] = None  # 원본 패널 강제 갱신
+        return True
     queue = core.queue()
+    queue_order = {it.name: i for i, it in enumerate(queue)}
     state = {"index": 0, "mode": "move",   # judge | move | size
              "dir": "south",
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
              "show_hair": True,   # Tab으로 샘플 헤어 표시/숨김
              "coord": None,       # 좌표 보정 모드 {cands, index}
+             "layer_filter": None,  # 레이어 필터 (None=전체)
              "settings": settings}
 
     win = tk.Tk()
@@ -2466,7 +2771,28 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         adjust_labels[d] = label
     main_frame = tk.Frame(win, bg="#22242c")
     main_frame.pack(padx=10, pady=6)
-    canvas = tk.Canvas(main_frame, width=576, height=576, bg="#343742",
+    left_frame = tk.Frame(main_frame, bg="#22242c")
+    left_frame.pack(side="left", anchor="n")
+    # 레이어별 개수: 누르면 그 레이어 항목부터 편집하도록 큐를 재배열
+    layer_frame = tk.Frame(left_frame, bg="#22242c")
+    layer_frame.pack(side="left", anchor="n", padx=(0, 8))
+    tk.Label(layer_frame, text="레이어별", bg="#22242c", fg="#ffffff",
+             font=("Malgun Gothic", 11, "bold"), anchor="w").pack(fill="x")
+    layer_buttons = {}
+    for key, label in LAYER_FILTERS:
+        btn = tk.Button(layer_frame, text=label, anchor="w",
+                        font=("Malgun Gothic", 10), width=24,
+                        command=lambda k=key: apply_layer_filter(k))
+        btn.pack(fill="x", pady=1)
+        layer_buttons[key] = btn
+    # Def 레이어/커버파츠 정보: 프리뷰 왼쪽에 세로 패널로 표시
+    # (커버가 복수일 수 있어 줄 단위 나열)
+    def_info_label = tk.Label(left_frame, text="", bg="#22242c",
+                              fg="#cfd3dc", font=("Malgun Gothic", 10),
+                              anchor="nw", justify="left", width=34,
+                              wraplength=240)
+    def_info_label.pack(side="left", anchor="n", padx=(0, 8))
+    canvas = tk.Canvas(left_frame, width=576, height=576, bg="#343742",
                        highlightthickness=0)
     canvas.pack(side="left")
     original_frame = tk.Frame(main_frame, bg="#22242c")
@@ -2527,13 +2853,26 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     tk.Button(size_button_frame, text="좌우 반전(H)",
               font=("Malgun Gothic", 10),
               command=toggle_flip).pack(side="left", padx=2)
+
+    def toggle_flip_y():
+        if state["mode"] == "judge":
+            state["mode"] = "move"
+        t = state["transforms"][state["dir"]]
+        t.flip_y = not t.flip_y
+        refresh(f"{DIR_LABEL[state['dir']]} 상하 반전 "
+                + ("켜짐" if t.flip_y else "꺼짐"))
+        win.focus_force()
+
+    tk.Button(size_button_frame, text="상하 반전(Shift+H)",
+              font=("Malgun Gothic", 10),
+              command=toggle_flip_y).pack(side="left", padx=2)
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · Delete 삭제 · F 실패/편집 · "
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
         ("move", "[편집-이동] 방향키 이동 · A/D 기울기(정/후/측면, A 반시계/D 시계, "
                  "Shift 5°) · X 사이즈 조정 모드 · "
-                 "H 좌우 반전 · W 반영 · S 반영+통과 · ESC 판정"),
+                 "H 좌우 반전 · Shift+H 상하 반전 · W 반영 · S 반영+통과 · ESC 판정"),
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
@@ -2567,8 +2906,14 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         original_canvas.delete("all")
         if path is None:
             photo["original"] = None
-            original_name.config(
-                text="원본 없음 (tools/original_sources.tsv 에 매핑 없음)")
+            mapped = original_sources.get(item.name) if item else None
+            if mapped:
+                original_name.config(
+                    text=f"원본 파일 없음: {Path(mapped).name} "
+                         f"(dress·dress\\bak에 없음)")
+            else:
+                original_name.config(
+                    text="원본 없음 (tools/original_sources.tsv 에 매핑 없음)")
             original_canvas.create_text(
                 288, 288, text="원본 없음", fill="#8b8fa3",
                 font=("Malgun Gothic", 16, "bold"))
@@ -2596,6 +2941,34 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             return cands[idx][0] if idx < len(cands) else None
         return queue[state["index"]] if queue else None
 
+    def refresh_layer_counts():
+        counts = {}
+        for it in queue:
+            k = item_layer_key(it)
+            counts[k] = counts.get(k, 0) + 1
+        for key, label in LAYER_FILTERS:
+            n = len(queue) if key is None else counts.get(key, 0)
+            selected = state.get("layer_filter") == key
+            layer_buttons[key].config(
+                text=f"{label}  {n}개",
+                bg="#3d5a80" if selected else "#343742",
+                fg="#ffffff" if selected else "#cfd3dc",
+                activebackground="#3d5a80", activeforeground="#ffffff")
+
+    def apply_layer_filter(key):
+        state["layer_filter"] = key
+        if key is None:
+            queue.sort(key=lambda it: queue_order.get(it.name, 1 << 30))
+        else:
+            # 선택 레이어를 앞으로 (원래 순서 유지), 나머지는 뒤에 그대로
+            queue.sort(key=lambda it: 0 if item_layer_key(it) == key else 1)
+        state["index"] = 0
+        state["coord"] = None
+        reset_transforms()
+        label = dict(LAYER_FILTERS)[key]
+        refresh(f"레이어 필터: {label}부터 편집")
+        win.focus_force()
+
     def refresh(msg=""):
         item = current()
         if item is None:
@@ -2611,6 +2984,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 label.config(fg=mode_colors["judge"] if group == "judge"
                              else "#8b8fa3")
             canvas.delete("all")
+            def_info_label.config(text="")
+            refresh_layer_counts()
             refresh_original(None)
             return
         failed = " [실패 표시됨]" if item.name in core.state["failed"] else ""
@@ -2622,13 +2997,15 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 f"[좌표 보정 {where}] "
                 f"{state['coord']['index'] + 1}/"
                 f"{len(state['coord']['cands'])}  {item.name}  "
-                f"({KIND_LABEL[item.kind]}){failed}  "
+                f"({item_kind_label(item)}){failed}  "
                 f"W 적용(머무름) · S 적용+다음 · N 건너뛰기 · R 다시 만들기 · Delete 삭제 · ESC 종료")
         else:
             header_text = (
                 f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
-                f"({KIND_LABEL[item.kind]}){failed}")
+                f"({item_kind_label(item)}){failed}")
         header.config(text=header_text)
+        def_info_label.config(text=def_display_text(item))
+        refresh_layer_counts()
         status.config(
             fg=mode_colors[state["mode"]],
             text=f"모드: {mode} · 선택: {DIR_LABEL[state['dir']]}"
@@ -2760,7 +3137,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         def update_info(remaining):
             dlg.title(f"비슷한 기존 항목 {remaining}개 - {item.name}")
             info_label.config(
-                text=f"본 폴더 기존 {KIND_LABEL[item.kind]} 중 기준 "
+                text=f"본 폴더 기존 {item_kind_label(item)} 중 기준 "
                      f"(해시 {state['settings']['hash_size']}, "
                      f"거리 {threshold:.1%} 이내)으로 비슷한 "
                      f"항목이 {remaining}개 있어요.\n"
@@ -2786,7 +3163,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         def delete_candidate():
             if messagebox.askokcancel(
                     "후보 삭제 확인",
-                    f"반영 후보 {item.name} ({KIND_LABEL[item.kind]}) "
+                    f"반영 후보 {item.name} ({item_kind_label(item)}) "
                     "삭제할까요?\n\n"
                     "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
                     "이동 보관되며 Z로 복원할 수 있습니다.",
@@ -2841,7 +3218,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             if not messagebox.askokcancel(
                     "기존 항목 삭제 확인",
                     f"본 폴더 기존 항목 {other.name} "
-                    f"({KIND_LABEL[other.kind]}) 삭제할까요?\n\n"
+                    f"({item_kind_label(other)}) 삭제할까요?\n\n"
                     "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
                     "이동 보관되고 About 개수와 통과 기록도 빠집니다. "
                     "Z로 복원할 수 있습니다.",
@@ -2915,7 +3292,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             elif key == "delete":
                 if messagebox.askokcancel(
                         "삭제 확인",
-                        f"{item.name} ({KIND_LABEL[item.kind]}) "
+                        f"{item.name} ({item_kind_label(item)}) "
                         "삭제할까요?\n\n파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
                         "이동 보관됩니다.", parent=win):
                     try:
@@ -3068,7 +3445,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             elif action == "delete":
                 if messagebox.askokcancel(
                         "삭제 확인",
-                        f"{item.name} ({KIND_LABEL[item.kind]}) "
+                        f"{item.name} ({item_kind_label(item)}) "
                         "삭제할까요?\n\n파일은 Lilly-Clothes bak/tools/review_deleted/ 로 "
                         "이동 보관되며 Z로 복원할 수 있습니다."):
                     core.delete_item(item)
@@ -3147,7 +3524,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                                     for p in targets)
                 if messagebox.askokcancel(
                         "삭제 확인",
-                        f"{item.name} ({KIND_LABEL[item.kind]}) 삭제할까요?\n\n"
+                        f"{item.name} ({item_kind_label(item)}) 삭제할까요?\n\n"
                         f"{listing}\n\n"
                         "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관되며 "
                         "Z로 복원할 수 있습니다."):
@@ -3173,7 +3550,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         if key == "delete":
             if messagebox.askokcancel(
                     "삭제 확인",
-                    f"{item.name} ({KIND_LABEL[item.kind]}) 삭제할까요?\n\n"
+                    f"{item.name} ({item_kind_label(item)}) 삭제할까요?\n\n"
                     "파일은 Lilly-Clothes bak/tools/review_deleted/ 로 이동 보관되며 "
                     "Z로 복원할 수 있습니다."):
                 core.delete_item(item)
@@ -3222,10 +3599,15 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             core.mark_fail(item)
             refresh("실패 표시")
         elif key == "h":
-            # 좌우 반전 토글 (선택 방향만). 다시 누르면 원래대로.
-            t.flip = not t.flip
-            refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
-                    + ("켜짐" if t.flip else "꺼짐"))
+            # 반전 토글 (선택 방향만). H 좌우, Shift+H 상하.
+            if shift:
+                t.flip_y = not t.flip_y
+                refresh(f"{DIR_LABEL[state['dir']]} 상하 반전 "
+                        + ("켜짐" if t.flip_y else "꺼짐"))
+            else:
+                t.flip = not t.flip
+                refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
+                        + ("켜짐" if t.flip else "꺼짐"))
         elif key in ("v", "b"):
             step = 0.10 if shift else 0.02
             t.shear = max(-1.0, min(1.0, t.shear + (step if key == "b" else -step)))
@@ -3292,7 +3674,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
 
     def poll_external_state():
         # 외부에서 큐를 비웠으면 판정 큐를 다시 만든다 (현재 항목 유지)
+        # 원본 매핑(original_sources.tsv)이 바뀌었으면 다시 읽는다
+        # (제작 중 새 항목 매핑이 추가돼도 재시작 없이 원본이 보이게)
         try:
+            if reload_original_sources_if_changed():
+                refresh_original(current())
             if core.reload_state_if_changed():
                 cur = current()
                 cur_name = cur.name if cur else None
@@ -3366,13 +3752,25 @@ def main():
     parser.add_argument("--audit-all", action="store_true",
                         help="본 폴더+bak 전체 검사 + 프리뷰 재생성 "
                              "(tools/audit_report.txt)")
+    parser.add_argument("--audit-item", metavar="이름",
+                        help="단일 항목 검사 (audit_all과 같은 기준). "
+                             "--texdir를 주면 그 폴더 텍스처를 검사")
+    parser.add_argument("--texdir", default=None,
+                        help="--audit-item용 텍스처 폴더")
+    parser.add_argument("--kind", default=None,
+                        choices=("clothing", "headwear", "hair"),
+                        help="--audit-item용 종류 (기본: 파일명으로 추정)")
+    parser.add_argument("--accessory", action="store_true",
+                        help="--audit-item용: 옷 장식품으로 검사")
+    parser.add_argument("--body-reference", default=None,
+                        help="east 몸통 기준 폴더 (Naked_Thin_east.png)")
     parser.add_argument("--check-similar", metavar="이름",
                         help="그 항목과 비슷한 본 폴더 기존 항목 목록 출력 "
                              "(해시 캐시도 갱신)")
     args = parser.parse_args()
     root = Path(args.root).resolve() if args.root else \
         Path(__file__).resolve().parent.parent
-    if not (root / "Textures").is_dir():
+    if not (root / "Textures").is_dir() and not (args.audit_item and args.texdir):
         print(f"모드 루트를 찾을 수 없습니다: {root}")
         return 1
     if args.creation_start:
@@ -3412,6 +3810,9 @@ def main():
     if args.audit_all:
         audit_all(root, write_previews=True)
         return 0
+    if args.audit_item:
+        return audit_one(root, args.audit_item, args.texdir, args.kind,
+                         args.accessory, args.body_reference)
     if args.migrate:
         ReviewCore(root).migrate_unpassed(assume_yes=args.yes)
         return 0
@@ -3458,7 +3859,7 @@ def main():
         for dist, other in results:
             print(f"{other.kind}\t{other.name}\t유사도 {1 - dist:.1%}\t"
                   f"거리 {dist:.1%}")
-        print(f"{item.name} ({KIND_LABEL[item.kind]}) 해시 {hash_size} "
+        print(f"{item.name} ({item_kind_label(item)}) 해시 {hash_size} "
               f"기준 {threshold:.1%} 이내 비슷한 기존 항목 "
               f"{len(results)}개")
         return 0
