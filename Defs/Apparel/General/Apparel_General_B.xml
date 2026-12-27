@@ -559,4 +559,20 @@
     <graphicData><texPath>Apparel/General/BlackChokerWhiteBow/BlackChokerWhiteBow</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackChokerWhiteBow/BlackChokerWhiteBow</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackStraplessTealGradientShawlDress</defName>
+    <label>black strapless teal gradient shawl dress</label>
+    <graphicData><texPath>Apparel/General/BlackStraplessTealGradientShawlDress/BlackStraplessTealGradientShawlDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackStraplessTealGradientShawlDress/BlackStraplessTealGradientShawlDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackVNeckSweaterCreamShirtPleatedSkirtSet</defName>
+    <label>black v-neck sweater cream shirt pleated skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackVNeckSweaterCreamShirtPleatedSkirtSet/BlackVNeckSweaterCreamShirtPleatedSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackVNeckSweaterCreamShirtPleatedSkirtSet/BlackVNeckSweaterCreamShirtPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

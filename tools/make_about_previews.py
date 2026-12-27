@@ -122,9 +122,7 @@ class RefImages:
 def hair_panel(item, direction, refs):
     """128x192 패널에 몸(y=52)+머리(y=12)+헤어(y=12)를 합성한다."""
     panel = Image.new("RGBA", (128, 192), (0, 0, 0, 0))
-    body = refs.get(f"Naked_Thin_{direction}.png")
-    if body is not None:
-        panel.alpha_composite(body.resize((128, 128), Image.LANCZOS), (0, 52))
+    # 헤어는 몸통 그릴 이유가 없어 머리만 합성한다
     head = refs.get(f"Thin_Average_Normal_{direction}.png")
     if head is not None:
         panel.alpha_composite(head.resize((128, 128), Image.LANCZOS), (0, 12))
@@ -196,6 +194,24 @@ def build_preview_grid(items, refs):
     return canvas
 
 
+def save_under_1mb(img, path, limit=1_000_000):
+    """1MB를 넘지 않게 저장. 넘으면 팔레트 양자화로 줄인다."""
+    import io
+    buf = io.BytesIO()
+    img.save(buf, format="PNG", optimize=True)
+    if len(buf.getvalue()) > limit:
+        rgb = img.convert("RGB")
+        for colors in (256, 192, 128, 96, 64):
+            buf = io.BytesIO()
+            rgb.quantize(colors=colors,
+                         method=Image.MEDIANCUT).save(
+                             buf, format="PNG", optimize=True)
+            if len(buf.getvalue()) <= limit:
+                break
+    path.write_bytes(buf.getvalue())
+    return len(buf.getvalue())
+
+
 def main():
     parser = argparse.ArgumentParser(description="About 프리뷰 갱신")
     parser.add_argument("--write", action="store_true",
@@ -259,12 +275,12 @@ def main():
             shutil.copy2(p, backup / p.name)
     print(f"옛 프리뷰 백업: {backup}")
 
-    grid.save(about / "Preview.png", optimize=True)
-    print(f"Preview.png {(about / 'Preview.png').stat().st_size}바이트")
+    size = save_under_1mb(grid, about / "Preview.png")
+    print(f"Preview.png {size}바이트")
     for i, (chunk, sheet) in enumerate(sheets, 1):
         path = about / f"workshop-preview-{i}.png"
-        sheet.save(path, optimize=True)
-        print(f"{path.name} ({len(chunk)}개) {path.stat().st_size}바이트")
+        size = save_under_1mb(sheet, path)
+        print(f"{path.name} ({len(chunk)}개) {size}바이트")
     for p in stale:
         p.unlink()
         print(f"옛 시트 삭제: {p.name}")

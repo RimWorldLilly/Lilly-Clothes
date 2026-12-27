@@ -603,4 +603,84 @@
       <wornGraphicPath>Apparel/General/BlackLargeBackBow/BlackLargeBackBow</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLongCoatStripedTieBrownPleatedSkirtUniform</defName>
+    <label>black long coat striped tie brown pleated skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLongCoatStripedTieBrownPleatedSkirtUniform/BlackLongCoatStripedTieBrownPleatedSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLongCoatStripedTieBrownPleatedSkirtUniform/BlackLongCoatStripedTieBrownPleatedSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackMandarinCorsetWhiteScallopApronMaidDress</defName>
+    <label>black mandarin corset white scallop apron maid dress</label>
+    <graphicData><texPath>Apparel/General/BlackMandarinCorsetWhiteScallopApronMaidDress/BlackMandarinCorsetWhiteScallopApronMaidDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackMandarinCorsetWhiteScallopApronMaidDress/BlackMandarinCorsetWhiteScallopApronMaidDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderBellSleeveWhiteTulleLongDress</defName>
+    <label>black off-shoulder bell sleeve white tulle long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackOffShoulderBellSleeveWhiteTulleLongDress/BlackOffShoulderBellSleeveWhiteTulleLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackOffShoulderBellSleeveWhiteTulleLongDress/BlackOffShoulderBellSleeveWhiteTulleLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderBowCreamCardiganLongDress</defName>
+    <label>black off-shoulder bow cream cardigan long dress</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderBowCreamCardiganLongDress/BlackOffShoulderBowCreamCardiganLongDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderBowCreamCardiganLongDress/BlackOffShoulderBowCreamCardiganLongDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderWhiteFrillDetachedSleeveDress</defName>
+    <label>black off-shoulder white frill detached sleeve dress</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderWhiteFrillDetachedSleeveDress/BlackOffShoulderWhiteFrillDetachedSleeveDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderWhiteFrillDetachedSleeveDress/BlackOffShoulderWhiteFrillDetachedSleeveDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderWhiteNeckerchiefRuffleDress</defName>
+    <label>black off-shoulder white neckerchief ruffle dress</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderWhiteNeckerchiefRuffleDress/BlackOffShoulderWhiteNeckerchiefRuffleDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderWhiteNeckerchiefRuffleDress/BlackOffShoulderWhiteNeckerchiefRuffleDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderWhiteSashButterflyBowDress</defName>
+    <label>black off-shoulder white sash butterfly bow dress</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderWhiteSashButterflyBowDress/BlackOffShoulderWhiteSashButterflyBowDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderWhiteSashButterflyBowDress/BlackOffShoulderWhiteSashButterflyBowDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorCollarJacketWhitePleatedSkirtSet</defName>
+    <label>black sailor collar jacket white pleated skirt set</label>
+    <graphicData><texPath>Apparel/General/BlackSailorCollarJacketWhitePleatedSkirtSet/BlackSailorCollarJacketWhitePleatedSkirtSet</texPath></graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSailorCollarJacketWhitePleatedSkirtSet/BlackSailorCollarJacketWhitePleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorCollarLongPleatedDress</defName>
+    <label>black sailor collar long pleated dress</label>
+    <graphicData><texPath>Apparel/General/BlackSailorCollarLongPleatedDress/BlackSailorCollarLongPleatedDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackSailorCollarLongPleatedDress/BlackSailorCollarLongPleatedDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorCollarWhitePanelPleatedDress</defName>
+    <label>black sailor collar white panel pleated dress</label>
+    <graphicData><texPath>Apparel/General/BlackSailorCollarWhitePanelPleatedDress/BlackSailorCollarWhitePanelPleatedDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackSailorCollarWhitePanelPleatedDress/BlackSailorCollarWhitePanelPleatedDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackSailorStripeCreamBlouseJumperDress</defName>
+    <label>black sailor stripe cream blouse jumper dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSailorStripeCreamBlouseJumperDress/BlackSailorStripeCreamBlouseJumperDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSailorStripeCreamBlouseJumperDress/BlackSailorStripeCreamBlouseJumperDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

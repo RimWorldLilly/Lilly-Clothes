@@ -1346,6 +1346,7 @@ class Transform:
         self.sy = 1.0
         self.angle = 0.0
         self.shear = 0.0  # 비틀기(전단): y에 비례해 x 이동
+        self.shear_comp = False  # 비틀기 자동 회전보정 (G 키 / 버튼)
         self.flip = False  # 좌우 반전 (H 키 / 버튼)
         self.flip_y = False  # 상하 반전 (Shift+H / 버튼)
 
@@ -1381,10 +1382,16 @@ class Transform:
                 (w, h), Image.AFFINE,
                 (1, -self.shear, self.shear * py, 0, 1, 0),
                 resample=Image.BICUBIC)
-        if self.angle:
+        angle = self.angle
+        if self.shear_comp and self.shear:
+            # 전단의 회전 성분만 상쇄 (극분해): atan(shear/2)만큼 반대 회전.
+            # 세로축 기울어짐이 절반으로 줄고 전체가 돌아간 느낌이 사라진다.
+            import math
+            angle += math.degrees(math.atan(self.shear / 2))
+        if angle:
             # PIL rotate는 양수가 반시계라 부호를 뒤집는다
             canvas = canvas.rotate(
-                -self.angle, resample=Image.BICUBIC,
+                -angle, resample=Image.BICUBIC,
                 center=pivot or (w / 2, h / 2))
         return canvas
 
@@ -1402,6 +1409,8 @@ class Transform:
             text += f" · 기울기 {self.angle:+g}°"
         if self.shear:
             text += f" · 비틀기 {self.shear:+.2f}"
+            if self.shear_comp:
+                text += " (회전보정)"
         if self.flip:
             text += " · 좌우 반전"
         if self.flip_y:
@@ -1523,13 +1532,15 @@ class Composer:
                 panel.alpha_composite(cloth, (cx, item_y + cx))
             if sample is not None and item.kind != "headwear":
                 panel.alpha_composite(sample, (hx, hy + hx))   # 옷 위
-            panel.alpha_composite(
-                ghost(body, GHOST * body_opacity), (0, y))
+            if item.kind != "hair":   # 헤어는 몸통 그릴 이유 없음
+                panel.alpha_composite(
+                    ghost(body, GHOST * body_opacity), (0, y))
             panel.alpha_composite(
                 ghost(head, GHOST * body_opacity), (hx, hy + hx))
         else:       # 위: 몸 뒤, 옷, 머리 앞 (헤어/모자는 아이템 앞)
-            panel.alpha_composite(with_opacity(body, body_opacity),
-                                  (0, y))
+            if item.kind != "hair":   # 헤어는 몸통 그릴 이유 없음
+                panel.alpha_composite(with_opacity(body, body_opacity),
+                                      (0, y))
             if item.kind == "clothing":
                 if show_item:
                     panel.alpha_composite(cloth, (cx, item_y + cx))
@@ -1819,6 +1830,52 @@ def audit_item(item, body_ref_dir=None, layers=None, composer=None,
                       "hem": round(hem), "center": round(center, 1)}
         if img.size != (256, 256):
             issues.append(f"{d} 해상도 {img.width}x{img.height} (256x256 아님)")
+        # 잘라내기 오류 검사: 내용이 캔버스 경계에 닿으면 패널을 잘못
+        # 잘랐거나 옆 패널이 섞인 경우다 (헤어는 아래에서 따로 검사).
+        if item.kind != "hair" and (bb[0] <= 0 or bb[2] >= img.width
+                                    or bb[1] <= 0 or bb[3] >= img.height):
+            issues.append(f"{d} 캔버스 경계 닿음 (잘라내기 오류 의심)")
+        # 떨어진 작은 조각 = 옆 패널 잔재 의심 (귀걸이 등 정상 복수 조각은
+        # 크기가 비슷하므로, 본체 대비 2% 미만 조각만 문제로 잡는다)
+        alpha = img.getchannel("A")
+        aw, ah = alpha.size
+        px = alpha.load()
+        seen = bytearray(aw * ah)
+        comps = []
+        for sy in range(ah):
+            for sx in range(aw):
+                i = sy * aw + sx
+                if seen[i] or px[sx, sy] <= 128:
+                    continue
+                stack, area = [(sx, sy)], 0
+                seen[i] = 1
+                minx = maxx = sx
+                miny = maxy = sy
+                while stack:
+                    cx, cy = stack.pop()
+                    area += 1
+                    minx, maxx = min(minx, cx), max(maxx, cx)
+                    miny, maxy = min(miny, cy), max(maxy, cy)
+                    for nx, ny in ((cx-1, cy), (cx+1, cy),
+                                   (cx, cy-1), (cx, cy+1)):
+                        if 0 <= nx < aw and 0 <= ny < ah:
+                            j = ny * aw + nx
+                            if not seen[j] and px[nx, ny] > 128:
+                                seen[j] = 1
+                                stack.append((nx, ny))
+                comps.append((area, minx, miny, maxx, maxy))
+        if len(comps) > 1:
+            comps.sort(reverse=True)
+            # 본체 대비 작고 경계 근처에 있는 조각만 잔재로 본다
+            stray = [c for c in comps[1:]
+                     if c[0] < comps[0][0] * 0.05 and c[0] >= 20
+                     and (c[1] <= 8 or c[2] <= 8
+                          or c[3] >= aw - 9 or c[4] >= ah - 9)]
+            if stray:
+                issues.append(
+                    f"{d} 떨어진 작은 조각 {len(stray)}개 "
+                    f"(옆 패널 잔재/잘라내기 오류 의심)")
+            metrics[d]["components"] = len(comps)
         if item.kind == "clothing" and not accessory:
             if top < 88:
                 issues.append(f"{d} 윗단 y{top:.0f} 머리쪽으로 높음")
@@ -2601,6 +2658,42 @@ def show_settings_dialog(parent, settings):
     return result["settings"]
 
 
+def switch_to_english_input(win):
+    """Q 지시 입력 후 IME를 영문 모드로 되돌린다 (Windows 전용).
+
+    한글로 지시를 입력한 뒤 단축키(S/F/R 등)가 한글 모드라 안 먹는
+    것을 막는다. IME_CMODE_NATIVE(한글) 비트만 끄므로 이미 영문이면
+    아무것도 하지 않는다.
+    """
+    try:
+        import ctypes
+        if not hasattr(ctypes, "windll"):
+            return
+        user32 = ctypes.windll.user32
+        imm32 = ctypes.windll.imm32
+        win.focus_force()
+        win.update_idletasks()
+        hwnd = user32.GetForegroundWindow()
+        if not hwnd:
+            hwnd = win.winfo_id()
+        himc = imm32.ImmGetContext(hwnd)
+        if not himc:
+            return
+        try:
+            conv = ctypes.c_ulong(0)
+            sent = ctypes.c_ulong(0)
+            if imm32.ImmGetConversionStatus(
+                    himc, ctypes.byref(conv), ctypes.byref(sent)):
+                IME_CMODE_NATIVE = 0x0001
+                if conv.value & IME_CMODE_NATIVE:
+                    imm32.ImmSetConversionStatus(
+                        himc, conv.value & ~IME_CMODE_NATIVE, sent.value)
+        finally:
+            imm32.ImmReleaseContext(hwnd, himc)
+    except Exception:
+        pass
+
+
 def run_gui(root, similarity_threshold=None, hash_size=None):
     import tkinter as tk
     from tkinter import messagebox, simpledialog
@@ -2866,13 +2959,26 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     tk.Button(size_button_frame, text="상하 반전(Shift+H)",
               font=("Malgun Gothic", 10),
               command=toggle_flip_y).pack(side="left", padx=2)
+
+    def toggle_shear_comp():
+        if state["mode"] == "judge":
+            state["mode"] = "move"
+        t = state["transforms"][state["dir"]]
+        t.shear_comp = not t.shear_comp
+        refresh(f"{DIR_LABEL[state['dir']]} 비틀기 회전보정 "
+                + ("켜짐" if t.shear_comp else "꺼짐"))
+        win.focus_force()
+
+    tk.Button(size_button_frame, text="비틀기 회전보정(G)",
+              font=("Malgun Gothic", 10),
+              command=toggle_shear_comp).pack(side="left", padx=2)
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · Delete 삭제 · F 실패/편집 · "
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
         ("move", "[편집-이동] 방향키 이동 · A/D 기울기(정/후/측면, A 반시계/D 시계, "
                  "Shift 5°) · X 사이즈 조정 모드 · "
-                 "H 좌우 반전 · Shift+H 상하 반전 · W 반영 · S 반영+통과 · ESC 판정"),
+                 "H 좌우 반전 · Shift+H 상하 반전 · V/B 비틀기 · G 회전보정 · W 반영 · S 반영+통과 · ESC 판정"),
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
@@ -3396,6 +3502,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 "예: 팔까지 그려 / 좌우 두께 좁게 다시그려 "
                 "(기록 후 다음)",
                 parent=win)
+            switch_to_english_input(win)
             if not text or not text.strip():
                 refresh("지시 취소")
                 return
@@ -3608,6 +3715,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 t.flip = not t.flip
                 refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
                         + ("켜짐" if t.flip else "꺼짐"))
+        elif key == "g":
+            t.shear_comp = not t.shear_comp
+            refresh(f"{DIR_LABEL[state['dir']]} 비틀기 회전보정 "
+                    + ("켜짐" if t.shear_comp else "꺼짐"))
         elif key in ("v", "b"):
             step = 0.10 if shift else 0.02
             t.shear = max(-1.0, min(1.0, t.shear + (step if key == "b" else -step)))

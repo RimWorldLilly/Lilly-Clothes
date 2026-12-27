@@ -470,7 +470,29 @@
   "BlackCrestCroppedBlazerTiePleatedSkirtUniform",
   "BlackFrillTealTrimDress",
   "BlackFurCollarWrapCoatPleatedSkirtSet",
-  "BlackGreyCollarBowRuffleSkirtSet"
+  "BlackGreyCollarBowRuffleSkirtSet",
+  "BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet",
+  "BlackHighCollarCapeletBandFlaredDress",
+  "BlackKimonoSleeveAquaPinkGradientIdolDress",
+  "BlackLaceBoleroGreyTieredJumperDressSet",
+  "BlackLaceBoleroWhiteRuffleTieredSkirtSet",
+  "BlackLaceJacketWineTieredRuffleDressSet",
+  "BlackLongCoatAquaBustierMiniSkirtSet",
+  "BlackLongCoatStripedTieBrownPleatedSkirtUniform",
+  "BlackMaidButterflyCorsetDress",
+  "BlackMandarinCorsetWhiteScallopApronMaidDress",
+  "BlackOffShoulderBellSleeveWhiteTulleLongDress",
+  "BlackOffShoulderBowCreamCardiganLongDress",
+  "BlackOffShoulderWhiteFrillDetachedSleeveDress",
+  "BlackOffShoulderWhiteNeckerchiefRuffleDress",
+  "BlackOffShoulderWhiteSashButterflyBowDress",
+  "BlackPolkaDotPianoWhiteBoleroDressSet",
+  "BlackSailorCollarJacketWhitePleatedSkirtSet",
+  "BlackSailorCollarLongPleatedDress",
+  "BlackSailorCollarWhitePanelPleatedDress",
+  "BlackSailorStripeCreamBlouseJumperDress",
+  "BlackStraplessTealGradientShawlDress",
+  "BlackVNeckSweaterCreamShirtPleatedSkirtSet"
  ],
  "failed": [],
  "remake": [
@@ -498,6 +520,11 @@
    "name": "BlackGlossyStraplessWhiteFrillApronMaidDress",
    "kind": "clothing",
    "time": 1798348175.3476768
+  },
+  {
+   "name": "BlackOffShoulderRedBowWhiteFrillDress",
+   "kind": "clothing",
+   "time": 1798348961.3750021
   }
  ],
  "instructions": [
@@ -530,6 +557,54 @@
    "kind": "clothing",
    "text": "측면 외투가 어색한 위치",
    "time": 1798348168.7983854
+  },
+  {
+   "name": "BlackKimonoSleeveMaidDress",
+   "kind": "clothing",
+   "text": "생성 이미지에서 잘라낼때 잘못 잘라냈어",
+   "time": 1798348726.0391128
+  },
+  {
+   "name": "BlackLacePinkPurpleCraneKimonoDress",
+   "kind": "clothing",
+   "text": "생성 이미지에서 잘못 잘라냄",
+   "time": 1798348828.8398917
+  },
+  {
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "text": "등에도 리본 달자",
+   "time": 1798348905.6653483
+  },
+  {
+   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
+   "kind": "clothing",
+   "text": "생성 이미지에서 잘못 잘라냄",
+   "time": 1798348915.6135137
+  },
+  {
+   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
+   "kind": "clothing",
+   "text": "측면 어깨 부분이 비정상적으로 두꺼워",
+   "time": 1798348939.6344512
+  },
+  {
+   "name": "BlackOffShoulderWhiteBowPlaidSkirtSet",
+   "kind": "clothing",
+   "text": "리본은 정면에 있어",
+   "time": 1798349011.8508918
+  },
+  {
+   "name": "BlackStraplessRedPlaidSkirtCoatSet",
+   "kind": "clothing",
+   "text": "후면 외투 이상함",
+   "time": 1798349351.199905
+  },
+  {
+   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
+   "kind": "clothing",
+   "text": "잘못 자름",
+   "time": 1798349373.2389505
   }
  ],
  "history": [
@@ -17234,6 +17309,379 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798348291.3597531
+  },
+  {
+   "action": "pass",
+   "name": "BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet",
+    "docs\\previews\\clothing\\BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348582.7748003
+  },
+  {
+   "action": "pass",
+   "name": "BlackHighCollarCapeletBandFlaredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackHighCollarCapeletBandFlaredDress",
+    "docs\\previews\\clothing\\BlackHighCollarCapeletBandFlaredDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348596.1775007
+  },
+  {
+   "action": "pass",
+   "name": "BlackKimonoSleeveAquaPinkGradientIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackKimonoSleeveAquaPinkGradientIdolDress",
+    "docs\\previews\\clothing\\BlackKimonoSleeveAquaPinkGradientIdolDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348658.7405322
+  },
+  {
+   "action": "instruction",
+   "name": "BlackKimonoSleeveMaidDress",
+   "kind": "clothing",
+   "text": "생성 이미지에서 잘라낼때 잘못 잘라냈어",
+   "was_failed": false,
+   "time": 1798348726.0391142
+  },
+  {
+   "action": "pass",
+   "name": "BlackLaceBoleroGreyTieredJumperDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceBoleroGreyTieredJumperDressSet",
+    "docs\\previews\\clothing\\BlackLaceBoleroGreyTieredJumperDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348739.0415995
+  },
+  {
+   "action": "pass",
+   "name": "BlackLaceBoleroWhiteRuffleTieredSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceBoleroWhiteRuffleTieredSkirtSet",
+    "docs\\previews\\clothing\\BlackLaceBoleroWhiteRuffleTieredSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348752.331374
+  },
+  {
+   "action": "delete",
+   "name": "BlackLaceBowPleatedLongDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-142000_BlackLaceBowPleatedLongDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceBowPleatedLongDress",
+    "docs\\previews\\clothing\\BlackLaceBowPleatedLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_BlackLaceBowPleatedLongDress.xml"
+   ],
+   "injected": {},
+   "time": 1798348800.50865
+  },
+  {
+   "action": "pass",
+   "name": "BlackLaceJacketWineTieredRuffleDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceJacketWineTieredRuffleDressSet",
+    "docs\\previews\\clothing\\BlackLaceJacketWineTieredRuffleDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348809.9646513
+  },
+  {
+   "action": "instruction",
+   "name": "BlackLacePinkPurpleCraneKimonoDress",
+   "kind": "clothing",
+   "text": "생성 이미지에서 잘못 잘라냄",
+   "was_failed": false,
+   "time": 1798348828.839894
+  },
+  {
+   "action": "pass",
+   "name": "BlackLongCoatAquaBustierMiniSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLongCoatAquaBustierMiniSkirtSet",
+    "docs\\previews\\clothing\\BlackLongCoatAquaBustierMiniSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348845.9263413
+  },
+  {
+   "action": "pass",
+   "name": "BlackLongCoatStripedTieBrownPleatedSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLongCoatStripedTieBrownPleatedSkirtUniform",
+    "docs\\previews\\clothing\\BlackLongCoatStripedTieBrownPleatedSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348853.9155867
+  },
+  {
+   "action": "pass",
+   "name": "BlackMaidButterflyCorsetDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackMaidButterflyCorsetDress",
+    "docs\\previews\\clothing\\BlackMaidButterflyCorsetDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348858.434319
+  },
+  {
+   "action": "pass",
+   "name": "BlackMandarinCorsetWhiteScallopApronMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackMandarinCorsetWhiteScallopApronMaidDress",
+    "docs\\previews\\clothing\\BlackMandarinCorsetWhiteScallopApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348880.8046365
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderBellSleeveWhiteTulleLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderBellSleeveWhiteTulleLongDress",
+    "docs\\previews\\clothing\\BlackOffShoulderBellSleeveWhiteTulleLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348887.1810987
+  },
+  {
+   "action": "instruction",
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "text": "등에도 리본 달자",
+   "was_failed": false,
+   "time": 1798348905.66535
+  },
+  {
+   "action": "instruction",
+   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
+   "kind": "clothing",
+   "text": "생성 이미지에서 잘못 잘라냄",
+   "was_failed": false,
+   "time": 1798348915.6135154
+  },
+  {
+   "action": "instruction",
+   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
+   "kind": "clothing",
+   "text": "측면 어깨 부분이 비정상적으로 두꺼워",
+   "was_failed": false,
+   "time": 1798348939.634453
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderBowCreamCardiganLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderBowCreamCardiganLongDress",
+    "docs\\previews\\clothing\\BlackOffShoulderBowCreamCardiganLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798348954.9805877
+  },
+  {
+   "action": "remake",
+   "name": "BlackOffShoulderRedBowWhiteFrillDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798348961.3750045
+  },
+  {
+   "action": "instruction",
+   "name": "BlackOffShoulderWhiteBowPlaidSkirtSet",
+   "kind": "clothing",
+   "text": "리본은 정면에 있어",
+   "was_failed": false,
+   "time": 1798349011.8508933
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderWhiteFrillDetachedSleeveDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderWhiteFrillDetachedSleeveDress",
+    "docs\\previews\\clothing\\BlackOffShoulderWhiteFrillDetachedSleeveDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349118.0286617
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderWhiteNeckerchiefRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderWhiteNeckerchiefRuffleDress",
+    "docs\\previews\\clothing\\BlackOffShoulderWhiteNeckerchiefRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349135.8528223
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderWhiteSashButterflyBowDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderWhiteSashButterflyBowDress",
+    "docs\\previews\\clothing\\BlackOffShoulderWhiteSashButterflyBowDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349145.9741437
+  },
+  {
+   "action": "pass",
+   "name": "BlackPolkaDotPianoWhiteBoleroDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPolkaDotPianoWhiteBoleroDressSet",
+    "docs\\previews\\clothing\\BlackPolkaDotPianoWhiteBoleroDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349151.7518692
+  },
+  {
+   "action": "pass",
+   "name": "BlackSailorCollarJacketWhitePleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSailorCollarJacketWhitePleatedSkirtSet",
+    "docs\\previews\\clothing\\BlackSailorCollarJacketWhitePleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349310.8328285
+  },
+  {
+   "action": "pass",
+   "name": "BlackSailorCollarLongPleatedDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSailorCollarLongPleatedDress",
+    "docs\\previews\\clothing\\BlackSailorCollarLongPleatedDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349319.7579026
+  },
+  {
+   "action": "pass",
+   "name": "BlackSailorCollarWhitePanelPleatedDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSailorCollarWhitePanelPleatedDress",
+    "docs\\previews\\clothing\\BlackSailorCollarWhitePanelPleatedDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349323.957156
+  },
+  {
+   "action": "pass",
+   "name": "BlackSailorStripeCreamBlouseJumperDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSailorStripeCreamBlouseJumperDress",
+    "docs\\previews\\clothing\\BlackSailorStripeCreamBlouseJumperDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349335.09401
+  },
+  {
+   "action": "instruction",
+   "name": "BlackStraplessRedPlaidSkirtCoatSet",
+   "kind": "clothing",
+   "text": "후면 외투 이상함",
+   "was_failed": false,
+   "time": 1798349351.1999066
+  },
+  {
+   "action": "pass",
+   "name": "BlackStraplessTealGradientShawlDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackStraplessTealGradientShawlDress",
+    "docs\\previews\\clothing\\BlackStraplessTealGradientShawlDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349364.823339
+  },
+  {
+   "action": "instruction",
+   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
+   "kind": "clothing",
+   "text": "잘못 자름",
+   "was_failed": false,
+   "time": 1798349373.2389522
+  },
+  {
+   "action": "pass",
+   "name": "BlackVNeckSweaterCreamShirtPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackVNeckSweaterCreamShirtPleatedSkirtSet",
+    "docs\\previews\\clothing\\BlackVNeckSweaterCreamShirtPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798349385.6300178
   }
  ],
  "coord_done": [

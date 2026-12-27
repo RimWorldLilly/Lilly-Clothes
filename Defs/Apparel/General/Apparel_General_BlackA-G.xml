@@ -440,4 +440,78 @@
       <wornGraphicPath>Apparel/General/BlackGreyCollarBowRuffleSkirtSet/BlackGreyCollarBowRuffleSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet</defName>
+    <label>black high collar asymmetric button coat plaid pleated skirt set</label>
+    <graphicData><texPath>Apparel/General/BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet/BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet/BlackHighCollarAsymmetricButtonCoatPlaidPleatedSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackHighCollarCapeletBandFlaredDress</defName>
+    <label>black high collar capelet band flared dress</label>
+    <graphicData><texPath>Apparel/General/BlackHighCollarCapeletBandFlaredDress/BlackHighCollarCapeletBandFlaredDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackHighCollarCapeletBandFlaredDress/BlackHighCollarCapeletBandFlaredDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackKimonoSleeveAquaPinkGradientIdolDress</defName>
+    <label>black kimono sleeve aqua pink gradient idol dress</label>
+    <graphicData><texPath>Apparel/General/BlackKimonoSleeveAquaPinkGradientIdolDress/BlackKimonoSleeveAquaPinkGradientIdolDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackKimonoSleeveAquaPinkGradientIdolDress/BlackKimonoSleeveAquaPinkGradientIdolDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLaceBoleroGreyTieredJumperDressSet</defName>
+    <label>black lace bolero grey tiered jumper dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLaceBoleroGreyTieredJumperDressSet/BlackLaceBoleroGreyTieredJumperDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLaceBoleroGreyTieredJumperDressSet/BlackLaceBoleroGreyTieredJumperDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLaceBoleroWhiteRuffleTieredSkirtSet</defName>
+    <label>black lace bolero white ruffle tiered skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLaceBoleroWhiteRuffleTieredSkirtSet/BlackLaceBoleroWhiteRuffleTieredSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLaceBoleroWhiteRuffleTieredSkirtSet/BlackLaceBoleroWhiteRuffleTieredSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLaceJacketWineTieredRuffleDressSet</defName>
+    <label>black lace jacket wine tiered ruffle dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLaceJacketWineTieredRuffleDressSet/BlackLaceJacketWineTieredRuffleDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLaceJacketWineTieredRuffleDressSet/BlackLaceJacketWineTieredRuffleDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLongCoatAquaBustierMiniSkirtSet</defName>
+    <label>black long coat aqua bustier mini skirt set</label>
+    <graphicData><texPath>Apparel/General/BlackLongCoatAquaBustierMiniSkirtSet/BlackLongCoatAquaBustierMiniSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackLongCoatAquaBustierMiniSkirtSet/BlackLongCoatAquaBustierMiniSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackMaidButterflyCorsetDress</defName>
+    <label>black maid butterfly corset dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackMaidButterflyCorsetDress/BlackMaidButterflyCorsetDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackMaidButterflyCorsetDress/BlackMaidButterflyCorsetDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPolkaDotPianoWhiteBoleroDressSet</defName>
+    <label>black polka dot piano white bolero dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackPolkaDotPianoWhiteBoleroDressSet/BlackPolkaDotPianoWhiteBoleroDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackPolkaDotPianoWhiteBoleroDressSet/BlackPolkaDotPianoWhiteBoleroDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

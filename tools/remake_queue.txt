@@ -8,3 +8,4 @@ clothing	BeigeStripedNecktie
 clothing	BlackBeadedPendantChoker
 clothing	BlackBowGoldBroochRibbonTie
 clothing	BlackGlossyStraplessWhiteFrillApronMaidDress
+clothing	BlackOffShoulderRedBowWhiteFrillDress
