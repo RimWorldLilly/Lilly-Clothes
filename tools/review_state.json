@@ -610,7 +610,27 @@
   "PalePinkFurCollarBowButtonFlaredCoatDress",
   "PalePinkFuzzyOffShoulderPearlStrapBowPleatedDress",
   "PalePinkLaceCapeCollarBowCoatDress",
-  "PalePinkOffShoulderBowWrapRibKnitDress"
+  "PalePinkOffShoulderBowWrapRibKnitDress",
+  "PalePinkOffShoulderFurTrimCardiganDress",
+  "PalePinkOffShoulderRoseRibKnitPlaidRuffleSkirtSet",
+  "PinkBlazerGreyPlaidSkirtUniform",
+  "PinkBowCowlKnitJumperDressSet",
+  "PinkBrownArgyleBowKnitDress",
+  "PinkCapeletWhiteCollarStripedBowDress",
+  "PinkCardiganCreamBowJacquardDressSet",
+  "PinkCatFaceCollarBowSweaterWhiteRuffleSkirtSet",
+  "PinkCollarRibbonWhiteApronMaidDress",
+  "PinkFurCollarCapeletDoubleBreastedCoatDress",
+  "PinkFurCollarCapeletLongCoatDress",
+  "PinkFurCuffBeltCoatDress",
+  "PinkLongSleeveWhiteApronHeartMaidDress",
+  "PinkOffShoulderBowCableKnitBlackPleatedSkirtSet",
+  "PinkOffShoulderCardiganWhitePleatedSkirtSet",
+  "PinkOffShoulderLayeredRuffleWhiteFrillDress",
+  "PinkOffShoulderNavyCorsetWhiteApronMaidDress",
+  "PinkOffShoulderSailorCollarBlueRuffleDress",
+  "PinkOffShoulderWhiteApronBowMaidDress",
+  "PinkSailorBunnyEarWhiteSkirtDress"
  ],
  "failed": [],
  "remake": [
@@ -708,6 +728,16 @@
    "name": "PalePinkCapeletFurCollarBowCoatDress",
    "kind": "clothing",
    "time": 1798356830.0381067
+  },
+  {
+   "name": "PinkCableKnitChainHalterMiniDress",
+   "kind": "clothing",
+   "time": 1798357159.8508587
+  },
+  {
+   "name": "PinkOffShoulderWhiteBowApronFlapMaidDress",
+   "kind": "clothing",
+   "time": 1798357864.2850196
   }
  ],
  "instructions": [
@@ -890,6 +920,18 @@
    "kind": "clothing",
    "text": "측면 팔 구멍나있어",
    "time": 1798356911.2167914
+  },
+  {
+   "name": "PinkBalloonSleeveFloralSkirtSet",
+   "kind": "clothing",
+   "text": "잘못 잘랐어",
+   "time": 1798357115.2501311
+  },
+  {
+   "name": "PinkOffShoulderCableKnitSweater",
+   "kind": "clothing",
+   "text": "흰색으로 변경",
+   "time": 1798357797.287384
   }
  ],
  "history": [
@@ -19824,6 +19866,296 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798356947.3009331
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkOffShoulderFurTrimCardiganDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkOffShoulderFurTrimCardiganDress",
+    "docs\\previews\\clothing\\PalePinkOffShoulderFurTrimCardiganDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357093.142158
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkOffShoulderRoseRibKnitPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkOffShoulderRoseRibKnitPlaidRuffleSkirtSet",
+    "docs\\previews\\clothing\\PalePinkOffShoulderRoseRibKnitPlaidRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357102.4169872
+  },
+  {
+   "action": "instruction",
+   "name": "PinkBalloonSleeveFloralSkirtSet",
+   "kind": "clothing",
+   "text": "잘못 잘랐어",
+   "was_failed": false,
+   "time": 1798357115.2501326
+  },
+  {
+   "action": "pass",
+   "name": "PinkBlazerGreyPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBlazerGreyPlaidSkirtUniform",
+    "docs\\previews\\clothing\\PinkBlazerGreyPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357121.9157684
+  },
+  {
+   "action": "pass",
+   "name": "PinkBowCowlKnitJumperDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBowCowlKnitJumperDressSet",
+    "docs\\previews\\clothing\\PinkBowCowlKnitJumperDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357146.5350928
+  },
+  {
+   "action": "pass",
+   "name": "PinkBrownArgyleBowKnitDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBrownArgyleBowKnitDress",
+    "docs\\previews\\clothing\\PinkBrownArgyleBowKnitDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357157.9492154
+  },
+  {
+   "action": "remake",
+   "name": "PinkCableKnitChainHalterMiniDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798357159.8508604
+  },
+  {
+   "action": "pass",
+   "name": "PinkCapeletWhiteCollarStripedBowDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCapeletWhiteCollarStripedBowDress",
+    "docs\\previews\\clothing\\PinkCapeletWhiteCollarStripedBowDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357165.3808234
+  },
+  {
+   "action": "pass",
+   "name": "PinkCardiganCreamBowJacquardDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCardiganCreamBowJacquardDressSet",
+    "docs\\previews\\clothing\\PinkCardiganCreamBowJacquardDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357192.766294
+  },
+  {
+   "action": "pass",
+   "name": "PinkCatFaceCollarBowSweaterWhiteRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCatFaceCollarBowSweaterWhiteRuffleSkirtSet",
+    "docs\\previews\\clothing\\PinkCatFaceCollarBowSweaterWhiteRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357201.3933644
+  },
+  {
+   "action": "pass",
+   "name": "PinkCollarRibbonWhiteApronMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCollarRibbonWhiteApronMaidDress",
+    "docs\\previews\\clothing\\PinkCollarRibbonWhiteApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357659.420306
+  },
+  {
+   "action": "pass",
+   "name": "PinkFurCollarCapeletDoubleBreastedCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFurCollarCapeletDoubleBreastedCoatDress",
+    "docs\\previews\\clothing\\PinkFurCollarCapeletDoubleBreastedCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357674.803085
+  },
+  {
+   "action": "pass",
+   "name": "PinkFurCollarCapeletLongCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFurCollarCapeletLongCoatDress",
+    "docs\\previews\\clothing\\PinkFurCollarCapeletLongCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357688.483168
+  },
+  {
+   "action": "pass",
+   "name": "PinkFurCuffBeltCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFurCuffBeltCoatDress",
+    "docs\\previews\\clothing\\PinkFurCuffBeltCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357717.9235535
+  },
+  {
+   "action": "pass",
+   "name": "PinkLongSleeveWhiteApronHeartMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkLongSleeveWhiteApronHeartMaidDress",
+    "docs\\previews\\clothing\\PinkLongSleeveWhiteApronHeartMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357731.2601862
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderBowCableKnitBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderBowCableKnitBlackPleatedSkirtSet",
+    "docs\\previews\\clothing\\PinkOffShoulderBowCableKnitBlackPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357743.0634255
+  },
+  {
+   "action": "instruction",
+   "name": "PinkOffShoulderCableKnitSweater",
+   "kind": "clothing",
+   "text": "흰색으로 변경",
+   "was_failed": false,
+   "time": 1798357797.287386
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderCardiganWhitePleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderCardiganWhitePleatedSkirtSet",
+    "docs\\previews\\clothing\\PinkOffShoulderCardiganWhitePleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357822.831887
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderLayeredRuffleWhiteFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderLayeredRuffleWhiteFrillDress",
+    "docs\\previews\\clothing\\PinkOffShoulderLayeredRuffleWhiteFrillDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357839.6740162
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderNavyCorsetWhiteApronMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderNavyCorsetWhiteApronMaidDress",
+    "docs\\previews\\clothing\\PinkOffShoulderNavyCorsetWhiteApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357846.6973665
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderSailorCollarBlueRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderSailorCollarBlueRuffleDress",
+    "docs\\previews\\clothing\\PinkOffShoulderSailorCollarBlueRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357848.696463
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderWhiteApronBowMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderWhiteApronBowMaidDress",
+    "docs\\previews\\clothing\\PinkOffShoulderWhiteApronBowMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357858.6148772
+  },
+  {
+   "action": "remake",
+   "name": "PinkOffShoulderWhiteBowApronFlapMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798357864.285021
+  },
+  {
+   "action": "pass",
+   "name": "PinkSailorBunnyEarWhiteSkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkSailorBunnyEarWhiteSkirtDress",
+    "docs\\previews\\clothing\\PinkSailorBunnyEarWhiteSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798357904.3754654
   }
  ],
  "coord_done": [

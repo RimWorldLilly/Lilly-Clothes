@@ -32,3 +32,5 @@ clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress	팔 제거해
 clothing	PaleBlueOffShoulderBellSleeveSashLongGown	측면 치마가 기우임 가정 안함
 clothing	PalePinkDoubleButtonCorsetWhiteRuffleDress	소매가 아니고 숄이야
 clothing	PalePinkHalterBlackBowBubbleHemDress	측면 팔 구멍나있어
+clothing	PinkBalloonSleeveFloralSkirtSet	잘못 잘랐어
+clothing	PinkOffShoulderCableKnitSweater	흰색으로 변경

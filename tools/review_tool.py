@@ -1339,6 +1339,8 @@ class Transform:
     angle은 기울기(도). 양수 = 시계 방향(D), 음수 = 반시계 방향(A).
     측면(east) 방향축을 맞출 때 쓴다.
     """
+    shear_comp_default = False  # G로 켜면 다음 항목에도 계속 유지
+
     def __init__(self):
         self.dx = 0
         self.dy = 0
@@ -1346,7 +1348,7 @@ class Transform:
         self.sy = 1.0
         self.angle = 0.0
         self.shear = 0.0  # 비틀기(전단): y에 비례해 x 이동
-        self.shear_comp = False  # 비틀기 자동 회전보정 (G 키 / 버튼)
+        self.shear_comp = Transform.shear_comp_default
         self.flip = False  # 좌우 반전 (H 키 / 버튼)
         self.flip_y = False  # 상하 반전 (Shift+H / 버튼)
 
@@ -3001,6 +3003,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             state["mode"] = "move"
         targets = edit_targets()
         value = not targets[0].shear_comp
+        Transform.shear_comp_default = value
         for t in targets:
             t.shear_comp = value
         refresh(f"{edit_scope_label()} 비틀기 회전보정 "
@@ -3772,6 +3775,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                         + ("켜짐" if value else "꺼짐"))
         elif key == "g":
             value = not t.shear_comp
+            Transform.shear_comp_default = value
             for tt in edit_targets():
                 tt.shear_comp = value
             refresh(f"{edit_scope_label()} 비틀기 회전보정 "
@@ -3870,6 +3874,14 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         win.after(1000, poll_external_state)
 
     win.bind("<Key>", on_key)
+
+    def on_window_focus_in(event):
+        # 편집창이 다시 활성화되면 영문키로 전환 (단축키가 한글 모드에
+        # 막히지 않게). 자식 위젯 포커스 이동에는 반응하지 않는다.
+        if str(event.widget) == str(win):
+            win.after(50, lambda: switch_to_english_input(win))
+
+    win.bind("<FocusIn>", on_window_focus_in)
     win.after(1000, poll_external_state)
     win.focus_force()
     win.after(100, win.focus_force)
