@@ -476,12 +476,13 @@
 
 ## Random Apparel add-on integration
 
-- Random apparel runtime code, its ThingDef, source pool, item component, and worn-graphic patch are owned by the separate repository Lilly Random Apparel (PackageId: Lilly.RandomApparel).
+- Random apparel ThingDefs (including the abstract apparel base), stats, apparel layer, storage category, dedicated tailoring workbench, implied recipes, source pool, item component, and worn-graphic patch are owned by Lilly Random Apparel (PackageId: Lilly.RandomApparel).
+- Lilly-Clothes owns no random apparel Def or workbench, and its Framework preset targets must only include apparel whose ModContentPack is this mod's own Content.
 - The legacy fields RandomTextureSourceDefNames and RandomTextureSourceDefsInitialized remain serialized only so the add-on can migrate settings from older Lilly-Clothes ModSettings. Do not initialize or edit the pool in this repository.
 - The random apparel ThingDef keeps the legacy DefName LillyClothes_RandomTextureApparel so saved item references remain valid when the add-on is installed.
 - The add-on keeps the item Scribe keys lillyRandomTextureSourceDefName and lillyRandomTexturePath. Do not change them without a migration.
-- The Framework host exposes the add-on's UI through the public EquipmentSettingsTab custom-tab API using reflection. Do not add a hard project reference to the random apparel assembly or modify Lilly Framework for this consumer-specific integration.
-- The add-on's source pool manager is shown as a tab in the Lilly-Clothes Apparel Preset Manager. Its preview body type and direction controls share one top row and refresh the full tile grid. These preview selections must not change the random source pool or saved appearance of existing items.
+- The Framework host exposes only the add-on's texture-pool UI as an optional custom tab. It reflects RandomApparelSettingsTabProvider.DrawPanel(Rect) and wraps that method in a host-owned EquipmentSettingsTab. The add-on assembly must not reference Lilly Framework or this repository at compile time.
+- When the add-on is installed, its source-pool manager may appear as a tab in the Lilly-Clothes Apparel Preset Manager. Its body-type dropdown and direction buttons share one top row and refresh the full tile grid. The tab only shares this UI: it must not apply Lilly-Clothes presets, mutate random apparel stats, or change the add-on's crafting Defs and Bills.
 
 ## Remove all Lilly-Clothes recipe Bills
 
