@@ -527,4 +527,48 @@
       <wornGraphicPath>Apparel/General/BlackBearBlueEyeHairpin/BlackBearBlueEyeHairpin</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackChokerPurpleGemPendant</defName>
+    <label>black choker purple gem pendant</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackChokerPurpleGemPendant/BlackChokerPurpleGemPendant</texPath></graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackChokerPurpleGemPendant/BlackChokerPurpleGemPendant</wornGraphicPath>
+      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
+      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackColdShoulderWhiteLaceSleeveSideLaceUpDress</defName>
+    <label>black cold-shoulder white lace sleeve side lace-up dress</label>
+    <graphicData><texPath>Apparel/General/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackGiantBowCrossPendantRibbonTie</defName>
+    <label>black giant bow cross pendant ribbon tie</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackGiantBowCrossPendantRibbonTie/BlackGiantBowCrossPendantRibbonTie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackGiantBowCrossPendantRibbonTie/BlackGiantBowCrossPendantRibbonTie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackKimonoSleeveMaidDress</defName>
+    <label>black kimono sleeve maid dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackKimonoSleeveMaidDress/BlackKimonoSleeveMaidDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackKimonoSleeveMaidDress/BlackKimonoSleeveMaidDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLacePinkPurpleCraneKimonoDress</defName>
+    <label>black lace pink purple crane kimono dress</label>
+    <graphicData><texPath>Apparel/General/BlackLacePinkPurpleCraneKimonoDress/BlackLacePinkPurpleCraneKimonoDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackLacePinkPurpleCraneKimonoDress/BlackLacePinkPurpleCraneKimonoDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

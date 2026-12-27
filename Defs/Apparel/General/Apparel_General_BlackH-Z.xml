@@ -771,4 +771,14 @@
       <wornGraphicPath>Apparel/General/BlackSideBowHeadband/BlackSideBowHeadband</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderWhiteBowPlaidSkirtSet</defName>
+    <label>black off-shoulder white bow plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackOffShoulderWhiteBowPlaidSkirtSet/BlackOffShoulderWhiteBowPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackOffShoulderWhiteBowPlaidSkirtSet/BlackOffShoulderWhiteBowPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

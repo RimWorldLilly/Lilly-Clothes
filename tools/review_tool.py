@@ -34,7 +34,7 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            기록된 지시는 처리 후
            py -3 tools\review_tool.py --clear-instruction <이름> 으로
            판정 큐에 되돌린다. Z로 지시 기록도 복원할 수 있다.
-  Tab      샘플 헤어(Matriarch) 표시/숨김 토글. 옷은 샘플 헤어를
+  E        샘플 헤어(Matriarch) 표시/숨김 토글. (Tab도 동작) 옷은 샘플 헤어를
            옷 위에, 모자는 샘플 헤어 위에 그려서 보여준다. 헤어 항목
            판정 때는 후보 헤어 자체를 숨겼다 보여준다. 샘플 헤어는
            화면 합성에만 쓰고 저장되는 프리뷰에는 넣지 않는다.
@@ -2801,7 +2801,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
              "instruction_dialog": False,
-             "show_hair": True,   # Tab으로 샘플 헤어 표시/숨김
+             "show_hair": True,   # E로 샘플 헤어 표시/숨김
              "coord": None,       # 좌표 보정 모드 {cands, index}
              "layer_filter": None,  # 레이어 필터 (None=전체)
              "all_dirs": False,  # ` 키: 3방향 동시 편집
@@ -3067,7 +3067,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
-        ("common", "[공통] 1/2/3 정/후/측면 선택 · Tab 샘플 헤어 표시/숨김 · "
+        ("common", "[공통] 1/2/3 정/후/측면 선택 · E 샘플 헤어 표시/숨김 · "
                    "R 다시 만들기 · Q 지시 입력(처리 후 다음) · "
                    "O 설정(해시 크기/검사 거리/헤어·바디 투명도)"),
     ]
@@ -3471,9 +3471,21 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         key = event.keysym.lower()
         if getattr(event, "char", "") in ("+", "-"):
             key = "plus" if event.char == "+" else "minus"
+        # 숫자 키 정규화: 키패드(KP_1 등)·한글 입력기·Shift 상태에서도
+        # 0/1/2/3이 먹게 char와 Windows 가상키 코드로도 판정한다.
+        _char = getattr(event, "char", "")
+        _kc = getattr(event, "keycode", None)
+        if _char in ("0", "1", "2", "3"):
+            key = _char
+        elif key in ("kp_0", "kp_1", "kp_2", "kp_3"):
+            key = key[-1]
+        elif _kc in (48, 49, 50, 51):        # 상단 숫자열 0~3
+            key = str(_kc - 48)
+        elif _kc in (96, 97, 98, 99):        # 키패드 0~3
+            key = str(_kc - 96)
         shift = bool(event.state & 0x0001)
         item = current()
-        if key == "tab":
+        if key in ("e", "tab"):
             # 샘플 헤어 표시/숨김 (헤어 항목이면 후보 헤어 자체).
             # 포커스 이동으로 새지 않게 break로 막는다.
             state["show_hair"] = not state["show_hair"]

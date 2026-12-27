@@ -2,21 +2,3 @@
 # 아래 지시를 처리한 뒤, 아래 명령으로 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-instruction <이름>
 # 형식: 종류<TAB>이름<TAB>지시
-clothing	GreyOffShoulderBeltSweaterSet	하의는 제거해
-clothing	IvoryOffShoulderDrapedFoldBackBowMermaidGown	몸통이 너무 작아
-clothing	LavenderStraplessRuffleTrainDetachedSleeveDress	림월드 몸통에 어울리게 다시
-clothing	NavyBlazerBowTieLongSkirtSheerTrainUniform	림월드는 다리를 안그리니, 그에맞게 치마도 조정해서 그려
-clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress	팔 제거해
-clothing	PaleBlueOffShoulderBellSleeveSashLongGown	측면 치마가 기우임 가정 안함
-clothing	PalePinkDoubleButtonCorsetWhiteRuffleDress	소매가 아니고 숄이야
-clothing	PalePinkHalterBlackBowBubbleHemDress	측면 팔 구멍나있어
-clothing	PinkBalloonSleeveFloralSkirtSet	잘못 잘랐어
-clothing	PinkOffShoulderCableKnitSweater	흰색으로 변경
-headwear	AquaWhiteFlowerBowHat	이미지의 모자는 기울어져있어
-headwear	AquaWhiteLilyMiniHat	이미지의 모자는 기울어져있음
-clothing	PurpleAquaGradientIdolDress	보라색 버전과 파랑색 버전을 따로 만들어야지 분리해서 다시해
-clothing	RedOffShoulderWhiteFrillDetachedSleeveDress	눈아파
-clothing	WhiteBlouseWineBowNavyPleatedSkirtUniform	팔　빼
-hair	AhogeLongWaveHair	정후면 아래가 너무 벌어졌어
-hair	BluntBangsFlipTwinFrontLockHair	측면 눈 가림
-clothing	WhiteHalterRuffleCollarBlouseDenimShortsSet	바지를　치마로　바꿔

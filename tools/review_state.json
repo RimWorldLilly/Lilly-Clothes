@@ -682,261 +682,48 @@
   "WhiteFurShawlCollarBeltFlaredCoatDress",
   "WhiteFurTrimCapeletBowCuffCoatDress",
   "WhiteHalfZipHoodieBrownPlaidSkirtSet",
-  "WhiteHalterBowOrganzaLayeredTrapezeDress"
+  "WhiteHalterBowOrganzaLayeredTrapezeDress",
+  "AquaGradientIdolDress",
+  "BlackBowGoldBroochRibbonTie",
+  "BlackBuckleChoker",
+  "BlackChokerPurpleGemPendant",
+  "BlackChokerRoundPendantNecklace",
+  "BlackColdShoulderWhiteLaceSleeveSideLaceUpDress",
+  "BlackGiantBowCrossPendantRibbonTie",
+  "BlackGoldPendantChoker",
+  "BlackKimonoSleeveMaidDress",
+  "BlackLacePinkPurpleCraneKimonoDress",
+  "BlackOffShoulderWhiteBowPlaidSkirtSet"
  ],
  "failed": [],
  "remake": [
   {
-   "name": "BaroquePearlChoker",
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
    "kind": "clothing",
-   "time": 1798344554.7694814
+   "time": 1798378247.8944814
   },
   {
-   "name": "BeigeStripedNecktie",
+   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
    "kind": "clothing",
-   "time": 1798344599.0013537
+   "time": 1798378253.525941
   },
   {
-   "name": "BlackBeadedPendantChoker",
+   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
    "kind": "clothing",
-   "time": 1798344714.741881
-  },
-  {
-   "name": "BlackBowGoldBroochRibbonTie",
-   "kind": "clothing",
-   "time": 1798344924.044428
-  },
-  {
-   "name": "BlackGlossyStraplessWhiteFrillApronMaidDress",
-   "kind": "clothing",
-   "time": 1798348175.3476768
+   "time": 1798378260.2618818
   },
   {
    "name": "BlackOffShoulderRedBowWhiteFrillDress",
    "kind": "clothing",
-   "time": 1798348961.3750021
+   "time": 1798378263.6141324
   },
   {
-   "name": "WhiteOffShoulderBlackRibbonTieSleeveBlouse",
+   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
    "kind": "clothing",
-   "time": 1798352808.9734075
-  },
-  {
-   "name": "BlackMiniSkirt",
-   "kind": "clothing",
-   "time": 1798353060.5767388
-  },
-  {
-   "name": "DenimShorts",
-   "kind": "clothing",
-   "time": 1798353082.4891887
-  },
-  {
-   "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
-   "kind": "clothing",
-   "time": 1798354569.022448
-  },
-  {
-   "name": "IvoryOffShoulderGiantBackBowMermaidGown",
-   "kind": "clothing",
-   "time": 1798355523.9879353
-  },
-  {
-   "name": "LightBlueStraplessBackBowSlitGown",
-   "kind": "clothing",
-   "time": 1798355603.564733
-  },
-  {
-   "name": "NavyGreyFurCollarCapeletCoatDress",
-   "kind": "clothing",
-   "time": 1798355917.9214005
-  },
-  {
-   "name": "NavyOffShoulderWhiteNeckerchiefSailorDress",
-   "kind": "clothing",
-   "time": 1798356030.2429035
-  },
-  {
-   "name": "NavyPinstripeWhiteYokeDoubleButtonLongDress",
-   "kind": "clothing",
-   "time": 1798356043.1951258
-  },
-  {
-   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
-   "kind": "clothing",
-   "time": 1798356066.1230888
-  },
-  {
-   "name": "NavyStraplessWhiteApronBlueBackBowMaidDress",
-   "kind": "clothing",
-   "time": 1798356070.099557
-  },
-  {
-   "name": "NavyWitchSailorDress",
-   "kind": "clothing",
-   "time": 1798356150.6042624
-  },
-  {
-   "name": "PalePinkCapeletFurCollarBowCoatDress",
-   "kind": "clothing",
-   "time": 1798356830.0381067
-  },
-  {
-   "name": "PinkCableKnitChainHalterMiniDress",
-   "kind": "clothing",
-   "time": 1798357159.8508587
-  },
-  {
-   "name": "PinkOffShoulderWhiteBowApronFlapMaidDress",
-   "kind": "clothing",
-   "time": 1798357864.2850196
-  },
-  {
-   "name": "RedOffShoulderWhiteFurApronMaidDress",
-   "kind": "clothing",
-   "time": 1798359478.435826
-  },
-  {
-   "name": "RedStraplessFrillBowMiniDress",
-   "kind": "clothing",
-   "time": 1798359501.2681906
-  },
-  {
-   "name": "RedVelvetFurTrimLaceUpCorsetTulleSkirtDress",
-   "kind": "clothing",
-   "time": 1798359510.1723773
-  },
-  {
-   "name": "SkyBlueStraplessCorsetWhiteApronMaidDress",
-   "kind": "clothing",
-   "time": 1798360844.7432654
-  },
-  {
-   "name": "WhiteBlueTrimStraplessDress",
-   "kind": "clothing",
-   "time": 1798361647.9381945
-  },
-  {
-   "name": "AhogeSideBraidLongHair",
-   "kind": "hair",
-   "time": 1798362764.258107
-  },
-  {
-   "name": "AhogeSideFlipLowTwinTailHair",
-   "kind": "hair",
-   "time": 1798362766.258165
+   "time": 1798378314.3114476
   }
  ],
- "instructions": [
-  {
-   "name": "GreyOffShoulderBeltSweaterSet",
-   "kind": "clothing",
-   "text": "하의는 제거해",
-   "time": 1798355394.2928271
-  },
-  {
-   "name": "IvoryOffShoulderDrapedFoldBackBowMermaidGown",
-   "kind": "clothing",
-   "text": "몸통이 너무 작아",
-   "time": 1798355516.9349499
-  },
-  {
-   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
-   "kind": "clothing",
-   "text": "림월드 몸통에 어울리게 다시",
-   "time": 1798355576.6465735
-  },
-  {
-   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
-   "kind": "clothing",
-   "text": "림월드는 다리를 안그리니, 그에맞게 치마도 조정해서 그려",
-   "time": 1798355905.0926924
-  },
-  {
-   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
-   "kind": "clothing",
-   "text": "팔 제거해",
-   "time": 1798355965.4871423
-  },
-  {
-   "name": "PaleBlueOffShoulderBellSleeveSashLongGown",
-   "kind": "clothing",
-   "text": "측면 치마가 기우임 가정 안함",
-   "time": 1798356208.2461267
-  },
-  {
-   "name": "PalePinkDoubleButtonCorsetWhiteRuffleDress",
-   "kind": "clothing",
-   "text": "소매가 아니고 숄이야",
-   "time": 1798356862.4332247
-  },
-  {
-   "name": "PalePinkHalterBlackBowBubbleHemDress",
-   "kind": "clothing",
-   "text": "측면 팔 구멍나있어",
-   "time": 1798356911.2167914
-  },
-  {
-   "name": "PinkBalloonSleeveFloralSkirtSet",
-   "kind": "clothing",
-   "text": "잘못 잘랐어",
-   "time": 1798357115.2501311
-  },
-  {
-   "name": "PinkOffShoulderCableKnitSweater",
-   "kind": "clothing",
-   "text": "흰색으로 변경",
-   "time": 1798357797.287384
-  },
-  {
-   "name": "AquaWhiteFlowerBowHat",
-   "kind": "headwear",
-   "text": "이미지의 모자는 기울어져있어",
-   "time": 1798358433.1448193
-  },
-  {
-   "name": "AquaWhiteLilyMiniHat",
-   "kind": "headwear",
-   "text": "이미지의 모자는 기울어져있음",
-   "time": 1798358447.766293
-  },
-  {
-   "name": "PurpleAquaGradientIdolDress",
-   "kind": "clothing",
-   "text": "보라색 버전과 파랑색 버전을 따로 만들어야지 분리해서 다시해",
-   "time": 1798359376.9339921
-  },
-  {
-   "name": "RedOffShoulderWhiteFrillDetachedSleeveDress",
-   "kind": "clothing",
-   "text": "눈아파",
-   "time": 1798359473.2220972
-  },
-  {
-   "name": "WhiteBlouseWineBowNavyPleatedSkirtUniform",
-   "kind": "clothing",
-   "text": "팔　빼",
-   "time": 1798360966.0188642
-  },
-  {
-   "name": "AhogeLongWaveHair",
-   "kind": "hair",
-   "text": "정후면 아래가 너무 벌어졌어",
-   "time": 1798362760.8133454
-  },
-  {
-   "name": "BluntBangsFlipTwinFrontLockHair",
-   "kind": "hair",
-   "text": "측면 눈 가림",
-   "time": 1798362808.9966948
-  },
-  {
-   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
-   "kind": "clothing",
-   "text": "바지를　치마로　바꿔",
-   "time": 1798363249.704179
-  }
- ],
+ "instructions": [],
  "history": [
   {
    "action": "remake",
@@ -20980,6 +20767,280 @@
    "text": "바지를　치마로　바꿔",
    "was_failed": false,
    "time": 1798363249.7041805
+  },
+  {
+   "action": "pass",
+   "name": "AquaGradientIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\AquaGradientIdolDress",
+    "docs\\previews\\clothing\\AquaGradientIdolDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375727.4777825
+  },
+  {
+   "action": "delete",
+   "name": "BaroquePearlChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-214851_BaroquePearlChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BaroquePearlChoker",
+    "docs\\previews\\clothing\\BaroquePearlChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BaroquePearlChoker.xml"
+   ],
+   "injected": {},
+   "time": 1798375731.7878463
+  },
+  {
+   "action": "instruction",
+   "name": "BeigeStripedNecktie",
+   "kind": "clothing",
+   "text": "넥타이 인데 후면은 안그리는게 맞지. 빈 이미지로 교체",
+   "was_failed": false,
+   "time": 1798375757.4960237
+  },
+  {
+   "action": "delete",
+   "name": "BlackBeadedPendantChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-214919_BlackBeadedPendantChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBeadedPendantChoker",
+    "docs\\previews\\clothing\\BlackBeadedPendantChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BlackBeadedPendantChoker.xml"
+   ],
+   "injected": {},
+   "time": 1798375759.6604428
+  },
+  {
+   "action": "pass",
+   "name": "BlackBowGoldBroochRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBowGoldBroochRibbonTie",
+    "docs\\previews\\clothing\\BlackBowGoldBroochRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375790.0438325
+  },
+  {
+   "action": "pass",
+   "name": "BlackBuckleChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBuckleChoker",
+    "docs\\previews\\clothing\\BlackBuckleChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375822.7543182
+  },
+  {
+   "action": "pass",
+   "name": "BlackChokerPurpleGemPendant",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackChokerPurpleGemPendant",
+    "docs\\previews\\clothing\\BlackChokerPurpleGemPendant.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375828.7328289
+  },
+  {
+   "action": "pass",
+   "name": "BlackChokerRoundPendantNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackChokerRoundPendantNecklace",
+    "docs\\previews\\clothing\\BlackChokerRoundPendantNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375841.1143317
+  },
+  {
+   "action": "pass",
+   "name": "BlackColdShoulderWhiteLaceSleeveSideLaceUpDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackColdShoulderWhiteLaceSleeveSideLaceUpDress",
+    "docs\\previews\\clothing\\BlackColdShoulderWhiteLaceSleeveSideLaceUpDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375849.363566
+  },
+  {
+   "action": "pass",
+   "name": "BlackGiantBowCrossPendantRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGiantBowCrossPendantRibbonTie",
+    "docs\\previews\\clothing\\BlackGiantBowCrossPendantRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375877.9543028
+  },
+  {
+   "action": "delete",
+   "name": "BlackGlossyStraplessPencilNavyJacketDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-215127_BlackGlossyStraplessPencilNavyJacketDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGlossyStraplessPencilNavyJacketDress",
+    "docs\\previews\\clothing\\BlackGlossyStraplessPencilNavyJacketDress.png",
+    "Defs\\Apparel\\General\\Apparel_BlackGlossyStraplessPencilNavyJacketDress.xml"
+   ],
+   "injected": {},
+   "time": 1798375887.447701
+  },
+  {
+   "action": "delete",
+   "name": "BlackGlossyStraplessWhiteFrillApronMaidDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-215129_BlackGlossyStraplessWhiteFrillApronMaidDress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGlossyStraplessWhiteFrillApronMaidDress",
+    "docs\\previews\\clothing\\BlackGlossyStraplessWhiteFrillApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_BlackGlossyStraplessWhiteFrillApronMaidDress.xml"
+   ],
+   "injected": {},
+   "time": 1798375889.0535834
+  },
+  {
+   "action": "pass",
+   "name": "BlackGoldPendantChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGoldPendantChoker",
+    "docs\\previews\\clothing\\BlackGoldPendantChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375910.0083804
+  },
+  {
+   "action": "delete",
+   "name": "BlackGoldTealGemChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261227-215152_BlackGoldTealGemChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGoldTealGemChoker",
+    "docs\\previews\\clothing\\BlackGoldTealGemChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BlackGoldTealGemChoker.xml"
+   ],
+   "injected": {},
+   "time": 1798375912.0625746
+  },
+  {
+   "action": "pass",
+   "name": "BlackKimonoSleeveMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackKimonoSleeveMaidDress",
+    "docs\\previews\\clothing\\BlackKimonoSleeveMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798375926.6024802
+  },
+  {
+   "action": "pass",
+   "name": "BlackLacePinkPurpleCraneKimonoDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLacePinkPurpleCraneKimonoDress",
+    "docs\\previews\\clothing\\BlackLacePinkPurpleCraneKimonoDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798378243.974102
+  },
+  {
+   "action": "remake",
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798378247.8944838
+  },
+  {
+   "action": "remake",
+   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798378253.5259428
+  },
+  {
+   "action": "remake",
+   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798378260.2618837
+  },
+  {
+   "action": "remake",
+   "name": "BlackOffShoulderRedBowWhiteFrillDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798378263.6141343
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderWhiteBowPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderWhiteBowPlaidSkirtSet",
+    "docs\\previews\\clothing\\BlackOffShoulderWhiteBowPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798378278.2952795
+  },
+  {
+   "action": "instruction",
+   "name": "BlackStraplessRedPlaidSkirtCoatSet",
+   "kind": "clothing",
+   "text": "후면이　외투인데，외투가　안쪽　의류에　가려짐",
+   "was_failed": false,
+   "time": 1798378312.2410018
+  },
+  {
+   "action": "remake",
+   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798378314.311449
   }
  ],
  "coord_done": [
