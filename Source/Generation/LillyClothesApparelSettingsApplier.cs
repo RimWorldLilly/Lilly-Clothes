@@ -17,6 +17,27 @@ internal static class LillyClothesApparelSettingsApplier
     private static readonly FieldInfo RecipePremultipliedSmallIngredients =
         typeof(RecipeDef).GetField("premultipliedSmallIngredients", BindingFlags.Instance | BindingFlags.NonPublic);
 
+    private const string RandomApparelDefName = "LillyClothes_RandomTextureApparel";
+    private const string RandomApparelPackageId = "Lilly.RandomApparel";
+
+    private static bool IsOwnedLillyClothesApparel(ThingDef def, ModContentPack content)
+    {
+        return def?.apparel != null
+            && content != null
+            && def.modContentPack == content
+            && !string.Equals(def.defName, RandomApparelDefName, StringComparison.Ordinal)
+            && !string.Equals(def.modContentPack?.PackageId,
+                RandomApparelPackageId, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsForeignRandomApparel(ThingDef def)
+    {
+        return def != null
+            && (string.Equals(def.defName, RandomApparelDefName, StringComparison.Ordinal)
+                || string.Equals(def.modContentPack?.PackageId,
+                    RandomApparelPackageId, StringComparison.OrdinalIgnoreCase));
+    }
+
     public static int Apply(LillyClothesSettings settings, ModContentPack content, out int updatedRecipeCount)
     {
         updatedRecipeCount = 0;
@@ -30,7 +51,7 @@ internal static class LillyClothesApparelSettingsApplier
         settings.EnsureTargetAssignments(content);
 
         List<ThingDef> apparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(def => def != null && def.apparel != null && def.modContentPack == content)
+            .Where(def => IsOwnedLillyClothesApparel(def, content))
             .ToList();
 
         int updatedApparelCount = 0;
@@ -89,8 +110,8 @@ internal static class LillyClothesApparelSettingsApplier
         }
 
         List<ThingDef> apparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(def => def != null && def.apparel != null
-                && def.recipeMaker != null && def.modContentPack == content).ToList();
+            .Where(def => IsOwnedLillyClothesApparel(def, content)
+                && def.recipeMaker != null).ToList();
         if (apparelDefs.Count == 0) return 0;
 
         HashSet<string> currentNames = new(apparelDefs.Select(def => def.defName), StringComparer.Ordinal);
@@ -114,8 +135,8 @@ internal static class LillyClothesApparelSettingsApplier
             .Where(recipe => recipe != null && recipe.modContentPack == content
                 && recipe.recipeUsers != null && recipe.recipeUsers.Contains(workbench)
                 && recipe.products != null
-                && recipe.products.Any(product => product != null && product.thingDef != null
-                    && product.thingDef.apparel != null && product.thingDef.modContentPack == content))
+                && recipe.products.Any(product =>
+                    IsOwnedLillyClothesApparel(product?.thingDef, content)))
             .ToList();
 
         if (Current.Game?.Maps != null)
@@ -172,8 +193,8 @@ internal static class LillyClothesApparelSettingsApplier
 
         settings.EnsureDefaults();
         List<ThingDef> apparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(def => def != null && def.apparel != null
-                && def.recipeMaker != null && def.modContentPack == content)
+            .Where(def => IsOwnedLillyClothesApparel(def, content)
+                && def.recipeMaker != null)
             .ToList();
         if (apparelDefs.Count == 0)
             return;
@@ -199,11 +220,10 @@ internal static class LillyClothesApparelSettingsApplier
                 recipe != null
                 && recipe.products != null
                 && recipe.products.Any(product =>
-                    product?.thingDef?.apparel != null
-                    && product.thingDef.modContentPack == content)
+                    IsOwnedLillyClothesApparel(product?.thingDef, content))
                 && !recipe.products.Any(product =>
                     product?.thingDef?.apparel != null
-                    && product.thingDef.modContentPack != content)));
+                    && !IsOwnedLillyClothesApparel(product.thingDef, content)));
 
         if (Current.Game?.Maps != null)
         {
@@ -267,10 +287,8 @@ internal static class LillyClothesApparelSettingsApplier
 
         settings.EnsureDefaults();
         List<ThingDef> apparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(def => def != null
-                && def.apparel != null
-                && def.recipeMaker != null
-                && def.modContentPack == content)
+            .Where(def => IsOwnedLillyClothesApparel(def, content)
+                && def.recipeMaker != null)
             .ToList();
         if (apparelDefs.Count == 0)
             return true;
@@ -285,8 +303,8 @@ internal static class LillyClothesApparelSettingsApplier
                 recipe != null
                 && recipe.modContentPack == content
                 && recipe.products != null
-                && recipe.products.Any(product => product?.thingDef?.apparel != null
-                    && product.thingDef.modContentPack == content)));
+                && recipe.products.Any(product =>
+                    IsOwnedLillyClothesApparel(product?.thingDef, content))));
 
         List<RecipeDef> activeRecipes = ownedRecipes
             .Where(recipe => recipe.recipeUsers == null || recipe.recipeUsers.Contains(table.def))
@@ -866,7 +884,7 @@ internal static class LillyClothesApparelSettingsApplier
         int updatedCount = 0;
         foreach (ThingDef apparelDef in apparelDefs)
         {
-            if (apparelDef?.recipeMaker == null)
+            if (apparelDef?.recipeMaker == null || IsForeignRandomApparel(apparelDef))
             {
                 continue;
             }

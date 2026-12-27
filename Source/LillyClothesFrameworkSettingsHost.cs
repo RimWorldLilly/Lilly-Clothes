@@ -11,7 +11,8 @@ using Verse;
 
 namespace Lilly.Clothes;
 
-internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPresetHostBase
+internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPresetHostBase,
+    IEquipmentSettingsWorktableFilter
 {
     private readonly LillyClothesMod mod;
     private readonly Dictionary<ThingDef, List<CompProperties>> originalColorableComponents = new();
@@ -33,7 +34,51 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
 
     public override IEnumerable<ThingDef> GetTargets() =>
         DefDatabase<ThingDef>.AllDefsListForReading.Where(def =>
-            def != null && def.apparel != null && def.modContentPack == Content);
+            def != null && def.apparel != null && def.modContentPack == Content
+                && !IsRandomApparelDef(def));
+
+    public bool IsWorktableAllowed(ThingDef worktable)
+    {
+        return worktable != null
+            && !string.Equals(worktable.defName, "LillyRandomApparel_TailoringBench",
+                StringComparison.Ordinal)
+            && !string.Equals(worktable.modContentPack?.PackageId, "Lilly.RandomApparel",
+                StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsRandomApparelDef(ThingDef def)
+    {
+        return def != null
+            && (string.Equals(def.defName, "LillyClothes_RandomTextureApparel",
+                    StringComparison.Ordinal)
+                || string.Equals(def.modContentPack?.PackageId, "Lilly.RandomApparel",
+                    StringComparison.OrdinalIgnoreCase));
+    }
+
+    private bool RemoveForeignWorktablesFromPresets()
+    {
+        PresetLibrary.EnsureDefaults();
+        bool changed = false;
+        foreach (EquipmentPresetDefinition preset in PresetLibrary.Presets)
+        {
+            List<string> names = preset?.Profile?.RecipeUserDefNames;
+            if (names == null)
+                continue;
+
+            int removed = names.RemoveAll(name =>
+            {
+                if (string.Equals(name, "LillyRandomApparel_TailoringBench",
+                    StringComparison.Ordinal))
+                    return true;
+                ThingDef table = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                return table != null
+                    && string.Equals(table.modContentPack?.PackageId, "Lilly.RandomApparel",
+                        StringComparison.OrdinalIgnoreCase);
+            });
+            changed |= removed > 0;
+        }
+        return changed;
+    }
 
     public override IEnumerable<EquipmentSettingsTab> GetCustomTabs()
     {
@@ -74,8 +119,11 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
     public override void ApplyTargets(IReadOnlyList<ThingDef> targets)
     {
         List<ThingDef> selected = (targets ?? new List<ThingDef>())
-            .Where(def => def != null && def.apparel != null && def.modContentPack == Content)
+            .Where(def => def != null && def.apparel != null && def.modContentPack == Content
+                && !IsRandomApparelDef(def))
             .Distinct().ToList();
+
+        bool removedForeignWorktables = RemoveForeignWorktablesFromPresets();
 
         foreach (ThingDef def in selected)
             CaptureOriginalColorableComponents(def);
@@ -104,6 +152,8 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         }
 
         EquipmentSettingsApplier.RefreshSharedCaches(selected);
+        if (removedForeignWorktables)
+            mod.WriteSettings();
     }
 
     private void CaptureOriginalColorableComponents(ThingDef def)
