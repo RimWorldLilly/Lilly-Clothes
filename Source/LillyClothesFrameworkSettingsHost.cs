@@ -15,8 +15,6 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
 {
     private readonly LillyClothesMod mod;
     private readonly Dictionary<ThingDef, List<CompProperties>> originalColorableComponents = new();
-    private const string RandomApparelPackageId = "Lilly.RandomApparel";
-    private const string RandomApparelDefName = "LillyClothes_RandomTextureApparel";
     private static bool customTabsLoaded;
     private static List<EquipmentSettingsTab> randomApparelTabs = new();
 
@@ -34,7 +32,8 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         EquipmentSettingsFeatures.Apparel | EquipmentSettingsFeatures.ApparelAppearance;
 
     public override IEnumerable<ThingDef> GetTargets() =>
-        DefDatabase<ThingDef>.AllDefsListForReading.Where(IsSupportedTarget);
+        DefDatabase<ThingDef>.AllDefsListForReading.Where(def =>
+            def != null && def.apparel != null && def.modContentPack == Content);
 
     public override IEnumerable<EquipmentSettingsTab> GetCustomTabs()
     {
@@ -47,10 +46,21 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
                     .Select(assembly => assembly.GetType(
                         "Lilly.RandomApparel.RandomApparelSettingsTabProvider", false))
                     .FirstOrDefault(type => type != null);
-                MethodInfo createTabs = providerType?.GetMethod(
-                    "CreateTabs", BindingFlags.Public | BindingFlags.Static);
-                if (createTabs?.Invoke(null, null) is IEnumerable<EquipmentSettingsTab> tabs)
-                    randomApparelTabs = tabs.Where(tab => tab != null).ToList();
+                MethodInfo drawPanel = providerType?.GetMethod(
+                    "DrawPanel", BindingFlags.Public | BindingFlags.Static);
+                if (drawPanel != null)
+                {
+                    randomApparelTabs = new List<EquipmentSettingsTab>
+                    {
+                        new EquipmentSettingsTab(
+                            "LillyRandomApparel_TexturePool",
+                            "LillyRandomApparel_TabTitle".Translate(),
+                            (rect, context) => drawPanel.Invoke(null, new object[] { rect }),
+                            EquipmentSettingsTabPlacement.After,
+                            EquipmentSettingsTabIds.ApparelAppearance,
+                            1)
+                    };
+                }
             }
             catch (Exception exception)
             {
@@ -61,22 +71,10 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         return randomApparelTabs;
     }
 
-    private bool IsSupportedTarget(ThingDef def)
-    {
-        if (def?.apparel == null)
-            return false;
-        if (def.modContentPack == Content)
-            return true;
-
-        return def.defName == RandomApparelDefName
-            && string.Equals(def.modContentPack?.PackageId, RandomApparelPackageId,
-                StringComparison.OrdinalIgnoreCase);
-    }
-
     public override void ApplyTargets(IReadOnlyList<ThingDef> targets)
     {
         List<ThingDef> selected = (targets ?? new List<ThingDef>())
-            .Where(IsSupportedTarget)
+            .Where(def => def != null && def.apparel != null && def.modContentPack == Content)
             .Distinct().ToList();
 
         foreach (ThingDef def in selected)
