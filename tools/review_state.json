@@ -492,7 +492,27 @@
   "BlackSailorCollarWhitePanelPleatedDress",
   "BlackSailorStripeCreamBlouseJumperDress",
   "BlackStraplessTealGradientShawlDress",
-  "BlackVNeckSweaterCreamShirtPleatedSkirtSet"
+  "BlackVNeckSweaterCreamShirtPleatedSkirtSet",
+  "BlackWhiteApronBigBowTieredFrillMaidDress",
+  "BlackWhiteFurShawlRoseBroochFlaredDress",
+  "BlackWhiteHalterFrillApronMaidDress",
+  "BlackWhiteLaceTieredGothicDress",
+  "BlackWhiteOffShoulderCorsetApronMaidDress",
+  "BlackWhitePointedCollarCuffHemDress",
+  "BlackWhitePointedLaceCollarPuffSleeveGothicDress",
+  "BlackWhiteSailorRedBowUniform",
+  "BlackWhiteWideSleeveLaceUpApronLongMaidDress",
+  "BlueColdShoulderButterflySkirtDress",
+  "BlueDenimBigBowJumperDressSet",
+  "BlushPinkLaceBowTulleDress",
+  "BrownBlazerPlaidSkirtUniform",
+  "BrownCrestBlazerTiePlaidSkirtUniform",
+  "BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet",
+  "CamelCrestBlazerTiePlaidPleatedSkirtUniform",
+  "CamelDoubleBreastedBowBackCoatDress",
+  "CharcoalOffShoulderBowKnitStripedRuffleDress",
+  "CharcoalOffShoulderSweaterPlaidSkirtSet",
+  "CreamBigBowTieredLongDress"
  ],
  "failed": [],
  "remake": [
@@ -17682,6 +17702,266 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798349385.6300178
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteApronBigBowTieredFrillMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteApronBigBowTieredFrillMaidDress",
+    "docs\\previews\\clothing\\BlackWhiteApronBigBowTieredFrillMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350206.4452305
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteFurShawlRoseBroochFlaredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteFurShawlRoseBroochFlaredDress",
+    "docs\\previews\\clothing\\BlackWhiteFurShawlRoseBroochFlaredDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350212.667655
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteHalterFrillApronMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteHalterFrillApronMaidDress",
+    "docs\\previews\\clothing\\BlackWhiteHalterFrillApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350215.902928
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteLaceTieredGothicDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteLaceTieredGothicDress",
+    "docs\\previews\\clothing\\BlackWhiteLaceTieredGothicDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350223.3035955
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteOffShoulderCorsetApronMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteOffShoulderCorsetApronMaidDress",
+    "docs\\previews\\clothing\\BlackWhiteOffShoulderCorsetApronMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350230.3376265
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhitePointedCollarCuffHemDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhitePointedCollarCuffHemDress",
+    "docs\\previews\\clothing\\BlackWhitePointedCollarCuffHemDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350241.6360946
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhitePointedLaceCollarPuffSleeveGothicDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhitePointedLaceCollarPuffSleeveGothicDress",
+    "docs\\previews\\clothing\\BlackWhitePointedLaceCollarPuffSleeveGothicDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350253.3365989
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteSailorRedBowUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteSailorRedBowUniform",
+    "docs\\previews\\clothing\\BlackWhiteSailorRedBowUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350270.7332973
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteWideSleeveLaceUpApronLongMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteWideSleeveLaceUpApronLongMaidDress",
+    "docs\\previews\\clothing\\BlackWhiteWideSleeveLaceUpApronLongMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350277.5727646
+  },
+  {
+   "action": "pass",
+   "name": "BlueColdShoulderButterflySkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueColdShoulderButterflySkirtDress",
+    "docs\\previews\\clothing\\BlueColdShoulderButterflySkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350303.5587966
+  },
+  {
+   "action": "pass",
+   "name": "BlueDenimBigBowJumperDressSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueDenimBigBowJumperDressSet",
+    "docs\\previews\\clothing\\BlueDenimBigBowJumperDressSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350309.6344223
+  },
+  {
+   "action": "pass",
+   "name": "BlushPinkLaceBowTulleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlushPinkLaceBowTulleDress",
+    "docs\\previews\\clothing\\BlushPinkLaceBowTulleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350320.376937
+  },
+  {
+   "action": "pass",
+   "name": "BrownBlazerPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownBlazerPlaidSkirtUniform",
+    "docs\\previews\\clothing\\BrownBlazerPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350342.5833337
+  },
+  {
+   "action": "pass",
+   "name": "BrownCrestBlazerTiePlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownCrestBlazerTiePlaidSkirtUniform",
+    "docs\\previews\\clothing\\BrownCrestBlazerTiePlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350360.548697
+  },
+  {
+   "action": "pass",
+   "name": "BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet",
+    "docs\\previews\\clothing\\BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350372.6407642
+  },
+  {
+   "action": "pass",
+   "name": "CamelCrestBlazerTiePlaidPleatedSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CamelCrestBlazerTiePlaidPleatedSkirtUniform",
+    "docs\\previews\\clothing\\CamelCrestBlazerTiePlaidPleatedSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350384.6637876
+  },
+  {
+   "action": "pass",
+   "name": "CamelDoubleBreastedBowBackCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CamelDoubleBreastedBowBackCoatDress",
+    "docs\\previews\\clothing\\CamelDoubleBreastedBowBackCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350392.3132985
+  },
+  {
+   "action": "pass",
+   "name": "CharcoalOffShoulderBowKnitStripedRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CharcoalOffShoulderBowKnitStripedRuffleDress",
+    "docs\\previews\\clothing\\CharcoalOffShoulderBowKnitStripedRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350401.068091
+  },
+  {
+   "action": "pass",
+   "name": "CharcoalOffShoulderSweaterPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CharcoalOffShoulderSweaterPlaidSkirtSet",
+    "docs\\previews\\clothing\\CharcoalOffShoulderSweaterPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350415.774052
+  },
+  {
+   "action": "pass",
+   "name": "CreamBigBowTieredLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBigBowTieredLongDress",
+    "docs\\previews\\clothing\\CreamBigBowTieredLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798350436.1050158
   }
  ],
  "coord_done": [

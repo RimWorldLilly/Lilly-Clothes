@@ -2736,6 +2736,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
              "show_hair": True,   # Tab으로 샘플 헤어 표시/숨김
              "coord": None,       # 좌표 보정 모드 {cands, index}
              "layer_filter": None,  # 레이어 필터 (None=전체)
+             "all_dirs": False,  # ` 키: 3방향 동시 편집
              "settings": settings}
 
     win = tk.Tk()
@@ -2902,10 +2903,19 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                              anchor="w")
     original_name.pack(fill="x")
     # 사이즈 조절 버튼: 선택 방향 전체/가로/세로 + 전 방향 전체
+    def edit_targets():
+        """편집 대상 변환값 목록. ` 토글이 켜지면 3방향 전부."""
+        if state.get("all_dirs"):
+            return [state["transforms"][d] for d in DIRS]
+        return [state["transforms"][state["dir"]]]
+
+    def edit_scope_label():
+        return "전 방향" if state.get("all_dirs") else DIR_LABEL[state["dir"]]
+
     def adjust_size(axis, delta, all_dirs=False):
         if state["mode"] == "judge":
             state["mode"] = "move"
-        dirs = DIRS if all_dirs else [state["dir"]]
+        dirs = DIRS if (all_dirs or state.get("all_dirs")) else [state["dir"]]
         for d in dirs:
             t = state["transforms"][d]
             if axis in ("both", "x"):
@@ -2937,10 +2947,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     def toggle_flip():
         if state["mode"] == "judge":
             state["mode"] = "move"
-        t = state["transforms"][state["dir"]]
-        t.flip = not t.flip
-        refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
-                + ("켜짐" if t.flip else "꺼짐"))
+        targets = edit_targets()
+        value = not targets[0].flip
+        for t in targets:
+            t.flip = value
+        refresh(f"{edit_scope_label()} 좌우 반전 "
+                + ("켜짐" if value else "꺼짐"))
         win.focus_force()
 
     tk.Button(size_button_frame, text="좌우 반전(H)",
@@ -2950,10 +2962,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     def toggle_flip_y():
         if state["mode"] == "judge":
             state["mode"] = "move"
-        t = state["transforms"][state["dir"]]
-        t.flip_y = not t.flip_y
-        refresh(f"{DIR_LABEL[state['dir']]} 상하 반전 "
-                + ("켜짐" if t.flip_y else "꺼짐"))
+        targets = edit_targets()
+        value = not targets[0].flip_y
+        for t in targets:
+            t.flip_y = value
+        refresh(f"{edit_scope_label()} 상하 반전 "
+                + ("켜짐" if value else "꺼짐"))
         win.focus_force()
 
     tk.Button(size_button_frame, text="상하 반전(Shift+H)",
@@ -2963,10 +2977,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     def toggle_shear_comp():
         if state["mode"] == "judge":
             state["mode"] = "move"
-        t = state["transforms"][state["dir"]]
-        t.shear_comp = not t.shear_comp
-        refresh(f"{DIR_LABEL[state['dir']]} 비틀기 회전보정 "
-                + ("켜짐" if t.shear_comp else "꺼짐"))
+        targets = edit_targets()
+        value = not targets[0].shear_comp
+        for t in targets:
+            t.shear_comp = value
+        refresh(f"{edit_scope_label()} 비틀기 회전보정 "
+                + ("켜짐" if value else "꺼짐"))
         win.focus_force()
 
     tk.Button(size_button_frame, text="비틀기 회전보정(G)",
@@ -2978,7 +2994,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
         ("move", "[편집-이동] 방향키 이동 · A/D 기울기(정/후/측면, A 반시계/D 시계, "
                  "Shift 5°) · X 사이즈 조정 모드 · "
-                 "H 좌우 반전 · Shift+H 상하 반전 · V/B 비틀기 · G 회전보정 · W 반영 · S 반영+통과 · ESC 판정"),
+                 "` 3방향 동시 · H 좌우 반전 · Shift+H 상하 반전 · V/B 비틀기 · G 회전보정 · W 반영 · S 반영+통과 · ESC 판정"),
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
@@ -3114,7 +3130,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         refresh_layer_counts()
         status.config(
             fg=mode_colors[state["mode"]],
-            text=f"모드: {mode} · 선택: {DIR_LABEL[state['dir']]}"
+            text=f"모드: {mode} · 선택: "
+                 f"{'전 방향 동시(3방향)' if state.get('all_dirs') else DIR_LABEL[state['dir']]}"
                  f" · 제작 시간 {creation_time_text(root, item.name)}"
                  f" · 샘플 헤어 {'표시' if state['show_hair'] else '숨김'}"
                  f" · 헤어 투명도 "
@@ -3123,7 +3140,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                  f"{(1 - state['settings']['body_opacity']):.0%}"
                  + (f" · {msg}" if msg else ""))
         for d in DIRS:
-            selected = d == state["dir"]
+            selected = state.get("all_dirs") or d == state["dir"]
             adjust_labels[d].config(
                 text=(f"{'▶ ' if selected else ''}{DIR_LABEL[d]}\n"
                       f"{state['transforms'][d].describe_compact(d == 'east')}"),
@@ -3146,11 +3163,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         photo["img"] = ImageTk.PhotoImage(img)
         canvas.delete("all")
         canvas.create_image(0, 0, anchor="nw", image=photo["img"])
-        x = DIRS.index(state["dir"]) * 192
-        for y in (0, 288):
-            canvas.create_rectangle(x + 1, y + 1, x + 191, y + 287,
-                                    outline=mode_colors[state["mode"]],
-                                    width=2)
+        sel_dirs = DIRS if state.get("all_dirs") else [state["dir"]]
+        for d in sel_dirs:
+            x = DIRS.index(d) * 192
+            for y in (0, 288):
+                canvas.create_rectangle(x + 1, y + 1, x + 191, y + 287,
+                                        outline=mode_colors[state["mode"]],
+                                        width=2)
         canvas.create_line(0, 288, 576, 288, fill="#22242c", width=2)
         refresh_original(item)
 
@@ -3158,6 +3177,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         state["transforms"] = {d: Transform() for d in DIRS}
         state["mode"] = "move"
         state["dir"] = "south"
+        state["all_dirs"] = False
 
     def advance(msg=""):
         # 판정된 항목은 큐에서 빼고 같은 자리(다음 항목)를 보여준다
@@ -3388,6 +3408,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             state["show_hair"] = not state["show_hair"]
             refresh("샘플 헤어 표시" if state["show_hair"]
                     else "샘플 헤어 숨김")
+            return "break"
+        if key in ("grave", "quoteleft") or getattr(event, "char", "") == "`":
+            state["all_dirs"] = not state.get("all_dirs")
+            if state["mode"] == "judge":
+                state["mode"] = "move"
+            refresh("3방향 동시 편집 켜짐" if state["all_dirs"]
+                    else f"선택 방향만 편집 ({DIR_LABEL[state['dir']]})")
             return "break"
         if state.get("coord") and key in ("w", "s", "n", "r", "escape", "delete", "prior", "next", "z"):
             item = current()
@@ -3670,9 +3697,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             delta = 0.05 if shift else 0.01
             if key in ("minus", "underscore", "kp_subtract"):
                 delta = -delta
-            t.sx = max(0.1, min(3.0, t.sx + delta))
-            t.sy = max(0.1, min(3.0, t.sy + delta))
-            refresh(f"크기 {t.sx:.0%} x {t.sy:.0%}")
+            for tt in edit_targets():
+                tt.sx = max(0.1, min(3.0, tt.sx + delta))
+                tt.sy = max(0.1, min(3.0, tt.sy + delta))
+            refresh(f"{edit_scope_label()} 크기 {t.sx:.0%} x {t.sy:.0%}")
             return
         if key == "s":
             # 편집 반영(W) 후 바로 통과(S): bak -> 본 폴더 이동, 다음 항목
@@ -3708,41 +3736,50 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         elif key == "h":
             # 반전 토글 (선택 방향만). H 좌우, Shift+H 상하.
             if shift:
-                t.flip_y = not t.flip_y
-                refresh(f"{DIR_LABEL[state['dir']]} 상하 반전 "
-                        + ("켜짐" if t.flip_y else "꺼짐"))
+                value = not t.flip_y
+                for tt in edit_targets():
+                    tt.flip_y = value
+                refresh(f"{edit_scope_label()} 상하 반전 "
+                        + ("켜짐" if value else "꺼짐"))
             else:
-                t.flip = not t.flip
-                refresh(f"{DIR_LABEL[state['dir']]} 좌우 반전 "
-                        + ("켜짐" if t.flip else "꺼짐"))
+                value = not t.flip
+                for tt in edit_targets():
+                    tt.flip = value
+                refresh(f"{edit_scope_label()} 좌우 반전 "
+                        + ("켜짐" if value else "꺼짐"))
         elif key == "g":
-            t.shear_comp = not t.shear_comp
-            refresh(f"{DIR_LABEL[state['dir']]} 비틀기 회전보정 "
-                    + ("켜짐" if t.shear_comp else "꺼짐"))
+            value = not t.shear_comp
+            for tt in edit_targets():
+                tt.shear_comp = value
+            refresh(f"{edit_scope_label()} 비틀기 회전보정 "
+                    + ("켜짐" if value else "꺼짐"))
         elif key in ("v", "b"):
             step = 0.10 if shift else 0.02
-            t.shear = max(-1.0, min(1.0, t.shear + (step if key == "b" else -step)))
-            refresh(f"비틀기 {t.shear:+.2f}")
+            for tt in edit_targets():
+                tt.shear = max(-1.0, min(1.0, tt.shear + (step if key == "b" else -step)))
+            refresh(f"{edit_scope_label()} 비틀기 {t.shear:+.2f}")
         elif key in ("a", "d"):
             # 기울기: 정/후/측면 모두 선택 방향에 적용.
             # A 반시계 / D 시계, Shift면 5도씩.
             # 판정 모드의 D(삭제)와 달리 편집 모드에서만 동작한다.
             step = 5.0 if shift else 1.0
-            t.angle = max(-45.0, min(45.0,
-                                     t.angle + (step if key == "d"
-                                                else -step)))
-            refresh(f"{DIR_LABEL[state['dir']]} 기울기 {t.angle:+g}° "
+            for tt in edit_targets():
+                tt.angle = max(-45.0, min(45.0,
+                                          tt.angle + (step if key == "d"
+                                                      else -step)))
+            refresh(f"{edit_scope_label()} 기울기 {t.angle:+g}° "
                     f"({'시계' if t.angle > 0 else '반시계' if t.angle < 0 else '없음'})")
         elif shift and key in ("left", "right", "up", "down"):
             # Shift+방향키: 사이즈 모드에서도 상하좌우 이동 조정 (1px)
-            if key == "left":
-                t.dx -= 1
-            elif key == "right":
-                t.dx += 1
-            elif key == "up":
-                t.dy -= 1
-            else:
-                t.dy += 1
+            for tt in edit_targets():
+                if key == "left":
+                    tt.dx -= 1
+                elif key == "right":
+                    tt.dx += 1
+                elif key == "up":
+                    tt.dy -= 1
+                else:
+                    tt.dy += 1
             refresh()
         elif key == "escape":
             state["mode"] = "move"
@@ -3758,30 +3795,32 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh("반영: " + (", ".join(DIR_LABEL[d] for d in changed)
                                 if changed else "변경 없음"))
         elif state["mode"] == "move":
-            if key == "left":
-                t.dx -= 1
-            elif key == "right":
-                t.dx += 1
-            elif key == "up":
-                t.dy -= 1
-            elif key == "down":
-                t.dy += 1
-            else:
+            if key not in ("left", "right", "up", "down"):
                 return
+            for tt in edit_targets():
+                if key == "left":
+                    tt.dx -= 1
+                elif key == "right":
+                    tt.dx += 1
+                elif key == "up":
+                    tt.dy -= 1
+                else:
+                    tt.dy += 1
             refresh()
         elif state["mode"] == "size":
             # 가로 방향키 = 가로 크기, 세로 방향키 = 세로 크기
-            if key == "left":
-                t.sx = max(0.1, t.sx - 0.01)
-            elif key == "right":
-                t.sx = min(3.0, t.sx + 0.01)
-            elif key == "down":
-                t.sy = max(0.1, t.sy - 0.01)
-            elif key == "up":
-                t.sy = min(3.0, t.sy + 0.01)
-            else:
+            if key not in ("left", "right", "down", "up"):
                 return
-            refresh(f"크기 가로 {t.sx:.0%} x 세로 {t.sy:.0%}")
+            for tt in edit_targets():
+                if key == "left":
+                    tt.sx = max(0.1, tt.sx - 0.01)
+                elif key == "right":
+                    tt.sx = min(3.0, tt.sx + 0.01)
+                elif key == "down":
+                    tt.sy = max(0.1, tt.sy - 0.01)
+                else:
+                    tt.sy = min(3.0, tt.sy + 0.01)
+            refresh(f"{edit_scope_label()} 크기 가로 {t.sx:.0%} x 세로 {t.sy:.0%}")
 
     def poll_external_state():
         # 외부에서 큐를 비웠으면 판정 큐를 다시 만든다 (현재 항목 유지)

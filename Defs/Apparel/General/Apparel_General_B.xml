@@ -575,4 +575,56 @@
       <wornGraphicPath>Apparel/General/BlackVNeckSweaterCreamShirtPleatedSkirtSet/BlackVNeckSweaterCreamShirtPleatedSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlueColdShoulderButterflySkirtDress</defName>
+    <label>blue cold shoulder butterfly skirt dress</label>
+    <graphicData><texPath>Apparel/General/BlueColdShoulderButterflySkirtDress/BlueColdShoulderButterflySkirtDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlueColdShoulderButterflySkirtDress/BlueColdShoulderButterflySkirtDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlueDenimBigBowJumperDressSet</defName>
+    <label>blue denim big bow jumper dress set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueDenimBigBowJumperDressSet/BlueDenimBigBowJumperDressSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlueDenimBigBowJumperDressSet/BlueDenimBigBowJumperDressSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlushPinkLaceBowTulleDress</defName>
+    <label>blush pink lace bow tulle dress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlushPinkLaceBowTulleDress/BlushPinkLaceBowTulleDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlushPinkLaceBowTulleDress/BlushPinkLaceBowTulleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BrownBlazerPlaidSkirtUniform</defName>
+    <label>brown blazer plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/BrownBlazerPlaidSkirtUniform/BrownBlazerPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BrownBlazerPlaidSkirtUniform/BrownBlazerPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BrownCrestBlazerTiePlaidSkirtUniform</defName>
+    <label>brown crest blazer tie plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/BrownCrestBlazerTiePlaidSkirtUniform/BrownCrestBlazerTiePlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BrownCrestBlazerTiePlaidSkirtUniform/BrownCrestBlazerTiePlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet</defName>
+    <label>brown plaid fur hood cape pinstripe bow lace skirt set</label>
+    <graphicData><texPath>Apparel/General/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

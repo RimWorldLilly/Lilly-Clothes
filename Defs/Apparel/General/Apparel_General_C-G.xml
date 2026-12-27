@@ -531,4 +531,54 @@
       <wornGraphicPath>Apparel/General/CreamFuzzyBowSweaterLaceShortsSet/CreamFuzzyBowSweaterLaceShortsSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CamelCrestBlazerTiePlaidPleatedSkirtUniform</defName>
+    <label>camel crest blazer tie plaid pleated skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/CamelCrestBlazerTiePlaidPleatedSkirtUniform/CamelCrestBlazerTiePlaidPleatedSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CamelCrestBlazerTiePlaidPleatedSkirtUniform/CamelCrestBlazerTiePlaidPleatedSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CamelDoubleBreastedBowBackCoatDress</defName>
+    <label>camel double-breasted bow-back coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/CamelDoubleBreastedBowBackCoatDress/CamelDoubleBreastedBowBackCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CamelDoubleBreastedBowBackCoatDress/CamelDoubleBreastedBowBackCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CharcoalOffShoulderBowKnitStripedRuffleDress</defName>
+    <label>charcoal off-shoulder bow knit striped ruffle dress</label>
+    <graphicData>
+      <texPath>Apparel/General/CharcoalOffShoulderBowKnitStripedRuffleDress/CharcoalOffShoulderBowKnitStripedRuffleDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CharcoalOffShoulderBowKnitStripedRuffleDress/CharcoalOffShoulderBowKnitStripedRuffleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CharcoalOffShoulderSweaterPlaidSkirtSet</defName>
+    <label>charcoal off-shoulder sweater plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/CharcoalOffShoulderSweaterPlaidSkirtSet/CharcoalOffShoulderSweaterPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CharcoalOffShoulderSweaterPlaidSkirtSet/CharcoalOffShoulderSweaterPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamBigBowTieredLongDress</defName>
+    <label>cream big bow tiered long dress</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamBigBowTieredLongDress/CreamBigBowTieredLongDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamBigBowTieredLongDress/CreamBigBowTieredLongDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

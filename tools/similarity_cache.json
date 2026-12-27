@@ -50484,6 +50484,1686 @@
      0.2602
     ]
    }
+  },
+  "8/clothing/BlackVNeckSweaterCreamShirtPleatedSkirtSet/south": {
+   "mtime_ns": 1798318622058378000,
+   "size": 17502,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d86968e4d",
+     "0028142869694d0e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5345,
+     0.1437,
+     0.3218
+    ]
+   }
+  },
+  "8/clothing/BlackVNeckSweaterCreamShirtPleatedSkirtSet/north": {
+   "mtime_ns": 1798318622060378500,
+   "size": 15429,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d8e968e4d",
+     "0020143271694d0e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5852,
+     0.1307,
+     0.2841
+    ]
+   }
+  },
+  "8/clothing/BlackVNeckSweaterCreamShirtPleatedSkirtSet/east": {
+   "mtime_ns": 1798349385563242000,
+   "size": 16127,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d9d9a0c",
+     "00300ca43262aa9a"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5512,
+     0.1575,
+     0.2913
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteApronBigBowTieredFrillMaidDress/south": {
+   "mtime_ns": 1798336539455083100,
+   "size": 27169,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0e8e0e",
+     "00280428b24d4d96"
+    ],
+    "hist": [
+     0.0,
+     0.0132,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0263,
+     0.2171,
+     0.7434
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteApronBigBowTieredFrillMaidDress/north": {
+   "mtime_ns": 1798336539448120000,
+   "size": 21266,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d4d0e8e0e",
+     "00281432b271328e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0513,
+     0.0705,
+     0.8782
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteApronBigBowTieredFrillMaidDress/east": {
+   "mtime_ns": 1798350206380852600,
+   "size": 24442,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d0d9d0d0d",
+     "000004b262652498"
+    ],
+    "hist": [
+     0.0,
+     0.0072,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1014,
+     0.1304,
+     0.7609
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteHalterFrillApronMaidDress/south": {
+   "mtime_ns": 1798335560908693900,
+   "size": 22802,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0000004d4d8e8e0e",
+     "00100cb2aa4d4d96"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2089,
+     0.2532,
+     0.538
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteHalterFrillApronMaidDress/north": {
+   "mtime_ns": 1798335560917848100,
+   "size": 16900,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08000c4d4d8e8e0e",
+     "000830b22a697116"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2883,
+     0.0245,
+     0.6871
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteHalterFrillApronMaidDress/east": {
+   "mtime_ns": 1798335560929473700,
+   "size": 17182,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08000c4d4d8d9d18",
+     "100834b2b4656408"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3333,
+     0.075,
+     0.5917
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteFurShawlRoseBroochFlaredDress/south": {
+   "mtime_ns": 1798325505574302100,
+   "size": 24451,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0c004d0e8e8e8e0c",
+     "000068544db2b271"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2979,
+     0.1862,
+     0.516
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteFurShawlRoseBroochFlaredDress/north": {
+   "mtime_ns": 1798325505583325400,
+   "size": 20870,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0c004d0e8e8e8e0c",
+     "0000684d4db2b271"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3883,
+     0.2872,
+     0.3245
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteFurShawlRoseBroochFlaredDress/east": {
+   "mtime_ns": 1798350212585316600,
+   "size": 24596,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08044a0d4e8d0d0d",
+     "00245a4da47252f2"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4182,
+     0.2606,
+     0.3212
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteLaceTieredGothicDress/south": {
+   "mtime_ns": 1798334643778448500,
+   "size": 30194,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800084d0f8e8e0e",
+     "00100caa2869718e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0121,
+     0.2727,
+     0.0303,
+     0.0,
+     0.0,
+     0.0,
+     0.297,
+     0.0606,
+     0.3273
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteLaceTieredGothicDress/north": {
+   "mtime_ns": 1798334643775191100,
+   "size": 26294,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800084d4d8e8e0e",
+     "00100cb23271718e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1257,
+     0.1856,
+     0.018,
+     0.0,
+     0.0,
+     0.0,
+     0.3533,
+     0.0659,
+     0.2515
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteLaceTieredGothicDress/east": {
+   "mtime_ns": 1798350223231056400,
+   "size": 26400,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800084d4d9d0d0d",
+     "001008b4b262729c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0426,
+     0.2199,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3191,
+     0.1064,
+     0.3121
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteOffShoulderCorsetApronMaidDress/south": {
+   "mtime_ns": 1798337228577893500,
+   "size": 26237,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800144d0e860e4c",
+     "0008324d6929aa54"
+    ],
+    "hist": [
+     0.1242,
+     0.0261,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0065,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1242,
+     0.268,
+     0.451
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteOffShoulderCorsetApronMaidDress/north": {
+   "mtime_ns": 1798337228573894100,
+   "size": 24107,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800144d8e8e8e4d",
+     "000814b27169aa04"
+    ],
+    "hist": [
+     0.1886,
+     0.0057,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0171,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2171,
+     0.0343,
+     0.5371
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteOffShoulderCorsetApronMaidDress/east": {
+   "mtime_ns": 1798350230263928300,
+   "size": 24888,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800284d0d1a1a1a",
+     "00041ab425646498"
+    ],
+    "hist": [
+     0.2329,
+     0.0205,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0068,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1986,
+     0.0822,
+     0.4589
+    ]
+   }
+  },
+  "8/clothing/BlackWhitePointedCollarCuffHemDress/south": {
+   "mtime_ns": 1798339392885274100,
+   "size": 15172,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000a0096868e8e8e",
+     "0008b24d69b2710e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5934,
+     0.1374,
+     0.2692
+    ]
+   }
+  },
+  "8/clothing/BlackWhitePointedCollarCuffHemDress/north": {
+   "mtime_ns": 1798339392897053700,
+   "size": 11855,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0816080e868e8e8e",
+     "00300e6971b2718e"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6848,
+     0.1087,
+     0.2065
+    ]
+   }
+  },
+  "8/clothing/BlackWhitePointedCollarCuffHemDress/east": {
+   "mtime_ns": 1798350241562618500,
+   "size": 14291,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d991a1a",
+     "003048b4b2627498"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6423,
+     0.1057,
+     0.252
+    ]
+   }
+  },
+  "8/clothing/BlackWhitePointedLaceCollarPuffSleeveGothicDress/south": {
+   "mtime_ns": 1798350253245371400,
+   "size": 16766,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08000c4d4d8e0e4d",
+     "00083228b2b27132"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2945,
+     0.0137,
+     0.6918
+    ]
+   }
+  },
+  "8/clothing/BlackWhitePointedLaceCollarPuffSleeveGothicDress/north": {
+   "mtime_ns": 1798338515047858400,
+   "size": 16586,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08000c0e8e968e0d",
+     "00300c6971716932"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3111,
+     0.0056,
+     0.6833
+    ]
+   }
+  },
+  "8/clothing/BlackWhitePointedLaceCollarPuffSleeveGothicDress/east": {
+   "mtime_ns": 1798350253257386000,
+   "size": 16616,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800084d8d1d0d9c",
+     "000830b232e2c262"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.446,
+     0.0072,
+     0.5468
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteSailorRedBowUniform/south": {
+   "mtime_ns": 1798312532460629800,
+   "size": 21583,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d8e8e0e4d",
+     "002814286971b232"
+    ],
+    "hist": [
+     0.0719,
+     0.0261,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0327,
+     0.6275,
+     0.0392,
+     0.2026
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteSailorRedBowUniform/north": {
+   "mtime_ns": 1798312532465641100,
+   "size": 16438,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d8e8e0e4d",
+     "0000144d6971b232"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6194,
+     0.1032,
+     0.2774
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteSailorRedBowUniform/east": {
+   "mtime_ns": 1798350270655310700,
+   "size": 19046,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d8d9d0c",
+     "00304cb2b2727230"
+    ],
+    "hist": [
+     0.0256,
+     0.0256,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0256,
+     0.6667,
+     0.0,
+     0.2564
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteWideSleeveLaceUpApronLongMaidDress/south": {
+   "mtime_ns": 1798337684915658500,
+   "size": 27457,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0000144d4d8e868e",
+     "002814544d4d4d61"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0112,
+     0.0393,
+     0.0056,
+     0.0,
+     0.0,
+     0.0,
+     0.1966,
+     0.4438,
+     0.3034
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteWideSleeveLaceUpApronLongMaidDress/north": {
+   "mtime_ns": 1798337684915658500,
+   "size": 21495,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08000c4d0f8e868e",
+     "00081414694d4d71"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.017,
+     0.0284,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3295,
+     0.4205,
+     0.2045
+    ]
+   }
+  },
+  "8/clothing/BlackWhiteWideSleeveLaceUpApronLongMaidDress/east": {
+   "mtime_ns": 1798350277496113200,
+   "size": 24400,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800084d4d9d1d0d",
+     "000008b0a40cc8e2"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0347,
+     0.0347,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2986,
+     0.3472,
+     0.2847
+    ]
+   }
+  },
+  "8/clothing/BlueColdShoulderButterflySkirtDress/south": {
+   "mtime_ns": 1798350303462359300,
+   "size": 22069,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814004d4d8e9616",
+     "000014b228696968"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0078,
+     0.2558,
+     0.7287,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0078,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BlueColdShoulderButterflySkirtDress/north": {
+   "mtime_ns": 1798350303470612900,
+   "size": 17080,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d4d8e1616",
+     "000814b268696968"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1508,
+     0.8413,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0079,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BlueColdShoulderButterflySkirtDress/east": {
+   "mtime_ns": 1798350303485242800,
+   "size": 19071,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800084d0d8d9d00",
+     "1008303222606228"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1863,
+     0.7843,
+     0.0098,
+     0.0,
+     0.0,
+     0.0,
+     0.0196,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BlueDenimBigBowJumperDressSet/south": {
+   "mtime_ns": 1798315858344749300,
+   "size": 31351,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d8e8e8e8e",
+     "00100c30b2b26970"
+    ],
+    "hist": [
+     0.0,
+     0.0788,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7636,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0242,
+     0.1333
+    ]
+   }
+  },
+  "8/clothing/BlueDenimBigBowJumperDressSet/north": {
+   "mtime_ns": 1798315858340205600,
+   "size": 29152,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d8e8e8e8e",
+     "0010284cb6b26970"
+    ],
+    "hist": [
+     0.006,
+     0.119,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6964,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0417,
+     0.1369
+    ]
+   }
+  },
+  "8/clothing/BlueDenimBigBowJumperDressSet/east": {
+   "mtime_ns": 1798350309562652000,
+   "size": 25415,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d180d0d",
+     "0000142a4a52d272"
+    ],
+    "hist": [
+     0.0,
+     0.0526,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7594,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0602,
+     0.1278
+    ]
+   }
+  },
+  "8/clothing/BlushPinkLaceBowTulleDress/south": {
+   "mtime_ns": 1798350320277529800,
+   "size": 28804,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d8d9e8e4d",
+     "0008304d4d9e9e4c"
+    ],
+    "hist": [
+     0.5583,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0736,
+     0.0368,
+     0.0,
+     0.184,
+     0.1472
+    ]
+   }
+  },
+  "8/clothing/BlushPinkLaceBowTulleDress/north": {
+   "mtime_ns": 1798350320286100300,
+   "size": 28709,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d8d9e8e4d",
+     "0008304d4c9e9e4c"
+    ],
+    "hist": [
+     0.5549,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.061,
+     0.0671,
+     0.0,
+     0.1768,
+     0.1402
+    ]
+   }
+  },
+  "8/clothing/BlushPinkLaceBowTulleDress/east": {
+   "mtime_ns": 1798350320297044100,
+   "size": 27641,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d8d1d0d8d",
+     "0000104c4c9a1c8c"
+    ],
+    "hist": [
+     0.6174,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0201,
+     0.0268,
+     0.0,
+     0.1946,
+     0.1409
+    ]
+   }
+  },
+  "8/clothing/BrownBlazerPlaidSkirtUniform/south": {
+   "mtime_ns": 1798350342484501900,
+   "size": 23476,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d8e0e4d0e",
+     "00100c2a69693030"
+    ],
+    "hist": [
+     0.8608,
+     0.038,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0063,
+     0.0,
+     0.0949
+    ]
+   }
+  },
+  "8/clothing/BrownBlazerPlaidSkirtUniform/north": {
+   "mtime_ns": 1798350342492795100,
+   "size": 17574,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d8e8e0d0e",
+     "0008143269693030"
+    ],
+    "hist": [
+     0.9437,
+     0.05,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0063,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BrownBlazerPlaidSkirtUniform/east": {
+   "mtime_ns": 1798350342503413200,
+   "size": 18355,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d4d8d9d0c",
+     "00000cb2b2626270"
+    ],
+    "hist": [
+     0.7917,
+     0.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0417,
+     0.0,
+     0.0667
+    ]
+   }
+  },
+  "8/clothing/BrownCrestBlazerTiePlaidSkirtUniform/south": {
+   "mtime_ns": 1798317912125375100,
+   "size": 23783,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814080f86960e0c",
+     "0028166861697032"
+    ],
+    "hist": [
+     0.7853,
+     0.1751,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0339,
+     0.0,
+     0.0056
+    ]
+   }
+  },
+  "8/clothing/BrownCrestBlazerTiePlaidSkirtUniform/north": {
+   "mtime_ns": 1798317912129298300,
+   "size": 17222,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814080f86960e0c",
+     "0028167069697032"
+    ],
+    "hist": [
+     0.8362,
+     0.1356,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0282,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BrownCrestBlazerTiePlaidSkirtUniform/east": {
+   "mtime_ns": 1798350360471252800,
+   "size": 20064,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d4d8d9c88",
+     "000814b232626274"
+    ],
+    "hist": [
+     0.7054,
+     0.1395,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1473,
+     0.0,
+     0.0078
+    ]
+   }
+  },
+  "8/clothing/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/south": {
+   "mtime_ns": 1798322995854369600,
+   "size": 39040,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08000a4d8e968e0c",
+     "0020043071696906"
+    ],
+    "hist": [
+     0.8396,
+     0.1337,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0214,
+     0.0,
+     0.0053
+    ]
+   }
+  },
+  "8/clothing/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/north": {
+   "mtime_ns": 1798322995862042400,
+   "size": 35708,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0000224d8e968e0c",
+     "0008143071697196"
+    ],
+    "hist": [
+     0.837,
+     0.1196,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0435,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/BrownPlaidFurHoodCapePinstripeBowLaceSkirtSet/east": {
+   "mtime_ns": 1798350372567807100,
+   "size": 36067,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "1804989d8d9d0d0c",
+     "00201c6062727230"
+    ],
+    "hist": [
+     0.8023,
+     0.1453,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0465,
+     0.0,
+     0.0058
+    ]
+   }
+  },
+  "8/clothing/CamelCrestBlazerTiePlaidPleatedSkirtUniform/south": {
+   "mtime_ns": 1798322284560244500,
+   "size": 24480,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014000e86960e0c",
+     "0000284454683230"
+    ],
+    "hist": [
+     0.7814,
+     0.0219,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0109,
+     0.0273,
+     0.0055,
+     0.0219,
+     0.0328,
+     0.0219,
+     0.0,
+     0.0765
+    ]
+   }
+  },
+  "8/clothing/CamelCrestBlazerTiePlaidPleatedSkirtUniform/north": {
+   "mtime_ns": 1798322284570075100,
+   "size": 18880,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814080e86960e0c",
+     "0008304d4d4c3230"
+    ],
+    "hist": [
+     0.8407,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.011,
+     0.0275,
+     0.022,
+     0.011,
+     0.0385,
+     0.022,
+     0.0,
+     0.0275
+    ]
+   }
+  },
+  "8/clothing/CamelCrestBlazerTiePlaidPleatedSkirtUniform/east": {
+   "mtime_ns": 1798350384593503400,
+   "size": 19624,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d8d9a1a",
+     "0008346a4a6a6464"
+    ],
+    "hist": [
+     0.8099,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0165,
+     0.0248,
+     0.0165,
+     0.0165,
+     0.0248,
+     0.0661,
+     0.0,
+     0.0248
+    ]
+   }
+  },
+  "8/clothing/CamelDoubleBreastedBowBackCoatDress/south": {
+   "mtime_ns": 1798320901557053700,
+   "size": 27575,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08142a4d8e8e8e0e",
+     "00083054684d4d30"
+    ],
+    "hist": [
+     0.4651,
+     0.5349,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/CamelDoubleBreastedBowBackCoatDress/north": {
+   "mtime_ns": 1798320901563102800,
+   "size": 26980,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08142a4d8e8e8e0e",
+     "0008304d484d4d28"
+    ],
+    "hist": [
+     0.4471,
+     0.5529,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/CamelDoubleBreastedBowBackCoatDress/east": {
+   "mtime_ns": 1798350392237648500,
+   "size": 24886,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d0d9d8d0d",
+     "00083028684ccc58"
+    ],
+    "hist": [
+     0.4889,
+     0.5111,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/CharcoalOffShoulderBowKnitStripedRuffleDress/south": {
+   "mtime_ns": 1798318339326012800,
+   "size": 26650,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0400144d0d968e4d",
+     "0000283232696932"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0118,
+     0.0,
+     0.0,
+     0.1118,
+     0.0,
+     0.8765
+    ]
+   }
+  },
+  "8/clothing/CharcoalOffShoulderBowKnitStripedRuffleDress/north": {
+   "mtime_ns": 1798318339307713200,
+   "size": 25798,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0400144d0d968e4d",
+     "0000203230696932"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0581,
+     0.0,
+     0.9419
+    ]
+   }
+  },
+  "8/clothing/CharcoalOffShoulderBowKnitStripedRuffleDress/east": {
+   "mtime_ns": 1798350400992259600,
+   "size": 29471,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804584f4e9d1d0d",
+     "001826b03962e272"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.006,
+     0.006,
+     0.0,
+     0.2024,
+     0.0,
+     0.7857
+    ]
+   }
+  },
+  "8/clothing/CharcoalOffShoulderSweaterPlaidSkirtSet/south": {
+   "mtime_ns": 1798316690959225900,
+   "size": 24860,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004c8e96868e",
+     "0010043071696971"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2458,
+     0.4804,
+     0.0056,
+     0.0,
+     0.0,
+     0.0,
+     0.1564,
+     0.0,
+     0.1117
+    ]
+   }
+  },
+  "8/clothing/CharcoalOffShoulderSweaterPlaidSkirtSet/north": {
+   "mtime_ns": 1798316690960397300,
+   "size": 24895,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800104d8e968e0e",
+     "0000003271696971"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.337,
+     0.4348,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1413,
+     0.0,
+     0.087
+    ]
+   }
+  },
+  "8/clothing/CharcoalOffShoulderSweaterPlaidSkirtSet/east": {
+   "mtime_ns": 1798350415698489200,
+   "size": 21792,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804104d4d8d9d98",
+     "001824b232626264"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3022,
+     0.4964,
+     0.0072,
+     0.0,
+     0.0,
+     0.0,
+     0.1655,
+     0.0,
+     0.0288
+    ]
+   }
   }
  }
 }
