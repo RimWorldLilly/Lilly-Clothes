@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Lilly.Framework;
 using Lilly.Framework.Application;
 using Lilly.Framework.Integration;
@@ -15,8 +14,6 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
 {
     private readonly LillyClothesMod mod;
     private readonly Dictionary<ThingDef, List<CompProperties>> originalColorableComponents = new();
-    private static bool customTabsLoaded;
-    private static List<EquipmentSettingsTab> randomApparelTabs = new();
 
     public LillyClothesFrameworkSettingsHost(LillyClothesMod mod)
     {
@@ -34,42 +31,6 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
     public override IEnumerable<ThingDef> GetTargets() =>
         DefDatabase<ThingDef>.AllDefsListForReading.Where(def =>
             def != null && def.apparel != null && def.modContentPack == Content);
-
-    public override IEnumerable<EquipmentSettingsTab> GetCustomTabs()
-    {
-        if (!customTabsLoaded)
-        {
-            customTabsLoaded = true;
-            try
-            {
-                Type providerType = AppDomain.CurrentDomain.GetAssemblies()
-                    .Select(assembly => assembly.GetType(
-                        "Lilly.RandomApparel.RandomApparelSettingsTabProvider", false))
-                    .FirstOrDefault(type => type != null);
-                MethodInfo drawPanel = providerType?.GetMethod(
-                    "DrawPanel", BindingFlags.Public | BindingFlags.Static);
-                if (drawPanel != null)
-                {
-                    randomApparelTabs = new List<EquipmentSettingsTab>
-                    {
-                        new EquipmentSettingsTab(
-                            "LillyRandomApparel_TexturePool",
-                            "LillyRandomApparel_TabTitle".Translate(),
-                            (rect, context) => drawPanel.Invoke(null, new object[] { rect }),
-                            EquipmentSettingsTabPlacement.After,
-                            EquipmentSettingsTabIds.ApparelAppearance,
-                            1)
-                    };
-                }
-            }
-            catch (Exception exception)
-            {
-                Log.Warning("[Lilly-Clothes] Could not load the optional Lilly Random Apparel tab: " + exception);
-            }
-        }
-
-        return randomApparelTabs;
-    }
 
     public override void ApplyTargets(IReadOnlyList<ThingDef> targets)
     {

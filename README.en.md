@@ -169,9 +169,9 @@ Enable **Hide base body when wearing Lilly-Clothes apparel** in Mod Settings to 
 
 ## Random Apparel add-on
 
-The random apparel Def, stats, dedicated apparel layer, storage category, tailoring workbench, crafting recipes, appearance selection, and source texture pool are owned by the standalone [Lilly Random Apparel](https://github.com/RimWorldLilly/Lilly-Random-Apparel) mod. Lilly-Clothes is not a required dependency and continues to manage only its own apparel and crafting settings. The legacy DefName and per-item Scribe keys are retained for save compatibility.
+The random apparel Def, stats, dedicated apparel layer, storage category, tailoring workbench, crafting recipes, appearance selection, and source texture pool are owned exclusively by the standalone [Lilly Random Apparel](https://github.com/RimWorldLilly/Lilly-Random-Apparel) mod. Lilly-Clothes is not a required dependency and manages only its own apparel and crafting settings. The legacy DefName and per-item Scribe keys are retained for save compatibility.
 
-When both mods are installed, its texture-pool manager is optionally exposed as a **Random Apparel Texture** tab in this mod's **Apparel Preset Manager**. This convenience integration shares no stat or crafting settings. The body-type dropdown and four direction buttons are placed on one top row. Changing either preview option refreshes the full apparel tile grid.
+Random texture pool browsing, selected/not-selected filtering, bulk add/remove, and Apply/Cancel actions are available only in Lilly Random Apparel's own settings window. Lilly-Clothes does not expose a Random Apparel Texture tab or any separate editing entry point in its Apparel Preset Manager.
 
 Without Lilly Random Apparel, this mod provides regular apparel, headwear, and apparel preset features only.
 
