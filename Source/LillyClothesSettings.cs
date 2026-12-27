@@ -349,11 +349,7 @@ public sealed class LillyClothesSettings : ModSettings
 
         var validOwnDefNames = new HashSet<string>(
             DefDatabase<ThingDef>.AllDefsListForReading
-                .Where(def => def != null && def.apparel != null
-                    && (def.modContentPack == content
-                        || (def.defName == "LillyClothes_RandomTextureApparel"
-                            && string.Equals(def.modContentPack?.PackageId, "Lilly.RandomApparel",
-                                StringComparison.OrdinalIgnoreCase))))
+                .Where(def => def != null && def.apparel != null && def.modContentPack == content)
                 .Select(def => def.defName),
             StringComparer.Ordinal);
 
