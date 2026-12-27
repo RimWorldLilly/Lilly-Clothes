@@ -46,7 +46,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 공통 의상 설정 창은 필수 의존성 [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework)의 `EquipmentSettingsWindow`를 사용합니다. **적용 대상**은 좌우 분할 패널이 아닌 Framework 공통 탭으로 제공되며, 같은 전체 너비 화면에서 대상 선택 탭과 의상 설정 탭을 전환합니다. Stats는 독립 탭에 배치되며 General, Thing Categories, Trade Tags, Crafting Materials, Crafting Options, Recipe Worktables, Apparel Tags, Body Parts, Apparel Layers, Apparel Appearance 탭을 제공합니다. 기존 프리셋·대상 할당·분류·스탯·탭/목록/공통 스탯 템플릿은 첫 실행 시 Framework 프리셋 라이브러리로 자동 이관됩니다.
 
-모든 의류·헤드웨어에 `LillyClothes_PresetCategory`를 런타임에도 보장하고 저장고 카테고리 하위 항목과 캐시를 갱신합니다.
+적용 대상 카테고리는 `의류 > Lilly-Clothes > 의류/악세사리`로 세분화됩니다. 의류·상의·하의는 의류, 모자·머리 장식과 옷 장식품·안경·마스크·귀걸이는 악세사리로 분류되며, 런타임 적용 후에도 하위 카테고리가 유지되고 저장고 카테고리 하위 항목과 캐시가 갱신됩니다.
 
 ## 의류 Def 프리셋 및 적용대상
 
@@ -56,7 +56,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - **적용대상**: 현재 Lilly-Clothes의 Apparel Def를 아이콘 목록으로 표시합니다. 검색·다중 선택 상태는 프리셋별 설정으로 저장되어 창을 닫았다 다시 열어도 유지됩니다. 검색 결과 전체 선택/해제, 현재 프리셋 지정 및 적용 프리셋 확인을 지원합니다. 신규 의류는 기본 프리셋에 자동 연결됩니다.
 - **일반 설정**: 설명, 표시 이름 접미사, 최대 중첩 수를 프리셋별로 조절합니다. DefName 접두사와 장비 복제 동작은 기존 Def 직접 수정 방식에 해당하지 않아 제공하지 않습니다.
 - **스탯**: StatDef별 Base / Factor / Offset을 각각 원본 유지, 값 지정, 원본 제거로 설정합니다. 필요하면 원본 스탯 전체를 먼저 제거하고 지정한 값만 적용할 수 있습니다. 비교 Def 선택, 공통 스탯 템플릿 저장·불러오기·복사·붙여넣기를 지원합니다.
-- **ThingCategory 및 태그**: 모든 Lilly-Clothes 의류·헤드웨어는 기본적으로 `물건 > 의류 > Lilly-Clothes`에 자동 분류됩니다. 프리셋별로 원본 분류 유지, 선택 분류로 교체, 또는 전용 분류 사용을 선택할 수 있습니다. Trade Tags와 Apparel Tags도 검색·모드별 그룹에서 다중 선택하며 원본 교체 또는 기존 항목에 추가할 수 있습니다.
+- **ThingCategory 및 태그**: 모든 Lilly-Clothes 의류·헤드웨어는 기본적으로 `물건 > 의류 > Lilly-Clothes > 의류/악세사리`에 자동 분류됩니다. 프리셋별로 원본 분류 유지, 선택 분류로 교체, 또는 전용 분류 사용을 선택할 수 있습니다. Trade Tags와 Apparel Tags도 검색·모드별 그룹에서 다중 선택하며 원본 교체 또는 기존 항목에 추가할 수 있습니다.
 - **제작 재료 및 Stuff**: 고정 재료와 수량, Stuff 사용 여부·수량·허용 StuffCategory를 프리셋마다 설정합니다. 직접 구성한 고정 재료 목록이 비어 있으면 고정 재료를 요구하지 않습니다.
 - **제작 옵션 및 작업대**: 제작 결과 수량, 작업량과 레시피 제작대 허용 목록을 설정합니다. 레시피 제작대는 원본 유지, 선택 작업대 추가, 선택 작업대로 교체, 레시피 없음 중 선택합니다.
 - **의류 속성**: BodyPartGroupDef 및 ApparelLayerDef 목록을 교체할 수 있습니다. 커스텀 ApparelLayerDef를 런타임 등록하고, 선택한 마지막 레이어의 프리셋별 drawOrder를 재정의할 수 있습니다.

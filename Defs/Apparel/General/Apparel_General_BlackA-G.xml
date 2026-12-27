@@ -343,6 +343,9 @@
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackBowPearlHeartBroochChoker</defName>
     <label>black bow pearl heart brooch choker</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
     <graphicData><texPath>Apparel/General/BlackBowPearlHeartBroochChoker/BlackBowPearlHeartBroochChoker</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackBowPearlHeartBroochChoker/BlackBowPearlHeartBroochChoker</wornGraphicPath>

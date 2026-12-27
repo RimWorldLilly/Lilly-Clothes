@@ -49,22 +49,48 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         foreach (ThingDef def in selected)
             ApplyColorableComponentSetting(def);
 
-        ThingCategoryDef category =
+        // 상위 카테고리를 직접 붙이지 않고, 레이어 기준 하위 카테고리
+        // (의류/악세사리)만 유지한다. XML 지정이 있어도 런타임에
+        // 상위/반대 하위 카테고리가 섞였으면 정리한다.
+        foreach (ThingDef def in selected)
+            ApplySubcategory(def);
+
+        EquipmentSettingsApplier.RefreshSharedCaches(selected);
+    }
+
+    private static void ApplySubcategory(ThingDef def)
+    {
+        ThingCategoryDef parent =
             DefDatabase<ThingCategoryDef>.GetNamedSilentFail("LillyClothes_PresetCategory");
-        if (category == null)
+        ThingCategoryDef clothing =
+            DefDatabase<ThingCategoryDef>.GetNamedSilentFail("LillyClothes_PresetCategory_Clothing");
+        ThingCategoryDef accessory =
+            DefDatabase<ThingCategoryDef>.GetNamedSilentFail("LillyClothes_PresetCategory_Accessory");
+        if (clothing == null || accessory == null)
         {
-            Log.Error("[Lilly-Clothes] 저장고 카테고리를 찾을 수 없습니다: LillyClothes_PresetCategory");
+            Log.Error("[Lilly-Clothes] 저장고 하위 카테고리를 찾을 수 없습니다: "
+                + "LillyClothes_PresetCategory_Clothing / _Accessory");
             return;
         }
 
-        foreach (ThingDef def in selected)
-        {
-            def.thingCategories ??= new List<ThingCategoryDef>();
-            if (!def.thingCategories.Contains(category))
-                def.thingCategories.Add(category);
-        }
+        ThingCategoryDef wanted = IsAccessory(def) ? accessory : clothing;
+        ThingCategoryDef other = IsAccessory(def) ? clothing : accessory;
+        def.thingCategories ??= new List<ThingCategoryDef>();
+        if (parent != null)
+            def.thingCategories.Remove(parent);
+        def.thingCategories.Remove(other);
+        if (!def.thingCategories.Contains(wanted))
+            def.thingCategories.Add(wanted);
+    }
 
-        EquipmentSettingsApplier.RefreshSharedCaches(selected);
+    private static bool IsAccessory(ThingDef def)
+    {
+        // 모자·머리 장식(Overhead), 안경·마스크·귀걸이(EyeCover),
+        // 옷 장식품(Layer_Belt)은 악세사리, 그 외(Outer/Top/Bottom)는 의류.
+        return def.apparel?.layers != null && def.apparel.layers.Any(layer =>
+            layer != null && (layer.defName == "Overhead"
+                || layer.defName == "EyeCover"
+                || layer.defName == "LillyClothes_Layer_Belt"));
     }
 
     private void CaptureOriginalColorableComponents(ThingDef def)

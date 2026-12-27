@@ -3450,7 +3450,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh("샘플 헤어 표시" if state["show_hair"]
                     else "샘플 헤어 숨김")
             return "break"
-        if key in ("grave", "quoteleft") or getattr(event, "char", "") == "`":
+        if (key in ("grave", "quoteleft", "asciitilde", "won")
+                or getattr(event, "char", "") in ("`", "~", "\u20a9")
+                or getattr(event, "keycode", None) == 192):
             state["all_dirs"] = not state.get("all_dirs")
             if state["mode"] == "judge":
                 state["mode"] = "move"

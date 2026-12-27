@@ -318,4 +318,22 @@
       <wornGraphicPath>Apparel/General/SkyWhiteFrillSummerDress/SkyWhiteFrillSummerDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueOffShoulderFurTrimWhiteBowFloralDress</defName>
+    <label>sky blue off-shoulder fur trim white bow floral dress</label>
+    <graphicData><texPath>Apparel/General/SkyBlueOffShoulderFurTrimWhiteBowFloralDress/SkyBlueOffShoulderFurTrimWhiteBowFloralDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/SkyBlueOffShoulderFurTrimWhiteBowFloralDress/SkyBlueOffShoulderFurTrimWhiteBowFloralDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueOffShoulderKimonoSleeveBlackObiDress</defName>
+    <label>sky blue off-shoulder kimono sleeve black obi dress</label>
+    <graphicData><texPath>Apparel/General/SkyBlueOffShoulderKimonoSleeveBlackObiDress/SkyBlueOffShoulderKimonoSleeveBlackObiDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/SkyBlueOffShoulderKimonoSleeveBlackObiDress/SkyBlueOffShoulderKimonoSleeveBlackObiDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_SkyBlueStraplessNavyBowGoldBeadRuffleDress</defName>
+    <label>sky blue strapless navy bow gold bead ruffle dress</label>
+    <graphicData><texPath>Apparel/General/SkyBlueStraplessNavyBowGoldBeadRuffleDress/SkyBlueStraplessNavyBowGoldBeadRuffleDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/SkyBlueStraplessNavyBowGoldBeadRuffleDress/SkyBlueStraplessNavyBowGoldBeadRuffleDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

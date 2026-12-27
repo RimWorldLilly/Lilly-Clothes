@@ -38,3 +38,4 @@ headwear	AquaWhiteFlowerBowHat	이미지의 모자는 기울어져있어
 headwear	AquaWhiteLilyMiniHat	이미지의 모자는 기울어져있음
 clothing	PurpleAquaGradientIdolDress	보라색 버전과 파랑색 버전을 따로 만들어야지 분리해서 다시해
 clothing	RedOffShoulderWhiteFrillDetachedSleeveDress	눈아파
+clothing	WhiteBlouseWineBowNavyPleatedSkirtUniform	팔　빼

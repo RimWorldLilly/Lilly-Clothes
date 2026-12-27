@@ -46,7 +46,7 @@ The main Mod Options screen uses two side-by-side columns. The left column conta
 
 The shared settings window uses the required [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework) `EquipmentSettingsWindow`. **Targets** is a Framework tab rather than a side-by-side panel, so target selection and apparel settings share the full-width window and are switched through tabs. Stats have a dedicated tab, separate from General, Thing Categories, Trade Tags, Crafting Materials, Crafting Options, Recipe Worktables, Apparel Tags, Body Parts, Apparel Layers, and Apparel Appearance. Existing presets, target assignments, categories, stats, and tab/list/common-stat templates are migrated to the Framework preset library on first launch.
 
-Every Lilly-Clothes apparel and headwear Def retains `LillyClothes_PresetCategory` at runtime, followed by a refresh of category children and storage caches.
+Target categories are split into `Apparel > Lilly-Clothes > clothing/accessory`. Clothing, tops, and bottoms are clothing; hats, head ornaments, apparel ornaments, glasses, masks, and earrings are accessories. The subcategory is retained at runtime, followed by a refresh of category children and storage caches.
 
 ## Apparel Def presets and apply targets
 
@@ -56,7 +56,7 @@ The **Apparel Preset Manager** in Mod Settings edits existing apparel ThingDefs 
 - **Apply Targets**: Browse Lilly-Clothes apparel Defs as icon tiles, search, multi-select, and assign the current preset to selected items. The selection is stored per preset and remains after reopening the editor. Tab templates also copy and restore the Apply Targets selection. Newly loaded apparel is assigned to the default preset automatically.
 - **General settings**: Configure descriptions, label suffixes, and stack limits per preset. DefName prefixes and equipment generation are omitted because this editor modifies existing Defs directly.
 - **Stats**: Set each StatDef's Base, Factor, and Offset independently to Keep Original, Set Value, or Remove Original. Optionally clear all original stats before applying explicit values. Supports a comparison Def, common stat templates, and stat copy/paste.
-- **ThingCategory and tags**: All Lilly-Clothes apparel and headwear are assigned to `Items > Apparel > Lilly-Clothes` by default. Each preset can keep the original categories, replace them with selected categories, or explicitly use the dedicated category. Trade Tags and Apparel Tags are selectable from mod-grouped lists and can replace or extend the original lists.
+- **ThingCategory and tags**: All Lilly-Clothes apparel and headwear are assigned to `Items > Apparel > Lilly-Clothes > clothing/accessory` by default. Each preset can keep the original categories, replace them with selected categories, or explicitly use the dedicated category. Trade Tags and Apparel Tags are selectable from mod-grouped lists and can replace or extend the original lists.
 - **Crafting materials and Stuff**: Configure fixed ingredients and counts, Stuff usage, Stuff count, and allowed StuffCategoryDefs for each preset.
 - **Crafting options and worktables**: Configure product count, work amount, and recipe worktable users. Worktable modes are Keep Original, Add Selected, Replace with Selected, and No Recipe.
 - **Apparel properties**: Replace BodyPartGroupDef and ApparelLayerDef lists. Register custom ApparelLayerDefs at runtime and override draw order per preset for the selected final apparel layer.

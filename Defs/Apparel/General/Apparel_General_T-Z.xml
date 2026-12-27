@@ -1258,4 +1258,140 @@
     <apparel>
       <wornGraphicPath>Apparel/General/WineCapeDress/WineCapeDress</wornGraphicPath>
     </apparel></ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_TaupeOffShoulderCrissCrossWaffleKnitDress</defName>
+    <label>taupe off-shoulder crisscross waffle knit dress</label>
+    <graphicData>
+      <texPath>Apparel/General/TaupeOffShoulderCrissCrossWaffleKnitDress/TaupeOffShoulderCrissCrossWaffleKnitDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/TaupeOffShoulderCrissCrossWaffleKnitDress/TaupeOffShoulderCrissCrossWaffleKnitDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_TealOffShoulderFloralKimonoDarkObiDress</defName>
+    <label>teal off-shoulder floral kimono dark obi dress</label>
+    <graphicData><texPath>Apparel/General/TealOffShoulderFloralKimonoDarkObiDress/TealOffShoulderFloralKimonoDarkObiDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/TealOffShoulderFloralKimonoDarkObiDress/TealOffShoulderFloralKimonoDarkObiDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_TealRibKnitWhiteTulleLongSkirtSet</defName>
+    <label>teal rib knit white tulle long skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/TealRibKnitWhiteTulleLongSkirtSet/TealRibKnitWhiteTulleLongSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/TealRibKnitWhiteTulleLongSkirtSet/TealRibKnitWhiteTulleLongSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_TealStraplessDiamondWhiteShawlDress</defName>
+    <label>teal strapless diamond white shawl dress</label>
+    <graphicData><texPath>Apparel/General/TealStraplessDiamondWhiteShawlDress/TealStraplessDiamondWhiteShawlDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/TealStraplessDiamondWhiteShawlDress/TealStraplessDiamondWhiteShawlDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackBowPeplumMiniDress</defName>
+    <label>white black bow peplum mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackBowPeplumMiniDress/WhiteBlackBowPeplumMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackBowPeplumMiniDress/WhiteBlackBowPeplumMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackBowRuffleCoatDress</defName>
+    <label>white black bow ruffle coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackBowRuffleCoatDress/WhiteBlackBowRuffleCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackBowRuffleCoatDress/WhiteBlackBowRuffleCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackFurBowCapeletCoatDress</defName>
+    <label>white black fur bow capelet coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackFurBowCapeletCoatDress/WhiteBlackFurBowCapeletCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackFurBowCapeletCoatDress/WhiteBlackFurBowCapeletCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackLaceUpCorsetFrillMaidDress</defName>
+    <label>white black lace-up corset frill maid dress</label>
+    <graphicData><texPath>Apparel/General/WhiteBlackLaceUpCorsetFrillMaidDress/WhiteBlackLaceUpCorsetFrillMaidDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteBlackLaceUpCorsetFrillMaidDress/WhiteBlackLaceUpCorsetFrillMaidDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlackRibbonBubbleHemDress</defName>
+    <label>white black ribbon bubble hem dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlackRibbonBubbleHemDress/WhiteBlackRibbonBubbleHemDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlackRibbonBubbleHemDress/WhiteBlackRibbonBubbleHemDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBustierMintCardiganTealPleatedSkirtSet</defName>
+    <label>white bustier mint cardigan teal pleated skirt set</label>
+    <graphicData><texPath>Apparel/General/WhiteBustierMintCardiganTealPleatedSkirtSet/WhiteBustierMintCardiganTealPleatedSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteBustierMintCardiganTealPleatedSkirtSet/WhiteBustierMintCardiganTealPleatedSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBustierRedOffShoulderJacketPleatedSkirtSet</defName>
+    <label>white bustier red off-shoulder jacket pleated skirt set</label>
+    <graphicData><texPath>Apparel/General/WhiteBustierRedOffShoulderJacketPleatedSkirtSet/WhiteBustierRedOffShoulderJacketPleatedSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteBustierRedOffShoulderJacketPleatedSkirtSet/WhiteBustierRedOffShoulderJacketPleatedSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteCamisoleNavyJacketSet</defName>
+    <label>white camisole navy jacket set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteCamisoleNavyJacketSet/WhiteCamisoleNavyJacketSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteCamisoleNavyJacketSet/WhiteCamisoleNavyJacketSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteCapeletBlouseNavyPinstripeJumperDress</defName>
+    <label>white capelet blouse navy pinstripe jumper dress</label>
+    <graphicData><texPath>Apparel/General/WhiteCapeletBlouseNavyPinstripeJumperDress/WhiteCapeletBlouseNavyPinstripeJumperDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteCapeletBlouseNavyPinstripeJumperDress/WhiteCapeletBlouseNavyPinstripeJumperDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteChokerCollarCrossBackBowRuffleMiniDress</defName>
+    <label>white choker collar cross back bow ruffle mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteChokerCollarCrossBackBowRuffleMiniDress/WhiteChokerCollarCrossBackBowRuffleMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteChokerCollarCrossBackBowRuffleMiniDress/WhiteChokerCollarCrossBackBowRuffleMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteCowlCamisoleSideBowTulleMiniDress</defName>
+    <label>white cowl camisole side bow tulle mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteCowlCamisoleSideBowTulleMiniDress/WhiteCowlCamisoleSideBowTulleMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteCowlCamisoleSideBowTulleMiniDress/WhiteCowlCamisoleSideBowTulleMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet</defName>
+    <label>white double-breasted fur cuff coat black pleated skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet/WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet/WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

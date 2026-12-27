@@ -3,9 +3,6 @@
   <!-- Lilly-Clothes의 모든 의류형 장비가 공유하는 최상위 추상 Def. -->
   <ThingDef Name="LillyClothes_EquipmentBase" ParentName="ApparelMakeableBase" Abstract="True">
     <useHitPoints>true</useHitPoints>
-    <thingCategories>
-      <li>LillyClothes_PresetCategory</li>
-    </thingCategories>
     <!-- Keep the authored apparel texture neutral; do not inherit material color tint. -->
     <comps>
       <li>
@@ -53,6 +50,9 @@
 
   <!-- 모자·머리 장식품 공통 추상 Def. 머리 전체를 덮으며 Overhead 레이어는 체형 접미사 생략에 필요하다. -->
   <ThingDef Name="LillyClothes_HeadwearBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <thingCategories>
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
     <description>외형 꾸미기용 머리 장식품입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <apparel>
       <shellRenderedBehindHead>true</shellRenderedBehindHead>
@@ -67,6 +67,9 @@
 
   <!-- 일반 의류 공통 추상 Def. 머리부터 발까지 모든 기본 인체 부위 그룹을 덮는다. -->
   <ThingDef Name="LillyClothes_ClothingBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <thingCategories>
+      <li>LillyClothes_PresetCategory_Clothing</li>
+    </thingCategories>
     <description>외형 꾸미기용 의상입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <apparel>
       <bodyPartGroups>
@@ -90,6 +93,9 @@
 
   <!-- 상의 공통 추상 Def. 하의(Layer_Bottom) 위에 그려져 허리 겹침을 덮는다. -->
   <ThingDef Name="LillyClothes_TopBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <thingCategories>
+      <li>LillyClothes_PresetCategory_Clothing</li>
+    </thingCategories>
     <description>외형 꾸미기용 상의입니다. 하의와 겹쳐 입을 수 있습니다.</description>
     <apparel>
       <bodyPartGroups>
@@ -109,6 +115,9 @@
 
   <!-- 하의 공통 추상 Def. 상의(Layer_Top) 아래에 그려진다. -->
   <ThingDef Name="LillyClothes_BottomBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <thingCategories>
+      <li>LillyClothes_PresetCategory_Clothing</li>
+    </thingCategories>
     <description>외형 꾸미기용 하의입니다. 상의와 겹쳐 입을 수 있습니다.</description>
     <apparel>
       <bodyPartGroups>

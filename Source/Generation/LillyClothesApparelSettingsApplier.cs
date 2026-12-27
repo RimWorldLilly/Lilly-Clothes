@@ -462,12 +462,13 @@ internal static class LillyClothesApparelSettingsApplier
     {
         if (preset.UseLillyClothesPresetCategory)
         {
-            ThingCategoryDef lillyCategory =
-                DefDatabase<ThingCategoryDef>.GetNamedSilentFail("LillyClothes_PresetCategory");
+            // 상위 카테고리가 아니라 레이어 기준 하위 카테고리(의류/악세사리)를 쓴다.
+            ThingCategoryDef lillyCategory = GetLillySubcategory(def);
             if (lillyCategory != null)
                 def.thingCategories = new List<ThingCategoryDef> { lillyCategory };
             else
-                Log.Error("[Lilly-Clothes] 전용 ThingCategoryDef를 찾지 못했습니다: LillyClothes_PresetCategory");
+                Log.Error("[Lilly-Clothes] 전용 ThingCategoryDef를 찾지 못했습니다: "
+                    + "LillyClothes_PresetCategory_Clothing / _Accessory");
             return;
         }
 
@@ -477,7 +478,9 @@ internal static class LillyClothesApparelSettingsApplier
         var categories = new List<ThingCategoryDef>();
         foreach (string defName in preset.ThingCategoryDefNames ?? new List<string>())
         {
-            ThingCategoryDef category = DefDatabase<ThingCategoryDef>.GetNamedSilentFail(defName);
+            ThingCategoryDef category = defName == "LillyClothes_PresetCategory"
+                ? GetLillySubcategory(def)
+                : DefDatabase<ThingCategoryDef>.GetNamedSilentFail(defName);
             if (category != null && !categories.Contains(category))
                 categories.Add(category);
             else if (category == null)
@@ -485,6 +488,19 @@ internal static class LillyClothesApparelSettingsApplier
                     + " (" + def.defName + ")");
         }
         def.thingCategories = categories;
+    }
+
+    private static ThingCategoryDef GetLillySubcategory(ThingDef def)
+    {
+        // 모자·머리 장식(Overhead), 안경·마스크·귀걸이(EyeCover),
+        // 옷 장식품(Layer_Belt)은 악세사리, 그 외(Outer/Top/Bottom)는 의류.
+        bool accessory = def.apparel?.layers != null && def.apparel.layers.Any(layer =>
+            layer != null && (layer.defName == "Overhead"
+                || layer.defName == "EyeCover"
+                || layer.defName == "LillyClothes_Layer_Belt"));
+        return DefDatabase<ThingCategoryDef>.GetNamedSilentFail(accessory
+            ? "LillyClothes_PresetCategory_Accessory"
+            : "LillyClothes_PresetCategory_Clothing");
     }
 
     private static void ApplyPresetTags(ThingDef def, LillyClothesApparelPreset preset)

@@ -650,7 +650,26 @@
   "RedVelvetHoodedCapeFurTrimLongDress",
   "SkyBlueCapeletBlackTrimBowCoatDress",
   "SkyBlueFurCollarRibbonPompomFloralCoatDress",
-  "SkyBlueOffShoulderCableKnitLaceSweaterDress"
+  "SkyBlueOffShoulderCableKnitLaceSweaterDress",
+  "SkyBlueOffShoulderFurTrimWhiteBowFloralDress",
+  "SkyBlueOffShoulderKimonoSleeveBlackObiDress",
+  "SkyBlueStraplessNavyBowGoldBeadRuffleDress",
+  "TaupeOffShoulderCrissCrossWaffleKnitDress",
+  "TealOffShoulderFloralKimonoDarkObiDress",
+  "TealRibKnitWhiteTulleLongSkirtSet",
+  "TealStraplessDiamondWhiteShawlDress",
+  "WhiteBlackBowPeplumMiniDress",
+  "WhiteBlackBowRuffleCoatDress",
+  "WhiteBlackFurBowCapeletCoatDress",
+  "WhiteBlackLaceUpCorsetFrillMaidDress",
+  "WhiteBlackRibbonBubbleHemDress",
+  "WhiteBustierMintCardiganTealPleatedSkirtSet",
+  "WhiteBustierRedOffShoulderJacketPleatedSkirtSet",
+  "WhiteCamisoleNavyJacketSet",
+  "WhiteCapeletBlouseNavyPinstripeJumperDress",
+  "WhiteChokerCollarCrossBackBowRuffleMiniDress",
+  "WhiteCowlCamisoleSideBowTulleMiniDress",
+  "WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet"
  ],
  "failed": [],
  "remake": [
@@ -773,6 +792,16 @@
    "name": "RedVelvetFurTrimLaceUpCorsetTulleSkirtDress",
    "kind": "clothing",
    "time": 1798359510.1723773
+  },
+  {
+   "name": "SkyBlueStraplessCorsetWhiteApronMaidDress",
+   "kind": "clothing",
+   "time": 1798360844.7432654
+  },
+  {
+   "name": "WhiteBlueTrimStraplessDress",
+   "kind": "clothing",
+   "time": 1798361647.9381945
   }
  ],
  "instructions": [
@@ -991,6 +1020,12 @@
    "kind": "clothing",
    "text": "눈아파",
    "time": 1798359473.2220972
+  },
+  {
+   "name": "WhiteBlouseWineBowNavyPleatedSkirtUniform",
+   "kind": "clothing",
+   "text": "팔　빼",
+   "time": 1798360966.0188642
   }
  ],
  "history": [
@@ -20544,6 +20579,275 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798359570.526032
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueOffShoulderFurTrimWhiteBowFloralDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueOffShoulderFurTrimWhiteBowFloralDress",
+    "docs\\previews\\clothing\\SkyBlueOffShoulderFurTrimWhiteBowFloralDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360828.2361245
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueOffShoulderKimonoSleeveBlackObiDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueOffShoulderKimonoSleeveBlackObiDress",
+    "docs\\previews\\clothing\\SkyBlueOffShoulderKimonoSleeveBlackObiDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360840.3985143
+  },
+  {
+   "action": "remake",
+   "name": "SkyBlueStraplessCorsetWhiteApronMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798360844.7432673
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueStraplessNavyBowGoldBeadRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueStraplessNavyBowGoldBeadRuffleDress",
+    "docs\\previews\\clothing\\SkyBlueStraplessNavyBowGoldBeadRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360860.1540346
+  },
+  {
+   "action": "pass",
+   "name": "TaupeOffShoulderCrissCrossWaffleKnitDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\TaupeOffShoulderCrissCrossWaffleKnitDress",
+    "docs\\previews\\clothing\\TaupeOffShoulderCrissCrossWaffleKnitDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360873.2372067
+  },
+  {
+   "action": "pass",
+   "name": "TealOffShoulderFloralKimonoDarkObiDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\TealOffShoulderFloralKimonoDarkObiDress",
+    "docs\\previews\\clothing\\TealOffShoulderFloralKimonoDarkObiDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360885.8252509
+  },
+  {
+   "action": "pass",
+   "name": "TealRibKnitWhiteTulleLongSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\TealRibKnitWhiteTulleLongSkirtSet",
+    "docs\\previews\\clothing\\TealRibKnitWhiteTulleLongSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360894.7315388
+  },
+  {
+   "action": "pass",
+   "name": "TealStraplessDiamondWhiteShawlDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\TealStraplessDiamondWhiteShawlDress",
+    "docs\\previews\\clothing\\TealStraplessDiamondWhiteShawlDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360905.1900504
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackBowPeplumMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackBowPeplumMiniDress",
+    "docs\\previews\\clothing\\WhiteBlackBowPeplumMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360916.1163712
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackBowRuffleCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackBowRuffleCoatDress",
+    "docs\\previews\\clothing\\WhiteBlackBowRuffleCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360924.755286
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackFurBowCapeletCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackFurBowCapeletCoatDress",
+    "docs\\previews\\clothing\\WhiteBlackFurBowCapeletCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360932.258394
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackLaceUpCorsetFrillMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackLaceUpCorsetFrillMaidDress",
+    "docs\\previews\\clothing\\WhiteBlackLaceUpCorsetFrillMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360947.3088815
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlackRibbonBubbleHemDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlackRibbonBubbleHemDress",
+    "docs\\previews\\clothing\\WhiteBlackRibbonBubbleHemDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798360953.3161986
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBlouseWineBowNavyPleatedSkirtUniform",
+   "kind": "clothing",
+   "text": "팔　빼",
+   "was_failed": false,
+   "time": 1798360966.0188653
+  },
+  {
+   "action": "remake",
+   "name": "WhiteBlueTrimStraplessDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798361647.938196
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBustierMintCardiganTealPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBustierMintCardiganTealPleatedSkirtSet",
+    "docs\\previews\\clothing\\WhiteBustierMintCardiganTealPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361671.0917113
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBustierRedOffShoulderJacketPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBustierRedOffShoulderJacketPleatedSkirtSet",
+    "docs\\previews\\clothing\\WhiteBustierRedOffShoulderJacketPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361689.5515418
+  },
+  {
+   "action": "pass",
+   "name": "WhiteCamisoleNavyJacketSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteCamisoleNavyJacketSet",
+    "docs\\previews\\clothing\\WhiteCamisoleNavyJacketSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361705.5615866
+  },
+  {
+   "action": "pass",
+   "name": "WhiteCapeletBlouseNavyPinstripeJumperDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteCapeletBlouseNavyPinstripeJumperDress",
+    "docs\\previews\\clothing\\WhiteCapeletBlouseNavyPinstripeJumperDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361724.734405
+  },
+  {
+   "action": "pass",
+   "name": "WhiteChokerCollarCrossBackBowRuffleMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteChokerCollarCrossBackBowRuffleMiniDress",
+    "docs\\previews\\clothing\\WhiteChokerCollarCrossBackBowRuffleMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361765.6498704
+  },
+  {
+   "action": "pass",
+   "name": "WhiteCowlCamisoleSideBowTulleMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteCowlCamisoleSideBowTulleMiniDress",
+    "docs\\previews\\clothing\\WhiteCowlCamisoleSideBowTulleMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361786.5120873
+  },
+  {
+   "action": "pass",
+   "name": "WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet",
+    "docs\\previews\\clothing\\WhiteDoubleBreastedFurCuffCoatBlackPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798361796.3760343
   }
  ],
  "coord_done": [

@@ -5,4 +5,14 @@
     <label>Lilly-Clothes</label>
     <parent>Apparel</parent>
   </ThingCategoryDef>
+  <ThingCategoryDef>
+    <defName>LillyClothes_PresetCategory_Clothing</defName>
+    <label>clothing</label>
+    <parent>LillyClothes_PresetCategory</parent>
+  </ThingCategoryDef>
+  <ThingCategoryDef>
+    <defName>LillyClothes_PresetCategory_Accessory</defName>
+    <label>accessory</label>
+    <parent>LillyClothes_PresetCategory</parent>
+  </ThingCategoryDef>
 </Defs>
