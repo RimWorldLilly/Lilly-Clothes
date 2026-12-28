@@ -703,11 +703,45 @@
   "BlackStraplessRedPlaidSkirtCoatSet",
   "BlackTailJacketWhiteTieredRuffleSkirtDress",
   "CreamBowCorsetTieredRuffleDress",
-  "CreamCableKnitPlaidSkirtSet"
+  "CreamCableKnitPlaidSkirtSet",
+  "CreamFuzzyStraplessMiniDressLongCardiganSet",
+  "CreamOffShoulderRibKnitFlaredJeansSet",
+  "CreamRuffleCapeKnitMiniDress",
+  "GreyLaceHalterFrillShortsSet",
+  "GreyOffShoulderBalloonSleeveWideDenimPantsSet",
+  "GreyOffShoulderBeltSweaterSet",
+  "IvoryOffShoulderDrapedFoldBackBowMermaidGown",
+  "IvoryOffShoulderGiantBackBowMermaidGown",
+  "LightBlueStraplessBackBowSlitGown",
+  "NavyGreyFurCollarCapeletCoatDress"
  ],
  "failed": [],
- "remake": [],
- "instructions": [],
+ "remake": [
+  {
+   "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
+   "kind": "clothing",
+   "time": 1798460477.7843974
+  },
+  {
+   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
+   "kind": "clothing",
+   "time": 1798461490.8992972
+  }
+ ],
+ "instructions": [
+  {
+   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "너무 각졌여",
+   "time": 1798460775.0266929
+  },
+  {
+   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
+   "kind": "clothing",
+   "text": "팔어깨　때문인지　몰라도　어색",
+   "time": 1798461543.1379194
+  }
+ ],
  "history": [
   {
    "action": "remake",
@@ -21167,6 +21201,166 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798459640.5992599
+  },
+  {
+   "action": "pass",
+   "name": "CreamFuzzyStraplessMiniDressLongCardiganSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFuzzyStraplessMiniDressLongCardiganSet",
+    "docs\\previews\\clothing\\CreamFuzzyStraplessMiniDressLongCardiganSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460423.2339532
+  },
+  {
+   "action": "pass",
+   "name": "CreamOffShoulderRibKnitFlaredJeansSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamOffShoulderRibKnitFlaredJeansSet",
+    "docs\\previews\\clothing\\CreamOffShoulderRibKnitFlaredJeansSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460452.8496373
+  },
+  {
+   "action": "pass",
+   "name": "CreamRuffleCapeKnitMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamRuffleCapeKnitMiniDress",
+    "docs\\previews\\clothing\\CreamRuffleCapeKnitMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460474.0300002
+  },
+  {
+   "action": "remake",
+   "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798460477.7844
+  },
+  {
+   "action": "pass",
+   "name": "GreyLaceHalterFrillShortsSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyLaceHalterFrillShortsSet",
+    "docs\\previews\\clothing\\GreyLaceHalterFrillShortsSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460504.8117635
+  },
+  {
+   "action": "pass",
+   "name": "GreyOffShoulderBalloonSleeveWideDenimPantsSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyOffShoulderBalloonSleeveWideDenimPantsSet",
+    "docs\\previews\\clothing\\GreyOffShoulderBalloonSleeveWideDenimPantsSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460532.4926922
+  },
+  {
+   "action": "pass",
+   "name": "GreyOffShoulderBeltSweaterSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyOffShoulderBeltSweaterSet",
+    "docs\\previews\\clothing\\GreyOffShoulderBeltSweaterSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460584.699441
+  },
+  {
+   "action": "pass",
+   "name": "IvoryOffShoulderDrapedFoldBackBowMermaidGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryOffShoulderDrapedFoldBackBowMermaidGown",
+    "docs\\previews\\clothing\\IvoryOffShoulderDrapedFoldBackBowMermaidGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460621.751355
+  },
+  {
+   "action": "pass",
+   "name": "IvoryOffShoulderGiantBackBowMermaidGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\IvoryOffShoulderGiantBackBowMermaidGown",
+    "docs\\previews\\clothing\\IvoryOffShoulderGiantBackBowMermaidGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460756.0686672
+  },
+  {
+   "action": "instruction",
+   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "너무 각졌여",
+   "was_failed": false,
+   "time": 1798460775.026694
+  },
+  {
+   "action": "pass",
+   "name": "LightBlueStraplessBackBowSlitGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\LightBlueStraplessBackBowSlitGown",
+    "docs\\previews\\clothing\\LightBlueStraplessBackBowSlitGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798460823.1535652
+  },
+  {
+   "action": "remake",
+   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798461490.8992994
+  },
+  {
+   "action": "pass",
+   "name": "NavyGreyFurCollarCapeletCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyGreyFurCollarCapeletCoatDress",
+    "docs\\previews\\clothing\\NavyGreyFurCollarCapeletCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798461515.5172315
+  },
+  {
+   "action": "instruction",
+   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
+   "kind": "clothing",
+   "text": "팔어깨　때문인지　몰라도　어색",
+   "was_failed": false,
+   "time": 1798461543.1379216
   }
  ],
  "coord_done": [

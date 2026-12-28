@@ -676,4 +676,36 @@
       <wornGraphicPath>Apparel/General/NavyWhiteSailorCollarRuffleHemDress/NavyWhiteSailorCollarRuffleHemDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryOffShoulderDrapedFoldBackBowMermaidGown</defName>
+    <label>ivory off-shoulder draped fold back bow mermaid gown</label>
+    <graphicData>
+      <texPath>Apparel/General/IvoryOffShoulderDrapedFoldBackBowMermaidGown/IvoryOffShoulderDrapedFoldBackBowMermaidGown</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/IvoryOffShoulderDrapedFoldBackBowMermaidGown/IvoryOffShoulderDrapedFoldBackBowMermaidGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_IvoryOffShoulderGiantBackBowMermaidGown</defName>
+    <label>ivory off-shoulder giant back bow mermaid gown</label>
+    <graphicData><texPath>Apparel/General/IvoryOffShoulderGiantBackBowMermaidGown/IvoryOffShoulderGiantBackBowMermaidGown</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/IvoryOffShoulderGiantBackBowMermaidGown/IvoryOffShoulderGiantBackBowMermaidGown</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_LightBlueStraplessBackBowSlitGown</defName>
+    <label>light blue strapless back bow slit gown</label>
+    <graphicData><texPath>Apparel/General/LightBlueStraplessBackBowSlitGown/LightBlueStraplessBackBowSlitGown</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/LightBlueStraplessBackBowSlitGown/LightBlueStraplessBackBowSlitGown</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyGreyFurCollarCapeletCoatDress</defName>
+    <label>navy grey fur collar capelet coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyGreyFurCollarCapeletCoatDress/NavyGreyFurCollarCapeletCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyGreyFurCollarCapeletCoatDress/NavyGreyFurCollarCapeletCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

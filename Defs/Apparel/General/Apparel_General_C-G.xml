@@ -1223,4 +1223,64 @@
       <wornGraphicPath>Apparel/General/CreamCableKnitPlaidSkirtSet/CreamCableKnitPlaidSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamFuzzyStraplessMiniDressLongCardiganSet</defName>
+    <label>cream fuzzy strapless mini dress long cardigan set</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamFuzzyStraplessMiniDressLongCardiganSet/CreamFuzzyStraplessMiniDressLongCardiganSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamFuzzyStraplessMiniDressLongCardiganSet/CreamFuzzyStraplessMiniDressLongCardiganSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamOffShoulderRibKnitFlaredJeansSet</defName>
+    <label>cream off-shoulder rib knit flared jeans set</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamOffShoulderRibKnitFlaredJeansSet/CreamOffShoulderRibKnitFlaredJeansSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamOffShoulderRibKnitFlaredJeansSet/CreamOffShoulderRibKnitFlaredJeansSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamRuffleCapeKnitMiniDress</defName>
+    <label>cream ruffle cape knit mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamRuffleCapeKnitMiniDress/CreamRuffleCapeKnitMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamRuffleCapeKnitMiniDress/CreamRuffleCapeKnitMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyLaceHalterFrillShortsSet</defName>
+    <label>grey lace halter frill shorts set</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyLaceHalterFrillShortsSet/GreyLaceHalterFrillShortsSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyLaceHalterFrillShortsSet/GreyLaceHalterFrillShortsSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyOffShoulderBalloonSleeveWideDenimPantsSet</defName>
+    <label>grey off-shoulder balloon sleeve wide denim pants set</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyOffShoulderBalloonSleeveWideDenimPantsSet/GreyOffShoulderBalloonSleeveWideDenimPantsSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyOffShoulderBalloonSleeveWideDenimPantsSet/GreyOffShoulderBalloonSleeveWideDenimPantsSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_GreyOffShoulderBeltSweaterSet</defName>
+    <label>grey off-shoulder belt sweater set</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyOffShoulderBeltSweaterSet/GreyOffShoulderBeltSweaterSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreyOffShoulderBeltSweaterSet/GreyOffShoulderBeltSweaterSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
