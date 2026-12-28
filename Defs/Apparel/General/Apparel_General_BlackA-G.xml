@@ -593,4 +593,29 @@
     <graphicData><texPath>Apparel/General/BlackOffShoulderBowCableKnitPleatedSkirtSet/BlackOffShoulderBowCableKnitPleatedSkirtSet</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderBowCableKnitPleatedSkirtSet/BlackOffShoulderBowCableKnitPleatedSkirtSet</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLaceChainChoker</defName>
+    <label>black lace chain choker</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData>
+      <texPath>Apparel/General/BlackLaceChainChoker/BlackLaceChainChoker</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLaceChainChoker/BlackLaceChainChoker</wornGraphicPath>
+      <layers Inherit="False">
+        <li>LillyClothes_Layer_Belt</li>
+      </layers>
+      <bodyPartGroups Inherit="False">
+        <li>Neck</li>
+      </bodyPartGroups>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderRedBowWhiteFrillDress</defName>
+    <label>black off-shoulder red bow white frill dress</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderRedBowWhiteFrillDress/BlackOffShoulderRedBowWhiteFrillDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderRedBowWhiteFrillDress/BlackOffShoulderRedBowWhiteFrillDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

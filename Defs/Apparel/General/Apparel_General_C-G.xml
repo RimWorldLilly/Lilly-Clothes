@@ -1203,4 +1203,24 @@
       <wornGraphicPath>Apparel/General/GreyZipHoodieTiePlaidSkirtUniform/GreyZipHoodieTiePlaidSkirtUniform</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamBowCorsetTieredRuffleDress</defName>
+    <label>cream bow corset tiered ruffle dress</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamBowCorsetTieredRuffleDress/CreamBowCorsetTieredRuffleDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamBowCorsetTieredRuffleDress/CreamBowCorsetTieredRuffleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_CreamCableKnitPlaidSkirtSet</defName>
+    <label>cream cable knit plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamCableKnitPlaidSkirtSet/CreamCableKnitPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamCableKnitPlaidSkirtSet/CreamCableKnitPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

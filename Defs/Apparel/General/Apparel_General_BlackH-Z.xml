@@ -781,4 +781,16 @@
       <wornGraphicPath>Apparel/General/BlackOffShoulderWhiteBowPlaidSkirtSet/BlackOffShoulderWhiteBowPlaidSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackStraplessRedPlaidSkirtCoatSet</defName>
+    <label>black strapless red plaid skirt coat set</label>
+    <graphicData><texPath>Apparel/General/BlackStraplessRedPlaidSkirtCoatSet/BlackStraplessRedPlaidSkirtCoatSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackStraplessRedPlaidSkirtCoatSet/BlackStraplessRedPlaidSkirtCoatSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackTailJacketWhiteTieredRuffleSkirtDress</defName>
+    <label>black tail jacket white tiered ruffle skirt dress</label>
+    <graphicData><texPath>Apparel/General/BlackTailJacketWhiteTieredRuffleSkirtDress/BlackTailJacketWhiteTieredRuffleSkirtDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackTailJacketWhiteTieredRuffleSkirtDress/BlackTailJacketWhiteTieredRuffleSkirtDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

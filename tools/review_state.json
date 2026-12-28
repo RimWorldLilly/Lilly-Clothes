@@ -697,7 +697,13 @@
   "BeigeStripedNecktie",
   "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
   "BlackOffShoulderBlueApronYellowBowMaidDress",
-  "BlackOffShoulderBowCableKnitPleatedSkirtSet"
+  "BlackOffShoulderBowCableKnitPleatedSkirtSet",
+  "BlackLaceChainChoker",
+  "BlackOffShoulderRedBowWhiteFrillDress",
+  "BlackStraplessRedPlaidSkirtCoatSet",
+  "BlackTailJacketWhiteTieredRuffleSkirtDress",
+  "CreamBowCorsetTieredRuffleDress",
+  "CreamCableKnitPlaidSkirtSet"
  ],
  "failed": [],
  "remake": [],
@@ -21083,6 +21089,84 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798458574.3378494
+  },
+  {
+   "action": "pass",
+   "name": "BlackLaceChainChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceChainChoker",
+    "docs\\previews\\clothing\\BlackLaceChainChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798459526.8901405
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderRedBowWhiteFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderRedBowWhiteFrillDress",
+    "docs\\previews\\clothing\\BlackOffShoulderRedBowWhiteFrillDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798459556.5315504
+  },
+  {
+   "action": "pass",
+   "name": "BlackStraplessRedPlaidSkirtCoatSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackStraplessRedPlaidSkirtCoatSet",
+    "docs\\previews\\clothing\\BlackStraplessRedPlaidSkirtCoatSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798459588.2124057
+  },
+  {
+   "action": "pass",
+   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackTailJacketWhiteTieredRuffleSkirtDress",
+    "docs\\previews\\clothing\\BlackTailJacketWhiteTieredRuffleSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798459604.274348
+  },
+  {
+   "action": "pass",
+   "name": "CreamBowCorsetTieredRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBowCorsetTieredRuffleDress",
+    "docs\\previews\\clothing\\CreamBowCorsetTieredRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798459624.8349051
+  },
+  {
+   "action": "pass",
+   "name": "CreamCableKnitPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamCableKnitPlaidSkirtSet",
+    "docs\\previews\\clothing\\CreamCableKnitPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798459640.5992599
   }
  ],
  "coord_done": [
