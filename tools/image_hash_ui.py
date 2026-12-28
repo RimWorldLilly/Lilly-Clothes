@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """이미지 유사도 해시 UI.
 
-- 폴더 안 이미지의 pHash(64비트)를 계산해, 해밍 거리 비율이 설정값
+- 폴더 안 이미지의 pHash(256비트)를 계산해, 해밍 거리 비율이 설정값
   (기본 10% 이내)인 이미지끼리 그룹으로 묶어 썸네일로 보여준다.
-  거리 비율 = 다른 비트 수 / 64 * 100. 10% 이내 = 6비트 이하 차이.
+  거리 비율 = 다른 비트 수 / 256 * 100. 10% 이내 = 25비트 이하 차이.
 - "파일명 변경" 버튼은 기존 rename_images_to_hash.py 동작 그대로다
   (해시명으로 변경, 같은 해시 중복은 1개만 남기고 삭제, 로그 없음).
 - 체크한 이미지는 "선택 삭제"로 지울 수 있다 (확인 창 표시).
@@ -145,11 +145,11 @@ class App(tk.Tk):
 
     def _sync_percent(self) -> None:
         percent = max(0.0, min(50.0, self.percent_var.get()))
-        bits = int(percent / 100 * 64)
-        self.percent_label.configure(text=f"{percent:.0f}% (64비트 중 {bits}비트 이하 차이)")
+        bits = int(percent / 100 * 256)
+        self.percent_label.configure(text=f"{percent:.0f}% (256비트 중 {bits}비트 이하 차이)")
 
     def max_bits(self) -> int:
-        return int(max(0.0, min(50.0, self.percent_var.get())) / 100 * 64)
+        return int(max(0.0, min(50.0, self.percent_var.get())) / 100 * 256)
 
     # ---------- 동작 ----------
     def pick_folder(self) -> None:
@@ -243,7 +243,7 @@ class App(tk.Tk):
                 label.pack()
                 label.bind("<Double-Button-1>", lambda _e, p=path: self.open_image(p))
                 distance = hamming(base_hash, digest)
-                similarity = 100 - distance / 64 * 100
+                similarity = 100 - distance / 256 * 100
                 var = tk.BooleanVar(value=False)
                 self.checked[path] = var
                 ttk.Checkbutton(cell, variable=var).pack()

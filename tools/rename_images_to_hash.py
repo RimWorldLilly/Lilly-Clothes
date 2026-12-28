@@ -14,8 +14,8 @@ the same (or a very close) name. Two names that differ in only a few hex
 digits are visually similar images; the Hamming distance between the
 hashes is the similarity measure.
 
-Default is pHash (64-bit, 16 hex chars): grayscale -> 32x32 -> DCT ->
-top-left 8x8 low frequencies compared against their median.
+Default is pHash (256-bit, 64 hex chars): grayscale -> 64x64 -> DCT ->
+top-left 16x16 low frequencies compared against their median.
 dHash (gradient) and aHash (average) are available via --hash.
 
 Only files directly inside the folder are processed (subfolders are not
@@ -73,16 +73,16 @@ def bits_to_hex(bits: list[int]) -> str:
 
 
 def phash(path: Path) -> str:
-    """64-bit perceptual hash (DCT based)."""
-    size = 32
+    """256-bit perceptual hash (DCT based)."""
+    size = 64
     rows = load_gray(path, (size, size))
 
-    # 2D DCT-II, only the top-left 8x8 low frequencies are needed.
+    # 2D DCT-II, only the top-left 16x16 low frequencies are needed.
     cos = [[math.cos((2 * x + 1) * u * math.pi / (2 * size))
-            for x in range(size)] for u in range(8)]
+            for x in range(size)] for u in range(16)]
     dct = []
-    for v in range(8):
-        for u in range(8):
+    for v in range(16):
+        for u in range(16):
             total = 0.0
             for y in range(size):
                 row_sum = 0.0
@@ -93,23 +93,23 @@ def phash(path: Path) -> str:
                 total += row_sum * cos[v][y]
             dct.append(total)
 
-    # Median of the 63 coefficients excluding DC (overall brightness).
+    # Median of the 255 coefficients excluding DC (overall brightness).
     coefficients = sorted(dct[1:])
     median = coefficients[len(coefficients) // 2]
     return bits_to_hex([1 if value > median else 0 for value in dct])
 
 
 def dhash(path: Path) -> str:
-    """64-bit difference hash (horizontal gradient)."""
-    rows = load_gray(path, (9, 8))
+    """256-bit difference hash (horizontal gradient)."""
+    rows = load_gray(path, (17, 16))
     bits = [1 if rows[y][x] > rows[y][x + 1] else 0
-            for y in range(8) for x in range(8)]
+            for y in range(16) for x in range(16)]
     return bits_to_hex(bits)
 
 
 def ahash(path: Path) -> str:
-    """64-bit average hash."""
-    rows = load_gray(path, (8, 8))
+    """256-bit average hash."""
+    rows = load_gray(path, (16, 16))
     flat = [value for row in rows for value in row]
     average = sum(flat) / len(flat)
     return bits_to_hex([1 if value > average else 0 for value in flat])
