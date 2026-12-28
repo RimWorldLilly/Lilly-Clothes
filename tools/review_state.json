@@ -693,36 +693,14 @@
   "BlackGoldPendantChoker",
   "BlackKimonoSleeveMaidDress",
   "BlackLacePinkPurpleCraneKimonoDress",
-  "BlackOffShoulderWhiteBowPlaidSkirtSet"
+  "BlackOffShoulderWhiteBowPlaidSkirtSet",
+  "BeigeStripedNecktie",
+  "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+  "BlackOffShoulderBlueApronYellowBowMaidDress",
+  "BlackOffShoulderBowCableKnitPleatedSkirtSet"
  ],
  "failed": [],
- "remake": [
-  {
-   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
-   "kind": "clothing",
-   "time": 1798378247.8944814
-  },
-  {
-   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
-   "kind": "clothing",
-   "time": 1798378253.525941
-  },
-  {
-   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
-   "kind": "clothing",
-   "time": 1798378260.2618818
-  },
-  {
-   "name": "BlackOffShoulderRedBowWhiteFrillDress",
-   "kind": "clothing",
-   "time": 1798378263.6141324
-  },
-  {
-   "name": "BlackTailJacketWhiteTieredRuffleSkirtDress",
-   "kind": "clothing",
-   "time": 1798378314.3114476
-  }
- ],
+ "remake": [],
  "instructions": [],
  "history": [
   {
@@ -21041,6 +21019,70 @@
    "kind": "clothing",
    "was_failed": false,
    "time": 1798378314.311449
+  },
+  {
+   "action": "pass",
+   "name": "BeigeStripedNecktie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BeigeStripedNecktie",
+    "docs\\previews\\clothing\\BeigeStripedNecktie.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798458300.44083
+  },
+  {
+   "action": "fail",
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "time": 1798458519.5913444
+  },
+  {
+   "action": "fail",
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "time": 1798458520.5112264
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet",
+    "docs\\previews\\clothing\\BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798458530.7743678
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderBlueApronYellowBowMaidDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderBlueApronYellowBowMaidDress",
+    "docs\\previews\\clothing\\BlackOffShoulderBlueApronYellowBowMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798458549.2676027
+  },
+  {
+   "action": "pass",
+   "name": "BlackOffShoulderBowCableKnitPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackOffShoulderBowCableKnitPleatedSkirtSet",
+    "docs\\previews\\clothing\\BlackOffShoulderBowCableKnitPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798458574.3378494
   }
  ],
  "coord_done": [

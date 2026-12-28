@@ -717,4 +717,13 @@
       <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BeigeStripedNecktie</defName>
+    <label>beige striped necktie</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BeigeStripedNecktie/BeigeStripedNecktie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BeigeStripedNecktie/BeigeStripedNecktie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
 </Defs>

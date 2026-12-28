@@ -571,4 +571,26 @@
     <graphicData><texPath>Apparel/General/BlackLacePinkPurpleCraneKimonoDress/BlackLacePinkPurpleCraneKimonoDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackLacePinkPurpleCraneKimonoDress/BlackLacePinkPurpleCraneKimonoDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet</defName>
+    <label>black off-shoulder big cream bow plaid ruffle skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet/BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet/BlackOffShoulderBigCreamBowPlaidRuffleSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderBlueApronYellowBowMaidDress</defName>
+    <label>black off-shoulder blue apron yellow bow maid dress</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderBlueApronYellowBowMaidDress/BlackOffShoulderBlueApronYellowBowMaidDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderBlueApronYellowBowMaidDress/BlackOffShoulderBlueApronYellowBowMaidDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackOffShoulderBowCableKnitPleatedSkirtSet</defName>
+    <label>black off-shoulder bow cable knit pleated skirt set</label>
+    <graphicData><texPath>Apparel/General/BlackOffShoulderBowCableKnitPleatedSkirtSet/BlackOffShoulderBowCableKnitPleatedSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderBowCableKnitPleatedSkirtSet/BlackOffShoulderBowCableKnitPleatedSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>
