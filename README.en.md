@@ -8,36 +8,25 @@ The goal is visual customization of pawns through modern women's clothing, not g
 
 ## Pawn body and head reference
 
-The reference assets for aligning apparel textures are located in the existing LillyDress repository:
+The body references for regular apparel alignment are stored in this repository under `docs/body-reference/`:
 
-- [Pawn head and body textures](https://github.com/RimWorldLilly/LillyDress/tree/main/Textures/body)
+- `docs/body-reference/Naked_Thin_south.png`
+- `docs/body-reference/Naked_Thin_north.png`
+- `docs/body-reference/Naked_Thin_east.png`
 
-Before creating apparel artwork, inspect the actual PNG filenames, pixel dimensions, transparent bounds, body variants, and direction conventions. Do not guess dimensions or offsets that have not been verified.
-
-These assets are alignment references. Do not copy or modify the reference pawn textures in this repository unless that is explicitly decided.
+Inspect the actual PNG dimensions, transparent bounds, and reference coordinates before creating apparel overlays. Do not guess unverified dimensions or offsets, and do not modify or embed the reference pawn textures in apparel assets.
 
 ## Current development status
 
 - Targets RimWorld 1.7.
 - The main scope is modern women's apparel.
-- Item Defs and artwork use XML and textures. Hiding the pawn's base-body render is implemented by the Harmony patch in `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`. The C# project targets .NET SDK 10 and uses the root `Build.bat` plus GitHub Actions build workflow.
-- Each apparel directional texture and inventory icon has a fixed canvas size of exactly 256×256 pixels.
-- Regular clothing uses a project-owned ApparelLayerDef. Headwear retains the vanilla `Overhead` layer because RimWorld 1.7 checks that exact layer when deciding whether to append a body-type suffix to worn graphics.
-- All wearable items inherit `LillyClothes_EquipmentBase`, then either `LillyClothes_HeadwearBase` or `LillyClothes_ClothingBase`.
-- Initial regular apparel supports the Thin body type only and uses the `_Thin_` filename suffix. Headwear uses directional graphics without a body-type suffix.
-- This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
-- The Harajuku, Gothic Black, and Sweet Pink Lolita Dresses the general-clothing Cream Frill Dress, and six dresses and five headdresses copied from LillyDress now have Defs, inventory icons, and directional worn textures. In-game wear testing has not been run yet.
-- More general outfits have been added since; on 2026-12-24 eight outfits were added (Burgundy Plaid Bow Cape Coat, Black-White Maid Lolita Dress, Pink Floral Wide-Sleeve Dress, Black Sailor Dress, Burgundy Witch Dress, Pink Fur Cape Coat, Blue Rose Maid Dress, and White-Blue Ribbon Dress) plus two separate headwear items (Burgundy Big Bow and Burgundy Witch Hat). Per-outfit previews are in `docs/previews/clothing/`.
-- Twelve more outfits were added the same day (Black Lace Cape Lolita Dress, Black-White Cat Maid Dress, Sky-Blue Snow Fur Cape Dress, Cream Fur Bow Cape Coat, Lavender Cat Fur Cape Coat, Classic Maid Long Dress, Black-Pink Military Dress, Burgundy Tweed Fur Cape Dress, Burgundy-White Lolita Dress, White Blouse Plaid Skirt Set, Pink Bear Fur Coat, and Navy-Cream Prince Dress) plus three separate headwear items (Cat-Ear Maid Headdress, Maid Headdress, and Pink Bear-Ear Hood).
-- Twelve more outfits were added next (Sky-Blue Bow Cape Coat, Black-Cream Gothic Lolita Dress, White Lace Blouse Skirt Set, Beige Fur Cape Coat, Pink Fox Maid Dress, Navy Sweater Plaid Skirt Set, Crimson Tiered Dress, Grey Plaid Idol Dress, Grey Fur Cape Coat, Burgundy Rabbit Scarf Coat, Cream Sailor Coat, and Black-White Nun Sailor Dress) plus three separate headwear items (Pink Fox-Ear Headdress, Cat-Ear Beret, and Grey Plaid Beret).
-- Six more outfits were added next (Cream Fur-Collar Long Coat, Beige Fur-Collar Long Coat, White Wedding Dress, White-Blue Sheep Dress, Pink Cape Dress, and Black Dragon Qipao Dress) plus two separate headwear items (Silver Tiara and Sheep-Horn Headdress).
-- Ten more outfits were added next (Deep Blue Off-Shoulder Coat Dress, Pink Strawberry Lolita Dress, Lavender Sailor Lolita Dress, Black-Gold Military Cape Dress, Black-White Corset Maid Dress, Sky Stripe Sailor Dress, Sky-Blue Snow Fur Coat Set, Purple Coat Plaid Skirt Set, Blue Butterfly Dress, and White-Pink Chinese Dress) plus three separate headwear items (Strawberry Hat, White Marine Hat, and White Snow Beret).
-- The Christmas Plaid Dress and Wine Sailor Dress, which previously had textures only, now have Defs so they can be crafted and worn, and their back textures were redrawn instead of copying the front. The Wine Sailor Dress side texture was also redrawn.
-- Seven more outfits were added next (Crimson Velvet Hood Cape Dress, Red Hood Gothic Dress, White-Red Piano Coat Set, Purple Kimono Lolita Dress, Black-White Long Maid Dress, White-Red Cat Sailor Uniform, and Black Butterfly Off-Shoulder Dress) plus one separate headwear item (White Wide-Brim Hat).
-- Eleven actual hairstyles were added (long straight, long wavy, twin tails, ponytail, hime cut, long curly, side-part long, half-up long, low twin tails, side ponytail curl, and twin bun curl). All reach chest length and are HairDef-based, tinted by pawn hair color.
-- Twenty-five more outfits were added next (Black-Sky Ribbon Lolita Dress, Navy Cat-Ear Coat Dress, Black-Grey Gothic Long Dress, Navy-Gold Musician Dress, White Hoodie Dress, Pink Jacket Plaid Skirt Uniform, Navy-Purple Floral Kimono, Cream Lace Tiered Dress, White-Black Sailor Dress, White-Navy Cape Dress, Red Cardigan Plaid Skirt Set, White-Purple Idol Uniform, Black-White Nun Dress, White-Red Shrine Dress, Pink Sailor Dress, Sky Sailor Dress, Sky Sailor Uniform, Red-White Strawberry Maid Dress, Pink Cherry Blossom Kimono, Pink Bear Maid Lolita Dress, Purple Maid Long Dress, White-Red-Black Shrine Gothic Dress, Pink Ribbon Coat Dress, White Jacket Beige Cardigan Uniform, and Sky Fur Cape Coat) plus four separate headwear items (Sky Big Bow, Cat-Ear Headband, Pink Sailor Beret, and Pink Bear-Ear Headdress).
-- Twenty-nine more outfits were added next (Navy Cape Uniform, White Knit Off-Shoulder Dress, Black-Blue Idol Uniform, Pink Jacket Sailor Uniform, White-Pink Flower Off-Shoulder Dress, Pink Check Idol Dress, Red-White Chinese Maid Dress, White-Blue School Uniform, Navy Sailor Long Dress, White Sailor Long Dress, Red Christmas Cape Dress, Sky Fur Hood Coat, White-Black Off-Shoulder Maid Dress, Blue-White Star Dress, Navy Robe School Uniform, White Coat Brown Ribbon, White-Black Nun Maid Dress, Black-White Halter Maid Dress, Black Lolita White Lace Dress, Cream Duffle Coat Red Check Dress, Black Big Ribbon Dress, Grey Check Big Ribbon Dress, White-Blue Frill Jacket, Black-White Cross Maid Dress, Sky Check Sailor Dress, Pink Check Sailor Dress, Red Fur Coat, Black Cape Coat White Collar, and Navy-White Academy Uniform) plus six separate headwear items (Navy Beret, Flower Headband, Off-Shoulder Maid Headdress, Nun Veil, Sky Check Sailor Beret, and Pink Check Sailor Beret).
-
+- Item Defs and artwork use XML and textures. Hiding the pawn's base-body render is handled by the Harmony patch in `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`.
+- Regular apparel supports the Thin body type only. Rendering on other body types is not described or assumed until verified.
+- Each apparel directional PNG and inventory icon has a fixed canvas size of exactly 256×256 pixels.
+- All wearable items inherit `LillyClothes_EquipmentBase`; regular clothing and headwear inherit `LillyClothes_ClothingBase` and `LillyClothes_HeadwearBase`, respectively.
+- Pawn body references and head-alignment images are stored in `docs/body-reference/`.
+- Apparel and headwear additions and maintenance history are recorded in [CHANGELOG.txt](CHANGELOG.txt). This README does not duplicate dated item-name lists or cumulative counts.
+- In-game apparel and Bills UI tests are separate validation steps; tests that have not been run are not marked complete.
 ## Main Mod Options layout
 
 The main Mod Options screen uses two side-by-side columns. The left column contains base-body visibility and general logging options. The right column contains the default repeat policy and include-equipped option for new Bills. Recipe registration and the settings-window buttons remain below both columns.
@@ -80,12 +69,12 @@ Apparel and headwear PNGs contain their finished colors and shading. Stuff remai
 
 ## Abstract Def hierarchy and actual hairstyles
 
-- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. Its current defaults are Cloth 1, `MaxHitPoints=10000`, `WorkToMake=1000`, and `Mass=0.5`; implied recipes use `LillyClothes_TailoringBench`. `useIngredientsForColor=false` prevents ingredient colors from tinting authored textures.
+- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. The actual `Defs/Apparel/Apparel_Base.xml` values are Cloth 1, `MaxHitPoints=10000`, `WorkToMake=1000`, and `Mass=0.5`; implied recipes use `LillyClothes_TailoringBench`. `useIngredientsForColor=false` prevents ingredient colors from tinting authored textures.
 - `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses the vanilla `Overhead` layer.
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Regular garments inherit these `bodyPartGroups`; only narrow-coverage ornaments such as belts or brooches replace the full list with `Inherit="False"`.
 - Concrete wearable items inherit one of the apparel category bases and define item-specific identifiers and paths such as `defName`, `label`, `graphicData.texPath`, and `apparel.wornGraphicPath`. Regular clothing inherits the base `bodyPartGroups`; only narrow-coverage ornaments such as belts or brooches override the full list with `Inherit="False"`. Shared materials and crafting values remain in the base unless an item-specific exception is required.
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
-- Eleven individual HairDefs and their directional textures are included: long straight, long wave, twin-tail, ponytail, hime cut, long curl, side-parted long hair, half-up long hair, low twin-tail, curled side ponytail, and twin-bun curls. Each hairstyle is tinted with the pawn's hair color and can be selected independently of apparel.
+- Define hairstyles as HairDefs under `Defs/Hair/<Group>/Hair_<Name>.xml`, with directional textures under `Textures/Hair/<Group>/<Name>/` and translations under `Languages/<Language>/DefInjected/HairDef/`. Chest-length hair is the default; create shorter hair when the reference image shows hair only.
 
 ## Actual hairstyle files and texture rules
 
@@ -133,9 +122,7 @@ Cosmetic apparel has no research prerequisite or crafting skill-level restrictio
 
 ## Side-view apparel alignment
 
-When the side-view body reference is tilted, the clothing must follow the same direction and degree of tilt. Do not straighten the clothing independently. Align shoulder and waist lines, hems, seams, folds, and decorative details to the body's pose. Measure the actual reference pixels instead of guessing a fixed angle.
-
-
+The east-facing apparel uses the user-set fixed angle of **12.1° clockwise** from `docs/body-reference/Naked_Thin_east.png`. Align the garment's shoulder, waist, hem, seams, folds, and decorative details with the body's pose.
 ## Dedicated crafting workbench
 
 - Def: `LillyClothes_TailoringBench` (`Defs/Buildings/Building_LillyClothes.xml`).
