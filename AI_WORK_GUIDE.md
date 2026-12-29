@@ -58,7 +58,7 @@
 4. 모드의 목적은 외형 꾸미기다. 성능·전투 밸런스 보너스를 부여하지 않는다.
 5. 자체 ApparelLayerDef ID를 사용한다.
 6. 의상 방향 PNG와 인벤토리 아이콘은 256×256px 고정이다.
-7. 초기 일반 의상은 `Thin` 체형만 제작하고 `<Item>_Thin_<direction>.png` 파일명을 사용한다. 모자·헤드웨어는 체형 접미사 없이 방향별 그래픽만 제작한다.
+7. 일반 의상은 `Thin` 체형만 지원하고 `<Item>_Thin_<direction>.png` 파일명을 사용한다. 모자·헤드웨어는 체형 접미사 없이 방향별 그래픽만 제작한다.
 
 현재 확정·구현된 기본값은 다음과 같다.
 
@@ -210,7 +210,7 @@
 - [ ] 참조 체형의 PNG 크기와 정렬 정보를 확인했다.
 - [ ] 미확인 사항을 확정 사실로 기록하지 않았다.
 - [ ] 사용자 확정 디자인과 콘텐츠 범위를 유지했다.
-- [ ] 일반 의상은 초기 범위인 Thin 체형 변형만 제작한다.
+- [ ] 일반 의상은 Thin 체형만 지원하며, 다른 체형의 렌더링 결과를 추정하지 않는다.
 - [ ] 모자·헤드기어는 방향별 그래픽만 제작하고 체형·성별 변형을 중복 생성하지 않는다.
 - [ ] 최종 의상 PNG가 방향 256px, 아이콘 256px 기본 규격이다.
 - [ ] 자체 ApparelLayerDef ID를 사용하고 겹쳐 입기 및 그리기 순서를 확인했다.
@@ -225,7 +225,7 @@
 - 기본 아이콘 파일은 `<ItemName>.png`이며, `graphicData.texPath`가 이 기본 파일을 참조한다.
 - 착용 그래픽은 `apparel.wornGraphicPath`로 연결한다. 기존 LillyDress의 대표 Def에서는 `graphicData.texPath`와 `wornGraphicPath`가 같은 파일명 stem을 사용한다.
 - 방향별 착용 파일은 `<ItemName>_east.png`, `<ItemName>_north.png`, `<ItemName>_south.png` 패턴을 사용한다.
-- 일반 의상은 초기 단계에서 `Thin`만 지원하고 `<ItemName>_Thin_<Direction>.png` 형식으로 만든다. 다른 체형 지원은 사용자가 범위를 확장한 뒤 별도 검증한다.
+- 일반 의상은 현재 `Thin`만 지원하고 `<ItemName>_Thin_<Direction>.png` 형식으로 만든다. 다른 체형 지원은 사용자가 범위를 확장한 뒤 별도 검증한다.
 - 모자·헤드기어 등 머리 장식품은 성별·체형별 파일을 만들지 않고 `_east`, `_north`, `_south` 방향별 그래픽만 준비한다. 기본 `<ItemName>.png` 인벤토리 아이콘은 별도 필수다.
 - Def 파일은 `Apparel_<ItemName>.xml`을 기본으로 하고, Defs와 Textures 경로는 `<Category>/<Set>` 구조를 대응시킨다.
 - 예시: `Defs/Apparel/Modern/Office/Apparel_OfficeBlouse01.xml`, `Textures/Apparel/Modern/Office/OfficeBlouse01.png`, `OfficeBlouse01_east.png`, `OfficeBlouse01_Thin_north.png`.
