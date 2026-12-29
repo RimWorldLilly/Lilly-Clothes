@@ -4,6 +4,11 @@
 > 요구사항과 구현·테스트 상태는 실제 확인 결과에 맞춰 갱신한다.
 > 확정되지 않은 콘텐츠와 기술 설정은 추측으로 확정하지 않는다.
 
+> **역사적 계획·작업 기록 / 현재 규칙의 비권위 자료**  
+> 이 파일에는 초기 기획 당시의 요구사항과 오래된 작업 로그가 보존되어 있다. 본문에 남아 있는 192px 제한, Female 체형 파일명, UpperHead 등은 이후 확정된 기준과 충돌하는 **폐기된 기록**이며 현재 작업 지시로 사용하지 않는다.  
+> 현재 규칙은 [AI_WORK_GUIDE.md](AI_WORK_GUIDE.md)와 [의상 아트 제작 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 따른다. 수치 검사는 `tools/review_tool.py --audit-item <Item>`의 `audit_item`만 기준으로 한다.
+
+
 ## 계획서 관리
 
 | 항목 | 값 |

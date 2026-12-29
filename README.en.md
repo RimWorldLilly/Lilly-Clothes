@@ -21,13 +21,13 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Targets RimWorld 1.7.
 - The main scope is modern women's apparel.
 - Item Defs and artwork use XML and textures. Hiding the pawn's base-body render is implemented by the Harmony patch in `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`. The C# project targets .NET SDK 10 and uses the root `Build.bat` plus GitHub Actions build workflow.
-- Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
+- Each apparel directional texture and inventory icon has a fixed canvas size of exactly 256×256 pixels.
 - Regular clothing uses a project-owned ApparelLayerDef. Headwear retains the vanilla `Overhead` layer because RimWorld 1.7 checks that exact layer when deciding whether to append a body-type suffix to worn graphics.
 - All wearable items inherit `LillyClothes_EquipmentBase`, then either `LillyClothes_HeadwearBase` or `LillyClothes_ClothingBase`.
-- Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
+- Initial regular apparel supports the Thin body type only and uses the `_Thin_` filename suffix. Headwear uses directional graphics without a body-type suffix.
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
 - The Harajuku, Gothic Black, and Sweet Pink Lolita Dresses the general-clothing Cream Frill Dress, and six dresses and five headdresses copied from LillyDress now have Defs, inventory icons, and directional worn textures. In-game wear testing has not been run yet.
-- More general outfits have been added since; on 2026-12-24 eight outfits were added (Burgundy Plaid Bow Cape Coat, Black-White Maid Lolita Dress, Pink Floral Wide-Sleeve Dress, Black Sailor Dress, Burgundy Witch Dress, Pink Fur Cape Coat, Blue Rose Maid Dress, and White-Blue Ribbon Dress) plus two separate headwear items (Burgundy Big Bow and Burgundy Witch Hat). Per-outfit previews are in `docs/previews/`.
+- More general outfits have been added since; on 2026-12-24 eight outfits were added (Burgundy Plaid Bow Cape Coat, Black-White Maid Lolita Dress, Pink Floral Wide-Sleeve Dress, Black Sailor Dress, Burgundy Witch Dress, Pink Fur Cape Coat, Blue Rose Maid Dress, and White-Blue Ribbon Dress) plus two separate headwear items (Burgundy Big Bow and Burgundy Witch Hat). Per-outfit previews are in `docs/previews/clothing/`.
 - Twelve more outfits were added the same day (Black Lace Cape Lolita Dress, Black-White Cat Maid Dress, Sky-Blue Snow Fur Cape Dress, Cream Fur Bow Cape Coat, Lavender Cat Fur Cape Coat, Classic Maid Long Dress, Black-Pink Military Dress, Burgundy Tweed Fur Cape Dress, Burgundy-White Lolita Dress, White Blouse Plaid Skirt Set, Pink Bear Fur Coat, and Navy-Cream Prince Dress) plus three separate headwear items (Cat-Ear Maid Headdress, Maid Headdress, and Pink Bear-Ear Hood).
 - Twelve more outfits were added next (Sky-Blue Bow Cape Coat, Black-Cream Gothic Lolita Dress, White Lace Blouse Skirt Set, Beige Fur Cape Coat, Pink Fox Maid Dress, Navy Sweater Plaid Skirt Set, Crimson Tiered Dress, Grey Plaid Idol Dress, Grey Fur Cape Coat, Burgundy Rabbit Scarf Coat, Cream Sailor Coat, and Black-White Nun Sailor Dress) plus three separate headwear items (Pink Fox-Ear Headdress, Cat-Ear Beret, and Grey Plaid Beret).
 - Six more outfits were added next (Cream Fur-Collar Long Coat, Beige Fur-Collar Long Coat, White Wedding Dress, White-Blue Sheep Dress, Pink Cape Dress, and Black Dragon Qipao Dress) plus two separate headwear items (Silver Tiara and Sheep-Horn Headdress).
@@ -80,10 +80,10 @@ Apparel and headwear PNGs contain their finished colors and shading. Stuff remai
 
 ## Abstract Def hierarchy and actual hairstyles
 
-- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Fabric costs, durability, and work amount, and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
+- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. Its current defaults are Cloth 1, `MaxHitPoints=10000`, `WorkToMake=1000`, and `Mass=0.5`; implied recipes use `LillyClothes_TailoringBench`. `useIngredientsForColor=false` prevents ingredient colors from tinting authored textures.
 - `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses the vanilla `Overhead` layer.
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
-- Concrete wearable items inherit one of the apparel category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
+- Concrete wearable items inherit one of the apparel category bases and define item-specific identifiers and paths such as `defName`, `label`, `graphicData.texPath`, and `apparel.wornGraphicPath`. Regular clothing inherits the base `bodyPartGroups`; only narrow-coverage ornaments such as belts or brooches override the full list with `Inherit="False"`. Shared materials and crafting values remain in the base unless an item-specific exception is required.
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
 - Eleven individual HairDefs and their directional textures are included: long straight, long wave, twin-tail, ponytail, hime cut, long curl, side-parted long hair, half-up long hair, low twin-tail, curled side ponytail, and twin-bun curls. Each hairstyle is tinted with the pawn's hair color and can be selected independently of apparel.
 
@@ -100,17 +100,17 @@ Hairstyles follow a separate asset convention from apparel. See the [hairstyle a
 - Both HairDef and apparel graphics support four directional slots, but HairDef does not append an Apparel body-type suffix.
 - HairDef uses `Graphic_Multi` with the `CutoutHair` shader and receives the pawn's hair color. Use neutral shading and a transparent background as the baseline.
 - `styleGender` affects gender-based selection weighting; it is not a hard gender restriction. `styleTags` can affect age filters and style selection, so only use verified tags.
-- Do not apply the apparel-specific 192×192px limit or `_Female` body-type suffix convention to hairstyles. Determine canvas dimensions by comparing with actual Core hair textures and in-game head rendering.
+- Hairstyles do not use the apparel `_Thin` body-type suffix and follow the separate HairDef asset rules. Their reference canvas is a 256×256px square.
 
 ## Icons and file naming
 
-Every item must include an inventory icon and worn graphics. Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, with no gender- or body-type-specific variants. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md) for naming and XML path rules.
+Every item must include an inventory icon and worn graphics. Regular apparel uses the Thin body type (`_Thin_` filename suffix); headwear uses directional graphics without a body-type suffix. See the [apparel art skill](.agents/skills/rimworld-apparel-art/SKILL.md) for naming and XML path rules.
 
 ## Cosmetic and image rules
 
 - Do not add movement-speed, armor, insulation, toxic/vacuum resistance, work-speed, carrying-capacity, mood, or other performance bonuses.
 - Keep only durability and the item data required for normal game handling by default. Optional shared stat overrides are disabled unless the user explicitly enables them.
-- Final apparel PNG canvas dimensions must each be 192 pixels or less.
+- Each apparel directional PNG and inventory icon must be exactly 256×256 pixels.
 - Use uniquely named project-owned apparel layers and verify their in-game draw order and co-wear behavior.
 
 ## Development documents
