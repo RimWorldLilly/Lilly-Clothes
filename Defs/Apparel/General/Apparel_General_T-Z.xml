@@ -1582,4 +1582,56 @@
     <graphicData><texPath>Apparel/General/WhiteOffShoulderBlackBowTieredFrillDress/WhiteOffShoulderBlackBowTieredFrillDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlackBowTieredFrillDress/WhiteOffShoulderBlackBowTieredFrillDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBlackCorsetBurgundySkirtDress</defName>
+    <label>white off-shoulder black corset burgundy skirt dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBlackCorsetBurgundySkirtDress/WhiteOffShoulderBlackCorsetBurgundySkirtDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlackCorsetBurgundySkirtDress/WhiteOffShoulderBlackCorsetBurgundySkirtDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBlackCorsetLaceHemDress</defName>
+    <label>white off shoulder black corset lace hem dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBlackCorsetLaceHemDress/WhiteOffShoulderBlackCorsetLaceHemDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlackCorsetLaceHemDress/WhiteOffShoulderBlackCorsetLaceHemDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet</defName>
+    <label>white off-shoulder black ribbon tie-sleeve blouse black mini skirt set</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet/WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet/WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBlueObiPanelDress</defName>
+    <label>white off shoulder blue obi panel dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBlueObiPanelDress/WhiteOffShoulderBlueObiPanelDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlueObiPanelDress/WhiteOffShoulderBlueObiPanelDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBlueTrimFrillDress</defName>
+    <label>white off shoulder blue trim frill dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBlueTrimFrillDress/WhiteOffShoulderBlueTrimFrillDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlueTrimFrillDress/WhiteOffShoulderBlueTrimFrillDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBowCableKnitPlaidSkirtSet</defName>
+    <label>white off-shoulder bow cable knit plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderBowCableKnitPlaidSkirtSet/WhiteOffShoulderBowCableKnitPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderBowCableKnitPlaidSkirtSet/WhiteOffShoulderBowCableKnitPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBunnyPrintKnitMiniDress</defName>
+    <label>white off-shoulder bunny print knit mini dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBunnyPrintKnitMiniDress/WhiteOffShoulderBunnyPrintKnitMiniDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBunnyPrintKnitMiniDress/WhiteOffShoulderBunnyPrintKnitMiniDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBurgundyBowPompomCableKnitDress</defName>
+    <label>white off-shoulder burgundy bow pompom cable knit dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBurgundyBowPompomCableKnitDress/WhiteOffShoulderBurgundyBowPompomCableKnitDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBurgundyBowPompomCableKnitDress/WhiteOffShoulderBurgundyBowPompomCableKnitDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

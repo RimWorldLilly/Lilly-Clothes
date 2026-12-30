@@ -737,7 +737,15 @@
   "WhiteLongCoatBlackCorsetDress",
   "WhiteOffShoulderBigBowBallGown",
   "WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet",
-  "WhiteOffShoulderBlackBowTieredFrillDress"
+  "WhiteOffShoulderBlackBowTieredFrillDress",
+  "WhiteOffShoulderBlackCorsetBurgundySkirtDress",
+  "WhiteOffShoulderBlackCorsetLaceHemDress",
+  "WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet",
+  "WhiteOffShoulderBlueObiPanelDress",
+  "WhiteOffShoulderBlueTrimFrillDress",
+  "WhiteOffShoulderBowCableKnitPlaidSkirtSet",
+  "WhiteOffShoulderBunnyPrintKnitMiniDress",
+  "WhiteOffShoulderBurgundyBowPompomCableKnitDress"
  ],
  "failed": [],
  "remake": [
@@ -760,6 +768,11 @@
    "name": "PinkCableKnitChainHalterMiniDress",
    "kind": "clothing",
    "time": 1798557707.978314
+  },
+  {
+   "name": "WhiteOffShoulderBowFrillSleeveSideBowDress",
+   "kind": "clothing",
+   "time": 1798618125.89632
   }
  ],
  "instructions": [
@@ -21735,6 +21748,117 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798614647.2134302
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlackCorsetBurgundySkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlackCorsetBurgundySkirtDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlackCorsetBurgundySkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798617854.7111056
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlackCorsetLaceHemDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlackCorsetLaceHemDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlackCorsetLaceHemDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798618019.4667745
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlackRibbonTieSleeveBlouseBlackMiniSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798618042.303212
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlueObiPanelDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlueObiPanelDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlueObiPanelDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798618074.0759363
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlueTrimFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlueTrimFrillDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlueTrimFrillDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798618096.9503262
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBowCableKnitPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBowCableKnitPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderBowCableKnitPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798618122.9247942
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderBowFrillSleeveSideBowDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798618125.8963218
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBunnyPrintKnitMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBunnyPrintKnitMiniDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBunnyPrintKnitMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798618150.1312366
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBurgundyBowPompomCableKnitDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBurgundyBowPompomCableKnitDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBurgundyBowPompomCableKnitDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798624022.0498426
   }
  ],
  "coord_done": [
