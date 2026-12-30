@@ -1,3 +1,8 @@
+v0.241.126
+- [그래픽 경로] LillyClothes_Layer_Overhead 전용 Harmony 패치 추가. 체형 접미사 없이 기본 wornGraphicPath 사용.
+- [호환] 다른 레이어는 바닐라 그래픽 경로 처리 유지. StyleDef 셰이더, worn graphic mask 및 statue 렌더링 처리 보존.
+- [문서] 새 머리 장식 레이어는 체형별 그래픽 경로 없이 방향별 텍스처를 공유한다고 명시.
+
 v0.241.124
 - [레이어] 바닐라 Overhead와 별도로 LillyClothes_Layer_Overhead 추가 (drawOrder 401).
 - [분류] 새 레이어를 Lilly-Clothes 의류 설정과 저장고 카테고리에서 악세사리로 분류.

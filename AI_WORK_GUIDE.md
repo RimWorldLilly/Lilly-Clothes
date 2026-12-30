@@ -471,7 +471,8 @@
 ## 악세사리 레이어 규칙 (2026-12-26 사용자 지시)
 - 모자·기본 머리 악세사리: `Overhead` 레이어 유지.
 - 별도 착용 슬롯이 필요한 악세사리에는 `LillyClothes_Layer_Overhead`를 선택적으로 사용할 수 있다. 이 Def는 바닐라 Overhead(drawOrder 400) 바로 다음인 drawOrder 401이며, 악세사리 카테고리로 분류한다.
-- `LillyClothes_Layer_Overhead`는 바닐라 `Overhead`와 다른 Def다. RimWorld 1.7의 체형 접미사 생략 판정도 동일하지 않으므로 기본 헤드웨어에 일괄 적용하지 않는다. 이 레이어를 머리 장식에 직접 지정할 경우 해당 체형 텍스처 경로와 실제 렌더링을 별도로 검증한다.
+- `Source/Patches/ApparelGraphicRecordGetterBodyTypeSuffixPatch.cs`의 Harmony Prefix는 마지막 레이어가 정확히 `LillyClothes_Layer_Overhead`인 의류에만 적용한다. 원본 `apparel.WornGraphicPath`를 직접 사용해 `_Thin` 등 체형 접미사를 붙이지 않는다. 이 레이어를 사용하는 의상은 체형별 그래픽 파일 없이 방향별 기본 경로를 공유한다.
+- Prefix는 바닐라의 빈 그래픽 경로 처리, 체형 미지정 오류 처리, StyleDef 셰이더 및 worn graphic mask 선택을 유지한다. 다른 레이어는 원본 `TryGetGraphicApparel` 메서드로 그대로 전달한다. 기본 헤드웨어의 `Overhead`에는 패치를 적용하지 않는다.
 - 안경·마스크 악세사리: `EyeCover` 레이어 사용.
 - 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).
 
