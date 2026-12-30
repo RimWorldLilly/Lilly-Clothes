@@ -713,7 +713,18 @@
   "IvoryOffShoulderDrapedFoldBackBowMermaidGown",
   "IvoryOffShoulderGiantBackBowMermaidGown",
   "LightBlueStraplessBackBowSlitGown",
-  "NavyGreyFurCollarCapeletCoatDress"
+  "NavyGreyFurCollarCapeletCoatDress",
+  "NavyOffShoulderWhiteNeckerchiefSailorDress",
+  "NavyPinstripeWhiteYokeDoubleButtonLongDress",
+  "NavyWitchSailorDress",
+  "PaleBlueOffShoulderBellSleeveSashLongGown",
+  "PalePinkCapeletFurCollarBowCoatDress",
+  "PalePinkDoubleButtonCorsetWhiteRuffleDress",
+  "PalePinkHalterBlackBowBubbleHemDress",
+  "PinkBalloonSleeveFloralSkirtSet",
+  "PinkOffShoulderCableKnitSweater",
+  "PurpleAquaGradientIdolDress",
+  "RedOffShoulderWhiteFrillDetachedSleeveDress"
  ],
  "failed": [],
  "remake": [
@@ -726,6 +737,16 @@
    "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
    "kind": "clothing",
    "time": 1798461490.8992972
+  },
+  {
+   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
+   "kind": "clothing",
+   "time": 1798557573.112816
+  },
+  {
+   "name": "PinkCableKnitChainHalterMiniDress",
+   "kind": "clothing",
+   "time": 1798557707.978314
   }
  ],
  "instructions": [
@@ -21361,6 +21382,163 @@
    "text": "팔어깨　때문인지　몰라도　어색",
    "was_failed": false,
    "time": 1798461543.1379216
+  },
+  {
+   "action": "pass",
+   "name": "NavyOffShoulderWhiteNeckerchiefSailorDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyOffShoulderWhiteNeckerchiefSailorDress",
+    "docs\\previews\\clothing\\NavyOffShoulderWhiteNeckerchiefSailorDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557539.893454
+  },
+  {
+   "action": "pass",
+   "name": "NavyPinstripeWhiteYokeDoubleButtonLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyPinstripeWhiteYokeDoubleButtonLongDress",
+    "docs\\previews\\clothing\\NavyPinstripeWhiteYokeDoubleButtonLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557570.9180458
+  },
+  {
+   "action": "remake",
+   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798557573.1128182
+  },
+  {
+   "action": "pass",
+   "name": "NavyWitchSailorDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyWitchSailorDress",
+    "docs\\previews\\clothing\\NavyWitchSailorDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557596.3096406
+  },
+  {
+   "action": "pass",
+   "name": "PaleBlueOffShoulderBellSleeveSashLongGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PaleBlueOffShoulderBellSleeveSashLongGown",
+    "docs\\previews\\clothing\\PaleBlueOffShoulderBellSleeveSashLongGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557620.3976426
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkCapeletFurCollarBowCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkCapeletFurCollarBowCoatDress",
+    "docs\\previews\\clothing\\PalePinkCapeletFurCollarBowCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557639.5176232
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkDoubleButtonCorsetWhiteRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkDoubleButtonCorsetWhiteRuffleDress",
+    "docs\\previews\\clothing\\PalePinkDoubleButtonCorsetWhiteRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557666.5567777
+  },
+  {
+   "action": "pass",
+   "name": "PalePinkHalterBlackBowBubbleHemDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PalePinkHalterBlackBowBubbleHemDress",
+    "docs\\previews\\clothing\\PalePinkHalterBlackBowBubbleHemDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557685.6953027
+  },
+  {
+   "action": "pass",
+   "name": "PinkBalloonSleeveFloralSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBalloonSleeveFloralSkirtSet",
+    "docs\\previews\\clothing\\PinkBalloonSleeveFloralSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798557702.7960687
+  },
+  {
+   "action": "remake",
+   "name": "PinkCableKnitChainHalterMiniDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798557707.9783158
+  },
+  {
+   "action": "pass",
+   "name": "PinkOffShoulderCableKnitSweater",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkOffShoulderCableKnitSweater",
+    "docs\\previews\\clothing\\PinkOffShoulderCableKnitSweater.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798599600.8846488
+  },
+  {
+   "action": "pass",
+   "name": "PurpleAquaGradientIdolDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PurpleAquaGradientIdolDress",
+    "docs\\previews\\clothing\\PurpleAquaGradientIdolDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798599632.8042126
+  },
+  {
+   "action": "pass",
+   "name": "RedOffShoulderWhiteFrillDetachedSleeveDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedOffShoulderWhiteFrillDetachedSleeveDress",
+    "docs\\previews\\clothing\\RedOffShoulderWhiteFrillDetachedSleeveDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798599663.1621785
   }
  ],
  "coord_done": [

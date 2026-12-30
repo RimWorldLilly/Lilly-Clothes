@@ -1330,4 +1330,68 @@
       <wornGraphicPath>Apparel/General/RedWhiteStrawberryMaidDress/RedWhiteStrawberryMaidDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PaleBlueOffShoulderBellSleeveSashLongGown</defName>
+    <label>pale blue off shoulder bell sleeve sash long gown</label>
+    <graphicData><texPath>Apparel/General/PaleBlueOffShoulderBellSleeveSashLongGown/PaleBlueOffShoulderBellSleeveSashLongGown</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PaleBlueOffShoulderBellSleeveSashLongGown/PaleBlueOffShoulderBellSleeveSashLongGown</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkCapeletFurCollarBowCoatDress</defName>
+    <label>pale pink capelet fur collar bow coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/PalePinkCapeletFurCollarBowCoatDress/PalePinkCapeletFurCollarBowCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PalePinkCapeletFurCollarBowCoatDress/PalePinkCapeletFurCollarBowCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkDoubleButtonCorsetWhiteRuffleDress</defName>
+    <label>pale pink double button corset white ruffle dress</label>
+    <graphicData>
+      <texPath>Apparel/General/PalePinkDoubleButtonCorsetWhiteRuffleDress/PalePinkDoubleButtonCorsetWhiteRuffleDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PalePinkDoubleButtonCorsetWhiteRuffleDress/PalePinkDoubleButtonCorsetWhiteRuffleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PalePinkHalterBlackBowBubbleHemDress</defName>
+    <label>pale pink halter black bow bubble hem dress</label>
+    <graphicData><texPath>Apparel/General/PalePinkHalterBlackBowBubbleHemDress/PalePinkHalterBlackBowBubbleHemDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PalePinkHalterBlackBowBubbleHemDress/PalePinkHalterBlackBowBubbleHemDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PinkBalloonSleeveFloralSkirtSet</defName>
+    <label>pink balloon sleeve floral skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkBalloonSleeveFloralSkirtSet/PinkBalloonSleeveFloralSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PinkBalloonSleeveFloralSkirtSet/PinkBalloonSleeveFloralSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PinkOffShoulderCableKnitSweater</defName>
+    <label>pink off-shoulder cable knit sweater</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkOffShoulderCableKnitSweater/PinkOffShoulderCableKnitSweater</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/PinkOffShoulderCableKnitSweater/PinkOffShoulderCableKnitSweater</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_PurpleAquaGradientIdolDress</defName>
+    <label>purple aqua gradient idol dress</label>
+    <graphicData><texPath>Apparel/General/PurpleAquaGradientIdolDress/PurpleAquaGradientIdolDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/PurpleAquaGradientIdolDress/PurpleAquaGradientIdolDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_RedOffShoulderWhiteFrillDetachedSleeveDress</defName>
+    <label>red off-shoulder white frill detached sleeve dress</label>
+    <graphicData><texPath>Apparel/General/RedOffShoulderWhiteFrillDetachedSleeveDress/RedOffShoulderWhiteFrillDetachedSleeveDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/RedOffShoulderWhiteFrillDetachedSleeveDress/RedOffShoulderWhiteFrillDetachedSleeveDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

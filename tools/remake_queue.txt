@@ -5,3 +5,5 @@
 # 형식: 종류<TAB>이름
 clothing	DarkPurpleStraplessPeplumDetachedSleeveDress
 clothing	NavyBlazerBowTieLongSkirtSheerTrainUniform
+clothing	NavyStraplessBeltPleatedBlueSleeveDress
+clothing	PinkCableKnitChainHalterMiniDress

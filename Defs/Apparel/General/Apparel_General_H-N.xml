@@ -708,4 +708,26 @@
       <wornGraphicPath>Apparel/General/NavyGreyFurCollarCapeletCoatDress/NavyGreyFurCollarCapeletCoatDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyOffShoulderWhiteNeckerchiefSailorDress</defName>
+    <label>navy off shoulder white neckerchief sailor dress</label>
+    <graphicData><texPath>Apparel/General/NavyOffShoulderWhiteNeckerchiefSailorDress/NavyOffShoulderWhiteNeckerchiefSailorDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyOffShoulderWhiteNeckerchiefSailorDress/NavyOffShoulderWhiteNeckerchiefSailorDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyPinstripeWhiteYokeDoubleButtonLongDress</defName>
+    <label>navy pinstripe white yoke double button long dress</label>
+    <graphicData><texPath>Apparel/General/NavyPinstripeWhiteYokeDoubleButtonLongDress/NavyPinstripeWhiteYokeDoubleButtonLongDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/NavyPinstripeWhiteYokeDoubleButtonLongDress/NavyPinstripeWhiteYokeDoubleButtonLongDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyWitchSailorDress</defName>
+    <label>navy witch sailor dress</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyWitchSailorDress/NavyWitchSailorDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyWitchSailorDress/NavyWitchSailorDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
