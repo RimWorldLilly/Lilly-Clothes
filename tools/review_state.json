@@ -732,7 +732,12 @@
   "WhiteLaceCapeletCorsetWaistLolitaDress",
   "WhiteLaceHighNeckBowHandkerchiefHemDress",
   "WhiteLaceKnitRuffleSkirtDress",
-  "WhiteLaceTieredLolitaDress"
+  "WhiteLaceTieredLolitaDress",
+  "WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet",
+  "WhiteLongCoatBlackCorsetDress",
+  "WhiteOffShoulderBigBowBallGown",
+  "WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet",
+  "WhiteOffShoulderBlackBowTieredFrillDress"
  ],
  "failed": [],
  "remake": [
@@ -21665,6 +21670,71 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798605852.688595
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798613529.6506941
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLongCoatBlackCorsetDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLongCoatBlackCorsetDress",
+    "docs\\previews\\clothing\\WhiteLongCoatBlackCorsetDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798613554.612122
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBigBowBallGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBigBowBallGown",
+    "docs\\previews\\clothing\\WhiteOffShoulderBigBowBallGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798613590.0366294
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798613617.3029454
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlackBowTieredFrillDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlackBowTieredFrillDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlackBowTieredFrillDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798614647.2134302
   }
  ],
  "coord_done": [

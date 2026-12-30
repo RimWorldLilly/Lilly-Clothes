@@ -1540,4 +1540,46 @@
       <wornGraphicPath>Apparel/General/WhiteLaceTieredLolitaDress/WhiteLaceTieredLolitaDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet</defName>
+    <label>white lattice collar pom tie cardigan wine plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet/WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet/WhiteLatticeCollarPomTieCardiganWinePlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLongCoatBlackCorsetDress</defName>
+    <label>white long coat black corset dress</label>
+    <graphicData><texPath>Apparel/General/WhiteLongCoatBlackCorsetDress/WhiteLongCoatBlackCorsetDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteLongCoatBlackCorsetDress/WhiteLongCoatBlackCorsetDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBigBowBallGown</defName>
+    <label>white off-shoulder big bow ball gown</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderBigBowBallGown/WhiteOffShoulderBigBowBallGown</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderBigBowBallGown/WhiteOffShoulderBigBowBallGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet</defName>
+    <label>white off-shoulder big bow blouse black button skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet/WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet/WhiteOffShoulderBigBowBlouseBlackButtonSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderBlackBowTieredFrillDress</defName>
+    <label>white off shoulder black bow tiered frill dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderBlackBowTieredFrillDress/WhiteOffShoulderBlackBowTieredFrillDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBlackBowTieredFrillDress/WhiteOffShoulderBlackBowTieredFrillDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>
