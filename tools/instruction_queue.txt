@@ -4,3 +4,4 @@
 # 형식: 종류<TAB>이름<TAB>지시
 clothing	LavenderStraplessRuffleTrainDetachedSleeveDress	너무 각졌여
 clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress	팔어깨　때문인지　몰라도　어색
+clothing	WhiteHalterRuffleCollarBlouseDenimShortsSet	측면 이상한게 덧그려짐

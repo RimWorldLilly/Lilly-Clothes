@@ -724,7 +724,15 @@
   "PinkBalloonSleeveFloralSkirtSet",
   "PinkOffShoulderCableKnitSweater",
   "PurpleAquaGradientIdolDress",
-  "RedOffShoulderWhiteFrillDetachedSleeveDress"
+  "RedOffShoulderWhiteFrillDetachedSleeveDress",
+  "WhiteBlouseWineBowNavyPleatedSkirtUniform",
+  "WhiteHighNeckLaceCapeletTieredRuffleLongDress",
+  "WhiteHoodedToggleWideSleeveCoatDress",
+  "WhiteLaceCamisoleBlueSkirtBeigeCoatSet",
+  "WhiteLaceCapeletCorsetWaistLolitaDress",
+  "WhiteLaceHighNeckBowHandkerchiefHemDress",
+  "WhiteLaceKnitRuffleSkirtDress",
+  "WhiteLaceTieredLolitaDress"
  ],
  "failed": [],
  "remake": [
@@ -761,6 +769,12 @@
    "kind": "clothing",
    "text": "팔어깨　때문인지　몰라도　어색",
    "time": 1798461543.1379194
+  },
+  {
+   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
+   "kind": "clothing",
+   "text": "측면 이상한게 덧그려짐",
+   "time": 1798603603.9409819
   }
  ],
  "history": [
@@ -21539,6 +21553,118 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798599663.1621785
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlouseWineBowNavyPleatedSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlouseWineBowNavyPleatedSkirtUniform",
+    "docs\\previews\\clothing\\WhiteBlouseWineBowNavyPleatedSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798603553.5476592
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
+   "kind": "clothing",
+   "text": "측면 이상한게 덧그려짐",
+   "was_failed": false,
+   "time": 1798603603.9409838
+  },
+  {
+   "action": "pass",
+   "name": "WhiteHighNeckLaceCapeletTieredRuffleLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteHighNeckLaceCapeletTieredRuffleLongDress",
+    "docs\\previews\\clothing\\WhiteHighNeckLaceCapeletTieredRuffleLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798603628.9640439
+  },
+  {
+   "action": "pass",
+   "name": "WhiteHoodedToggleWideSleeveCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteHoodedToggleWideSleeveCoatDress",
+    "docs\\previews\\clothing\\WhiteHoodedToggleWideSleeveCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798604548.5146484
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLaceCamisoleBlueSkirtBeigeCoatSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLaceCamisoleBlueSkirtBeigeCoatSet",
+    "docs\\previews\\clothing\\WhiteLaceCamisoleBlueSkirtBeigeCoatSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798605751.52467
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLaceCapeletCorsetWaistLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLaceCapeletCorsetWaistLolitaDress",
+    "docs\\previews\\clothing\\WhiteLaceCapeletCorsetWaistLolitaDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798605780.4703279
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLaceHighNeckBowHandkerchiefHemDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLaceHighNeckBowHandkerchiefHemDress",
+    "docs\\previews\\clothing\\WhiteLaceHighNeckBowHandkerchiefHemDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798605802.2600913
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLaceKnitRuffleSkirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLaceKnitRuffleSkirtDress",
+    "docs\\previews\\clothing\\WhiteLaceKnitRuffleSkirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798605826.9019248
+  },
+  {
+   "action": "pass",
+   "name": "WhiteLaceTieredLolitaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLaceTieredLolitaDress",
+    "docs\\previews\\clothing\\WhiteLaceTieredLolitaDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798605852.688595
   }
  ],
  "coord_done": [

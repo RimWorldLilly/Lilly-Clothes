@@ -1476,4 +1476,68 @@
       <wornGraphicPath>Apparel/General/WhiteHalterBowOrganzaLayeredTrapezeDress/WhiteHalterBowOrganzaLayeredTrapezeDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteBlouseWineBowNavyPleatedSkirtUniform</defName>
+    <label>white blouse wine bow navy pleated skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlouseWineBowNavyPleatedSkirtUniform/WhiteBlouseWineBowNavyPleatedSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteBlouseWineBowNavyPleatedSkirtUniform/WhiteBlouseWineBowNavyPleatedSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteHighNeckLaceCapeletTieredRuffleLongDress</defName>
+    <label>white high-neck lace capelet tiered ruffle long dress</label>
+    <graphicData><texPath>Apparel/General/WhiteHighNeckLaceCapeletTieredRuffleLongDress/WhiteHighNeckLaceCapeletTieredRuffleLongDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteHighNeckLaceCapeletTieredRuffleLongDress/WhiteHighNeckLaceCapeletTieredRuffleLongDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteHoodedToggleWideSleeveCoatDress</defName>
+    <label>white hooded toggle wide sleeve coat dress</label>
+    <graphicData><texPath>Apparel/General/WhiteHoodedToggleWideSleeveCoatDress/WhiteHoodedToggleWideSleeveCoatDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteHoodedToggleWideSleeveCoatDress/WhiteHoodedToggleWideSleeveCoatDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLaceCamisoleBlueSkirtBeigeCoatSet</defName>
+    <label>white lace camisole blue skirt beige coat set</label>
+    <graphicData><texPath>Apparel/General/WhiteLaceCamisoleBlueSkirtBeigeCoatSet/WhiteLaceCamisoleBlueSkirtBeigeCoatSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteLaceCamisoleBlueSkirtBeigeCoatSet/WhiteLaceCamisoleBlueSkirtBeigeCoatSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLaceCapeletCorsetWaistLolitaDress</defName>
+    <label>white lace capelet corset waist lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteLaceCapeletCorsetWaistLolitaDress/WhiteLaceCapeletCorsetWaistLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteLaceCapeletCorsetWaistLolitaDress/WhiteLaceCapeletCorsetWaistLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLaceHighNeckBowHandkerchiefHemDress</defName>
+    <label>white lace high-neck bow handkerchief hem dress</label>
+    <graphicData><texPath>Apparel/General/WhiteLaceHighNeckBowHandkerchiefHemDress/WhiteLaceHighNeckBowHandkerchiefHemDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteLaceHighNeckBowHandkerchiefHemDress/WhiteLaceHighNeckBowHandkerchiefHemDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLaceKnitRuffleSkirtDress</defName>
+    <label>white lace knit ruffle skirt dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteLaceKnitRuffleSkirtDress/WhiteLaceKnitRuffleSkirtDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteLaceKnitRuffleSkirtDress/WhiteLaceKnitRuffleSkirtDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteLaceTieredLolitaDress</defName>
+    <label>white lace tiered lolita dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteLaceTieredLolitaDress/WhiteLaceTieredLolitaDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteLaceTieredLolitaDress/WhiteLaceTieredLolitaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

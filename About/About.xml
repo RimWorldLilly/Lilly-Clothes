@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <ModMetaData>
-  <name>Lilly-Clothes - 옷 627벌 / 모자 41개 / 헤어 23개</name>
+  <name>Lilly-Clothes - 옷 635벌 / 모자 41개 / 헤어 23개</name>
   <author>Lilly</author>
   <packageId>Lilly.Clothes</packageId>
   <url>https://github.com/RimWorldLilly/Lilly-Clothes</url>
@@ -13,6 +13,8 @@
       <packageId>Lilly.Framework</packageId>
       <displayName>Lilly Framework</displayName>
       <downloadUrl>https://github.com/RimWorldLilly/Lilly-Framework</downloadUrl>
+    
+      <steamWorkshopUrl>steam://url/CommunityFilePage/3863028579</steamWorkshopUrl>
     </li>
     <li>
       <packageId>brrainz.harmony</packageId>
