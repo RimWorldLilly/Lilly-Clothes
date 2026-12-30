@@ -12,6 +12,11 @@
     <drawOrder>399</drawOrder>
   </ApparelLayerDef>
   <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Overhead</defName>
+    <label>Lilly Clothes Overhead</label>
+    <drawOrder>401</drawOrder>
+  </ApparelLayerDef>
+  <ApparelLayerDef>
     <defName>LillyClothes_Layer_Bottom</defName>
     <label>Lilly Clothes Bottom</label>
     <drawOrder>279</drawOrder>

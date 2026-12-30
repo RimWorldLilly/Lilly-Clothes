@@ -294,7 +294,7 @@
 - Preset metadata: 프리셋 이름과 설명을 저장하며 설명은 프리셋 목록 검색 조건에 포함한다. 프리셋 복제와 General 탭 복사에도 설명을 유지한다.
 - General: 실제 의류 Def의 description 재정의, label 접미사 추가, stackLimit 설정. DefName 변경/접두사는 복제 전용이므로 지원하지 않는다.
 - Stats: `statBases` / Lilly-Clothes StatFactor DefModExtension / `equippedStatOffsets`를 StatDef별 KeepOriginal / SetValue / RemoveOriginal로 설정한다. ClearOriginalStats가 켜지면 원본 Base/Factor/Offset을 모두 제거하고 각 열의 SetValue만 다시 적용한다.
-- ThingCategory: 원본 ThingCategory 유지, 선택한 `ThingCategoryDef` 목록으로 교체, 또는 Lilly-Clothes 전용 카테고리 사용을 지원한다. 전용 카테고리는 `Defs/ThingCategoryDefs/LillyClothes_PresetCategory.xml`에서 vanilla `Apparel` 아래 `LillyClothes_PresetCategory`를 상위 분류로 두고, 하위에 `LillyClothes_PresetCategory_Clothing`(의류)과 `LillyClothes_PresetCategory_Accessory`(악세사리)를 둔다. 계층은 `물건 > 의류 > Lilly-Clothes > 의류/악세사리`다. ClothingBase/TopBase/BottomBase는 의류, HeadwearBase는 악세사리이며, ClothingBase 상속이지만 Layer_Belt인 옷 장식품은 개별 Def에서 `thingCategories Inherit="False"`로 악세사리를 지정한다. 런타임(FrameworkSettingsHost.ApplyTargets, ApparelSettingsApplier)은 상위 카테고리를 직접 붙이지 않고 레이어(Overhead/EyeCover/Layer_Belt=악세사리, 그 외=의류) 기준 하위 카테고리만 유지하며, 다른 모드 카테고리는 건드리지 않는다. `UseLillyClothesPresetCategory`가 활성화되면 선택 목록 교체보다 우선한다.
+- ThingCategory: 원본 ThingCategory 유지, 선택한 `ThingCategoryDef` 목록으로 교체, 또는 Lilly-Clothes 전용 카테고리 사용을 지원한다. 전용 카테고리는 `Defs/ThingCategoryDefs/LillyClothes_PresetCategory.xml`에서 vanilla `Apparel` 아래 `LillyClothes_PresetCategory`를 상위 분류로 두고, 하위에 `LillyClothes_PresetCategory_Clothing`(의류)과 `LillyClothes_PresetCategory_Accessory`(악세사리)를 둔다. 계층은 `물건 > 의류 > Lilly-Clothes > 의류/악세사리`다. ClothingBase/TopBase/BottomBase는 의류, HeadwearBase는 악세사리이며, ClothingBase 상속이지만 Layer_Belt인 옷 장식품은 개별 Def에서 `thingCategories Inherit="False"`로 악세사리를 지정한다. 런타임(FrameworkSettingsHost.ApplyTargets, ApparelSettingsApplier)은 상위 카테고리를 직접 붙이지 않고 레이어(Overhead/LillyClothes_Layer_Overhead/EyeCover/Layer_Belt=악세사리, 그 외=의류) 기준 하위 카테고리만 유지하며, 다른 모드 카테고리는 건드리지 않는다. `UseLillyClothesPresetCategory`가 활성화되면 선택 목록 교체보다 우선한다.
 - Trade Tags: `ThingDef.tradeTags`를 원본 유지 후 선택 값 추가하거나, 선택 값으로 교체한다.
 - Crafting Materials: `costList`, `costListForDifficulty`, `costStuffCount`, `stuffCategories`, `stuffCategorySummary`를 스냅샷/복원한다. 커스텀 고정 재료 목록이 빈 경우 고정 재료를 제거한다. Stuff 사용/수량/StuffCategory는 독립 선택한다.
 - Crafting Options: `recipeMaker.productCount` 및 `workAmount`를 설정한다. 원본 recipeMaker가 없는 ThingDef에 새 제작법을 임의 생성하지 않는다.
@@ -469,7 +469,9 @@
 - Before applying Framework profiles, force each profile's legacy `RemoveCompColorable` field to false. The host then applies the per-Def allow-list after Framework settings. Do not remove `ApparelAppearance` from the enabled feature set merely to avoid its old color-removal field; that would also remove unrelated appearance controls.
 
 ## 악세사리 레이어 규칙 (2026-12-26 사용자 지시)
-- 모자·머리 악세사리: `Overhead` 레이어 유지.
+- 모자·기본 머리 악세사리: `Overhead` 레이어 유지.
+- 별도 착용 슬롯이 필요한 악세사리에는 `LillyClothes_Layer_Overhead`를 선택적으로 사용할 수 있다. 이 Def는 바닐라 Overhead(drawOrder 400) 바로 다음인 drawOrder 401이며, 악세사리 카테고리로 분류한다.
+- `LillyClothes_Layer_Overhead`는 바닐라 `Overhead`와 다른 Def다. RimWorld 1.7의 체형 접미사 생략 판정도 동일하지 않으므로 기본 헤드웨어에 일괄 적용하지 않는다. 이 레이어를 머리 장식에 직접 지정할 경우 해당 체형 텍스처 경로와 실제 렌더링을 별도로 검증한다.
 - 안경·마스크 악세사리: `EyeCover` 레이어 사용.
 - 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).
 

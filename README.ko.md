@@ -22,7 +22,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - 현대 여성 의상 추가가 핵심 범위입니다.
 - 아이템 Def와 그래픽은 XML 및 이미지 텍스처로 구성하고, 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`에서 기본 몸체 렌더 노드에만 적용합니다. RimWorld 1.7의 `PawnRenderNodeWorker_Apparel_Body`는 `PawnRenderNodeWorker_Body`를 상속하므로, Apparel 노드를 제외하지 않으면 몸체뿐 아니라 착용 의상 그래픽까지 숨겨집니다. 패치에서 `PawnRenderNode_Apparel`을 제외해 의상 렌더링을 유지합니다. C# 프로젝트는 .NET SDK 10을 대상으로 하며 루트 `Build.bat`과 GitHub Actions 빌드를 사용합니다.
 - 의상 PNG 한 장의 가로·세로 크기는 각각 최대 192px(192×192px)입니다. 방향별 파일도 각각 이 제한을 지킵니다.
-- 일반 의상은 자체 ApparelLayerDef를 사용합니다. 머리 장식품은 RimWorld 1.7의 체형 접미사 생략 규칙 때문에 기본 `Overhead` 레이어를 사용합니다.
+- 일반 의상은 자체 ApparelLayerDef를 사용합니다. 기본 머리 장식품은 RimWorld 1.7의 체형 접미사 생략 규칙 때문에 바닐라 `Overhead` 레이어를 유지합니다. 별도 슬롯 `LillyClothes_Layer_Overhead`(drawOrder 401, 바닐라 Overhead 400 다음)를 추가로 제공하며, 개별 Def나 프리셋에서 선택하면 악세사리로 분류됩니다. 이 별도 레이어는 기본 헤드웨어의 `Overhead`를 대체하지 않습니다.
 - 모든 장비는 `LillyClothes_EquipmentBase`를 공통 부모로 하고, `LillyClothes_HeadwearBase` 또는 `LillyClothes_ClothingBase`를 상속합니다.
 - 초기 일반 의상은 Female 체형만 제작합니다. 모자·헤드기어 등 머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작합니다.
 - 새 모드의 PackageId는 Lilly.Clothes입니다. 기존 [LillyDress](https://github.com/RimWorldLilly/LillyDress)는 Lilly.Dress로 변경합니다.
