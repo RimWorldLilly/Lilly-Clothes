@@ -71568,6 +71568,342 @@
      0.2963
     ]
    }
+  },
+  "8/clothing/WhiteOffShoulderBurgundyBowPompomCableKnitDress/south": {
+   "mtime_ns": 1798624021938535100,
+   "size": 25044,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004224d8e860f00",
+     "00042a4d968e4d30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0676,
+     0.0,
+     0.6486,
+     0.2838
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderBurgundyBowPompomCableKnitDress/north": {
+   "mtime_ns": 1798624021947072500,
+   "size": 24356,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c224d8e860f00",
+     "0004324d8e8e4d30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6689,
+     0.3311
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderBurgundyBowPompomCableKnitDress/east": {
+   "mtime_ns": 1798624021963614900,
+   "size": 23409,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08040a4d4d8d9c00",
+     "0010084d4d8d8860"
+    ],
+    "hist": [
+     0.0171,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0427,
+     0.0,
+     0.5299,
+     0.4103
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderButtonShirtGinghamShortsSet/south": {
+   "mtime_ns": 1798626470023241700,
+   "size": 22688,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008004d8e860f00",
+     "0004304d4c8eb248"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5625,
+     0.4375
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderButtonShirtGinghamShortsSet/north": {
+   "mtime_ns": 1798626470033788800,
+   "size": 22457,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0000004d8e860f00",
+     "0004304d4c8eb24c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5959,
+     0.4041
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderButtonShirtGinghamShortsSet/east": {
+   "mtime_ns": 1798626470050939600,
+   "size": 19932,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804104d4d9d9a18",
+     "0008104c4d585024"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5481,
+     0.4519
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderCapeletTieFrontLongSkirtSet/south": {
+   "mtime_ns": 1798626495722982900,
+   "size": 17851,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c008e0f4d0e00",
+     "000c300e4d4d4c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7658,
+     0.2342
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderCapeletTieFrontLongSkirtSet/north": {
+   "mtime_ns": 1798626495731273900,
+   "size": 15996,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c008e0f4d0e00",
+     "000c300e4d4d4d30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.8036,
+     0.1964
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderCapeletTieFrontLongSkirtSet/east": {
+   "mtime_ns": 1798626495746307100,
+   "size": 17462,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004100d4d999a00",
+     "0008104c4c9a9a60"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.76,
+     0.24
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderDetachedBellSleeveLongGown/south": {
+   "mtime_ns": 1798626516601315100,
+   "size": 24526,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c224d8e8e0e0e",
+     "0008324d8e8e4d12"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0662,
+     0.0294,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6618,
+     0.2426
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderDetachedBellSleeveLongGown/north": {
+   "mtime_ns": 1798626516609384400,
+   "size": 21785,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c224d8e0e0f16",
+     "0008324d8e8e4d16"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1061,
+     0.0076,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6061,
+     0.2803
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderDetachedBellSleeveLongGown/east": {
+   "mtime_ns": 1798626516625086500,
+   "size": 22034,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804084d8d1a1a00",
+     "0008304d8c1a1ae0"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1345,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6134,
+     0.2521
+    ]
+   }
   }
  }
 }

@@ -1634,4 +1634,34 @@
     <graphicData><texPath>Apparel/General/WhiteOffShoulderBurgundyBowPompomCableKnitDress/WhiteOffShoulderBurgundyBowPompomCableKnitDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderBurgundyBowPompomCableKnitDress/WhiteOffShoulderBurgundyBowPompomCableKnitDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderButtonShirtGinghamShortsSet</defName>
+    <label>white off-shoulder button shirt gingham shorts set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderButtonShirtGinghamShortsSet/WhiteOffShoulderButtonShirtGinghamShortsSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderButtonShirtGinghamShortsSet/WhiteOffShoulderButtonShirtGinghamShortsSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderCapeletTieFrontLongSkirtSet</defName>
+    <label>white off-shoulder capelet tie-front long skirt set</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderCapeletTieFrontLongSkirtSet/WhiteOffShoulderCapeletTieFrontLongSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderCapeletTieFrontLongSkirtSet/WhiteOffShoulderCapeletTieFrontLongSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderDetachedBellSleeveLongGown</defName>
+    <label>white off-shoulder detached bell sleeve long gown</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderDetachedBellSleeveLongGown/WhiteOffShoulderDetachedBellSleeveLongGown</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderDetachedBellSleeveLongGown/WhiteOffShoulderDetachedBellSleeveLongGown</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderGoldFlowerBowWrapDress</defName>
+    <label>white off shoulder gold flower bow wrap dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderGoldFlowerBowWrapDress/WhiteOffShoulderGoldFlowerBowWrapDress</texPath></graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderGoldFlowerBowWrapDress/WhiteOffShoulderGoldFlowerBowWrapDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

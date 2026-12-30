@@ -745,7 +745,11 @@
   "WhiteOffShoulderBlueTrimFrillDress",
   "WhiteOffShoulderBowCableKnitPlaidSkirtSet",
   "WhiteOffShoulderBunnyPrintKnitMiniDress",
-  "WhiteOffShoulderBurgundyBowPompomCableKnitDress"
+  "WhiteOffShoulderBurgundyBowPompomCableKnitDress",
+  "WhiteOffShoulderButtonShirtGinghamShortsSet",
+  "WhiteOffShoulderCapeletTieFrontLongSkirtSet",
+  "WhiteOffShoulderDetachedBellSleeveLongGown",
+  "WhiteOffShoulderGoldFlowerBowWrapDress"
  ],
  "failed": [],
  "remake": [
@@ -21859,6 +21863,58 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798624022.0498426
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderButtonShirtGinghamShortsSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderButtonShirtGinghamShortsSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderButtonShirtGinghamShortsSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798626470.1263013
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderCapeletTieFrontLongSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderCapeletTieFrontLongSkirtSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderCapeletTieFrontLongSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798626495.8284676
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderDetachedBellSleeveLongGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderDetachedBellSleeveLongGown",
+    "docs\\previews\\clothing\\WhiteOffShoulderDetachedBellSleeveLongGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798626516.705901
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderGoldFlowerBowWrapDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderGoldFlowerBowWrapDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderGoldFlowerBowWrapDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798626541.9580123
   }
  ],
  "coord_done": [
