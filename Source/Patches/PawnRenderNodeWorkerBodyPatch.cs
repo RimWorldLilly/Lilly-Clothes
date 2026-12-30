@@ -51,7 +51,9 @@ internal static class PawnRenderNodeWorkerBodyPatch
             {
                 ApparelLayerDef layer = layers[layerIndex];
                 if (layer != ApparelLayerDefOf.Overhead
-                    && layer != ApparelLayerDefOf.EyeCover)
+                    && layer != ApparelLayerDefOf.EyeCover
+                    && !string.Equals(layer?.defName,
+                        "LillyClothes_Layer_Overhead", StringComparison.Ordinal))
                 {
                     __result = false;
                     return;

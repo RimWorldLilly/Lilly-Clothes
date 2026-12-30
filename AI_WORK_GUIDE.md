@@ -91,11 +91,11 @@
 - `ColorGenerator_Options`의 단일 선택지는 RGBA(1,1,1,1)로 고정하고 `graphicData`는 `Graphic_Multi`, `Cutout`, 흰색 `color`를 공통 설정한다. 이 설정은 완성형 PNG에 추가 그래픽 틴트가 적용되지 않게 한다. 구체 Def에서 중복 작성하거나 다른 색으로 재정의하지 않는다.
 - **공통 항목은 하위 Def에 작성하지 않는다.** costStuffCount, stuffCategories, statBases(MaxHitPoints·WorkToMake·Mass), graphicClass·shaderType·graphicData color, colorGenerator, comps의 공통 색상 컴포넌트, recipeMaker, bodyPartGroups, layers, shellRenderedBehindHead, description(의상은 ClothingBase, 헤드웨어는 HeadwearBase의 공통 설명)은 베이스(EquipmentBase/ClothingBase/HeadwearBase/HairBase)에서만 관리한다. 구체 Def에는 defName, label, texPath, apparel/wornGraphicPath만 쓴다. 아이템별로 정말 다른 값이 필요할 때만 예외로 재정의하고 그 이유를 남긴다.
 - RimWorld 1.7은 `ThingDef.recipeMaker`에서 `Make_<defName>` 형식의 제작법을 자동 생성한다. 공통 Def의 `recipeMaker.recipeUsers Inherit="False"`는 `LillyClothes_TailoringBench`만 지정하므로 의상과 헤드웨어의 자동 제작법은 모두 전용 작업대에만 표시된다. 새 의상을 추가할 때 별도 RecipeDef를 중복 작성하지 말고 이 상속을 유지한다.
-- `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `Overhead`다.
+- `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `LillyClothes_Layer_Overhead`다.
 - `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 머리부터 발까지 기본 인체 전체를 덮는 `bodyPartGroups`와 `LillyClothes_Layer_Outer`를 제공한다. RimWorld 1.7 Core의 유효한 인체 그룹(`FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`)만 사용하며, 존재가 확인되지 않은 `MiddleFingers`는 사용하지 않는다. 개별 아이템에서 별도 부위 목록을 추가할 경우 XML 상속 규칙상 부모 목록에 항목이 추가될 수 있으므로 의도적인 전체 재정의가 필요하면 `Inherit="False"`를 명시한다.
 - `LillyClothes_HairBase`는 `HairDef`를 부모로 하는 실제 헤어스타일 전용 추상 Def다. RimWorld 1.7의 `HairDef`는 `StyleItemDef` 계층이며 `ThingDef` 또는 `Apparel`이 아니다. 공통 기본값은 `<styleGender>Any</styleGender>`이고, 구체 헤어 Def에서 필요에 따라 `Female` 또는 `Male` 등으로 재정의한다. 구체 헤어 Def는 `label`, `texPath` 및 필요한 스타일 태그를 직접 지정한다. 헤어스타일은 폰의 스타일 정의이므로 인벤토리 장비·제작 레시피·재봉 작업대와 연결하지 않는다. 구체 헤어스타일은 `Defs/Hair/General/Hair_<Name>.xml`과 `Textures/Hair/General/<Name>/`에 있으며, 2026-12-25 기준 가슴 길이 11종(긴 생머리, 긴 웨이브, 트윈테일, 포니테일, 히메컷, 긴 곱슬, 옆가르마 긴 머리, 반묶음 긴 머리, 낮은 트윈테일, 사이드 포니테일 컬, 양갈래 번 컬)이 있다. 헤어는 가슴까지 내려오는 길이만 제작한다.
 - 구체 의상은 위 두 의류 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
-- RimWorld 1.7의 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 착용 레이어가 실제 `Overhead` 또는 `EyeCover` Def와 동일한 경우 체형 접미사를 추가하지 않는다. 따라서 머리 장식품은 방향별 텍스처만 사용하도록 `Overhead`를 유지한다.
+- RimWorld 1.7 바닐라 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 레이어가 `Overhead` 또는 `EyeCover`일 때 체형 접미사를 생략한다. Lilly-Clothes는 별도 `LillyClothes_Layer_Overhead`를 사용하며, `ApparelGraphicRecordGetterBodyTypeSuffixPatch`가 이 레이어에 한해 원본 그래픽 경로를 사용하도록 처리한다.
 - 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
 
 ## 실제 헤어스타일 제작 규칙
@@ -124,7 +124,7 @@
 ### 5.2 자체 착용 레이어
 
 - 의상은 이 모드 전용 ApparelLayerDef ID를 사용한다. Def 이름은 프로젝트 고유 접두사 LillyClothes_로 관리한다.
-- 일반 의류는 바닐라·다른 모드의 일반 레이어 ID를 직접 재사용하지 않고 프로젝트 전용 레이어를 사용한다. 단, 모자·머리 장식품은 RimWorld 1.7의 체형 접미사 생략 동작을 위해 기본 `Overhead` 레이어를 예외적으로 사용한다.
+- 일반 의류와 Lilly-Clothes 소유 모자·머리 장식품은 프로젝트 전용 레이어를 사용한다. 머리 장식품은 `LillyClothes_Layer_Overhead`를 사용하고 전용 Harmony 패치로 체형 접미사를 생략한다. 바닐라 `Overhead`를 모드 소유 Def에 직접 지정하지 않는다.
 - 서로 함께 착용해야 하는 의류 종류는 별도의 프로젝트 레이어로 구분하고, 같은 슬롯에서 동시에 착용할 수 없어야 하는 의류는 의도에 맞게 같은 레이어를 사용한다.
 - 하나의 의상마다 무조건 별도 레이어를 만들지는 않는다. 조합 가능한 의상 슬롯 기준으로 분류한다.
 - 실제 Def 경로, 상속 구조, drawOrder 및 RimWorld 1.7의 레이어 정렬 방식은 게임 데이터와 검증된 XML에서 확인한다. 조사 없이 XML 필드나 순서를 추측하지 않는다.
@@ -270,7 +270,7 @@
 
 ## 12. 전신 의상 및 머리 전체 커버리지 결정 (2026-12-24)
 
-- `LillyClothes_HeadwearBase`는 `FullHead`와 `Overhead`를 사용한다. Overhead 전역 drawOrder는 변경하지 않는다.
+- `LillyClothes_HeadwearBase`는 `FullHead`와 `LillyClothes_Layer_Overhead`를 사용한다. 바닐라 Overhead 전역 drawOrder는 변경하지 않는다.
 - `LillyClothes_ClothingBase`는 머리부터 발까지 Core의 유효한 인체 BodyPartGroupDef 전체를 포함한다: `FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`.
 - `MiddleFingers`는 RimWorld 1.7 Core의 `BodyPartGroups.xml`에서 확인되지 않아 제거한다.
 - 개별 의상 Def의 bodyPartGroups 자식 목록은 XML 상속 시 부모 목록에 추가되므로, 부모 커버리지를 줄이는 재정의가 필요하면 `Inherit="False"`를 명시해야 한다.
@@ -390,7 +390,7 @@
 
 - RimWorld 1.7 실제 Def·렌더링 코드를 우선한다. 이전 버전 튜토리얼을 1.7 규칙으로 단정하지 않는다.
 - 몸통 의상과 머리 장비는 별도 메시다: parentTagDef가 ApparelHead면 머리 메시, 그 외는 몸통 메시를 쓴다. 메시 선택과 파일 경로(체형 접미사) 판단은 별개다.
-- 체형 접미사(`_<bodyType>`)는 LastLayer가 Overhead·EyeCover이거나 RenderAsPack()이 참이면 붙지 않는다. "모자라서 무조건 접미사 없음"으로 일반화하지 말고 실제 layers를 확인한다. 우리 옷은 Thin 기준 `_Thin` 접미사를 유지한다.
+- 바닐라 체형 접미사(`_<bodyType>`) 생략 조건은 LastLayer가 실제 `Overhead`·`EyeCover`이거나 `RenderAsPack()`이 참인 경우다. Lilly-Clothes의 `LillyClothes_Layer_Overhead`는 전용 Harmony Prefix가 원본 `wornGraphicPath`를 사용하도록 하며, 기본 헤드웨어만 이 레이어를 상속한다. 일반 의류는 Thin 기준 `_Thin` 접미사를 유지한다.
 - 방향 파일은 south/north/east 기본, west는 Graphic_Multi 반전 재사용. 비대칭 장식이 뒤집히면 안 될 때만 west를 별도 제작한다.
 - 캔버스·투명 여백·원점을 보존한다. 자동 트리밍·bbox 중심 재정렬·방향별 임의 리사이즈 금지.
 - 머리 오프셋(headOffset)은 엔진이 런타임에 더한다. 실제 머리 장비·헤어 PNG에 미리 더하지 않는다(이중 이동). 합성 프리뷰에서만 머리 레이어를 이동한다.
@@ -469,10 +469,10 @@
 - Before applying Framework profiles, force each profile's legacy `RemoveCompColorable` field to false. The host then applies the per-Def allow-list after Framework settings. Do not remove `ApparelAppearance` from the enabled feature set merely to avoid its old color-removal field; that would also remove unrelated appearance controls.
 
 ## 악세사리 레이어 규칙 (2026-12-26 사용자 지시)
-- 모자·기본 머리 악세사리: `Overhead` 레이어 유지.
-- 별도 착용 슬롯이 필요한 악세사리에는 `LillyClothes_Layer_Overhead`를 선택적으로 사용할 수 있다. 이 Def는 바닐라 Overhead(drawOrder 400) 바로 다음인 drawOrder 401이며, 악세사리 카테고리로 분류한다.
+- Lilly-Clothes 소유 모자·머리 악세사리는 모두 `LillyClothes_Layer_Overhead`를 사용한다. Def 경로는 `Defs/Apparel/Apparel_Layers.xml`, 기본 지정은 `Defs/Apparel/Apparel_Base.xml`의 `LillyClothes_HeadwearBase`에서 관리한다.
+- `LillyClothes_Layer_Overhead`는 바닐라 Overhead(drawOrder 400) 바로 다음인 drawOrder 401이며, 악세사리 카테고리로 분류한다. 바닐라 `Overhead`는 다른 모드 호환성을 위해 그대로 둔다.
 - `Source/Patches/ApparelGraphicRecordGetterBodyTypeSuffixPatch.cs`의 Harmony Prefix는 마지막 레이어가 정확히 `LillyClothes_Layer_Overhead`인 의류에만 적용한다. 원본 `apparel.WornGraphicPath`를 직접 사용해 `_Thin` 등 체형 접미사를 붙이지 않는다. 이 레이어를 사용하는 의상은 체형별 그래픽 파일 없이 방향별 기본 경로를 공유한다.
-- Prefix는 바닐라의 빈 그래픽 경로 처리, 체형 미지정 오류 처리, StyleDef 셰이더 및 worn graphic mask 선택을 유지한다. 다른 레이어는 원본 `TryGetGraphicApparel` 메서드로 그대로 전달한다. 기본 헤드웨어의 `Overhead`에는 패치를 적용하지 않는다.
+- 기본 몸체 숨김 기능도 `LillyClothes_Layer_Overhead`를 머리 장식 레이어로 취급해 착용 시 몸체 렌더 노드를 숨기지 않는다.
 - 안경·마스크 악세사리: `EyeCover` 레이어 사용.
 - 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).
 

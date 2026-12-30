@@ -22,7 +22,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 - 현대 여성 의상 추가가 핵심 범위입니다.
 - 아이템 Def와 그래픽은 XML 및 이미지 텍스처로 구성하고, 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`에서 기본 몸체 렌더 노드에만 적용합니다. RimWorld 1.7의 `PawnRenderNodeWorker_Apparel_Body`는 `PawnRenderNodeWorker_Body`를 상속하므로, Apparel 노드를 제외하지 않으면 몸체뿐 아니라 착용 의상 그래픽까지 숨겨집니다. 패치에서 `PawnRenderNode_Apparel`을 제외해 의상 렌더링을 유지합니다. C# 프로젝트는 .NET SDK 10을 대상으로 하며 루트 `Build.bat`과 GitHub Actions 빌드를 사용합니다.
 - 의상 PNG 한 장의 가로·세로 크기는 각각 최대 192px(192×192px)입니다. 방향별 파일도 각각 이 제한을 지킵니다.
-- 일반 의상은 자체 ApparelLayerDef를 사용합니다. 기본 머리 장식품은 RimWorld 1.7의 체형 접미사 생략 규칙 때문에 바닐라 `Overhead` 레이어를 유지합니다. 별도 슬롯 `LillyClothes_Layer_Overhead`(drawOrder 401, 바닐라 Overhead 400 다음)를 추가로 제공하며, 개별 Def나 프리셋에서 선택하면 악세사리로 분류됩니다. 이 레이어는 전용 Harmony 패치로 체형 접미사(`_Thin` 등)를 붙이지 않고 원본 `wornGraphicPath`를 사용합니다. 따라서 모든 체형에서 같은 방향별 텍스처를 재사용할 수 있습니다. 기본 헤드웨어의 `Overhead`는 그대로 유지합니다.
+- 일반 의상은 자체 ApparelLayerDef를 사용합니다. Lilly-Clothes 소유 모자와 머리 장식품은 `LillyClothes_Layer_Overhead`(drawOrder 401)를 기본 사용합니다. 전용 Harmony 패치가 원본 `wornGraphicPath`를 직접 사용하므로 체형 접미사(`_Thin` 등)를 붙이지 않고 모든 체형에서 같은 방향별 텍스처를 재사용합니다. 바닐라 `Overhead`는 변경하지 않으며 다른 모드의 기존 장비 동작도 유지합니다.
 - 모든 장비는 `LillyClothes_EquipmentBase`를 공통 부모로 하고, `LillyClothes_HeadwearBase` 또는 `LillyClothes_ClothingBase`를 상속합니다.
 - 초기 일반 의상은 Female 체형만 제작합니다. 모자·헤드기어 등 머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작합니다.
 - 새 모드의 PackageId는 Lilly.Clothes입니다. 기존 [LillyDress](https://github.com/RimWorldLilly/LillyDress)는 Lilly.Dress로 변경합니다.
@@ -81,7 +81,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 ## Def 상속 구조 및 실제 헤어스타일
 
 - `LillyClothes_EquipmentBase`: `ApparelMakeableBase`를 상속하는 모드 공통 추상 Def입니다. Fabric 재료, 재료 수량 45, 최대 내구도 100, 제작 작업량 2400을 공통 설정합니다. 또한 자동 제작법의 `recipeMaker.recipeUsers`를 `LillyClothes_TailoringBench`로 지정하므로 모든 의상과 헤드웨어의 `Make_<defName>` 제작법이 전용 작업대에 등록됩니다.
-- `LillyClothes_HeadwearBase`: 머리 전체를 덮는 `FullHead` 그룹과 바닐라 `Overhead` 착용 레이어를 사용합니다.
+- `LillyClothes_HeadwearBase`: 머리 전체를 덮는 `FullHead` 그룹과 `LillyClothes_Layer_Overhead` 착용 레이어를 사용합니다.
 - `LillyClothes_ClothingBase`: 머리(`FullHead`)부터 목·몸통·어깨·팔·손·허리·다리·발까지 전체 인체 부위를 덮고 `LillyClothes_Layer_Outer`를 사용합니다. 별도 부위 커버리지가 필요한 아이템만 의도적으로 재정의합니다.
 - 실제 착용형 아이템은 위 의류 추상 Def 중 하나를 상속하고 `defName`, 이름, 아이콘 경로, 착용 그래픽 경로, 아이템별 질량 등을 지정합니다. 기본 재료·재료 수량·내구도·작업량은 공통 부모에서 상속하며, 예외적인 아이템만 개별 재정의합니다.
 - 실제 헤어스타일은 의류 `ThingDef`가 아니라 `HairDef`를 사용합니다. `Defs/Hair/Hair_Base.xml`의 `LillyClothes_HairBase`는 `HairDef`를 상속하는 별도 추상 베이스이며 기본 `styleGender`는 `Any`입니다. 구체 헤어 Def에서 `label`, `texPath`와 필요한 스타일 태그를 지정하고, 필요하면 `styleGender`를 개별 재정의합니다. 헤어스타일은 인벤토리 장비나 제작 대상이 아니므로 의상 베이스 및 재봉 작업대를 사용하지 않습니다.
@@ -162,7 +162,7 @@ RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
 - 기본값은 끄기이며, 기존 표시 동작을 유지합니다.
 - **모든 모드의 의상에 적용** 옵션을 끄면 Lilly-Clothes 의상만 검사하고, 켜면 다른 모드의 일반 의상도 검사합니다.
-- 모자(Overhead)와 안경(EyeCover) 등 머리 장식 레이어만 착용한 경우에는 두 설정 모두 몸체를 숨기지 않습니다.
+- 모자·머리 장식(`LillyClothes_Layer_Overhead`, 다른 모드의 `Overhead`)과 안경(`EyeCover`) 레이어만 착용한 경우에는 두 설정 모두 몸체를 숨기지 않습니다.
 - 머리, 헤어, 모자, 의상 및 다른 렌더 노드는 그대로 표시합니다.
 - 조건에 해당하는 의상을 모두 벗으면 기본 몸체가 다시 표시됩니다.
 - 폰 초상화에도 동일한 설정이 적용됩니다.

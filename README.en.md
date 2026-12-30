@@ -22,8 +22,8 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - The main scope is modern women's apparel.
 - Item Defs and artwork use XML and textures. Hiding the pawn's base-body render is implemented by the Harmony patch in `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`. The C# project targets .NET SDK 10 and uses the root `Build.bat` plus GitHub Actions build workflow.
 - Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
-- Regular clothing uses project-owned ApparelLayerDefs. Standard headwear retains vanilla `Overhead` because RimWorld 1.7 checks that exact layer when deciding whether to append a body-type suffix to worn graphics. A separate `LillyClothes_Layer_Overhead` slot (drawOrder 401, immediately after vanilla Overhead at 400) is also available; apparel using it is classified as an accessory. A dedicated Harmony patch uses its authored `wornGraphicPath` directly without appending a body-type suffix such as `_Thin`, so the same directional textures can be shared across body types. Standard headwear continues to use vanilla `Overhead`.
-- All wearable items inherit `LillyClothes_EquipmentBase`, then either `LillyClothes_HeadwearBase` or `LillyClothes_ClothingBase`.
+- Regular clothing uses project-owned ApparelLayerDefs. Lilly-Clothes headwear uses `LillyClothes_Layer_Overhead` (drawOrder 401) by default. A dedicated Harmony patch loads its authored `wornGraphicPath` directly without appending a body-type suffix such as `_Thin`, allowing the same directional textures to be shared across body types. Vanilla `Overhead` is not modified, preserving other mods' existing apparel behavior.
+- `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses `LillyClothes_Layer_Overhead`.
 - Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
 - This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
 - The Harajuku, Gothic Black, and Sweet Pink Lolita Dresses the general-clothing Cream Frill Dress, and six dresses and five headdresses copied from LillyDress now have Defs, inventory icons, and directional worn textures. In-game wear testing has not been run yet.
@@ -81,7 +81,7 @@ Apparel and headwear PNGs contain their finished colors and shading. Stuff remai
 ## Abstract Def hierarchy and actual hairstyles
 
 - `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Fabric costs, durability, and work amount, and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
-- `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses the vanilla `Overhead` layer.
+- `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses `LillyClothes_Layer_Overhead`.
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
 - Concrete wearable items inherit one of the apparel category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
@@ -161,7 +161,7 @@ Enable **Hide base body when wearing Lilly-Clothes apparel** in Mod Settings to 
 
 - Disabled by default to preserve the existing appearance.
 - **Apply to apparel from all mods** controls whether apparel from other mods is also checked; when disabled, only Lilly-Clothes apparel is checked.
-- Headwear (`Overhead`) and eyewear (`EyeCover`) layers alone do not hide the body.
+- Headwear (`LillyClothes_Layer_Overhead`, or another mod's `Overhead`) and eyewear (`EyeCover`) layers alone do not hide the body.
 - Head, hair, hats, apparel, and other render nodes remain visible.
 - The base body becomes visible again after all qualifying apparel is removed.
 - The setting also applies to pawn portraits.
