@@ -761,7 +761,12 @@
   "WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress",
   "WhitePinkBowMiniDress",
   "WhitePintuckShirtNavyPlaidSkirtUniform",
-  "WhitePlaidRibbonBrownSkirtSet"
+  "WhitePlaidRibbonBrownSkirtSet",
+  "WhiteRedMandarinCorsetApronFlapDress",
+  "WhiteRibbedBlouseBrownPlaidSkirtSet",
+  "WhiteRuffleBustBlackRibbonButtonFlaredDress",
+  "WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet",
+  "WhiteSatinBowRuffleMiniDress"
  ],
  "failed": [],
  "remake": [
@@ -794,6 +799,36 @@
    "name": "WhiteOffShoulderScarfDenimPleatedSkirtSet",
    "kind": "clothing",
    "time": 1798715130.8803864
+  },
+  {
+   "name": "PinkOffShoulderWhiteBowApronFlapMaidDress",
+   "kind": "clothing",
+   "time": 1798720600.225295
+  },
+  {
+   "name": "RedOffShoulderWhiteFurApronMaidDress",
+   "kind": "clothing",
+   "time": 1798720601.1534214
+  },
+  {
+   "name": "RedVelvetFurTrimLaceUpCorsetTulleSkirtDress",
+   "kind": "clothing",
+   "time": 1798720606.8735366
+  },
+  {
+   "name": "SkyBlueStraplessCorsetWhiteApronMaidDress",
+   "kind": "clothing",
+   "time": 1798720611.7134311
+  },
+  {
+   "name": "WhiteLongGownBlackBoleroRedNeckerchiefDress",
+   "kind": "clothing",
+   "time": 1798720618.393571
+  },
+  {
+   "name": "WhiteOffShoulderVNeckKnitBlackTieredRuffleSkirtSet",
+   "kind": "clothing",
+   "time": 1798720619.7215743
   }
  ],
  "instructions": [
@@ -22191,6 +22226,145 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798720222.9773831
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRedMandarinCorsetApronFlapDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRedMandarinCorsetApronFlapDress",
+    "docs\\previews\\clothing\\WhiteRedMandarinCorsetApronFlapDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720508.6973615
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRibbedBlouseBrownPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRibbedBlouseBrownPlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteRibbedBlouseBrownPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720521.5285208
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRuffleBustBlackRibbonButtonFlaredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRuffleBustBlackRibbonButtonFlaredDress",
+    "docs\\previews\\clothing\\WhiteRuffleBustBlackRibbonButtonFlaredDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720552.5463295
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet",
+    "docs\\previews\\clothing\\WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720582.1225111
+  },
+  {
+   "action": "delete",
+   "name": "NavyStraplessWhiteApronBlueBackBowMaidDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261231-213636_NavyStraplessWhiteApronBlueBackBowMaidDress",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyStraplessWhiteApronBlueBackBowMaidDress",
+    "docs\\previews\\clothing\\NavyStraplessWhiteApronBlueBackBowMaidDress.png",
+    "Defs\\Apparel\\General\\Apparel_NavyStraplessWhiteApronBlueBackBowMaidDress.xml"
+   ],
+   "injected": {},
+   "time": 1798720596.313468
+  },
+  {
+   "action": "remake",
+   "name": "PinkOffShoulderWhiteBowApronFlapMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798720600.2252965
+  },
+  {
+   "action": "remake",
+   "name": "RedOffShoulderWhiteFurApronMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798720601.153423
+  },
+  {
+   "action": "delete",
+   "name": "RedStraplessFrillBowMiniDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20261231-213644_RedStraplessFrillBowMiniDress",
+   "moved": [
+    "Textures\\Apparel\\General\\RedStraplessFrillBowMiniDress",
+    "docs\\previews\\clothing\\RedStraplessFrillBowMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_RedStraplessFrillBowMiniDress.xml"
+   ],
+   "injected": {},
+   "time": 1798720604.9690375
+  },
+  {
+   "action": "remake",
+   "name": "RedVelvetFurTrimLaceUpCorsetTulleSkirtDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798720606.8735383
+  },
+  {
+   "action": "remake",
+   "name": "SkyBlueStraplessCorsetWhiteApronMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798720611.7134326
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLongGownBlackBoleroRedNeckerchiefDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798720618.3935723
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderVNeckKnitBlackTieredRuffleSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798720619.7215757
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSatinBowRuffleMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSatinBowRuffleMiniDress",
+    "docs\\previews\\clothing\\WhiteSatinBowRuffleMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720651.7135792
   }
  ],
  "coord_done": [

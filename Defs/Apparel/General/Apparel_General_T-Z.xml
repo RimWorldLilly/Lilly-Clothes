@@ -1762,4 +1762,42 @@
       <wornGraphicPath>Apparel/General/WhitePlaidRibbonBrownSkirtSet/WhitePlaidRibbonBrownSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteRedMandarinCorsetApronFlapDress</defName>
+    <label>white red mandarin corset apron flap dress</label>
+    <graphicData><texPath>Apparel/General/WhiteRedMandarinCorsetApronFlapDress/WhiteRedMandarinCorsetApronFlapDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteRedMandarinCorsetApronFlapDress/WhiteRedMandarinCorsetApronFlapDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteRibbedBlouseBrownPlaidSkirtSet</defName>
+    <label>white ribbed blouse brown plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteRibbedBlouseBrownPlaidSkirtSet/WhiteRibbedBlouseBrownPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteRibbedBlouseBrownPlaidSkirtSet/WhiteRibbedBlouseBrownPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteRuffleBustBlackRibbonButtonFlaredDress</defName>
+    <label>white ruffle bust black ribbon button flared dress</label>
+    <graphicData><texPath>Apparel/General/WhiteRuffleBustBlackRibbonButtonFlaredDress/WhiteRuffleBustBlackRibbonButtonFlaredDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteRuffleBustBlackRibbonButtonFlaredDress/WhiteRuffleBustBlackRibbonButtonFlaredDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet</defName>
+    <label>white sailor collar navy bow ruffle crop tiered skirt set</label>
+    <graphicData><texPath>Apparel/General/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteSatinBowRuffleMiniDress</defName>
+    <label>white satin bow ruffle mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteSatinBowRuffleMiniDress/WhiteSatinBowRuffleMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteSatinBowRuffleMiniDress/WhiteSatinBowRuffleMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

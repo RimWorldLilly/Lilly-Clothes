@@ -823,3 +823,8 @@ WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress # 사용자 통과 (review
 WhitePinkBowMiniDress # 사용자 통과 (review_tool)
 WhitePintuckShirtNavyPlaidSkirtUniform # 사용자 통과 (review_tool)
 WhitePlaidRibbonBrownSkirtSet # 사용자 통과 (review_tool)
+WhiteRedMandarinCorsetApronFlapDress # 사용자 통과 (review_tool)
+WhiteRibbedBlouseBrownPlaidSkirtSet # 사용자 통과 (review_tool)
+WhiteRuffleBustBlackRibbonButtonFlaredDress # 사용자 통과 (review_tool)
+WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet # 사용자 통과 (review_tool)
+WhiteSatinBowRuffleMiniDress # 사용자 통과 (review_tool)

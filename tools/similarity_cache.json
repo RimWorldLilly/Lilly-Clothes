@@ -72912,6 +72912,426 @@
      0.25
     ]
    }
+  },
+  "8/clothing/WhitePlaidRibbonBrownSkirtSet/south": {
+   "mtime_ns": 1798720222883229600,
+   "size": 19447,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d0d8e0d00",
+     "0008245a5e92b24c"
+    ],
+    "hist": [
+     0.3277,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0084,
+     0.0,
+     0.3109,
+     0.3529
+    ]
+   }
+  },
+  "8/clothing/WhitePlaidRibbonBrownSkirtSet/north": {
+   "mtime_ns": 1798720222891737200,
+   "size": 15716,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d0d8e0d00",
+     "000c324d4d96b24c"
+    ],
+    "hist": [
+     0.2787,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4672,
+     0.2541
+    ]
+   }
+  },
+  "8/clothing/WhitePlaidRibbonBrownSkirtSet/east": {
+   "mtime_ns": 1798720222902246900,
+   "size": 16516,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d4d9d9a00",
+     "0000244a4a4a6098"
+    ],
+    "hist": [
+     0.3542,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0104,
+     0.0312,
+     0.375,
+     0.2292
+    ]
+   }
+  },
+  "8/clothing/WhiteRedMandarinCorsetApronFlapDress/south": {
+   "mtime_ns": 1798720508613390700,
+   "size": 23125,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d0d860f00",
+     "0008324d14960e30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4153,
+     0.0169,
+     0.2966,
+     0.2712
+    ]
+   }
+  },
+  "8/clothing/WhiteRedMandarinCorsetApronFlapDress/north": {
+   "mtime_ns": 1798720508621406500,
+   "size": 20373,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814004d0d860f00",
+     "0008324d5596164c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4538,
+     0.0168,
+     0.3109,
+     0.2185
+    ]
+   }
+  },
+  "8/clothing/WhiteRedMandarinCorsetApronFlapDress/east": {
+   "mtime_ns": 1798720508630916400,
+   "size": 20774,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804080d4d9d0d00",
+     "000810485a585c28"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5146,
+     0.0097,
+     0.2913,
+     0.1845
+    ]
+   }
+  },
+  "8/clothing/WhiteRibbedBlouseBrownPlaidSkirtSet/south": {
+   "mtime_ns": 1798720521430271100,
+   "size": 25457,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d8e0f00",
+     "00142855554d700c"
+    ],
+    "hist": [
+     0.3252,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3008,
+     0.374
+    ]
+   }
+  },
+  "8/clothing/WhiteRibbedBlouseBrownPlaidSkirtSet/north": {
+   "mtime_ns": 1798720521438830600,
+   "size": 24108,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d4d8e0f00",
+     "0004324d4d96300c"
+    ],
+    "hist": [
+     0.248,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.472,
+     0.28
+    ]
+   }
+  },
+  "8/clothing/WhiteRibbedBlouseBrownPlaidSkirtSet/east": {
+   "mtime_ns": 1798720521449018500,
+   "size": 20626,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d4d9d9a00",
+     "0008344a4a58b208"
+    ],
+    "hist": [
+     0.2842,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3474,
+     0.3684
+    ]
+   }
+  },
+  "8/clothing/WhiteRuffleBustBlackRibbonButtonFlaredDress/south": {
+   "mtime_ns": 1798720552451802600,
+   "size": 15757,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0f8e00",
+     "0004204d4d4d0c20"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5842,
+     0.4158
+    ]
+   }
+  },
+  "8/clothing/WhiteRuffleBustBlackRibbonButtonFlaredDress/north": {
+   "mtime_ns": 1798720552458809100,
+   "size": 10423,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0f8e00",
+     "0008304c4d4d0c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7526,
+     0.2474
+    ]
+   }
+  },
+  "8/clothing/WhiteRuffleBustBlackRibbonButtonFlaredDress/east": {
+   "mtime_ns": 1798720552472317700,
+   "size": 16897,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804104d4d1d0d00",
+     "0008304c489a8c60"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0202,
+     0.6869,
+     0.2929
+    ]
+   }
+  },
+  "8/clothing/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet/south": {
+   "mtime_ns": 1798720582024103000,
+   "size": 24383,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c000f0f4d0f08",
+     "0014284c964d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.304,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.008,
+     0.4,
+     0.288
+    ]
+   }
+  },
+  "8/clothing/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet/north": {
+   "mtime_ns": 1798720582030598800,
+   "size": 19291,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004000f0e4d0f08",
+     "0008304c0e4d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1429,
+     0.0079,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5238,
+     0.3254
+    ]
+   }
+  },
+  "8/clothing/WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet/east": {
+   "mtime_ns": 1798720582047127700,
+   "size": 22093,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08044a4d4d9d8d0c",
+     "0000344a4a9a4830"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2804,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4019,
+     0.3178
+    ]
+   }
   }
  }
 }
