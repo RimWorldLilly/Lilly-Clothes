@@ -34,13 +34,13 @@
   <LillyClothes_BulkBillIncludeEquippedDescription>켜면 폰이 착용·장비하거나 직접 소지한 Lilly-Clothes 제품도 새로 등록하는 Bill의 TargetCount에 포함합니다. 이미 등록된 Bill의 장착품 개수 옵션은 변경하지 않으며, 세이브를 불러와도 기존 설정을 유지합니다.</LillyClothes_BulkBillIncludeEquippedDescription>
   <LillyClothes_BulkBillPolicyDescription>반복 방식, 생산 수량 및 장착품 개수 포함 설정은 새 작업 지시서를 등록할 때만 기본값으로 적용됩니다. 이미 등록된 작업 지시서는 각 Bill의 개별 설정을 유지합니다. TargetCount는 해당 지도에 있는 완성품 수를 기준으로 계산합니다.</LillyClothes_BulkBillPolicyDescription>
   <LillyClothes_RegisterAllCurrentModRecipes>모든 레시피 및 작업 지시서를 건설된 작업대에 등록</LillyClothes_RegisterAllCurrentModRecipes>
-  <LillyClothes_RegisterAllCurrentModRecipesTooltip>모든 Lilly-Clothes 의류·헤드웨어 제작법을 전용 재봉 작업대에 활성화하고, 로드된 각 지도에서 현재 건설된 플레이어 소유 Lilly-Clothes 재봉 작업대마다 없는 Bill을 추가합니다. 같은 레시피의 기존 Bill은 중복 생성하지 않고 기존 설정도 변경하지 않습니다. TargetCount는 지도별 완성품 목표 수량입니다. 작업대를 새로 건설한 뒤에는 이 버튼을 다시 눌러 누락된 Bill을 추가하세요.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
-  <LillyClothes_AllCurrentModRecipesRegistered>레시피 {0}개를 활성화했습니다. 현재 작업대 {2}개에 신규 Bill {1}개를 추가했고, 기존 Bill {3}개는 유지했습니다. TargetCount 미지원으로 RepeatCount로 대체한 Bill {4}개, 지원하지 않아 건너뛴 Bill {5}개입니다.</LillyClothes_AllCurrentModRecipesRegistered>
+  <LillyClothes_RegisterAllCurrentModRecipesTooltip>모든 Lilly-Clothes 의류·헤드웨어 제작법을 활성화합니다. 로드된 각 지도에서 건설된 전용 재봉 작업대마다 Lilly-Clothes Bill을 최대 15개까지만 자동 등록합니다. 기존 Bill은 유지합니다. 나머지 활성 레시피는 작업대의 Bill 추가 메뉴에서 직접 선택할 수 있습니다. TargetCount는 지도별 완성품 목표 수량입니다.</LillyClothes_RegisterAllCurrentModRecipesTooltip>
+  <LillyClothes_AllCurrentModRecipesRegistered>레시피 {0}개를 활성화했습니다. 작업대 {2}개에 신규 Bill {1}개를 추가했고, 기존 Bill {3}개는 유지했습니다. TargetCount 미지원으로 RepeatCount로 대체한 Bill {4}개, 자동 등록 15개 제한 또는 미지원 Bill 유형으로 보류·건너뛴 레시피 {5}개입니다. 나머지는 작업대의 Bill 추가 메뉴에서 직접 등록하세요.</LillyClothes_AllCurrentModRecipesRegistered>
   <LillyClothes_NoCurrentModRecipesFound>등록할 Lilly-Clothes 자동 제작 레시피를 찾지 못했습니다. 전용 작업대와 의상 Def를 확인하세요.</LillyClothes_NoCurrentModRecipesFound>
   <LillyClothes_RegisterRecipesAtThisBench>이 작업대 의상 레시피 재등록</LillyClothes_RegisterRecipesAtThisBench>
-  <LillyClothes_RegisterRecipesAtThisBenchTooltip>이 작업대에 있는 Lilly-Clothes Bill을 모두 제거한 다음 현재 활성화된 Lilly-Clothes 의상·헤드웨어 레시피를 다시 등록합니다. 기존 Bill의 개별 재료 필터·품질·내구도·반복 설정은 초기화됩니다. 다른 모드의 Bill과 다른 작업대는 변경하지 않습니다.</LillyClothes_RegisterRecipesAtThisBenchTooltip>
-  <LillyClothes_ConfirmRegisterRecipesAtThisBench>이 작업대의 기존 Lilly-Clothes Bill을 전부 삭제하고 다시 만듭니다. 각 Bill에 직접 지정한 재료 필터, 품질·내구도, 저장 위치, 반복 정책 등은 초기화됩니다. 다른 모드의 Bill은 유지됩니다. 계속할까요?</LillyClothes_ConfirmRegisterRecipesAtThisBench>
-  <LillyClothes_WorkbenchRecipesReRegistered>작업대 레시피 갱신 완료: 활성 레시피 {0}개, 기존 Bill 제거 {1}개, 신규 Bill 등록 {2}개, TargetCount 대체 {3}개, 건너뜀 {4}개</LillyClothes_WorkbenchRecipesReRegistered>
+  <LillyClothes_RegisterRecipesAtThisBenchTooltip>이 작업대의 Lilly-Clothes Bill을 제거한 다음 활성 의상·헤드웨어 레시피의 Bill을 최대 15개까지만 다시 등록합니다. 나머지 레시피는 Bill 추가 메뉴에서 직접 선택할 수 있습니다. 기존 Bill의 개별 재료 필터·품질·내구도·저장 위치·반복 설정은 초기화됩니다. 다른 모드의 Bill과 다른 작업대는 변경하지 않습니다.</LillyClothes_RegisterRecipesAtThisBenchTooltip>
+  <LillyClothes_ConfirmRegisterRecipesAtThisBench>이 작업대의 기존 Lilly-Clothes Bill을 전부 삭제한 뒤 활성 레시피의 Bill을 최대 15개까지만 다시 만듭니다. 나머지 레시피는 Bill 추가 메뉴에서 등록할 수 있습니다. 각 Bill에 직접 지정한 재료 필터, 품질·내구도, 저장 위치, 반복 정책 등은 초기화됩니다. 다른 모드의 Bill은 유지됩니다. 계속할까요?</LillyClothes_ConfirmRegisterRecipesAtThisBench>
+  <LillyClothes_WorkbenchRecipesReRegistered>작업대 레시피 갱신 완료: 활성 레시피 {0}개, 기존 Bill 제거 {1}개, 신규 Bill 등록 {2}개(자동 등록 최대 15개), TargetCount 대체 {3}개, 보류·건너뜀 {4}개. 나머지는 Bill 추가 메뉴에서 등록하세요.</LillyClothes_WorkbenchRecipesReRegistered>
   <LillyClothes_WorkbenchRecipeRegistrationUnavailable>이 작업대에서는 Lilly-Clothes 레시피를 갱신할 수 없습니다.</LillyClothes_WorkbenchRecipeRegistrationUnavailable>
   <LillyClothes_ApparelSettingsTitle>공통 의상 설정</LillyClothes_ApparelSettingsTitle>
   <LillyClothes_CraftingTab>제작 설정</LillyClothes_CraftingTab>

@@ -125,9 +125,17 @@ internal static class LillyClothesApparelSettingsApplier
                 List<Building_WorkTable> tables = map.listerBuildings
                     .AllBuildingsColonistOfDef(workbench).OfType<Building_WorkTable>().ToList();
                 workbenchCount += tables.Count;
+                HashSet<RecipeDef> recipeSet = new(recipes);
                 foreach (Building_WorkTable table in tables)
                 {
                     if (table?.BillStack == null) continue;
+
+                    // Preserve existing Bills and automatically create no more than
+                    // the vanilla Bill limit of Lilly-Clothes Bills on each bench.
+                    // Remaining enabled recipes stay available through the Add Bill menu.
+                    int ownedBillCount = table.BillStack.Bills.Count(existing =>
+                        existing != null && recipeSet.Contains(existing.recipe));
+
                     foreach (RecipeDef recipe in recipes)
                     {
                         try
@@ -136,6 +144,12 @@ internal static class LillyClothesApparelSettingsApplier
                                 existing != null && existing.recipe == recipe))
                             {
                                 existingBillCount++;
+                                continue;
+                            }
+
+                            if (ownedBillCount >= BillStack.MaxCount)
+                            {
+                                skippedBillCount++;
                                 continue;
                             }
 
@@ -150,6 +164,7 @@ internal static class LillyClothesApparelSettingsApplier
                                 repeatFallbackBillCount++;
                             table.BillStack.AddBill(productionBill);
                             addedBillCount++;
+                            ownedBillCount++;
                         }
                         catch (Exception exception)
                         {
@@ -317,6 +332,12 @@ internal static class LillyClothesApparelSettingsApplier
 
         foreach (RecipeDef recipe in activeRecipes)
         {
+            if (addedBillCount >= BillStack.MaxCount)
+            {
+                skippedBillCount++;
+                continue;
+            }
+
             try
             {
                 Bill bill = recipe.MakeNewBill();
@@ -345,7 +366,7 @@ internal static class LillyClothesApparelSettingsApplier
             + "개, 기존 Bill 제거 " + removedBillCount
             + "개, 신규 Bill " + addedBillCount
             + "개, TargetCount 대체 " + repeatFallbackBillCount
-            + "개, 건너뜀 " + skippedBillCount + "개.");
+            + "개, 자동 등록 제한/오류로 보류·건너뜀 " + skippedBillCount + "개.");
         return true;
     }
 
