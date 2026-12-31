@@ -1664,4 +1664,40 @@
       <wornGraphicPath>Apparel/General/WhiteOffShoulderGoldFlowerBowWrapDress/WhiteOffShoulderGoldFlowerBowWrapDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderLacePinkWaistBowTulleDress</defName>
+    <label>white off-shoulder lace pink waist bow tulle dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderLacePinkWaistBowTulleDress/WhiteOffShoulderLacePinkWaistBowTulleDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderLacePinkWaistBowTulleDress/WhiteOffShoulderLacePinkWaistBowTulleDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderPinkBowLaceUpKnitDress</defName>
+    <label>white off-shoulder pink bow lace-up knit dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderPinkBowLaceUpKnitDress/WhiteOffShoulderPinkBowLaceUpKnitDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderPinkBowLaceUpKnitDress/WhiteOffShoulderPinkBowLaceUpKnitDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet</defName>
+    <label>white off shoulder pink floral kimono black obi pleated skirt set</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet/WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet</texPath></graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet/WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderRedBowRuffleWitchDress</defName>
+    <label>white off-shoulder red bow ruffle witch dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderRedBowRuffleWitchDress/WhiteOffShoulderRedBowRuffleWitchDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderRedBowRuffleWitchDress/WhiteOffShoulderRedBowRuffleWitchDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderRibKnitBurgundyBowFlaredDress</defName>
+    <label>white off-shoulder rib knit burgundy bow flared dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/WhiteOffShoulderRibKnitBurgundyBowFlaredDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/WhiteOffShoulderRibKnitBurgundyBowFlaredDress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

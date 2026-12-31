@@ -749,7 +749,12 @@
   "WhiteOffShoulderButtonShirtGinghamShortsSet",
   "WhiteOffShoulderCapeletTieFrontLongSkirtSet",
   "WhiteOffShoulderDetachedBellSleeveLongGown",
-  "WhiteOffShoulderGoldFlowerBowWrapDress"
+  "WhiteOffShoulderGoldFlowerBowWrapDress",
+  "WhiteOffShoulderLacePinkWaistBowTulleDress",
+  "WhiteOffShoulderPinkBowLaceUpKnitDress",
+  "WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet",
+  "WhiteOffShoulderRedBowRuffleWitchDress",
+  "WhiteOffShoulderRibKnitBurgundyBowFlaredDress"
  ],
  "failed": [],
  "remake": [
@@ -21915,6 +21920,71 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798626541.9580123
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderLacePinkWaistBowTulleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderLacePinkWaistBowTulleDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderLacePinkWaistBowTulleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798636162.0574963
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderPinkBowLaceUpKnitDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderPinkBowLaceUpKnitDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderPinkBowLaceUpKnitDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798636183.5251606
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798636210.5834284
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderRedBowRuffleWitchDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderRedBowRuffleWitchDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderRedBowRuffleWitchDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798640154.6912453
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderRibKnitBurgundyBowFlaredDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderRibKnitBurgundyBowFlaredDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderRibKnitBurgundyBowFlaredDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798640173.4547849
   }
  ],
  "coord_done": [
