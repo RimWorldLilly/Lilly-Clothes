@@ -155,8 +155,7 @@ internal static class LillyClothesApparelSettingsApplier
                         {
                             skippedBillCount++;
                             Log.Error("[Lilly-Clothes] 전체 레시피 Bill 생성 실패: "
-                                + recipe.defName + " / " + table.Label + "
-" + exception);
+                                + recipe.defName + " / " + table.Label + "\n" + exception);
                         }
                     }
                 }
@@ -983,8 +982,7 @@ internal static class LillyClothesApparelSettingsApplier
                 }
                 catch (Exception exception)
                 {
-                    Log.Error("[Lilly-Clothes] 자동 제작 레시피 갱신 실패: " + recipe.defName + "
-" + exception);
+                    Log.Error("[Lilly-Clothes] 자동 제작 레시피 갱신 실패: " + recipe.defName + "\n" + exception);
                 }
             }
         }
