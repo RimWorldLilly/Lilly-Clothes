@@ -760,13 +760,17 @@
   "WhiteOffShoulderVKnitBlackMiniSkirtSet",
   "WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress",
   "WhitePinkBowMiniDress",
-  "WhitePintuckShirtNavyPlaidSkirtUniform",
   "WhitePlaidRibbonBrownSkirtSet",
   "WhiteRedMandarinCorsetApronFlapDress",
   "WhiteRibbedBlouseBrownPlaidSkirtSet",
   "WhiteRuffleBustBlackRibbonButtonFlaredDress",
   "WhiteSailorCollarNavyBowRuffleCropTieredSkirtSet",
-  "WhiteSatinBowRuffleMiniDress"
+  "WhiteSatinBowRuffleMiniDress",
+  "WhiteShortSleeveNavySailorCollarPleatedSkirtUniform",
+  "WhiteShortSleeveShirtGreyPlaidLongSkirtUniform",
+  "WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform",
+  "WhiteStraplessBlackStrapFlaredMiniDress",
+  "WhiteStraplessBlueBowDetachedSleeveDress"
  ],
  "failed": [],
  "remake": [
@@ -829,6 +833,16 @@
    "name": "WhiteOffShoulderVNeckKnitBlackTieredRuffleSkirtSet",
    "kind": "clothing",
    "time": 1798720619.7215743
+  },
+  {
+   "name": "WhiteSatinOffShoulderPuffSleeveBallGown",
+   "kind": "clothing",
+   "time": 1798727318.0240426
+  },
+  {
+   "name": "WhiteShirtRedBowTieRedPlaidSkirtSet",
+   "kind": "clothing",
+   "time": 1798727321.1355765
   }
  ],
  "instructions": [
@@ -22365,6 +22379,103 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798720651.7135792
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSatinOffShoulderPuffSleeveBallGown",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798727318.0240479
+  },
+  {
+   "action": "remake",
+   "name": "WhiteShirtRedBowTieRedPlaidSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798727321.1355782
+  },
+  {
+   "action": "pass",
+   "name": "WhiteShortSleeveNavySailorCollarPleatedSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteShortSleeveNavySailorCollarPleatedSkirtUniform",
+    "docs\\previews\\clothing\\WhiteShortSleeveNavySailorCollarPleatedSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798727334.3096259
+  },
+  {
+   "action": "pass",
+   "name": "WhiteShortSleeveShirtGreyPlaidLongSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteShortSleeveShirtGreyPlaidLongSkirtUniform",
+    "docs\\previews\\clothing\\WhiteShortSleeveShirtGreyPlaidLongSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798727359.757121
+  },
+  {
+   "action": "delete",
+   "name": "WhitePintuckShirtNavyPlaidSkirtUniform",
+   "kind": "clothing",
+   "source": "main",
+   "was_passed": true,
+   "exception_lines": [
+    "WhitePintuckShirtNavyPlaidSkirtUniform # 사용자 통과 (review_tool)\n"
+   ],
+   "bundle": "tools\\review_deleted\\20261231-232945_WhitePintuckShirtNavyPlaidSkirtUniform",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePintuckShirtNavyPlaidSkirtUniform",
+    "docs\\previews\\clothing\\WhitePintuckShirtNavyPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_WhitePintuckShirtNavyPlaidSkirtUniform.xml"
+   ],
+   "injected": {},
+   "time": 1798727385.4957225
+  },
+  {
+   "action": "pass",
+   "name": "WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform",
+    "docs\\previews\\clothing\\WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798727387.0605464
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessBlackStrapFlaredMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessBlackStrapFlaredMiniDress",
+    "docs\\previews\\clothing\\WhiteStraplessBlackStrapFlaredMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798727416.9295654
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessBlueBowDetachedSleeveDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessBlueBowDetachedSleeveDress",
+    "docs\\previews\\clothing\\WhiteStraplessBlueBowDetachedSleeveDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798727442.8764255
   }
  ],
  "coord_done": [

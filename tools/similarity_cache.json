@@ -73332,6 +73332,426 @@
      0.3178
     ]
    }
+  },
+  "8/clothing/WhiteSatinBowRuffleMiniDress/south": {
+   "mtime_ns": 1798720651612706300,
+   "size": 20772,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0f0e00",
+     "000c304d4d4d0c20"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7727,
+     0.2273
+    ]
+   }
+  },
+  "8/clothing/WhiteSatinBowRuffleMiniDress/north": {
+   "mtime_ns": 1798720651620226000,
+   "size": 16811,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008144d4d0f8e00",
+     "0008104c4d4d0c20"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7941,
+     0.2059
+    ]
+   }
+  },
+  "8/clothing/WhiteSatinBowRuffleMiniDress/east": {
+   "mtime_ns": 1798720651632246300,
+   "size": 16390,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008040d4d9d9c00",
+     "0008100d489a9860"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7442,
+     0.2558
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform/south": {
+   "mtime_ns": 1798727334206834400,
+   "size": 22101,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014000f0e4d4d00",
+     "000420b25532b204"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7203,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1356,
+     0.1441
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform/north": {
+   "mtime_ns": 1798727334215352900,
+   "size": 20137,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014000f0e4d4d00",
+     "000028b24d22b20c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.678,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2034,
+     0.1186
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform/east": {
+   "mtime_ns": 1798727334228371000,
+   "size": 18380,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d9d980c",
+     "0008346a4a626490"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7143,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1224,
+     0.1633
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform/south": {
+   "mtime_ns": 1798727359654859900,
+   "size": 22611,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004000d4d4d8e2a",
+     "000c304d4c326130"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0082,
+     0.0328,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2131,
+     0.7459
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform/north": {
+   "mtime_ns": 1798727359662363300,
+   "size": 20626,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014000f0f4d8e2a",
+     "0004304d4c326030"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0165,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3058,
+     0.6777
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform/east": {
+   "mtime_ns": 1798727359672891200,
+   "size": 21179,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "08040a4d4d9d8d0c",
+     "0000304c6c626230"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0783,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2087,
+     0.713
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform/south": {
+   "mtime_ns": 1798727386964580100,
+   "size": 21169,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d0e4d4d00",
+     "00142814964db204"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3947,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2895,
+     0.3158
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform/north": {
+   "mtime_ns": 1798727386972585200,
+   "size": 17387,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d0e4d4d00",
+     "000c304d4c4db204"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.2845,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4828,
+     0.2328
+    ]
+   }
+  },
+  "8/clothing/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform/east": {
+   "mtime_ns": 1798727386984598200,
+   "size": 19965,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d9d8d04",
+     "0018244a4a6c6298"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4216,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0196,
+     0.2451,
+     0.3137
+    ]
+   }
+  },
+  "8/clothing/WhiteStraplessBlackStrapFlaredMiniDress/south": {
+   "mtime_ns": 1798727416834444700,
+   "size": 14988,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d4d4d4d00",
+     "000830694d4d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0275,
+     0.5596,
+     0.4128
+    ]
+   }
+  },
+  "8/clothing/WhiteStraplessBlackStrapFlaredMiniDress/north": {
+   "mtime_ns": 1798727416842452000,
+   "size": 13162,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0008004d4d4d4d00",
+     "0008304d4d4d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0189,
+     0.6226,
+     0.3585
+    ]
+   }
+  },
+  "8/clothing/WhiteStraplessBlackStrapFlaredMiniDress/east": {
+   "mtime_ns": 1798727416855175900,
+   "size": 15123,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0800184d4d988a08",
+     "0004124a489a9a60"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0106,
+     0.5638,
+     0.4255
+    ]
+   }
   }
  }
 }

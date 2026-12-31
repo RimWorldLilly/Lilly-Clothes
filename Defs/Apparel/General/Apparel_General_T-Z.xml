@@ -1743,16 +1743,6 @@
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
-    <defName>Lilly_WhitePintuckShirtNavyPlaidSkirtUniform</defName>
-    <label>white pintuck shirt navy plaid skirt uniform</label>
-    <graphicData>
-      <texPath>Apparel/General/WhitePintuckShirtNavyPlaidSkirtUniform/WhitePintuckShirtNavyPlaidSkirtUniform</texPath>
-    </graphicData>
-    <apparel>
-      <wornGraphicPath>Apparel/General/WhitePintuckShirtNavyPlaidSkirtUniform/WhitePintuckShirtNavyPlaidSkirtUniform</wornGraphicPath>
-    </apparel>
-  </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_WhitePlaidRibbonBrownSkirtSet</defName>
     <label>white plaid ribbon brown skirt set</label>
     <graphicData>
@@ -1799,5 +1789,35 @@
     <apparel>
       <wornGraphicPath>Apparel/General/WhiteSatinBowRuffleMiniDress/WhiteSatinBowRuffleMiniDress</wornGraphicPath>
     </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteShortSleeveNavySailorCollarPleatedSkirtUniform</defName>
+    <label>white short sleeve navy sailor collar pleated skirt uniform</label>
+    <graphicData><texPath>Apparel/General/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform/WhiteShortSleeveNavySailorCollarPleatedSkirtUniform</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteShortSleeveShirtGreyPlaidLongSkirtUniform</defName>
+    <label>white short sleeve shirt grey plaid long skirt uniform</label>
+    <graphicData><texPath>Apparel/General/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform/WhiteShortSleeveShirtGreyPlaidLongSkirtUniform</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform</defName>
+    <label>white short sleeve shirt navy plaid bow pleated skirt uniform</label>
+    <graphicData><texPath>Apparel/General/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform/WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteStraplessBlackStrapFlaredMiniDress</defName>
+    <label>white strapless black strap flared mini dress</label>
+    <graphicData><texPath>Apparel/General/WhiteStraplessBlackStrapFlaredMiniDress/WhiteStraplessBlackStrapFlaredMiniDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteStraplessBlackStrapFlaredMiniDress/WhiteStraplessBlackStrapFlaredMiniDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteStraplessBlueBowDetachedSleeveDress</defName>
+    <label>white strapless blue bow detached sleeve dress</label>
+    <graphicData><texPath>Apparel/General/WhiteStraplessBlueBowDetachedSleeveDress/WhiteStraplessBlueBowDetachedSleeveDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteStraplessBlueBowDetachedSleeveDress/WhiteStraplessBlueBowDetachedSleeveDress</wornGraphicPath></apparel>
   </ThingDef>
 </Defs>
