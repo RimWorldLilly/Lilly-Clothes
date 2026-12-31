@@ -228,7 +228,7 @@ public sealed class LillyClothesMod : Mod
         if (targets.Count == 0)
             return;
 
-        frameworkSettingsHost.ApplyTargets(targets);
+        frameworkSettingsHost.ApplyColorableSettings(targets);
         WriteSettings();
     }
 

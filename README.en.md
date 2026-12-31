@@ -8,13 +8,11 @@ The goal is visual customization of pawns through modern women's clothing, not g
 
 ## Pawn body and head reference
 
-The reference assets for aligning apparel textures are located in the existing LillyDress repository:
+Lilly-Clothes does not depend on another mod or apparel repository. For apparel alignment, use the Core pawn body and head textures from the active RimWorld 1.7 installation.
 
-- [Pawn head and body textures](https://github.com/RimWorldLilly/LillyDress/tree/main/Textures/body)
+Inspect the actual PNG filenames, pixel dimensions, transparent bounds, body variants, and direction conventions before creating apparel artwork. Do not guess dimensions or offsets that have not been verified. Do not copy or modify the Core reference textures into this repository.
 
-Before creating apparel artwork, inspect the actual PNG filenames, pixel dimensions, transparent bounds, body variants, and direction conventions. Do not guess dimensions or offsets that have not been verified.
-
-These assets are alignment references. Do not copy or modify the reference pawn textures in this repository unless that is explicitly decided.
+Existing apparel assets imported from another project must retain their source attribution and any required copyright or license notices. This historical provenance does not create a runtime dependency or define the reference assets for new artwork.
 
 ## Current development status
 
@@ -25,7 +23,7 @@ These assets are alignment references. Do not copy or modify the reference pawn 
 - Regular clothing uses project-owned ApparelLayerDefs. Lilly-Clothes headwear uses `LillyClothes_Layer_Overhead` (drawOrder 401) by default. A dedicated Harmony patch loads its authored `wornGraphicPath` directly without appending a body-type suffix such as `_Thin`, allowing the same directional textures to be shared across body types. Vanilla `Overhead` is not modified, preserving other mods' existing apparel behavior.
 - `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses `LillyClothes_Layer_Overhead`.
 - Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
-- This mod uses PackageId Lilly.Clothes. The existing [LillyDress](https://github.com/RimWorldLilly/LillyDress) mod is being assigned Lilly.Dress.
+- This mod uses PackageId Lilly.Clothes and does not require LillyDress to be installed or referenced at runtime.
 - The Harajuku, Gothic Black, and Sweet Pink Lolita Dresses the general-clothing Cream Frill Dress, and six dresses and five headdresses copied from LillyDress now have Defs, inventory icons, and directional worn textures. In-game wear testing has not been run yet.
 - More general outfits have been added since; on 2026-12-24 eight outfits were added (Burgundy Plaid Bow Cape Coat, Black-White Maid Lolita Dress, Pink Floral Wide-Sleeve Dress, Black Sailor Dress, Burgundy Witch Dress, Pink Fur Cape Coat, Blue Rose Maid Dress, and White-Blue Ribbon Dress) plus two separate headwear items (Burgundy Big Bow and Burgundy Witch Hat). Per-outfit previews are in `docs/previews/`.
 - Twelve more outfits were added the same day (Black Lace Cape Lolita Dress, Black-White Cat Maid Dress, Sky-Blue Snow Fur Cape Dress, Cream Fur Bow Cape Coat, Lavender Cat Fur Cape Coat, Classic Maid Long Dress, Black-Pink Military Dress, Burgundy Tweed Fur Cape Dress, Burgundy-White Lolita Dress, White Blouse Plaid Skirt Set, Pink Bear Fur Coat, and Navy-Cream Prince Dress) plus three separate headwear items (Cat-Ear Maid Headdress, Maid Headdress, and Pink Bear-Ear Hood).
@@ -85,7 +83,7 @@ Apparel and headwear PNGs contain their finished colors and shading. Stuff remai
 - `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
 - Concrete wearable items inherit one of the apparel category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
-- Eleven individual HairDefs and their directional textures are included: long straight, long wave, twin-tail, ponytail, hime cut, long curl, side-parted long hair, half-up long hair, low twin-tail, curled side ponytail, and twin-bun curls. Each hairstyle is tinted with the pawn's hair color and can be selected independently of apparel.
+- Thirty-nine individual HairDefs and their directional textures are included. Each hairstyle is tinted with the pawn's hair color and can be selected independently of apparel.
 
 ## Actual hairstyle files and texture rules
 

@@ -58,6 +58,26 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         EquipmentSettingsApplier.RefreshSharedCaches(selected);
     }
 
+    /// <summary>
+    /// Updates only the per-apparel dye component allow-list. This deliberately avoids
+    /// EquipmentSettingsHostBase.ApplyTargets, which restores targets omitted from a
+    /// partial target list to their original Def snapshots.
+    /// </summary>
+    public void ApplyColorableSettings(IReadOnlyList<ThingDef> targets)
+    {
+        List<ThingDef> selected = (targets ?? new List<ThingDef>())
+            .Where(def => def != null && def.apparel != null && def.modContentPack == Content)
+            .Distinct().ToList();
+
+        foreach (ThingDef def in selected)
+        {
+            CaptureOriginalColorableComponents(def);
+            ApplyColorableComponentSetting(def);
+        }
+
+        EquipmentSettingsApplier.RefreshSharedCaches(selected);
+    }
+
     private static void ApplySubcategory(ThingDef def)
     {
         ThingCategoryDef parent =

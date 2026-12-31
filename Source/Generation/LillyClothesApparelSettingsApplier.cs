@@ -130,21 +130,34 @@ internal static class LillyClothesApparelSettingsApplier
                     if (table?.BillStack == null) continue;
                     foreach (RecipeDef recipe in recipes)
                     {
-                        if (table.BillStack.Bills.Any(existing => existing != null && existing.recipe == recipe))
+                        try
                         {
-                            existingBillCount++;
-                            continue;
+                            if (table.BillStack.Bills.Any(existing =>
+                                existing != null && existing.recipe == recipe))
+                            {
+                                existingBillCount++;
+                                continue;
+                            }
+
+                            Bill bill = recipe.MakeNewBill();
+                            if (bill is not Bill_Production productionBill)
+                            {
+                                skippedBillCount++;
+                                continue;
+                            }
+
+                            if (ApplyBulkRecipeBillPolicy(productionBill, settings))
+                                repeatFallbackBillCount++;
+                            table.BillStack.AddBill(productionBill);
+                            addedBillCount++;
                         }
-                        Bill bill = recipe.MakeNewBill();
-                        if (bill is not Bill_Production productionBill)
+                        catch (Exception exception)
                         {
                             skippedBillCount++;
-                            continue;
+                            Log.Error("[Lilly-Clothes] 전체 레시피 Bill 생성 실패: "
+                                + recipe.defName + " / " + table.Label + "
+" + exception);
                         }
-                        if (ApplyBulkRecipeBillPolicy(productionBill, settings))
-                            repeatFallbackBillCount++;
-                        table.BillStack.AddBill(bill);
-                        addedBillCount++;
                     }
                 }
             }
@@ -187,10 +200,8 @@ internal static class LillyClothesApparelSettingsApplier
                 settings.DisabledRecipeApparelDefNames.Add(defName);
         }
 
-        // Register All explicitly restores the dedicated bench and clears this exclusion list.
-        foreach (ThingDef apparelDef in apparelDefs)
-            apparelDef.recipeMaker.recipeUsers = new List<ThingDef>();
-
+        // Keep each apparel Def's allowed worktables intact. DisabledRecipeApparelDefNames
+        // suppresses the generated RecipeDefs without destroying the source recipeMaker list.
         disabledRecipeCount = UpdateImpliedRecipes(apparelDefs, settings);
         RefreshWorkTableRecipeCaches();
 
@@ -881,21 +892,54 @@ internal static class LillyClothesApparelSettingsApplier
     private static int UpdateImpliedRecipes(List<ThingDef> apparelDefs, LillyClothesSettings settings)
     {
         int updatedCount = 0;
-        foreach (ThingDef apparelDef in apparelDefs)
+        List<ThingDef> targets = (apparelDefs ?? new List<ThingDef>())
+            .Where(def => def != null && def.apparel != null)
+            .Distinct().ToList();
+        if (targets.Count == 0)
+            return 0;
+
+        // Build the implied-recipe index in one pass. The previous implementation
+        // scanned every RecipeDef once for every apparel Def (O(apparel × recipes)).
+        HashSet<ThingDef> targetSet = new(targets);
+        Dictionary<ThingDef, List<RecipeDef>> recipesByApparel = new();
+        foreach (RecipeDef recipe in DefDatabase<RecipeDef>.AllDefsListForReading)
         {
-            if (apparelDef?.recipeMaker == null)
-            {
+            if (recipe?.products == null || string.IsNullOrEmpty(recipe.defName))
                 continue;
+
+            ThingDef matchedApparel = null;
+            foreach (ThingDefCountClass product in recipe.products)
+            {
+                ThingDef candidate = product?.thingDef;
+                if (candidate == null || !targetSet.Contains(candidate))
+                    continue;
+
+                string recipeName = "Make_" + candidate.defName;
+                if (recipe.defName == recipeName
+                    || recipe.defName.StartsWith(recipeName + "Bulk", StringComparison.Ordinal))
+                {
+                    matchedApparel = candidate;
+                    break;
+                }
             }
 
-            string recipeName = "Make_" + apparelDef.defName;
-            List<RecipeDef> recipes = DefDatabase<RecipeDef>.AllDefsListForReading
-                .Where(recipe => recipe != null
-                    && (recipe.defName == recipeName
-                        || recipe.defName.StartsWith(recipeName + "Bulk", StringComparison.Ordinal))
-                    && recipe.products != null
-                    && recipe.products.Any(product => product != null && product.thingDef == apparelDef))
-                .ToList();
+            if (matchedApparel == null)
+                continue;
+
+            if (!recipesByApparel.TryGetValue(matchedApparel, out List<RecipeDef> matchedRecipes))
+            {
+                matchedRecipes = new List<RecipeDef>();
+                recipesByApparel.Add(matchedApparel, matchedRecipes);
+            }
+            if (!matchedRecipes.Contains(recipe))
+                matchedRecipes.Add(recipe);
+        }
+
+        foreach (ThingDef apparelDef in targets)
+        {
+            if (apparelDef.recipeMaker == null
+                || !recipesByApparel.TryGetValue(apparelDef, out List<RecipeDef> recipes))
+                continue;
 
             foreach (RecipeDef recipe in recipes)
             {
@@ -923,7 +967,6 @@ internal static class LillyClothesApparelSettingsApplier
                     // These implied recipes were already resolved during game startup.
                     // Re-resolve after replacing their IngredientCount and filters so that
                     // a null maker default filter is rebuilt from fixedIngredientFilter.
-                    // Bill's constructor copies defaultIngredientFilter and cannot accept null.
                     recipe.ResolveReferences();
 
                     recipe.recipeUsers = settings.DisabledRecipeApparelDefNames.Contains(apparelDef.defName)
@@ -940,7 +983,8 @@ internal static class LillyClothesApparelSettingsApplier
                 }
                 catch (Exception exception)
                 {
-                    Log.Error("[Lilly-Clothes] 자동 제작 레시피 갱신 실패: " + recipe.defName + "\n" + exception);
+                    Log.Error("[Lilly-Clothes] 자동 제작 레시피 갱신 실패: " + recipe.defName + "
+" + exception);
                 }
             }
         }

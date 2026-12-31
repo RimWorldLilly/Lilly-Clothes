@@ -20,18 +20,16 @@
 | PackageId | Lilly.Clothes |
 | 상태 | 추상 ThingDef·HairDef·의류 Def·전용 작업대 및 렌더링 패치 구현 단계 |
 
-### PackageId 및 기존 모드 분리
+### PackageId 및 독립성
 
-사용자가 확정한 식별자:
-- 이 저장소 Lilly-Clothes: Lilly.Clothes
-- 기존 저장소 LillyDress: Lilly.Dress
-
-기존 LillyDress의 About/About.xml은 Lilly.Dress로 변경한다. 두 모드가 동일한 PackageId를 사용하지 않도록 한다.
+- 이 저장소의 PackageId는 `Lilly.Clothes`다.
+- Lilly-Clothes는 별도의 LillyDress 모드나 저장소를 런타임·빌드 의존성으로 사용하지 않는다.
+- 기존에 다른 프로젝트에서 가져온 의상 에셋은 출처와 필요한 저작권·라이선스 고지를 유지한다. 새 의상 제작의 기준 텍스처로 그 저장소를 참조하지 않는다.
 
 ## 2. 확정된 사용자 요구사항
 
 1. RimWorld 1.7용 현대 여성 의상 모드를 제작한다.
-2. 기존 LillyDress 저장소의 Textures/body 폴더에 있는 폰의 머리 및 체형 텍스처를 착용 형태와 정렬을 확인하는 기준으로 사용한다.
+2. 현재 사용하는 RimWorld 1.7 설치본의 Core Pawn body/head 텍스처를 착용 형태와 정렬을 확인하는 기준으로 사용한다.
 3. 기준 체형에 맞는 의상 텍스처를 제작한다. 실제 픽셀 크기와 위치는 원본 PNG를 확인한 뒤 결정한다.
 4. 모드의 목적은 외형 꾸미기다. 성능·전투 밸런스 보너스를 부여하지 않는다.
 5. 자체 ApparelLayerDef ID를 사용한다.
@@ -52,9 +50,10 @@
 
 ## 3. 참고 텍스처 및 아트 제작 규칙
 
-기준 저장소 경로:
-
-- https://github.com/RimWorldLilly/LillyDress/tree/main/Textures/body
+기준 텍스처:
+- 현재 설치된 RimWorld 1.7 Core의 Pawn body/head 텍스처
+- 실제 PNG 파일명, 픽셀 크기, 투명 영역, 체형 변형 및 방향 규칙을 설치본에서 직접 확인한다.
+- 다른 모드 저장소를 제작 기준으로 사용하지 않는다.
 
 의상 이미지 생성 또는 편집 전에는 [rimworld-apparel-art 스킬](.agents/skills/rimworld-apparel-art/SKILL.md)을 읽는다. 실제 헤어스타일 이미지 제작 전에는 [rimworld-hairstyle-art 스킬](.agents/skills/rimworld-hairstyle-art/SKILL.md)을 읽는다.
 
