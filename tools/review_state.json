@@ -754,7 +754,14 @@
   "WhiteOffShoulderPinkBowLaceUpKnitDress",
   "WhiteOffShoulderPinkFloralKimonoBlackObiPleatedSkirtSet",
   "WhiteOffShoulderRedBowRuffleWitchDress",
-  "WhiteOffShoulderRibKnitBurgundyBowFlaredDress"
+  "WhiteOffShoulderRibKnitBurgundyBowFlaredDress",
+  "WhiteOffShoulderRuffleBellSleeveDress",
+  "WhiteOffShoulderSashFrillApronLongDress",
+  "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+  "WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress",
+  "WhitePinkBowMiniDress",
+  "WhitePintuckShirtNavyPlaidSkirtUniform",
+  "WhitePlaidRibbonBrownSkirtSet"
  ],
  "failed": [],
  "remake": [
@@ -782,6 +789,11 @@
    "name": "WhiteOffShoulderBowFrillSleeveSideBowDress",
    "kind": "clothing",
    "time": 1798618125.89632
+  },
+  {
+   "name": "WhiteOffShoulderScarfDenimPleatedSkirtSet",
+   "kind": "clothing",
+   "time": 1798715130.8803864
   }
  ],
  "instructions": [
@@ -21985,6 +21997,200 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798640173.4547849
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderRuffleBellSleeveDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderRuffleBellSleeveDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderRuffleBellSleeveDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798715101.2319744
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderSashFrillApronLongDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderSashFrillApronLongDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderSashFrillApronLongDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798715125.7863867
+  },
+  {
+   "action": "remake",
+   "name": "WhiteOffShoulderScarfDenimPleatedSkirtSet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798715130.8803875
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.059648
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.5592601
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.6192498
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.679578
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.738664
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.7993462
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.8607693
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.920594
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720040.9805892
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720041.041595
+  },
+  {
+   "action": "fail",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "time": 1798720041.1013458
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderVKnitBlackMiniSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderVKnitBlackMiniSkirtSet",
+    "docs\\previews\\clothing\\WhiteOffShoulderVKnitBlackMiniSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720061.1828208
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress",
+    "docs\\previews\\clothing\\WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720129.4106722
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkBowMiniDress",
+   "kind": "clothing",
+   "time": 1798720147.2763023
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkBowMiniDress",
+   "kind": "clothing",
+   "time": 1798720147.7884374
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkBowMiniDress",
+   "kind": "clothing",
+   "time": 1798720147.8565254
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkBowMiniDress",
+   "kind": "clothing",
+   "time": 1798720147.9246664
+  },
+  {
+   "action": "fail",
+   "name": "WhitePinkBowMiniDress",
+   "kind": "clothing",
+   "time": 1798720147.9920063
+  },
+  {
+   "action": "pass",
+   "name": "WhitePinkBowMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePinkBowMiniDress",
+    "docs\\previews\\clothing\\WhitePinkBowMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720163.832992
+  },
+  {
+   "action": "pass",
+   "name": "WhitePintuckShirtNavyPlaidSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePintuckShirtNavyPlaidSkirtUniform",
+    "docs\\previews\\clothing\\WhitePintuckShirtNavyPlaidSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720196.2006896
+  },
+  {
+   "action": "pass",
+   "name": "WhitePlaidRibbonBrownSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhitePlaidRibbonBrownSkirtSet",
+    "docs\\previews\\clothing\\WhitePlaidRibbonBrownSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798720222.9773831
   }
  ],
  "coord_done": [

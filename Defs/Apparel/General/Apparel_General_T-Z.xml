@@ -1700,4 +1700,66 @@
     <graphicData><texPath>Apparel/General/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/WhiteOffShoulderRibKnitBurgundyBowFlaredDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/WhiteOffShoulderRibKnitBurgundyBowFlaredDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderRuffleBellSleeveDress</defName>
+    <label>white off-shoulder ruffle bell sleeve dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderRuffleBellSleeveDress/WhiteOffShoulderRuffleBellSleeveDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderRuffleBellSleeveDress/WhiteOffShoulderRuffleBellSleeveDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderSashFrillApronLongDress</defName>
+    <label>white off-shoulder sash frill apron long dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderSashFrillApronLongDress/WhiteOffShoulderSashFrillApronLongDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderSashFrillApronLongDress/WhiteOffShoulderSashFrillApronLongDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderVKnitBlackMiniSkirtSet</defName>
+    <label>white off-shoulder V knit black mini skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderVKnitBlackMiniSkirtSet/WhiteOffShoulderVKnitBlackMiniSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderVKnitBlackMiniSkirtSet/WhiteOffShoulderVKnitBlackMiniSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress</defName>
+    <label>white off-shoulder wrap bow tie pleated black underskirt dress</label>
+    <graphicData><texPath>Apparel/General/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePinkBowMiniDress</defName>
+    <label>white pink bow mini dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePinkBowMiniDress/WhitePinkBowMiniDress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePinkBowMiniDress/WhitePinkBowMiniDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePintuckShirtNavyPlaidSkirtUniform</defName>
+    <label>white pintuck shirt navy plaid skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePintuckShirtNavyPlaidSkirtUniform/WhitePintuckShirtNavyPlaidSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePintuckShirtNavyPlaidSkirtUniform/WhitePintuckShirtNavyPlaidSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhitePlaidRibbonBrownSkirtSet</defName>
+    <label>white plaid ribbon brown skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WhitePlaidRibbonBrownSkirtSet/WhitePlaidRibbonBrownSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/WhitePlaidRibbonBrownSkirtSet/WhitePlaidRibbonBrownSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

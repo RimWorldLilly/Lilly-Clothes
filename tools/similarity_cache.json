@@ -72324,6 +72324,594 @@
      0.5214
     ]
    }
+  },
+  "8/clothing/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/south": {
+   "mtime_ns": 1798640173351941400,
+   "size": 23683,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c00960f0f8e00",
+     "0018249a5a4c0c30"
+    ],
+    "hist": [
+     0.0593,
+     0.2,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1926,
+     0.0,
+     0.437,
+     0.1111
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/north": {
+   "mtime_ns": 1798640173360960800,
+   "size": 21610,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c00960f0f8e00",
+     "00043086554d0e30"
+    ],
+    "hist": [
+     0.0889,
+     0.2593,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0667,
+     0.0,
+     0.4741,
+     0.1111
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderRibKnitBurgundyBowFlaredDress/east": {
+   "mtime_ns": 1798640173372842900,
+   "size": 22961,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804184f4d9d0d04",
+     "00201a4d489a8c60"
+    ],
+    "hist": [
+     0.0082,
+     0.2623,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0902,
+     0.0,
+     0.5164,
+     0.123
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderRuffleBellSleeveDress/south": {
+   "mtime_ns": 1798715101089208000,
+   "size": 21610,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d8e0f00",
+     "0008304d4d8e4c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.513,
+     0.487
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderRuffleBellSleeveDress/north": {
+   "mtime_ns": 1798715101097723400,
+   "size": 21769,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d8e0d00",
+     "0008304d4d8e4c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5133,
+     0.4867
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderRuffleBellSleeveDress/east": {
+   "mtime_ns": 1798715101109235700,
+   "size": 19858,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804104d4d988c00",
+     "0000104d4c9a9860"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4194,
+     0.5806
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderSashFrillApronLongDress/south": {
+   "mtime_ns": 1798715125682301200,
+   "size": 19149,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d8e4d4d00",
+     "000c304c8e4d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0092,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7431,
+     0.2477
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderSashFrillApronLongDress/north": {
+   "mtime_ns": 1798715125691320400,
+   "size": 18270,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d8e4d4d00",
+     "0004304c8e4d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0286,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7333,
+     0.2381
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderSashFrillApronLongDress/east": {
+   "mtime_ns": 1798715125702372500,
+   "size": 17889,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d9d9800",
+     "0008304d4c9c9a60"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0737,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7579,
+     0.1684
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderVKnitBlackMiniSkirtSet/south": {
+   "mtime_ns": 1798720061085597300,
+   "size": 14873,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d4d4d00",
+     "000c324d4d96b24c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1429,
+     0.5714,
+     0.2857
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderVKnitBlackMiniSkirtSet/north": {
+   "mtime_ns": 1798720061093641000,
+   "size": 13585,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d4d4d00",
+     "000c324d4d96b24c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1429,
+     0.6122,
+     0.2449
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderVKnitBlackMiniSkirtSet/east": {
+   "mtime_ns": 1798720061108613900,
+   "size": 15808,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d4d9a1a00",
+     "0004324d4d4a502c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1585,
+     0.4634,
+     0.378
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress/south": {
+   "mtime_ns": 1798720129312301500,
+   "size": 24309,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004f8e0e0f00",
+     "000432448e4d4c32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0746,
+     0.6045,
+     0.3209
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress/north": {
+   "mtime_ns": 1798720129321324400,
+   "size": 22047,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004000f8e0e0f00",
+     "000c324c8e4d4d32"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0735,
+     0.6324,
+     0.2941
+    ]
+   }
+  },
+  "8/clothing/WhiteOffShoulderWrapBowTiePleatedBlackUnderskirtDress/east": {
+   "mtime_ns": 1798720129337872500,
+   "size": 19205,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814080d0d8d8d00",
+     "0004724d4d8d4c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0463,
+     0.6481,
+     0.3056
+    ]
+   }
+  },
+  "8/clothing/WhitePinkBowMiniDress/south": {
+   "mtime_ns": 1798720163725367000,
+   "size": 19812,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d4d0f8e00",
+     "00000832494d4c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.1238,
+     0.0,
+     0.0095,
+     0.4952,
+     0.3714
+    ]
+   }
+  },
+  "8/clothing/WhitePinkBowMiniDress/north": {
+   "mtime_ns": 1798720163732146700,
+   "size": 15273,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0f8e00",
+     "000c324d4d4d4c30"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.045,
+     0.0,
+     0.018,
+     0.6757,
+     0.2613
+    ]
+   }
+  },
+  "8/clothing/WhitePinkBowMiniDress/east": {
+   "mtime_ns": 1798720163747021700,
+   "size": 16706,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c100d4d9a8c00",
+     "000810284a9a8a70"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0625,
+     0.0,
+     0.0125,
+     0.6,
+     0.325
+    ]
+   }
+  },
+  "8/clothing/WhitePintuckShirtNavyPlaidSkirtUniform/south": {
+   "mtime_ns": 1798720196108866700,
+   "size": 21421,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004000d4d4d8e00",
+     "001428544d69700c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4144,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.018,
+     0.3514,
+     0.2162
+    ]
+   }
+  },
+  "8/clothing/WhitePintuckShirtNavyPlaidSkirtUniform/north": {
+   "mtime_ns": 1798720196116383900,
+   "size": 17100,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014000d0d4d8e00",
+     "000c304d4d69700c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.3982,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4425,
+     0.1593
+    ]
+   }
+  },
+  "8/clothing/WhitePintuckShirtNavyPlaidSkirtUniform/east": {
+   "mtime_ns": 1798720196126961300,
+   "size": 18483,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0014004d4d998d04",
+     "0008344a4c687218"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4167,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0312,
+     0.3021,
+     0.25
+    ]
+   }
   }
  }
 }
