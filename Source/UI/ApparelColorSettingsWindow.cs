@@ -14,6 +14,7 @@ public sealed class ApparelColorSettingsWindow : Window
 
     private readonly LillyClothesMod mod;
     private readonly LillyClothesSettings settings;
+    private List<ThingDef> cachedApparelDefs;
     private Vector2 apparelScroll;
     private string searchText = string.Empty;
 
@@ -171,11 +172,18 @@ public sealed class ApparelColorSettingsWindow : Window
 
     private List<ThingDef> GetApparelDefs()
     {
-        return DefDatabase<ThingDef>.AllDefsListForReading
-            .Where(def => def != null && def.apparel != null && def.modContentPack == mod.ContentPack)
-            .OrderBy(def => def.label ?? def.defName, StringComparer.OrdinalIgnoreCase)
-            .ThenBy(def => def.defName, StringComparer.Ordinal)
-            .ToList();
+        // ThingDefs are fixed after startup. Cache this sorted catalog for the lifetime
+        // of the window instead of scanning and sorting it again on every GUI frame.
+        if (cachedApparelDefs == null)
+        {
+            cachedApparelDefs = DefDatabase<ThingDef>.AllDefsListForReading
+                .Where(def => def != null && def.apparel != null && def.modContentPack == mod.ContentPack)
+                .OrderBy(def => def.label ?? def.defName, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(def => def.defName, StringComparer.Ordinal)
+                .ToList();
+        }
+
+        return cachedApparelDefs;
     }
 
     private static bool MatchesSearch(ThingDef def, string search)
