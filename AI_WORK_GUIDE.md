@@ -117,7 +117,7 @@
 - 내구도(MaxHitPoints 등 실제 1.7에서 확인한 내구도 필드)와 아이템 생성·취급에 필수적인 값만 설정한다.
 - 이동 속도, 작업 속도, 운반량, 조작 능력, 방어력, 보온·단열, 독성 환경 저항, 진공 저항, 면역, 기분 등 성능을 높이는 스탯·컴프·능력치를 추가하지 않는다.
 - 기본 게임의 값이 적용되는 속성은 불필요하게 덮어쓰지 않는다.
-- 기존 LillyDress의 치트 성능 스탯을 복사하거나 상속하지 않는다.
+- 다른 의류 모드의 치트 성능 스탯을 복사하거나 상속하지 않는다.
 - 아이템의 mass, market value, stuff 및 recipe 등 게임에서 아이템을 정의·획득하는 데 필요한 속성은 실제 1.7 기준을 확인해 필요한 만큼만 설정한다. 이 값도 임의의 성능 보너스로 사용하지 않는다.
 
 ### 5.2 자체 착용 레이어
@@ -168,7 +168,7 @@
 - 새로운 체형 또는 방향을 지원하게 되면 아트 제작 스킬의 검증 목록도 갱신한다.
 - Def, 텍스처, 지원 범위, 의존성 및 알려진 문제를 변경하면 README.ko.md와 README.en.md도 같은 작업에서 맞춘다.
 - 공통 버전, CHANGELOG 및 커밋 규칙은 RimWorldModBase의 관련 문서를 따른다.
-- PackageId는 Lilly.Clothes로 확정되었다. 새 저장소의 About/About.xml에 이 값을 사용한다. 기존 LillyDress의 PackageId는 Lilly.Dress로 분리한다.
+- PackageId는 `Lilly.Clothes`로 확정되었다. About/About.xml과 모드 메타데이터는 이 식별자를 일관되게 사용하며, 다른 모드의 PackageId를 변경하거나 전제로 삼지 않는다.
 
 ## 10. 작업 시작 전 체크리스트
 
@@ -193,7 +193,7 @@
 모든 의상 아이템은 게임 인벤토리에서 표시될 아이콘을 반드시 가져야 한다. 폰에 입혀지는 그래픽만 있고 아이콘이 없는 상태는 완료로 보지 않는다.
 
 - 기본 아이콘 파일은 `<ItemName>.png`이며, `graphicData.texPath`가 이 기본 파일을 참조한다.
-- 착용 그래픽은 `apparel.wornGraphicPath`로 연결한다. 기존 LillyDress의 대표 Def에서는 `graphicData.texPath`와 `wornGraphicPath`가 같은 파일명 stem을 사용한다.
+- 착용 그래픽은 `apparel.wornGraphicPath`로 연결한다. 각 의류 Def의 `graphicData.texPath`와 `wornGraphicPath`는 동일한 텍스처 파일명 stem을 사용하도록 확인한다.
 - 방향별 착용 파일은 `<ItemName>_east.png`, `<ItemName>_north.png`, `<ItemName>_south.png` 패턴을 사용한다.
 - 일반 의상은 초기 단계에서 `Thin`만 지원한다. 필요한 체형별 파일은 `<ItemName>_Thin_<Direction>.png` 형식으로 만든다. `Male`, `Fat`, `Hulk`, `Female` 등 다른 변형은 사용자가 지원 범위를 확장하기 전까지 만들지 않는다.
 - 모자·헤드기어 등 머리 장식품은 성별·체형별 파일을 만들지 않고 `_east`, `_north`, `_south` 방향별 그래픽만 준비한다. 기본 `<ItemName>.png` 인벤토리 아이콘은 별도 필수다.
