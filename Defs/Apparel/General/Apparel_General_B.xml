@@ -788,11 +788,9 @@
       <wornGraphicPath>Apparel/General/BlueFurCollarDuffleOuterCoat/BlueFurCollarDuffleOuterCoat</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>TorsoUpper</li>
-          <li>TorsoLower</li>
-        </areas>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>TorsoUpper,TorsoLower</areas>
       </li>
     </modExtensions>
   </ThingDef>
@@ -807,11 +805,9 @@
       <wornGraphicPath>Apparel/General/BrownPlaidCapeCoat/BrownPlaidCapeCoat</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>TorsoUpper</li>
-          <li>TorsoLower</li>
-        </areas>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>TorsoUpper,TorsoLower</areas>
       </li>
     </modExtensions>
   </ThingDef>
@@ -826,16 +822,11 @@
       <wornGraphicPath>Apparel/General/BlackNavyHoodedChainBackCape/BlackNavyHoodedChainBackCape</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>BackAccessory</li>
-        </areas>
-        <behindByRotation>
-          <li>
-            <rotation>South</rotation>
-            <behind>false</behind>
-          </li>
-        </behindByRotation>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>BackAccessory</areas>
+        
+        <southBehind>false</southBehind>
       </li>
     </modExtensions>
   </ThingDef>
@@ -872,16 +863,11 @@
       <wornGraphicPath>Apparel/General/BurgundyBowSnowflakeBroochRibbonTie/BurgundyBowSnowflakeBroochRibbonTie</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>ChestAccessory</li>
-        </areas>
-        <behindByRotation>
-          <li>
-            <rotation>North</rotation>
-            <behind>true</behind>
-          </li>
-        </behindByRotation>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>ChestAccessory</areas>
+        
+        <northBehind>true</northBehind>
       </li>
     </modExtensions>
   </ThingDef>

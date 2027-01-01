@@ -1321,28 +1321,17 @@
       <wornGraphicPath>Apparel/General/GreenGemDropEarrings/GreenGemDropEarrings</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>Ears</li>
-        </areas>
-        <behindByRotation>
-          <li>
-            <rotation>North</rotation>
-            <behind>true</behind>
-          </li>
-          <li>
-            <rotation>South</rotation>
-            <behind>false</behind>
-          </li>
-          <li>
-            <rotation>East</rotation>
-            <behind>false</behind>
-          </li>
-          <li>
-            <rotation>West</rotation>
-            <behind>false</behind>
-          </li>
-        </behindByRotation>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>Ears</areas>
+        
+        <northBehind>true</northBehind>
+        
+        <southBehind>false</southBehind>
+        
+        <eastBehind>false</eastBehind>
+        
+        <westBehind>false</westBehind>
       </li>
     </modExtensions>
   </ThingDef>

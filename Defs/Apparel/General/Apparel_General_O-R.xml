@@ -1405,16 +1405,11 @@
       <wornGraphicPath>Apparel/General/OrangeAviatorSunglasses/OrangeAviatorSunglasses</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>Eyes</li>
-        </areas>
-        <behindByRotation>
-          <li>
-            <rotation>North</rotation>
-            <behind>true</behind>
-          </li>
-        </behindByRotation>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>Eyes</areas>
+        
+        <northBehind>true</northBehind>
       </li>
     </modExtensions>
   </ThingDef>
@@ -1429,20 +1424,13 @@
       <wornGraphicPath>Apparel/General/PinkRoundSunglasses/PinkRoundSunglasses</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>Eyes</li>
-        </areas>
-        <behindByRotation>
-          <li>
-            <rotation>North</rotation>
-            <behind>true</behind>
-          </li>
-          <li>
-            <rotation>South</rotation>
-            <behind>false</behind>
-          </li>
-        </behindByRotation>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>Eyes</areas>
+        
+        <northBehind>true</northBehind>
+        
+        <southBehind>false</southBehind>
       </li>
     </modExtensions>
   </ThingDef>
@@ -1457,16 +1445,11 @@
       <wornGraphicPath>Apparel/General/PinkRingHalo/PinkRingHalo</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
-        <areas>
-          <li>HeadTop</li>
-        </areas>
-        <behindByRotation>
-          <li>
-            <rotation>North</rotation>
-            <behind>false</behind>
-          </li>
-        </behindByRotation>
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+
+        <areas>HeadTop</areas>
+        
+        <northBehind>false</northBehind>
       </li>
     </modExtensions>
   </ThingDef>
