@@ -38,7 +38,9 @@ Existing apparel assets imported from another project must retain their source a
 
 ## Main Mod Options layout
 
-The main Mod Options screen uses two side-by-side columns. The left column contains base-body visibility and general logging options. The right column contains the default repeat policy and include-equipped option for new Bills. Recipe registration and the settings-window buttons remain below both columns.
+The main Mod Options screen uses three columns. The left column contains base-body visibility and general logging options; the center column contains the default repeat policy and include-equipped option for new Bills; and the right column contains apparel management tools. These tools provide the Apparel Preset Manager, per-apparel dye settings, and the texture reload action. Register/Remove All Recipes remain below the three columns.
+
+**Reload mod textures** clears and reloads Lilly-Clothes texture assets in the current session, then refreshes owned ThingDef graphics and icons plus render caches for pawns on loaded maps. Use it to inspect replaced or added PNG files without restarting the game. It does not reload XML Defs, translations, C# code, or assemblies; restart the game after changing those files.
 
 ## Lilly Framework apparel settings
 

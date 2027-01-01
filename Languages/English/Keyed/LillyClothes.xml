@@ -19,6 +19,11 @@
   <LillyClothes_MainBillSettingsHeader>Default bill settings</LillyClothes_MainBillSettingsHeader>
   <LillyClothes_ColorSettingsDescription>Coloring is disabled by default. Select the apparel Defs that should allow dyeing below. Changes affect newly created items.</LillyClothes_ColorSettingsDescription>
   <LillyClothes_OpenColorSettings>Per-apparel dye settings</LillyClothes_OpenColorSettings>
+  <LillyClothes_ReloadTextures>Reload mod textures</LillyClothes_ReloadTextures>
+  <LillyClothes_ReloadTexturesTooltip>Reload Lilly-Clothes textures in the current session and refresh apparel, headwear, and hair graphics and icons. XML Def and C# code changes are not reloaded.</LillyClothes_ReloadTexturesTooltip>
+  <LillyClothes_ReloadingTextures>Reloading Lilly-Clothes textures...</LillyClothes_ReloadingTextures>
+  <LillyClothes_TexturesReloaded>Reloaded Lilly-Clothes textures. ThingDefs refreshed: {0}; map pawns queued for render refresh: {1}; icon refresh errors: {2}.</LillyClothes_TexturesReloaded>
+  <LillyClothes_TextureReloadFailed>Texture reload failed. Check Player.log for details.</LillyClothes_TextureReloadFailed>
   <LillyClothes_ColorSettingsTitle>Per-apparel dye permissions</LillyClothes_ColorSettingsTitle>
   <LillyClothes_ColorSettingsCount>{0} dyeable / {1} total</LillyClothes_ColorSettingsCount>
   <LillyClothes_EnableAllColoring>Allow dyeing for all apparel</LillyClothes_EnableAllColoring>

@@ -496,3 +496,12 @@
 - The global remove operation adds every own apparel DefName to `DisabledRecipeApparelDefNames`, empties its recipe users, updates implied RecipeDefs, and refreshes worktable recipe caches.
 - It deletes only Bills whose recipe products are Lilly-Clothes apparel from player-owned worktables on all loaded maps. Do not delete unrelated Bills.
 - Register All removes exclusions and re-enables the dedicated Lilly-Clothes tailoring workbench recipes.
+
+
+## Runtime texture reload
+
+- The **Reload mod textures** button is in the third management-tools column of the main Mod Options screen. It is intended for replacing or adding PNG files and previewing the new appearance without restarting the current game session.
+- The action runs through `LongEventHandler.QueueLongEvent` synchronously on the Unity main thread. It clears and reloads only this mod's `Texture2D` content holder, then clears the shared `GraphicDatabase` lookup cache. RimWorld's content loader rescans the mod's texture paths during the reload.
+- It invalidates each Lilly-Clothes-owned `ThingDef.graphicData` cache using `GraphicData.CopyFrom(self)`, refreshes the Def's graphic and stored BuildableDef icon/material caches, then calls `PawnRenderer.SetAllGraphicsDirty()` for spawned pawns on every loaded map.
+- Do **not** replace this operation with `ModContentPack.ReloadContent(false)`: that method reloads additional content and calls `ModAssemblyHandler.ReloadAll()` for DLL assemblies.
+- The button does not reload XML Defs, translations/strings, C# code or assemblies, audio clips, or asset bundles. Changes to those files still require a game restart. A failed per-Def icon refresh is logged and counted without stopping the remaining Def refreshes.

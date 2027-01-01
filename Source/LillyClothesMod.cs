@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Lilly.Framework.Settings;
@@ -18,7 +19,11 @@ public sealed class LillyClothesMod : Mod
     public ModContentPack ContentPack => Content;
 
     private string bulkRecipeBillCountBuffer;
+    private bool textureReloadQueued;
     private readonly LillyClothesFrameworkSettingsHost frameworkSettingsHost;
+
+    private static readonly MethodInfo ResolveThingDefIconMethod =
+        AccessTools.Method(typeof(ThingDef), "ResolveIcon");
 
     public void RestoreSettings(LillyClothesSettings source)
     {
@@ -190,6 +195,17 @@ public sealed class LillyClothesMod : Mod
             Find.WindowStack.Add(new ApparelColorSettingsWindow(this));
         }
 
+        toolButtonY += toolButtonHeight + toolButtonGap;
+        UnityEngine.Rect reloadTexturesButtonRect = new(
+            toolsContent.x, toolButtonY, toolsContent.width, toolButtonHeight);
+        TooltipHandler.TipRegion(reloadTexturesButtonRect,
+            "LillyClothes_ReloadTexturesTooltip".Translate());
+        if (Widgets.ButtonText(reloadTexturesButtonRect,
+            "LillyClothes_ReloadTextures".Translate()))
+        {
+            QueueTextureReload();
+        }
+
         // Global actions are outside the three columns and span the full settings width.
         float footerY = inRect.yMax - actionButtonHeight;
         float halfButtonWidth = (inRect.width - actionButtonGap) * 0.5f;
@@ -283,6 +299,157 @@ public sealed class LillyClothesMod : Mod
             Messages.Message("LillyClothes_NoCurrentModRecipesFound".Translate(),
                 MessageTypeDefOf.RejectInput, false);
         }
+    }
+
+
+    private void QueueTextureReload()
+    {
+        if (textureReloadQueued)
+            return;
+
+        textureReloadQueued = true;
+        int refreshedThingDefCount = 0;
+        int refreshedPawnCount = 0;
+        int failedThingDefCount = 0;
+
+        LongEventHandler.QueueLongEvent(
+            () =>
+            {
+                if (ResolveThingDefIconMethod == null)
+                    throw new MissingMethodException(typeof(ThingDef).FullName, "ResolveIcon");
+
+                // Reload only this mod's Texture2D assets. Do not call
+                // ModContentPack.ReloadContent(), which also reloads assemblies.
+                ModContentHolder<Texture2D> textureHolder = Content.GetContentHolder<Texture2D>();
+                textureHolder.ClearDestroy();
+                textureHolder.ReloadAll();
+
+                // Graphic requests are shared globally, so clear the lookup cache
+                // after this mod's texture holder has been repopulated.
+                GraphicDatabase.Clear();
+
+                refreshedThingDefCount = RefreshOwnedThingDefGraphics(out failedThingDefCount);
+                refreshedPawnCount = RefreshLoadedPawnGraphics();
+            },
+            "LillyClothes_ReloadingTextures",
+            false,
+            exception =>
+            {
+                textureReloadQueued = false;
+                Log.Error($"[{PackageId}] Texture reload failed: {exception}");
+                Messages.Message(
+                    "LillyClothes_TextureReloadFailed".Translate(),
+                    MessageTypeDefOf.RejectInput,
+                    false);
+            },
+            true,
+            false,
+            () =>
+            {
+                textureReloadQueued = false;
+                Messages.Message(
+                    "LillyClothes_TexturesReloaded".Translate(
+                        refreshedThingDefCount, refreshedPawnCount, failedThingDefCount),
+                    MessageTypeDefOf.PositiveEvent,
+                    false);
+            });
+    }
+
+    private int RefreshOwnedThingDefGraphics(out int failureCount)
+    {
+        int refreshedCount = 0;
+        failureCount = 0;
+        var visitedGraphicData = new HashSet<GraphicData>();
+
+        foreach (ThingDef def in DefDatabase<ThingDef>.AllDefsListForReading)
+        {
+            if (def == null || def.modContentPack != Content)
+                continue;
+
+            try
+            {
+                ClearGraphicDataCache(def.graphicData, visitedGraphicData);
+                if (def.graphicData != null)
+                    def.graphic = def.graphicData.Graphic;
+
+                // BuildableDef stores icon textures and materials after Def loading.
+                // Recreate those cached fields from the reloaded texture resources.
+                def.uiIcon = BaseContent.BadTex;
+                def.uiIconMaterial = null;
+                def.stuffUiIcons = null;
+                def.uiIconAngle = 0f;
+
+                if (!def.uiIconPath.NullOrEmpty())
+                {
+                    def.uiIcon = ContentFinder<Texture2D>.Get(def.uiIconPath, true);
+                }
+                else
+                {
+                    ResolveThingDefIconMethod.Invoke(def, null);
+                }
+
+                if (def.uiIconPathsStuff != null)
+                {
+                    def.stuffUiIcons = new Dictionary<StuffAppearanceDef, Texture2D>();
+                    foreach (IconForStuffAppearance icon in def.uiIconPathsStuff)
+                    {
+                        def.stuffUiIcons.Add(
+                            icon.Appearance,
+                            ContentFinder<Texture2D>.Get(icon.IconPath, true));
+                    }
+                }
+
+                refreshedCount++;
+            }
+            catch (Exception exception)
+            {
+                failureCount++;
+                Log.Error(
+                    $"[{PackageId}] Failed to refresh graphics for ThingDef '{def.defName}': {exception}");
+            }
+        }
+
+        return refreshedCount;
+    }
+
+    private static void ClearGraphicDataCache(
+        GraphicData graphicData,
+        HashSet<GraphicData> visited)
+    {
+        if (graphicData == null || !visited.Add(graphicData))
+            return;
+
+        if (graphicData.attachments != null)
+        {
+            foreach (GraphicData attachment in graphicData.attachments)
+                ClearGraphicDataCache(attachment, visited);
+        }
+
+        // CopyFrom resets GraphicData's private cached Graphic without reflection.
+        graphicData.CopyFrom(graphicData);
+    }
+
+    private static int RefreshLoadedPawnGraphics()
+    {
+        int refreshedCount = 0;
+        foreach (Map map in Find.Maps)
+        {
+            if (map?.mapPawns == null)
+                continue;
+
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                PawnRenderer renderer = pawns[i]?.Drawer?.renderer;
+                if (renderer == null)
+                    continue;
+
+                renderer.SetAllGraphicsDirty();
+                refreshedCount++;
+            }
+        }
+
+        return refreshedCount;
     }
 
 }
