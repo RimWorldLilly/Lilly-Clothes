@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Lilly.Framework.Defs;
 using RimWorld;
 using Verse;
 
@@ -601,7 +602,8 @@ internal static class LillyClothesApparelSettingsApplier
 
         def.modExtensions ??= new List<DefModExtension>();
         def.modExtensions.RemoveAll(extension =>
-            extension is LillyClothesApparelLayerDrawOrderExtension);
+            extension is LillyClothesApparelLayerDrawOrderExtension
+            || extension is EquipmentApparelLayerDrawOrderExtension);
 
         ApparelLayerDef lastLayer = def.apparel.layers?.LastOrDefault();
         LillyClothesApparelLayerDrawOrderOverride drawOverride =
@@ -612,10 +614,16 @@ internal static class LillyClothesApparelSettingsApplier
                 && item.ApparelLayerDefName == lastLayer.defName);
         if (drawOverride != null && lastLayer != null)
         {
-            def.modExtensions.Add(new LillyClothesApparelLayerDrawOrderExtension
+            def.modExtensions.Add(new EquipmentApparelLayerDrawOrderExtension
             {
-                ApparelLayerDefName = lastLayer.defName,
-                DrawOrder = drawOverride.DrawOrder
+                Overrides = new List<EquipmentApparelLayerDrawOrderOverride>
+                {
+                    new EquipmentApparelLayerDrawOrderOverride
+                    {
+                        ApparelLayerDefName = lastLayer.defName,
+                        DrawOrder = drawOverride.DrawOrder
+                    }
+                }
             });
         }
     }
@@ -1141,10 +1149,24 @@ internal static class LillyClothesApparelSettingsApplier
             }
             else if (extension is LillyClothesApparelLayerDrawOrderExtension drawOrder)
             {
+                // Keep compatibility with legacy extensions already present on loaded Defs.
                 result.Add(new LillyClothesApparelLayerDrawOrderExtension
                 {
                     ApparelLayerDefName = drawOrder.ApparelLayerDefName,
                     DrawOrder = drawOrder.DrawOrder
+                });
+            }
+            else if (extension is EquipmentApparelLayerDrawOrderExtension sharedDrawOrder)
+            {
+                result.Add(new EquipmentApparelLayerDrawOrderExtension
+                {
+                    Overrides = (sharedDrawOrder.Overrides ?? new List<EquipmentApparelLayerDrawOrderOverride>())
+                        .Where(item => item != null)
+                        .Select(item => new EquipmentApparelLayerDrawOrderOverride
+                        {
+                            ApparelLayerDefName = item.ApparelLayerDefName,
+                            DrawOrder = item.DrawOrder
+                        }).ToList()
                 });
             }
             else

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Lilly.Framework;
 using Lilly.Framework.Application;
+using Lilly.ApparelLayerManager;
 using Lilly.Framework.Integration;
 using Lilly.Framework.Settings;
 using Lilly.Framework.UI;
@@ -108,7 +109,7 @@ internal sealed class LillyClothesFrameworkSettingsHost : EquipmentSettingsPrese
         // 모자·머리 장식(*Overhead), 안경·마스크·귀걸이(*EyeCover),
         // 옷 장식품(Layer_Belt)은 악세사리, 그 외(Outer/Top/Bottom)는 의류.
         return def.apparel?.layers != null && def.apparel.layers.Any(layer =>
-            layer != null && (EquipmentApparelLayerUtility.IsHeadAttachedLayer(layer)
+            layer != null && (ApparelLayerRenderUtility.IsHeadAttachedLayer(layer)
                 || layer.defName == "LillyClothes_Layer_Belt"));
     }
 

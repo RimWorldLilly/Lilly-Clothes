@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
-using Lilly.Framework.Application;
+using Lilly.ApparelLayerManager;
 using RimWorld;
 using Verse;
 
@@ -51,7 +51,7 @@ internal static class PawnRenderNodeWorkerBodyPatch
             for (int layerIndex = 0; layerIndex < layers.Count; layerIndex++)
             {
                 ApparelLayerDef layer = layers[layerIndex];
-                if (!EquipmentApparelLayerUtility.IsHeadAttachedLayer(layer))
+                if (!ApparelLayerRenderUtility.IsHeadAttachedLayer(layer))
                 {
                     __result = false;
                     return;
