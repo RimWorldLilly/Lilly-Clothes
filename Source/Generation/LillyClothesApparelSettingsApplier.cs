@@ -602,9 +602,16 @@ internal static class LillyClothesApparelSettingsApplier
         }
 
         def.modExtensions ??= new List<DefModExtension>();
-        def.modExtensions.RemoveAll(extension =>
-            extension is LillyClothesApparelLayerDrawOrderExtension
-            || extension is EquipmentApparelLayerDrawOrderExtension);
+        EquipmentApparelLayerDrawOrderExtension existingSharedDrawOrder =
+            def.GetModExtension<EquipmentApparelLayerDrawOrderExtension>();
+        List<EquipmentApparelLayerDrawOrderOverride> sharedOverrides =
+            (existingSharedDrawOrder?.Overrides ?? new List<EquipmentApparelLayerDrawOrderOverride>())
+            .Where(item => item != null)
+            .Select(item => new EquipmentApparelLayerDrawOrderOverride
+            {
+                ApparelLayerDefName = item.ApparelLayerDefName,
+                DrawOrder = item.DrawOrder
+            }).ToList();
 
         ApparelLayerDef lastLayer = def.apparel.layers?.LastOrDefault();
         LillyClothesApparelLayerDrawOrderOverride drawOverride =
@@ -615,16 +622,24 @@ internal static class LillyClothesApparelSettingsApplier
                 && item.ApparelLayerDefName == lastLayer.defName);
         if (drawOverride != null && lastLayer != null)
         {
+            // Replace only this preset's last-layer entry; keep unrelated Framework overrides.
+            sharedOverrides.RemoveAll(item => string.Equals(
+                item.ApparelLayerDefName, lastLayer.defName, StringComparison.Ordinal));
+            sharedOverrides.Add(new EquipmentApparelLayerDrawOrderOverride
+            {
+                ApparelLayerDefName = lastLayer.defName,
+                DrawOrder = drawOverride.DrawOrder
+            });
+        }
+
+        def.modExtensions.RemoveAll(extension =>
+            extension is LillyClothesApparelLayerDrawOrderExtension
+            || extension is EquipmentApparelLayerDrawOrderExtension);
+        if (sharedOverrides.Count > 0)
+        {
             def.modExtensions.Add(new EquipmentApparelLayerDrawOrderExtension
             {
-                Overrides = new List<EquipmentApparelLayerDrawOrderOverride>
-                {
-                    new EquipmentApparelLayerDrawOrderOverride
-                    {
-                        ApparelLayerDefName = lastLayer.defName,
-                        DrawOrder = drawOverride.DrawOrder
-                    }
-                }
+                Overrides = sharedOverrides
             });
         }
     }
