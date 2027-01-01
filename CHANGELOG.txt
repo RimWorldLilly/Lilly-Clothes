@@ -1,3 +1,9 @@
+v0.243.158
+
+[통합/렌더링] 커스텀 *_Overhead / *_EyeCover 머리 부착 레이어 처리를 Lilly Framework 1.1.345의 공통 렌더링 기능으로 이전. 기존 의류 분류와 기본 몸체 표시 정책은 EquipmentApparelLayerUtility 공개 API를 사용.
+
+----------------------------------------
+
 v0.243.157
 
 [빌드/버전] 텍스처 재로딩 기능을 포함한 Lilly.Clothes.dll을 GitHub Actions에서 성공적으로 빌드하고 Assemblies에 반영. 자동 생성 DLL 커밋을 포함해 기본 브랜치 누적 커밋 수와 PATCH 버전을 일치시킴.
