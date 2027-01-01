@@ -88,12 +88,14 @@
 - 공통 색상/렌더링도 이 부모 Def에서 관리한다. `recipeMaker.useIngredientsForColor=false`를 지정해 Stuff 요구사항은 유지하면서 재료 색상이 제작 결과에 전달되지 않도록 한다. RimWorld 1.7의 `RecipeMakerProperties.useIngredientsForColor` 기본값은 true이며 `RecipeDefGenerator`가 자동 생성 `RecipeDef`로 값을 복사하므로, `UpdateImpliedRecipes`에서도 해당 값을 동기화한다.
 - `CompColorable`은 Stuff 색상 전달을 막는 기능이 아니라 아이템의 수동 색상 변경을 제공하는 별도 컴포넌트다. 모드 옵션 `RemoveCompColorable`은 기본 true이며, 활성화되면 `LillyClothesApparelSettingsApplier`가 원본 `ThingDef.comps` 목록을 복원한 뒤 `CompColorable`만 제거한다. 비활성화하면 원래 컴포넌트 목록을 그대로 유지한다. 다른 컴포넌트를 보존해야 하므로 `comps Inherit="False"`로 전체 목록을 비우지 않는다. 옵션은 새 아이템에 즉시 적용되고, 기존 아이템은 세이브를 다시 불러올 때 현재 Def의 컴포넌트 구성으로 초기화된다.
 - `ColorGenerator_Options`의 단일 선택지는 RGBA(1,1,1,1)로 고정하고 `graphicData`는 `Graphic_Multi`, `Cutout`, 흰색 `color`를 공통 설정한다. 이 설정은 완성형 PNG에 추가 그래픽 틴트가 적용되지 않게 한다. 구체 Def에서 중복 작성하거나 다른 색으로 재정의하지 않는다.
-- **공통 항목은 하위 Def에 작성하지 않는다.** costStuffCount, stuffCategories, statBases(MaxHitPoints·WorkToMake·Mass), graphicClass·shaderType·graphicData color, colorGenerator, comps의 공통 색상 컴포넌트, recipeMaker, bodyPartGroups, layers, shellRenderedBehindHead, description(의상은 ClothingBase, 헤드웨어는 HeadwearBase의 공통 설명)은 베이스(EquipmentBase/ClothingBase/HeadwearBase/HairBase)에서만 관리한다. 구체 Def에는 defName, label, texPath, apparel/wornGraphicPath만 쓴다. 아이템별로 정말 다른 값이 필요할 때만 예외로 재정의하고 그 이유를 남긴다.
-- RimWorld 1.7은 `ThingDef.recipeMaker`에서 `Make_<defName>` 형식의 제작법을 자동 생성한다. 공통 Def의 `recipeMaker.recipeUsers Inherit="False"`는 `LillyClothes_TailoringBench`만 지정하므로 의상과 헤드웨어의 자동 제작법은 모두 전용 작업대에만 표시된다. 새 의상을 추가할 때 별도 RecipeDef를 중복 작성하지 말고 이 상속을 유지한다.
-- `LillyClothes_HeadwearBase`는 `LillyClothes_EquipmentBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `LillyClothes_Layer_Overhead`다.
+- **공통 항목은 하위 Def에 작성하지 않는다.** costStuffCount, stuffCategories, statBases(MaxHitPoints·WorkToMake·Mass), graphicClass·shaderType·graphicData color, colorGenerator, comps의 공통 색상 컴포넌트, recipeMaker, bodyPartGroups, layers, shellRenderedBehindHead, description(일반 의류는 ClothingBase, 악세사리는 AccessoryBase, 헤드웨어는 HeadwearBase의 공통 설명)은 베이스(EquipmentBase/AccessoryBase/NeckAccessoryBase/ClothingBase/HeadwearBase/HairBase)에서만 관리한다. 구체 Def에는 defName, label, texPath, apparel/wornGraphicPath만 쓴다. 아이템별로 정말 다른 값이 필요할 때만 예외로 재정의하고 그 이유를 남긴다.
+- RimWorld 1.7은 `ThingDef.recipeMaker`에서 `Make_<defName>` 형식의 제작법을 자동 생성한다. 공통 Def의 `recipeMaker.recipeUsers Inherit="False"`는 `LillyClothes_TailoringBench`만 지정하므로 의상·헤드웨어·악세사리의 자동 제작법은 모두 전용 작업대에만 표시된다. 새 의류나 악세사리를 추가할 때 별도 RecipeDef를 중복 작성하지 말고 이 상속을 유지한다.
+- `LillyClothes_AccessoryBase`는 `LillyClothes_EquipmentBase`를 상속하며 악세사리 ThingCategory와 공통 설명을 제공한다. `LillyClothes_HeadwearBase`와 `LillyClothes_NeckAccessoryBase`는 이 베이스를 상속한다.
+- `LillyClothes_HeadwearBase`는 `LillyClothes_AccessoryBase`를 상속한다. 기본 적용 부위는 머리 전체인 `FullHead`, 레이어는 `LillyClothes_Layer_Overhead`다.
+- `LillyClothes_NeckAccessoryBase`는 `LillyClothes_AccessoryBase`를 상속한다. 목 장식용 `Neck` 부위와 `LillyClothes_Layer_Belt` 레이어를 공통 지정하므로 초커·목걸이·넥타이 등은 이 베이스만 상속하고 개별 Def에 카테고리·레이어·부위 목록을 반복 입력하지 않는다.
 - `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 머리부터 발까지 기본 인체 전체를 덮는 `bodyPartGroups`와 `LillyClothes_Layer_Outer`를 제공한다. RimWorld 1.7 Core의 유효한 인체 그룹(`FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`)만 사용하며, 존재가 확인되지 않은 `MiddleFingers`는 사용하지 않는다. 개별 아이템에서 별도 부위 목록을 추가할 경우 XML 상속 규칙상 부모 목록에 항목이 추가될 수 있으므로 의도적인 전체 재정의가 필요하면 `Inherit="False"`를 명시한다.
 - `LillyClothes_HairBase`는 `HairDef`를 부모로 하는 실제 헤어스타일 전용 추상 Def다. RimWorld 1.7의 `HairDef`는 `StyleItemDef` 계층이며 `ThingDef` 또는 `Apparel`이 아니다. 공통 기본값은 `<styleGender>Any</styleGender>`이고, 구체 헤어 Def에서 필요에 따라 `Female` 또는 `Male` 등으로 재정의한다. 구체 헤어 Def는 `label`, `texPath` 및 필요한 스타일 태그를 직접 지정한다. 헤어스타일은 폰의 스타일 정의이므로 인벤토리 장비·제작 레시피·재봉 작업대와 연결하지 않는다. 구체 헤어스타일은 `Defs/Hair/General/Hair_<Name>.xml`과 `Textures/Hair/General/<Name>/`에 있으며, 2026-12-25 기준 가슴 길이 11종(긴 생머리, 긴 웨이브, 트윈테일, 포니테일, 히메컷, 긴 곱슬, 옆가르마 긴 머리, 반묶음 긴 머리, 낮은 트윈테일, 사이드 포니테일 컬, 양갈래 번 컬)이 있다. 헤어는 가슴까지 내려오는 길이만 제작한다.
-- 구체 의상은 위 두 의류 범주 중 하나를 상속한다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
+- 구체 의류는 `LillyClothes_ClothingBase` 또는 상의·하의 전용 베이스를 상속하고, 머리 장식은 `LillyClothes_HeadwearBase`, 목 장식은 `LillyClothes_NeckAccessoryBase`를 상속한다. 목 장식 Def에 `thingCategories`, `layers`, `bodyPartGroups`를 반복 작성하지 않는다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
 - RimWorld 1.7 바닐라 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 레이어가 `Overhead` 또는 `EyeCover`일 때 체형 접미사를 생략한다. Lilly-Clothes는 별도 `LillyClothes_Layer_Overhead`를 사용하며, `ApparelGraphicRecordGetterBodyTypeSuffixPatch`가 이 레이어에 한해 원본 그래픽 경로를 사용하도록 처리한다.
 - 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
 
@@ -269,7 +271,9 @@
 
 ## 12. 전신 의상 및 머리 전체 커버리지 결정 (2026-12-24)
 
+- `LillyClothes_AccessoryBase`가 악세사리 ThingCategory와 공통 설명을 제공하며 `LillyClothes_HeadwearBase`는 이를 상속한다.
 - `LillyClothes_HeadwearBase`는 `FullHead`와 `LillyClothes_Layer_Overhead`를 사용한다. 바닐라 Overhead 전역 drawOrder는 변경하지 않는다.
+- 목 장식은 `LillyClothes_NeckAccessoryBase`를 상속해 `Neck`와 `LillyClothes_Layer_Belt`를 공유한다.
 - `LillyClothes_ClothingBase`는 머리부터 발까지 Core의 유효한 인체 BodyPartGroupDef 전체를 포함한다: `FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`.
 - `MiddleFingers`는 RimWorld 1.7 Core의 `BodyPartGroups.xml`에서 확인되지 않아 제거한다.
 - 개별 의상 Def의 bodyPartGroups 자식 목록은 XML 상속 시 부모 목록에 추가되므로, 부모 커버리지를 줄이는 재정의가 필요하면 `Inherit="False"`를 명시해야 한다.
@@ -473,7 +477,8 @@
 - `Source/Patches/ApparelGraphicRecordGetterBodyTypeSuffixPatch.cs`의 Harmony Prefix는 마지막 레이어가 정확히 `LillyClothes_Layer_Overhead`인 의류에만 적용한다. 원본 `apparel.WornGraphicPath`를 직접 사용해 `_Thin` 등 체형 접미사를 붙이지 않는다. 이 레이어를 사용하는 의상은 체형별 그래픽 파일 없이 방향별 기본 경로를 공유한다.
 - 기본 몸체 숨김 기능도 `LillyClothes_Layer_Overhead`를 머리 장식 레이어로 취급해 착용 시 몸체 렌더 노드를 숨기지 않는다.
 - 안경·마스크 악세사리: `EyeCover` 레이어 사용.
-- 옷에 다는 장식품: `LillyClothes_Layer_Belt` 레이어 사용, `bodyPartGroups`는 장식품 종류에 맞게 할당 (벨트=Waist, 가슴 브로치=Torso, 목 장식=Neck 등).
+- 목 장식(초커·목걸이·넥타이)은 `LillyClothes_NeckAccessoryBase`를 상속한다. 이 베이스에서 악세사리 카테고리, `LillyClothes_Layer_Belt`, `Neck` 부위를 한 번만 지정하므로 개별 Def는 부모만 지정한다.
+- 목 이외의 의류 장식품은 종류에 맞는 베이스를 사용하고, `LillyClothes_Layer_Belt`와 `bodyPartGroups`를 장식 부위(벨트=Waist, 가슴 브로치=Torso 등)에 맞게 별도 지정한다.
 
 
 ## Random Apparel ownership boundary
