@@ -1321,7 +1321,7 @@
       <wornGraphicPath>Apparel/General/GreenGemDropEarrings/GreenGemDropEarrings</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>Ears</li>
         </areas>

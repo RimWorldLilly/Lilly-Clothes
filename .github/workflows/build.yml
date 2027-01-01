@@ -40,14 +40,6 @@ jobs:
           path: .build/Lilly-Framework
           persist-credentials: false
 
-      - name: Check out Lilly Apparel Layer Manager dependency
-        uses: actions/checkout@v6
-        with:
-          repository: RimWorldLilly/Lilly-Apparel-Layer-Manager
-          ref: main
-          path: .build/Lilly-Apparel-Layer-Manager
-          persist-credentials: false
-
       - name: Set up .NET SDK 10
         uses: actions/setup-dotnet@v6
         with:
@@ -59,10 +51,8 @@ jobs:
           $referenceRoot = Join-Path $env:GITHUB_WORKSPACE ".build/RimWorldModBase/dll"
           $harmonyPath = Join-Path $referenceRoot "0Harmony.dll"
           $frameworkPath = Join-Path $env:GITHUB_WORKSPACE ".build/Lilly-Framework/Assemblies/Lilly.Framework.dll"
-          $layerManagerPath = Join-Path $env:GITHUB_WORKSPACE ".build/Lilly-Apparel-Layer-Manager/Assemblies/Lilly.ApparelLayerManager.dll"
           if (-not (Test-Path $frameworkPath)) { throw "Lilly Framework dependency DLL was not found: $frameworkPath" }
-          if (-not (Test-Path $layerManagerPath)) { throw "Lilly Apparel Layer Manager dependency DLL was not found: $layerManagerPath" }
-          dotnet build "Source/LillyClothes.csproj" --configuration Release --nologo "-p:GameRoot=$referenceRoot" "-p:HarmonyPath=$harmonyPath" "-p:LillyFrameworkPath=$frameworkPath" "-p:LillyApparelLayerManagerPath=$layerManagerPath"
+          dotnet build "Source/LillyClothes.csproj" --configuration Release --nologo "-p:GameRoot=$referenceRoot" "-p:HarmonyPath=$harmonyPath" "-p:LillyFrameworkPath=$frameworkPath"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "Assemblies/Lilly.Clothes.dll")) { throw "Build succeeded but Assemblies/Lilly.Clothes.dll was not created." }
 

@@ -1,6 +1,6 @@
 using System;
 using HarmonyLib;
-using Lilly.ApparelLayerManager;
+using Lilly.Framework.Application;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -24,7 +24,7 @@ internal static class ApparelGraphicRecordGetterBodyTypeSuffixPatch
         if (lastLayer == null
             || lastLayer == ApparelLayerDefOf.Overhead
             || lastLayer == ApparelLayerDefOf.EyeCover
-            || !ApparelLayerRenderUtility.IsHeadAttachedLayer(lastLayer))
+            || !EquipmentApparelLayerUtility.IsHeadAttachedLayer(lastLayer))
         {
             return true;
         }

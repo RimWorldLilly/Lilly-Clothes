@@ -67,7 +67,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>ChestAccessory</li>
         </areas>
@@ -86,7 +86,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>WaistAccessory</li>
         </areas>
@@ -105,7 +105,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>ChestAccessory</li>
         </areas>
@@ -124,7 +124,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>TorsoLower</li>
         </areas>
@@ -144,7 +144,7 @@
       </layers>
     </apparel>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>Ears</li>
         </areas>
@@ -173,7 +173,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>Eyes</li>
         </areas>
@@ -194,7 +194,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>HeadTop</li>
         </areas>
@@ -227,7 +227,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>TorsoUpper</li>
         <li>TorsoLower</li>
@@ -257,7 +257,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>TorsoUpper</li>
         </areas>
@@ -281,7 +281,7 @@
       </layers>
     </apparel>
       <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
         <li>TorsoLower</li>
         </areas>
@@ -299,7 +299,7 @@
       </layers>
     </apparel>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>BackAccessory</li>
         </areas>
@@ -325,7 +325,7 @@
       </layers>
     </apparel>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>HeadTop</li>
         </areas>
@@ -362,7 +362,7 @@
       </layers>
     </apparel>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoUpper</li>
           <li>TorsoLower</li>
@@ -383,7 +383,7 @@
       </layers>
     </apparel>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>HeadTop</li>
         </areas>

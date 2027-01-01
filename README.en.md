@@ -2,7 +2,7 @@
 
 A modern women's apparel and visual-customization mod for RimWorld 1.7.
 
-Required dependencies: [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework), [Lilly Apparel Layer Manager](https://github.com/RimWorldLilly/Lilly-Apparel-Layer-Manager), and Harmony 3.0.
+Required dependencies: [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework) and Harmony 3.0. Lilly Apparel Layer Manager is optional and supplies additional render metadata only when installed.
 
 ## Project goal
 
@@ -10,7 +10,7 @@ The goal is visual customization of pawns through modern women's clothing, not g
 
 ## Pawn body and head reference
 
-Lilly-Clothes does not depend on LillyDress for apparel content. Lilly Framework is required for shared apparel settings, and Lilly Apparel Layer Manager is required for custom head-layer render-node routing and classification. For apparel alignment, use the Core pawn body and head textures from the active RimWorld 1.7 installation.
+Lilly-Clothes does not depend on LillyDress for apparel content. Lilly Framework provides shared apparel settings and custom head-layer render-node routing and classification. Lilly Apparel Layer Manager is optional and adds conditional area and render-default metadata only when installed. For apparel alignment, use the Core pawn body and head textures from the active RimWorld 1.7 installation.
 
 Inspect the actual PNG filenames, pixel dimensions, transparent bounds, body variants, and direction conventions before creating apparel artwork. Do not guess dimensions or offsets that have not been verified. Do not copy or modify the Core reference textures into this repository.
 
@@ -22,7 +22,7 @@ Existing apparel assets imported from another project must retain their source a
 - The main scope is modern women's apparel.
 - Item Defs and artwork use XML and textures. Hiding the pawn's base-body render is implemented by the Harmony patch in `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`. The C# project targets .NET SDK 10 and uses the root `Build.bat` plus GitHub Actions build workflow.
 - Each final apparel PNG is limited to 192 pixels wide and 192 pixels high; each directional image must independently meet this limit.
-- Regular clothing uses project-owned ApparelLayerDefs. Lilly-Clothes headwear uses `LillyClothes_Layer_Overhead` (drawOrder 401) by default. Its dedicated Harmony prefix uses the Lilly Apparel Layer Manager classifier and loads the authored `wornGraphicPath` directly for custom head-attached final layers, without appending a body-type suffix such as `_Thin`. This lets the same directional textures be shared across body types. Vanilla `Overhead` is not modified, preserving other mods' existing apparel behavior.
+- Regular clothing uses project-owned ApparelLayerDefs. Lilly-Clothes headwear uses `LillyClothes_Layer_Overhead` (drawOrder 401) by default. Its dedicated Harmony prefix uses Lilly Framework's `EquipmentApparelLayerUtility` classifier and loads the authored `wornGraphicPath` directly for custom head-attached final layers, without appending a body-type suffix such as `_Thin`. This lets the same directional textures be shared across body types. Vanilla `Overhead` is not modified, preserving other mods' existing apparel behavior.
 - `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses `LillyClothes_Layer_Overhead`.
 - Initial regular apparel supports the Female body variant only. Hats and other head accessories use directional graphics only, without gender- or body-type-specific variants.
 - This mod uses PackageId Lilly.Clothes and does not require LillyDress to be installed or referenced at runtime.
@@ -61,7 +61,7 @@ The **Apparel Preset Manager** in Mod Settings edits existing apparel ThingDefs 
 - **ThingCategory and tags**: All Lilly-Clothes apparel and headwear are assigned to `Items > Apparel > Lilly-Clothes > clothing/accessory` by default. Each preset can keep the original categories, replace them with selected categories, or explicitly use the dedicated category. Trade Tags and Apparel Tags are selectable from mod-grouped lists and can replace or extend the original lists.
 - **Crafting materials and Stuff**: Configure fixed ingredients and counts, Stuff usage, Stuff count, and allowed StuffCategoryDefs for each preset.
 - **Crafting options and worktables**: Configure product count, work amount, and recipe worktable users. Worktable modes are Keep Original, Add Selected, Replace with Selected, and No Recipe.
-- **Apparel properties**: Replace BodyPartGroupDef and ApparelLayerDef lists. Runtime custom ApparelLayerDef registration uses Framework's shared EquipmentApparelLayerManager API. Preset-specific draw-order overrides use Framework's EquipmentApparelLayerDrawOrderExtension. Head-attached layer classification uses the Lilly Apparel Layer Manager API.
+- **Apparel properties**: Replace BodyPartGroupDef and ApparelLayerDef lists. Runtime custom ApparelLayerDef registration uses Framework's shared EquipmentApparelLayerManager API. Preset-specific draw-order overrides use Framework's EquipmentApparelLayerDrawOrderExtension. Head-attached layer classification uses Lilly Framework's `EquipmentApparelLayerUtility` API. Lilly Apparel Layer Manager metadata is conditional and optional.
 - **Tab and list templates**: Save/load/copy/paste the settings of each editor tab and the selected tag/Def lists. Apply-target selections can also be saved as named lists.
 - **Full settings backup**: Save and restore categories, presets, target assignments, list/tab templates, common stat templates, and custom apparel layers as XML files under `Config/LillyClothes/`.
 

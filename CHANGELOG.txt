@@ -1,3 +1,9 @@
+v0.243.166
+
+[의존성/호환성] Lilly Apparel Layer Manager를 선택적 연동으로 변경. C# 렌더 분류는 필수 Lilly Framework API를 사용하고, Manager Def 확장은 MayRequire 조건으로 설치된 경우에만 적용. 두 모드는 Manager 없이도 핵심 기능을 유지.
+
+----------------------------------------
+
 v0.243.165
 
 [통합/렌더링] 커스텀 *_Overhead / *_EyeCover 머리 부착 레이어의 실제 분류와 렌더 노드 연결을 필수 의존성 Lilly Apparel Layer Manager로 이관. Clothes의 몸체 숨김 판정은 Manager 공개 ApparelLayerRenderUtility API를 사용하며 Framework의 기본 몸체 숨김 동작은 별도 기능으로 유지.

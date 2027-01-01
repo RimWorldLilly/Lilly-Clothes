@@ -6,7 +6,7 @@
     <label>Lilly Clothes Outer</label>
     <drawOrder>299</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoUpper</li>
           <li>TorsoLower</li>
@@ -19,7 +19,7 @@
     <label>Lilly Clothes Belt</label>
     <drawOrder>399</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>WaistAccessory</li>
         </areas>
@@ -31,7 +31,7 @@
     <label>Lilly Clothes Overhead</label>
     <drawOrder>401</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>HeadTop</li>
         </areas>
@@ -43,7 +43,7 @@
     <label>Lilly Clothes Bottom</label>
     <drawOrder>279</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoLower</li>
         </areas>
@@ -55,7 +55,7 @@
     <label>Lilly Clothes Top</label>
     <drawOrder>289</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoUpper</li>
         </areas>
@@ -68,7 +68,7 @@
     <label>Lilly Clothes Coat</label>
     <drawOrder>349</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoUpper</li>
           <li>TorsoLower</li>
@@ -82,7 +82,7 @@
     <label>Lilly Clothes Earrings</label>
     <drawOrder>402</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>Ears</li>
         </areas>
@@ -95,7 +95,7 @@
     <label>Lilly Clothes Back</label>
     <drawOrder>398</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>BackAccessory</li>
         </areas>
@@ -114,7 +114,7 @@
     <label>Lilly Clothes Halo</label>
     <drawOrder>403</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>HeadTop</li>
         </areas>
@@ -133,7 +133,7 @@
     <label>Lilly Clothes Neck</label>
     <drawOrder>400</drawOrder>
     <modExtensions>
-      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>ChestAccessory</li>
         </areas>

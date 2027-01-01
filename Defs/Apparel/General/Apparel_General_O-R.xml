@@ -1405,7 +1405,7 @@
       <wornGraphicPath>Apparel/General/OrangeAviatorSunglasses/OrangeAviatorSunglasses</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>Eyes</li>
         </areas>
@@ -1429,7 +1429,7 @@
       <wornGraphicPath>Apparel/General/PinkRoundSunglasses/PinkRoundSunglasses</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>Eyes</li>
         </areas>
@@ -1457,7 +1457,7 @@
       <wornGraphicPath>Apparel/General/PinkRingHalo/PinkRingHalo</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>HeadTop</li>
         </areas>

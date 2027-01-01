@@ -23,8 +23,8 @@
 ### PackageId 및 독립성
 
 - 이 저장소의 PackageId는 `Lilly.Clothes`다.
-- Lilly-Clothes는 LillyDress 모드를 런타임·빌드 의존성으로 사용하지 않는다. 필수 런타임·빌드 의존성은 Lilly Framework와 Lilly Apparel Layer Manager이며 Harmony 3.0이 필요하다.
-- 머리 부착 레이어 분류와 렌더 노드 연결은 `Lilly.ApparelLayerManager.ApparelLayerRenderUtility`가 소유한다. Clothes의 새 코드는 이 API를 직접 사용하며 Framework의 레거시 `EquipmentApparelLayerUtility`를 참조하지 않는다.
+- Lilly-Clothes는 LillyDress 모드를 런타임·빌드 의존성으로 사용하지 않는다. 필수 런타임·빌드 의존성은 Lilly Framework와 Harmony 3.0이다. Lilly Apparel Layer Manager는 조건부 Def 메타데이터만 제공하는 선택적 연동이며 필수 의존성·컴파일 참조로 추가하지 않는다.
+- 머리 부착 레이어 분류와 Framework 기본 렌더 노드 연결은 필수 의존성 `Lilly.Framework.Application.EquipmentApparelLayerUtility`가 담당한다. `Lilly.ApparelLayerManager`는 선택적 Def 메타데이터 추가에만 사용하며 C# 컴파일 참조나 필수 API로 사용하지 않는다.
 - 커스텀 레이어 등록은 `LillyClothesCustomApparelLayerManager` 호환 어댑터가 저장된 Clothes 설정을 Framework `EquipmentCustomApparelLayer` 모델로 변환해 `EquipmentApparelLayerManager`에 위임한다. DefName 검증도 Framework API를 사용한다.
 - 프리셋의 레이어 drawOrder는 Framework `EquipmentApparelLayerDrawOrderExtension`으로 적용한다. `LillyClothesApparelLayerDrawOrderExtension` 타입은 기존 Def 호환을 위해 유지하지만 새 적용 경로에서 생성하지 않는다.
 - 기본 몸체 숨김은 Clothes 자체 옵션과 Framework `HideBaseBodyWhenWorn`의 별도 정책이다. 두 기능 모두 Apparel render node를 숨기지 않도록 유지한다.
@@ -100,7 +100,7 @@
 - `LillyClothes_ClothingBase`는 `LillyClothes_EquipmentBase`를 상속한다. 머리부터 발까지 기본 인체 전체를 덮는 `bodyPartGroups`와 `LillyClothes_Layer_Outer`를 제공한다. RimWorld 1.7 Core의 유효한 인체 그룹(`FullHead`, `Neck`, `Torso`, `Shoulders`, `Arms`, `Hands`, `LeftHand`, `RightHand`, `Waist`, `Legs`, `Feet`)만 사용하며, 존재가 확인되지 않은 `MiddleFingers`는 사용하지 않는다. 개별 아이템에서 별도 부위 목록을 추가할 경우 XML 상속 규칙상 부모 목록에 항목이 추가될 수 있으므로 의도적인 전체 재정의가 필요하면 `Inherit="False"`를 명시한다.
 - `LillyClothes_HairBase`는 `HairDef`를 부모로 하는 실제 헤어스타일 전용 추상 Def다. RimWorld 1.7의 `HairDef`는 `StyleItemDef` 계층이며 `ThingDef` 또는 `Apparel`이 아니다. 공통 기본값은 `<styleGender>Any</styleGender>`이고, 구체 헤어 Def에서 필요에 따라 `Female` 또는 `Male` 등으로 재정의한다. 구체 헤어 Def는 `label`, `texPath` 및 필요한 스타일 태그를 직접 지정한다. 헤어스타일은 폰의 스타일 정의이므로 인벤토리 장비·제작 레시피·재봉 작업대와 연결하지 않는다. 구체 헤어스타일은 `Defs/Hair/General/Hair_<Name>.xml`과 `Textures/Hair/General/<Name>/`에 있으며, 2026-12-25 기준 가슴 길이 11종(긴 생머리, 긴 웨이브, 트윈테일, 포니테일, 히메컷, 긴 곱슬, 옆가르마 긴 머리, 반묶음 긴 머리, 낮은 트윈테일, 사이드 포니테일 컬, 양갈래 번 컬)이 있다. 헤어는 가슴까지 내려오는 길이만 제작한다.
 - 구체 의류는 `LillyClothes_ClothingBase` 또는 상의·하의 전용 베이스를 상속하고, 머리 장식은 `LillyClothes_HeadwearBase`, 목 장식은 `LillyClothes_NeckAccessoryBase`를 상속한다. 목 장식 Def에 `thingCategories`, `layers`, `bodyPartGroups`를 반복 작성하지 않는다. 추상 Def에 아이템별 이름, 아이콘, 착용 그래픽 경로, 재료 또는 제작 작업량을 임의로 넣지 않는다.
-- RimWorld 1.7 바닐라 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 레이어가 `Overhead` 또는 `EyeCover`일 때 체형 접미사를 생략한다. Lilly-Clothes의 `ApparelGraphicRecordGetterBodyTypeSuffixPatch`는 `Lilly.ApparelLayerManager.ApparelLayerRenderUtility.IsHeadAttachedLayer`로 커스텀 머리 부착 마지막 레이어를 판별하고 원본 그래픽 경로를 사용한다. 사용자 지정 Manager 패턴도 이 경로에 반영된다.
+- RimWorld 1.7 바닐라 `ApparelGraphicRecordGetter.TryGetGraphicApparel`은 마지막 레이어가 `Overhead` 또는 `EyeCover`일 때 체형 접미사를 생략한다. Lilly-Clothes의 `ApparelGraphicRecordGetterBodyTypeSuffixPatch`는 `EquipmentApparelLayerUtility.IsHeadAttachedLayer`로 커스텀 머리 부착 마지막 레이어를 판별하고 원본 그래픽 경로를 사용한다. 사용자 지정 Manager 패턴도 이 경로에 반영된다.
 - 일반 의류는 `LillyClothes_Layer_Outer`를 기본 사용한다. 상의·하의·전신 의류 간 동시 착용 조합은 개별 Def와 추가 레이어를 설계할 때 결정하고 게임에서 확인한다.
 
 ## 실제 헤어스타일 제작 규칙
@@ -397,7 +397,7 @@
 
 - RimWorld 1.7 실제 Def·렌더링 코드를 우선한다. 이전 버전 튜토리얼을 1.7 규칙으로 단정하지 않는다.
 - 몸통 의상과 머리 장비는 별도 메시다: parentTagDef가 ApparelHead면 머리 메시, 그 외는 몸통 메시를 쓴다. 메시 선택과 파일 경로(체형 접미사) 판단은 별개다.
-- 바닐라 체형 접미사(`_<bodyType>`) 생략 조건은 LastLayer가 실제 `Overhead`·`EyeCover`이거나 `RenderAsPack()`이 참인 경우다. Lilly-Clothes의 `ApparelGraphicRecordGetterBodyTypeSuffixPatch`는 Manager의 `ApparelLayerRenderUtility.IsHeadAttachedLayer` 판정에 따라 커스텀 머리 부착 마지막 레이어의 원본 `wornGraphicPath`를 사용한다. Manager 사용자 지정 패턴도 적용된다. 일반 의류는 Thin 기준 `_Thin` 접미사를 유지한다.
+- 바닐라 체형 접미사(`_<bodyType>`) 생략 조건은 LastLayer가 실제 `Overhead`·`EyeCover`이거나 `RenderAsPack()`이 참인 경우다. Lilly-Clothes의 `ApparelGraphicRecordGetterBodyTypeSuffixPatch`는 Framework의 `EquipmentApparelLayerUtility.IsHeadAttachedLayer` 판정에 따라 커스텀 머리 부착 마지막 레이어의 원본 `wornGraphicPath`를 사용한다. Manager 사용자 지정 패턴도 적용된다. 일반 의류는 Thin 기준 `_Thin` 접미사를 유지한다.
 - 방향 파일은 south/north/east 기본, west는 Graphic_Multi 반전 재사용. 비대칭 장식이 뒤집히면 안 될 때만 west를 별도 제작한다.
 - 캔버스·투명 여백·원점을 보존한다. 자동 트리밍·bbox 중심 재정렬·방향별 임의 리사이즈 금지.
 - 머리 오프셋(headOffset)은 엔진이 런타임에 더한다. 실제 머리 장비·헤어 PNG에 미리 더하지 않는다(이중 이동). 합성 프리뷰에서만 머리 레이어를 이동한다.

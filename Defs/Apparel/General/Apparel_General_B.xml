@@ -788,7 +788,7 @@
       <wornGraphicPath>Apparel/General/BlueFurCollarDuffleOuterCoat/BlueFurCollarDuffleOuterCoat</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoUpper</li>
           <li>TorsoLower</li>
@@ -807,7 +807,7 @@
       <wornGraphicPath>Apparel/General/BrownPlaidCapeCoat/BrownPlaidCapeCoat</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>TorsoUpper</li>
           <li>TorsoLower</li>
@@ -826,7 +826,7 @@
       <wornGraphicPath>Apparel/General/BlackNavyHoodedChainBackCape/BlackNavyHoodedChainBackCape</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>BackAccessory</li>
         </areas>
@@ -872,7 +872,7 @@
       <wornGraphicPath>Apparel/General/BurgundyBowSnowflakeBroochRibbonTie/BurgundyBowSnowflakeBroochRibbonTie</wornGraphicPath>
     </apparel>
     <modExtensions Inherit="False">
-      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension" MayRequire="Lilly.ApparelLayerManager">
         <areas>
           <li>ChestAccessory</li>
         </areas>

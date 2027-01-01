@@ -13,14 +13,11 @@
     <HarmonyPath Condition="'$(HarmonyPath)' == ''">$(GameRoot)\..\..\workshop\content\294100\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyPath>
     <LillyFrameworkPath Condition="'$(LillyFrameworkPath)' == '' and Exists('$(MSBuildProjectDirectory)\..\..\Lilly-Framework\Assemblies\Lilly.Framework.dll')">$(MSBuildProjectDirectory)\..\..\Lilly-Framework\Assemblies\Lilly.Framework.dll</LillyFrameworkPath>
     <LillyFrameworkPath Condition="'$(LillyFrameworkPath)' == ''">$(MSBuildProjectDirectory)\..\.build\Lilly-Framework\Assemblies\Lilly.Framework.dll</LillyFrameworkPath>
-    <LillyApparelLayerManagerPath Condition="'$(LillyApparelLayerManagerPath)' == '' and Exists('$(MSBuildProjectDirectory)\..\..\Lilly-Apparel-Layer-Manager\Assemblies\Lilly.ApparelLayerManager.dll')">$(MSBuildProjectDirectory)\..\..\Lilly-Apparel-Layer-Manager\Assemblies\Lilly.ApparelLayerManager.dll</LillyApparelLayerManagerPath>
-    <LillyApparelLayerManagerPath Condition="'$(LillyApparelLayerManagerPath)' == ''">$(MSBuildProjectDirectory)\..\.build\Lilly-Apparel-Layer-Manager\Assemblies\Lilly.ApparelLayerManager.dll</LillyApparelLayerManagerPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Assembly-CSharp"><HintPath>$(GameRoot)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityStubs"><HintPath>$(GameRoot)\UnityStubs.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="0Harmony"><HintPath>$(HarmonyPath)</HintPath><Private>false</Private></Reference>
     <Reference Include="Lilly.Framework"><HintPath>$(LillyFrameworkPath)</HintPath><Private>false</Private></Reference>
-    <Reference Include="Lilly.ApparelLayerManager"><HintPath>$(LillyApparelLayerManagerPath)</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>
