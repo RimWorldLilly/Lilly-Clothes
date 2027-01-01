@@ -796,4 +796,137 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_BrownPlaidCapeCoat</defName>
+    <label>brown plaid cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/BrownPlaidCapeCoat/BrownPlaidCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BrownPlaidCapeCoat/BrownPlaidCapeCoat</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>TorsoUpper</li>
+          <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_BackAccessoryBase">
+    <defName>Lilly_BlackNavyHoodedChainBackCape</defName>
+    <label>black navy hooded chain cape</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackNavyHoodedChainBackCape/BlackNavyHoodedChainBackCape</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BlackNavyHoodedChainBackCape/BlackNavyHoodedChainBackCape</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>BackAccessory</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>South</rotation>
+            <behind>false</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_BackAccessoryBase">
+    <defName>Lilly_BlueBlackButterflyBackWings</defName>
+    <label>blue black butterfly back wings</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueBlackButterflyBackWings/BlueBlackButterflyBackWings</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BlueBlackButterflyBackWings/BlueBlackButterflyBackWings</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BlueTeardropGemPendantNecklace</defName>
+    <label>blue teardrop gem pendant necklace</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueTeardropGemPendantNecklace/BlueTeardropGemPendantNecklace</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BlueTeardropGemPendantNecklace/BlueTeardropGemPendantNecklace</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BurgundyBowSnowflakeBroochRibbonTie</defName>
+    <label>burgundy bow snowflake brooch ribbon tie</label>
+    <graphicData>
+      <texPath>Apparel/General/BurgundyBowSnowflakeBroochRibbonTie/BurgundyBowSnowflakeBroochRibbonTie</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BurgundyBowSnowflakeBroochRibbonTie/BurgundyBowSnowflakeBroochRibbonTie</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>ChestAccessory</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>North</rotation>
+            <behind>true</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_WaistAccessoryBase">
+    <defName>Lilly_BurgundyLeatherGoldBuckleBelt</defName>
+    <label>burgundy leather gold buckle belt</label>
+    <graphicData>
+      <texPath>Apparel/General/BurgundyLeatherGoldBuckleBelt/BurgundyLeatherGoldBuckleBelt</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BurgundyLeatherGoldBuckleBelt/BurgundyLeatherGoldBuckleBelt</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_BurgundyRabbitScarfOuterCoat</defName>
+    <label>burgundy rabbit scarf outer coat</label>
+    <graphicData>
+      <texPath>Apparel/General/BurgundyRabbitScarfOuterCoat/BurgundyRabbitScarfOuterCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BurgundyRabbitScarfOuterCoat/BurgundyRabbitScarfOuterCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BurgundyVelvetBowWhitePompomRibbonTie</defName>
+    <label>burgundy velvet bow white pompom ribbon tie</label>
+    <graphicData>
+      <texPath>Apparel/General/BurgundyVelvetBowWhitePompomRibbonTie/BurgundyVelvetBowWhitePompomRibbonTie</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BurgundyVelvetBowWhitePompomRibbonTie/BurgundyVelvetBowWhitePompomRibbonTie</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BlackZipperPullChoker</defName>
+    <label>black zipper pull choker</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackZipperPullChoker/BlackZipperPullChoker</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BlackZipperPullChoker/BlackZipperPullChoker</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

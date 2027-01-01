@@ -1346,4 +1346,15 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_CreamChunkyCrochetScarf</defName>
+    <label>cream chunky crochet scarf</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamChunkyCrochetScarf/CreamChunkyCrochetScarf</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/CreamChunkyCrochetScarf/CreamChunkyCrochetScarf</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

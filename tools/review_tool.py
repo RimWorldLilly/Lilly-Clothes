@@ -1961,17 +1961,58 @@ class Composer:
                        "LillyClothes_Layer_Overhead": 50, "Overhead": 50,
                        "EyeCover": 55,
                        "LillyClothes_Layer_Earrings": 52,
+                       "LillyClothes_Layer_Back": 44,
+                       "LillyClothes_Layer_Halo": 53,
+                       "LillyClothes_Layer_Neck": 46,
                        "OnSkin": 10, "Middle": 15,
                        "Shell": 32}
         entries = []
+
+        layer_defaults = {
+            "LillyClothes_Layer_Outer": ({"TorsoUpper", "TorsoLower"},
+                                         False),
+            "LillyClothes_Layer_Belt": ({"WaistAccessory"}, False),
+            "LillyClothes_Layer_Overhead": ({"HeadTop"}, False),
+            "LillyClothes_Layer_Bottom": ({"TorsoLower"}, False),
+            "LillyClothes_Layer_Top": ({"TorsoUpper"}, False),
+            "LillyClothes_Layer_Coat": ({"TorsoUpper", "TorsoLower"},
+                                        False),
+            "LillyClothes_Layer_Back": ({"BackAccessory"},
+                                        rot_name == "South"),
+            "LillyClothes_Layer_Halo": ({"HeadTop"},
+                                        rot_name == "South"),
+            "LillyClothes_Layer_Neck": ({"ChestAccessory"}, False),
+            "LillyClothes_Layer_Earrings": ({"Ears"}, False),
+            "EyeCover": ({"Eyes"}, False), "Overhead": ({"HeadTop"},
+                                                        False),
+            "Belt": ({"WaistAccessory"}, False),
+            "Middle": ({"TorsoUpper", "TorsoLower"}, True),
+            "Shell": ({"TorsoUpper", "TorsoLower"}, True),
+        }
+        head_areas = {"Eyes", "Ears", "HeadTop"}
 
         def add_entry(it, eff, img, x, y):
             eff = eff or {}
             visible = (eff.get("visible_by_rot") or {}).get(rot_name)
             if visible is False:
                 return
-            behind = (eff.get("behind_by_rot") or {}).get(
-                rot_name, eff.get("behind", False))
+            layers = eff.get("layers") or set()
+            behind = (eff.get("behind_by_rot") or {}).get(rot_name)
+            if behind is None and eff.get("inherit_missing"):
+                for layer in layers:
+                    if layer in layer_defaults:
+                        behind = layer_defaults[layer][1]
+                        break
+            if behind is None and layers & {
+                    "LillyClothes_Layer_Back", "LillyClothes_Layer_Halo"}:
+                behind = rot_name == "South"
+            if behind is None:
+                behind = eff.get("behind", False)
+            areas = set(eff.get("areas") or set())
+            if not areas:
+                for layer in layers:
+                    if layer in layer_defaults:
+                        areas |= layer_defaults[layer][0]
             order = (eff.get("order_by_rot") or {}).get(
                 rot_name, eff.get("render_order"))
             if order is None:
@@ -1981,7 +2022,8 @@ class Composer:
                     order = 48
             entries.append({"img": img, "x": x, "y": y,
                             "behind": bool(behind), "order": order,
-                            "kind": it.kind})
+                            "kind": it.kind, "areas": areas,
+                            "head": bool(areas & head_areas)})
 
         add_entry(item, current_eff, cloth, cx, item_y + cx)
         for ex in (extras or []):
@@ -2002,6 +2044,13 @@ class Composer:
             else:
                 add_entry(it, eff, img, 0, y)
         entries.sort(key=lambda e: e["order"])
+        # 영역 가림: 비-Behind 상위 항목이 같은 중심의 영역을 전부
+        # 포함하면 하위 항목 그래픽 생략 (Manager 규칙)
+        if not bottom:
+            entries = [e for e in entries if not any(
+                o is not e and not o["behind"] and o["head"] == e["head"]
+                and o["order"] > e["order"] and e["areas"]
+                and e["areas"] <= o["areas"] for o in entries)]
         panel = Image.new("RGBA", (s, int(s * 1.5)), (0, 0, 0, 0))
         if bottom:  # 아이템 스택 뒤, 몸/머리 앞 반투명
             sample_done = False
@@ -2237,12 +2286,21 @@ def item_kind_label(item):
         return f"하의 (LillyClothes_Layer_Bottom · 커버 {cover or 'Waist·Legs'})"
     if "LillyClothes_Layer_Coat" in layers \
             or parent == "LillyClothes_CoatBase":
-        return (f"외투 (LillyClothes_Layer_Coat · Behind · "
+        return (f"외투 (LillyClothes_Layer_Coat · "
                 f"커버 {cover or 'Torso·Arms·Legs'})")
-    if parent == "LillyClothes_BackAccessoryBase":
-        return (f"등 악세 (LillyClothes_Layer_Belt · Behind · "
+    if "LillyClothes_Layer_Halo" in layers \
+            or parent == "LillyClothes_HaloAccessoryBase":
+        return (f"헤일로 악세 (LillyClothes_Layer_Halo · 정면 Behind · "
+                f"커버 {cover or 'FullHead'})")
+    if "LillyClothes_Layer_Back" in layers \
+            or parent == "LillyClothes_BackAccessoryBase":
+        return (f"등 악세 (LillyClothes_Layer_Back · 정면 Behind · "
                 f"커버 {cover or 'Torso'})")
-    belt_bases = {"LillyClothes_NeckAccessoryBase": "Neck",
+    if "LillyClothes_Layer_Neck" in layers \
+            or parent == "LillyClothes_NeckAccessoryBase":
+        return (f"목 장식 (LillyClothes_Layer_Neck · "
+                f"커버 {cover or 'Neck'})")
+    belt_bases = {
                   "LillyClothes_WaistAccessoryBase": "Waist",
                   "LillyClothes_TorsoAccessoryBase": "Torso",
                   "LillyClothes_LegsAccessoryBase": "Legs"}
@@ -2270,8 +2328,10 @@ LAYER_FILTERS = [
     ("top", "상의 Top"),
     ("bottom", "하의 Bottom"),
     ("belt", "옷 장식품 Belt"),
+    ("neck", "목 장식 Neck"),
     ("coat", "외투 Coat"),
-    ("back", "등 악세 Behind"),
+    ("back", "등 악세 Back"),
+    ("halo", "헤일로 Halo"),
     ("headbehind", "머리 뒤 악세 Behind"),
     ("overhead", "모자·머리 Overhead"),
     ("eyecover", "안경·마스크 EyeCover"),
@@ -2301,12 +2361,18 @@ def item_layer_key(item):
     if "LillyClothes_Layer_Coat" in layers \
             or parent == "LillyClothes_CoatBase":
         return "coat"
-    if parent == "LillyClothes_BackAccessoryBase":
+    if "LillyClothes_Layer_Halo" in layers \
+            or parent == "LillyClothes_HaloAccessoryBase":
+        return "halo"
+    if "LillyClothes_Layer_Back" in layers \
+            or parent == "LillyClothes_BackAccessoryBase":
         return "back"
     if parent == "LillyClothes_HeadBehindBase":
         return "headbehind"
+    if "LillyClothes_Layer_Neck" in layers \
+            or parent == "LillyClothes_NeckAccessoryBase":
+        return "neck"
     if "LillyClothes_Layer_Belt" in layers or parent in (
-            "LillyClothes_NeckAccessoryBase",
             "LillyClothes_WaistAccessoryBase",
             "LillyClothes_TorsoAccessoryBase",
             "LillyClothes_LegsAccessoryBase"):
@@ -2329,7 +2395,7 @@ BASE_APPAREL = {
     "LillyClothes_HeadwearBase": (
         {"LillyClothes_Layer_Overhead"}, {"FullHead"}),
     "LillyClothes_NeckAccessoryBase": (
-        {"LillyClothes_Layer_Belt"}, {"Neck"}),
+        {"LillyClothes_Layer_Neck"}, {"Neck"}),
     "LillyClothes_WaistAccessoryBase": (
         {"LillyClothes_Layer_Belt"}, {"Waist"}),
     "LillyClothes_TorsoAccessoryBase": (
@@ -2346,7 +2412,9 @@ BASE_APPAREL = {
     "LillyClothes_BottomBase": (
         {"LillyClothes_Layer_Bottom"}, {"Waist", "Legs"}),
     "LillyClothes_BackAccessoryBase": (
-        {"LillyClothes_Layer_Belt"}, {"Torso"}),
+        {"LillyClothes_Layer_Back"}, {"Torso"}),
+    "LillyClothes_HaloAccessoryBase": (
+        {"LillyClothes_Layer_Halo"}, {"FullHead"}),
     "LillyClothes_HeadBehindBase": (
         {"LillyClothes_Layer_Overhead"}, {"FullHead"}),
     "LillyClothes_CoatBase": (
@@ -2365,7 +2433,8 @@ BASE_APPAREL = {
 KNOWN_LAYERS = ["LillyClothes_Layer_Bottom", "LillyClothes_Layer_Top",
                 "LillyClothes_Layer_Outer", "LillyClothes_Layer_Coat",
                 "LillyClothes_Layer_Belt", "LillyClothes_Layer_Overhead",
-                "LillyClothes_Layer_Earrings",
+                "LillyClothes_Layer_Earrings", "LillyClothes_Layer_Back",
+                "LillyClothes_Layer_Halo", "LillyClothes_Layer_Neck",
                 "EyeCover", "OnSkin", "Middle", "Shell", "Belt",
                 "Overhead"]
 KNOWN_GROUPS = ["FullHead", "UpperHead", "Eyes", "Ears", "Neck", "Torso",
@@ -2385,18 +2454,26 @@ KNOWN_BASES = ["LillyClothes_ClothingBase", "LillyClothes_TopBase",
                "LillyClothes_EyeCoverAccessoryBase",
                "LillyClothes_EarringAccessoryBase",
                "LillyClothes_HeadwearBase",
+               "LillyClothes_HaloAccessoryBase",
                "LillyClothes_HeadBehindBase"]
 # 베이스별 확장 기본값 (areas, Behind) - Apparel_Base.xml과 일치해야 한다
 BASE_EXTENSION = {
     "LillyClothes_ClothingBase": ({"TorsoUpper", "TorsoLower"}, False),
     "LillyClothes_TopBase": ({"TorsoUpper"}, False),
     "LillyClothes_BottomBase": ({"TorsoLower"}, False),
-    "LillyClothes_CoatBase": ({"TorsoUpper", "TorsoLower"}, True),
+    "LillyClothes_CoatBase": ({"TorsoUpper", "TorsoLower"}, False),
     "LillyClothes_NeckAccessoryBase": ({"ChestAccessory"}, False),
     "LillyClothes_WaistAccessoryBase": ({"WaistAccessory"}, False),
     "LillyClothes_TorsoAccessoryBase": ({"ChestAccessory"}, False),
     "LillyClothes_LegsAccessoryBase": ({"TorsoLower"}, False),
-    "LillyClothes_BackAccessoryBase": ({"BackAccessory"}, True),
+    "LillyClothes_BackAccessoryBase": ({"BackAccessory"}, False),
+    "LillyClothes_HaloAccessoryBase": ({"HeadTop"}, False),
+}
+# 베이스 방향별 Behind 기본값 (Apparel_Base.xml과 일치)
+BASE_BEHIND_BY_ROT = {
+    "LillyClothes_BackAccessoryBase": {"South": True},
+    "LillyClothes_HaloAccessoryBase": {"South": True},
+    "LillyClothes_EarringAccessoryBase": {"East": False, "West": False},
     "LillyClothes_EyeCoverAccessoryBase": ({"Eyes"}, False),
     "LillyClothes_EarringAccessoryBase": ({"Ears"}, False),
     "LillyClothes_HeadwearBase": ({"HeadTop"}, False),
@@ -2514,7 +2591,10 @@ def effective_def_values(values):
         "behind": values["behind"] if values["ext_no_inherit"]
         else (values["behind"] or base_behind),
         "shell_behind_head": values["shell_behind_head"],
-        "behind_by_rot": dict(values.get("behind_by_rot") or {}),
+        "behind_by_rot": dict(values.get("behind_by_rot") or {})
+        if values["ext_no_inherit"] else {
+            **BASE_BEHIND_BY_ROT.get(parent, {}),
+            **(values.get("behind_by_rot") or {})},
         "inherit_missing": bool(values.get("inherit_missing")),
         "render_order": values.get("render_order"),
         "order_by_rot": dict(values.get("order_by_rot") or {}),
@@ -2559,6 +2639,8 @@ def build_def_block(defname, values, eff):
                  f"{values['wornGraphicPath']}</wornGraphicPath>")
     lines.append("    </apparel>")
     behind_by_rot = eff.get("behind_by_rot") or {}
+    if behind_by_rot == BASE_BEHIND_BY_ROT.get(parent, {}):
+        behind_by_rot = {}
     order_by_rot = eff.get("order_by_rot") or {}
     visible_by_rot = eff.get("visible_by_rot") or {}
     if (eff["areas"] != base_areas or eff["behind"] != base_behind

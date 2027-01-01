@@ -1,0 +1,76 @@
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5728, in on_key
+    advance(f"{item.name} 편집 반영"
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+            f"({', '.join(DIR_LABEL[d] for d in changed) if changed else '변경 없음'})"
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            " + 통과 - 본 폴더로 이동")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4893, in advance
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4803, in refresh
+    load_def_editor(item)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4251, in load_def_editor
+    eff = effective_def_values(parse_def_values(block))
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2585, in effective_def_values
+    if values["ext_no_inherit"] else {
+                                     ^
+        **BASE_BEHIND_BY_ROT.get(parent, {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **(values.get("behind_by_rot") or {})},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'tuple' object is not a mapping
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4090, in <lambda>
+    command=lambda k=key: apply_layer_filter(k))
+                          ~~~~~~~~~~~~~~~~~~^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4578, in apply_layer_filter
+    refresh(f"레이어 필터: {label}부터 편집")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4803, in refresh
+    load_def_editor(item)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4251, in load_def_editor
+    eff = effective_def_values(parse_def_values(block))
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2585, in effective_def_values
+    if values["ext_no_inherit"] else {
+                                     ^
+        **BASE_BEHIND_BY_ROT.get(parent, {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **(values.get("behind_by_rot") or {})},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'tuple' object is not a mapping
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4091, in <lambda>
+    command=lambda k=key: apply_layer_filter(k))
+                          ~~~~~~~~~~~~~~~~~~^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4579, in apply_layer_filter
+    refresh(f"레이어 필터: {label}부터 편집")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4804, in refresh
+    load_def_editor(item)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4252, in load_def_editor
+    eff = effective_def_values(parse_def_values(block))
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2586, in effective_def_values
+    if values["ext_no_inherit"] else {
+                                     ^
+        **BASE_BEHIND_BY_ROT.get(parent, {}),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **(values.get("behind_by_rot") or {})},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'tuple' object is not a mapping
+

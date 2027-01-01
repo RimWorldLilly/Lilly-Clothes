@@ -5,37 +5,139 @@
     <defName>LillyClothes_Layer_Outer</defName>
     <label>Lilly Clothes Outer</label>
     <drawOrder>299</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>TorsoUpper</li>
+          <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
   <ApparelLayerDef>
     <defName>LillyClothes_Layer_Belt</defName>
     <label>Lilly Clothes Belt</label>
     <drawOrder>399</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>WaistAccessory</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
   <ApparelLayerDef>
     <defName>LillyClothes_Layer_Overhead</defName>
     <label>Lilly Clothes Overhead</label>
     <drawOrder>401</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>HeadTop</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
   <ApparelLayerDef>
     <defName>LillyClothes_Layer_Bottom</defName>
     <label>Lilly Clothes Bottom</label>
     <drawOrder>279</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
   <ApparelLayerDef>
     <defName>LillyClothes_Layer_Top</defName>
     <label>Lilly Clothes Top</label>
     <drawOrder>289</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>TorsoUpper</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
   <!-- 외투 전용 레이어. 옷 본체(299) 위, 장식품(399) 아래. Behind 렌더링은 확장으로 처리한다. -->
   <ApparelLayerDef>
     <defName>LillyClothes_Layer_Coat</defName>
     <label>Lilly Clothes Coat</label>
     <drawOrder>349</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>TorsoUpper</li>
+          <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
   <!-- 귀걸이 전용 레이어. 모자(401) 위. -->
   <ApparelLayerDef>
     <defName>LillyClothes_Layer_Earrings</defName>
     <label>Lilly Clothes Earrings</label>
     <drawOrder>402</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>Ears</li>
+        </areas>
+      </li>
+    </modExtensions>
+  </ApparelLayerDef>
+  <!-- 등 전용 레이어(망토·날개). 정면(South)에서만 Behind. -->
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Back</defName>
+    <label>Lilly Clothes Back</label>
+    <drawOrder>398</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>BackAccessory</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>South</rotation>
+            <behind>true</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ApparelLayerDef>
+  <!-- 머리 위 장식(헤일로) 전용 레이어. 정면(South)에서만 Behind. -->
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Halo</defName>
+    <label>Lilly Clothes Halo</label>
+    <drawOrder>403</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>HeadTop</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>South</rotation>
+            <behind>true</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ApparelLayerDef>
+  <!-- 목 장식 전용 레이어(초커·목걸이·타이). -->
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Neck</defName>
+    <label>Lilly Clothes Neck</label>
+    <drawOrder>400</drawOrder>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelLayerRenderDefaultsExtension">
+        <areas>
+          <li>ChestAccessory</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ApparelLayerDef>
 </Defs>

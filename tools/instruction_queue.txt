@@ -28,3 +28,6 @@ clothing	LavenderStraplessRuffleTrainDetachedSleeveDress	측면 다시
 clothing	WhiteOneShoulderBowSatinGown	본체랑 뒷 스커트 분리
 clothing	WhitePrincessLayeredBridalGown	림월드에 맞게 상체 비율 변경
 headwear	RedRoundBallTasselEarrings	사이즈 달라
+clothing	BlueNeckerchiefWhiteKeeper	후면 다시
+clothing	BrownLeatherBuckleBelt	측면 허리 이상해
+clothing	CreamBowChainMuffBag	끈 빼고 가방만 안 찌그러지게 다시

@@ -1446,4 +1446,28 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HaloAccessoryBase">
+    <defName>Lilly_PinkRingHalo</defName>
+    <label>pink ring halo</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkRingHalo/PinkRingHalo</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkRingHalo/PinkRingHalo</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>HeadTop</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>North</rotation>
+            <behind>false</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

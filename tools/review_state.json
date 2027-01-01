@@ -821,7 +821,18 @@
   "WhiteRoseBowCamisolePinkSkirtSet",
   "GreenGemDropEarrings",
   "OrangeAviatorSunglasses",
-  "PinkRoundSunglasses"
+  "PinkRoundSunglasses",
+  "BrownPlaidCapeCoat",
+  "PinkRingHalo",
+  "BlackNavyHoodedChainBackCape",
+  "BlueBlackButterflyBackWings",
+  "BlueTeardropGemPendantNecklace",
+  "BurgundyBowSnowflakeBroochRibbonTie",
+  "BurgundyLeatherGoldBuckleBelt",
+  "BurgundyRabbitScarfOuterCoat",
+  "BurgundyVelvetBowWhitePompomRibbonTie",
+  "BlackZipperPullChoker",
+  "CreamChunkyCrochetScarf"
  ],
  "failed": [],
  "remake": [
@@ -1177,6 +1188,24 @@
    "kind": "headwear",
    "text": "사이즈 달라",
    "time": 1798792885.9415169
+  },
+  {
+   "name": "BlueNeckerchiefWhiteKeeper",
+   "kind": "clothing",
+   "text": "후면 다시",
+   "time": 1798794448.0888767
+  },
+  {
+   "name": "BrownLeatherBuckleBelt",
+   "kind": "clothing",
+   "text": "측면 허리 이상해",
+   "time": 1798794526.8499024
+  },
+  {
+   "name": "CreamBowChainMuffBag",
+   "kind": "clothing",
+   "text": "끈 빼고 가방만 안 찌그러지게 다시",
+   "time": 1798795520.9822323
   }
  ],
  "history": [
@@ -24442,6 +24471,327 @@
    "text": "사이즈 달라",
    "was_failed": false,
    "time": 1798792885.9415183
+  },
+  {
+   "action": "pass",
+   "name": "BrownPlaidCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownPlaidCapeCoat",
+    "docs\\previews\\clothing\\BrownPlaidCapeCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BrownPlaidCapeCoat": [
+      "<Lilly_BrownPlaidCapeCoat.label>갈색 체크 케이프 코트</Lilly_BrownPlaidCapeCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798793371.1804085
+  },
+  {
+   "action": "pass",
+   "name": "PinkRingHalo",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkRingHalo",
+    "docs\\previews\\headwear\\PinkRingHalo.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkRingHalo": [
+      "  <Lilly_PinkRingHalo.label>분홍 링 헤일로</Lilly_PinkRingHalo.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794048.4974031
+  },
+  {
+   "action": "pass",
+   "name": "BlackNavyHoodedChainBackCape",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackNavyHoodedChainBackCape",
+    "docs\\previews\\clothing\\BlackNavyHoodedChainBackCape.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackNavyHoodedChainBackCape": [
+      "  <Lilly_BlackNavyHoodedChainBackCape.label>검정 네이비 후드 체인 케이프</Lilly_BlackNavyHoodedChainBackCape.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794089.2112637
+  },
+  {
+   "action": "pass",
+   "name": "BlueBlackButterflyBackWings",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueBlackButterflyBackWings",
+    "docs\\previews\\clothing\\BlueBlackButterflyBackWings.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlueBlackButterflyBackWings": [
+      "  <Lilly_BlueBlackButterflyBackWings.label>파랑 검정 나비 날개</Lilly_BlueBlackButterflyBackWings.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794340.3128252
+  },
+  {
+   "action": "delete",
+   "name": "BlueLaceChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-180709_BlueLaceChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueLaceChoker",
+    "docs\\previews\\clothing\\BlueLaceChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BlueLaceChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlueLaceChoker": [
+      "  <Lilly_BlueLaceChoker.label>파란 레이스 초커</Lilly_BlueLaceChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798794429.0521266
+  },
+  {
+   "action": "instruction",
+   "name": "BlueNeckerchiefWhiteKeeper",
+   "kind": "clothing",
+   "text": "후면 다시",
+   "was_failed": false,
+   "time": 1798794448.0888782
+  },
+  {
+   "action": "pass",
+   "name": "BlueTeardropGemPendantNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueTeardropGemPendantNecklace",
+    "docs\\previews\\clothing\\BlueTeardropGemPendantNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlueTeardropGemPendantNecklace": [
+      "  <Lilly_BlueTeardropGemPendantNecklace.label>파란 물방울 보석 펜던트 목걸이</Lilly_BlueTeardropGemPendantNecklace.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794505.2436495
+  },
+  {
+   "action": "instruction",
+   "name": "BrownLeatherBuckleBelt",
+   "kind": "clothing",
+   "text": "측면 허리 이상해",
+   "was_failed": false,
+   "time": 1798794526.8499043
+  },
+  {
+   "action": "delete",
+   "name": "BrownLeatherBuckleChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-181058_BrownLeatherBuckleChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownLeatherBuckleChoker",
+    "docs\\previews\\clothing\\BrownLeatherBuckleChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BrownLeatherBuckleChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BrownLeatherBuckleChoker": [
+      "  <Lilly_BrownLeatherBuckleChoker.label>갈색 가죽 버클 초커</Lilly_BrownLeatherBuckleChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798794658.3583984
+  },
+  {
+   "action": "delete",
+   "name": "BrownLeatherTieChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-181102_BrownLeatherTieChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownLeatherTieChoker",
+    "docs\\previews\\clothing\\BrownLeatherTieChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BrownLeatherTieChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BrownLeatherTieChoker": [
+      "  <Lilly_BrownLeatherTieChoker.label>갈색 가죽 타이 초커</Lilly_BrownLeatherTieChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798794662.1023772
+  },
+  {
+   "action": "delete",
+   "name": "BrownRopeChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-181103_BrownRopeChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownRopeChoker",
+    "docs\\previews\\clothing\\BrownRopeChoker.png",
+    "Defs\\Apparel\\General\\Apparel_BrownRopeChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BrownRopeChoker": [
+      "  <Lilly_BrownRopeChoker.label>갈색 로프 초커</Lilly_BrownRopeChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798794663.6220212
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyBowSnowflakeBroochRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyBowSnowflakeBroochRibbonTie",
+    "docs\\previews\\clothing\\BurgundyBowSnowflakeBroochRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BurgundyBowSnowflakeBroochRibbonTie": [
+      "  <Lilly_BurgundyBowSnowflakeBroochRibbonTie.label>버건디 리본 눈꽃 브로치 리본 타이</Lilly_BurgundyBowSnowflakeBroochRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794703.7847724
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyLeatherGoldBuckleBelt",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyLeatherGoldBuckleBelt",
+    "docs\\previews\\clothing\\BurgundyLeatherGoldBuckleBelt.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BurgundyLeatherGoldBuckleBelt": [
+      "  <Lilly_BurgundyLeatherGoldBuckleBelt.label>버건디 가죽 금 버클 벨트</Lilly_BurgundyLeatherGoldBuckleBelt.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794743.8396926
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyRabbitScarfOuterCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyRabbitScarfOuterCoat",
+    "docs\\previews\\clothing\\BurgundyRabbitScarfOuterCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BurgundyRabbitScarfOuterCoat": [
+      "  <Lilly_BurgundyRabbitScarfOuterCoat.label>버건디 토끼 목도리 외투</Lilly_BurgundyRabbitScarfOuterCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794783.9224036
+  },
+  {
+   "action": "pass",
+   "name": "BurgundyVelvetBowWhitePompomRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BurgundyVelvetBowWhitePompomRibbonTie",
+    "docs\\previews\\clothing\\BurgundyVelvetBowWhitePompomRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BurgundyVelvetBowWhitePompomRibbonTie": [
+      "  <Lilly_BurgundyVelvetBowWhitePompomRibbonTie.label>버건디 벨벳 리본 흰 폼폼 리본 타이</Lilly_BurgundyVelvetBowWhitePompomRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798794831.6112564
+  },
+  {
+   "action": "pass",
+   "name": "BlackZipperPullChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackZipperPullChoker",
+    "docs\\previews\\clothing\\BlackZipperPullChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackZipperPullChoker": [
+      "  <Lilly_BlackZipperPullChoker.label>검정 지퍼 풀 초커</Lilly_BlackZipperPullChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798795343.3144522
+  },
+  {
+   "action": "instruction",
+   "name": "CreamBowChainMuffBag",
+   "kind": "clothing",
+   "text": "끈 빼고 가방만 안 찌그러지게 다시",
+   "was_failed": false,
+   "time": 1798795520.9822333
+  },
+  {
+   "action": "pass",
+   "name": "CreamChunkyCrochetScarf",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamChunkyCrochetScarf",
+    "docs\\previews\\clothing\\CreamChunkyCrochetScarf.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamChunkyCrochetScarf": [
+      "  <Lilly_CreamChunkyCrochetScarf.label>크림 청키 크로셰 머플러</Lilly_CreamChunkyCrochetScarf.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798795557.388576
   }
  ],
  "coord_done": [

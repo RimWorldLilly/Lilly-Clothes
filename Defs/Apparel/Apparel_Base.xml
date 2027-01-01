@@ -63,7 +63,7 @@
         <li>Neck</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Belt</li>
+        <li>LillyClothes_Layer_Neck</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -148,6 +148,16 @@
         <areas>
           <li>Ears</li>
         </areas>
+        <behindByRotation>
+          <li>
+            <rotation>East</rotation>
+            <behind>false</behind>
+          </li>
+          <li>
+            <rotation>West</rotation>
+            <behind>false</behind>
+          </li>
+        </behindByRotation>
       </li>
     </modExtensions>
   </ThingDef>
@@ -285,7 +295,7 @@
         <li>Torso</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Belt</li>
+        <li>LillyClothes_Layer_Back</li>
       </layers>
     </apparel>
     <modExtensions>
@@ -293,12 +303,43 @@
         <areas>
           <li>BackAccessory</li>
         </areas>
-        <Behind>true</Behind>
+        <behindByRotation>
+          <li>
+            <rotation>South</rotation>
+            <behind>true</behind>
+          </li>
+        </behindByRotation>
       </li>
     </modExtensions>
   </ThingDef>
 
-  <!-- 외투 공통 베이스. 드레스와 분리해 겹쳐 입으며 몸통 뒤쪽(Behind)에 그려진다. -->
+  <!-- 머리 위 장식(헤일로) 베이스. 정면(South)에서만 머리 뒤(Behind). -->
+  <ThingDef Name="LillyClothes_HaloAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Halo</li>
+      </layers>
+    </apparel>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>HeadTop</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>South</rotation>
+            <behind>true</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 외투 공통 베이스. 드레스와 분리해 겹쳐 입으며 Outer처럼 앞쪽에 그려진다(Behind 아님). -->
   <ThingDef Name="LillyClothes_CoatBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
     <thingCategories>
       <li>LillyClothes_PresetCategory_Clothing</li>
@@ -326,7 +367,6 @@
           <li>TorsoUpper</li>
           <li>TorsoLower</li>
         </areas>
-        <Behind>true</Behind>
       </li>
     </modExtensions>
   </ThingDef>
