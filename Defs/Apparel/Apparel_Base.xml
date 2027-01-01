@@ -44,8 +44,7 @@
       <!-- Stuff remains a required ingredient, but its color must not tint the authored apparel texture. -->
       <useIngredientsForColor>false</useIngredientsForColor>
       <recipeUsers Inherit="False">
-        <li>LillyClothes_TailoringBench
-      </li>
+        <li>LillyClothes_TailoringBench</li>
       </recipeUsers>
     </recipeMaker>
   </ThingDef>
@@ -53,8 +52,7 @@
   <!-- 모든 Lilly-Clothes 악세사리가 공유하는 카테고리와 설명. -->
   <ThingDef Name="LillyClothes_AccessoryBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
     <thingCategories>
-      <li>LillyClothes_PresetCategory_Accessory
-      </li>
+      <li>LillyClothes_PresetCategory_Accessory</li>
     </thingCategories>
     <description>외형 꾸미기용 악세사리입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
   </ThingDef>
@@ -63,12 +61,10 @@
   <ThingDef Name="LillyClothes_NeckAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
     <apparel>
       <bodyPartGroups>
-        <li>Neck
-      </li>
+        <li>Neck</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Neck
-      </li>
+        <li>LillyClothes_Layer_Neck</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -83,12 +79,10 @@
   <ThingDef Name="LillyClothes_WaistAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
     <apparel>
       <bodyPartGroups>
-        <li>Waist
-      </li>
+        <li>Waist</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Belt
-      </li>
+        <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -103,12 +97,10 @@
   <ThingDef Name="LillyClothes_TorsoAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
     <apparel>
       <bodyPartGroups>
-        <li>Torso
-      </li>
+        <li>Torso</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Belt
-      </li>
+        <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -123,12 +115,10 @@
   <ThingDef Name="LillyClothes_LegsAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
     <apparel>
       <bodyPartGroups>
-        <li>Legs
-      </li>
+        <li>Legs</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Belt
-      </li>
+        <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -144,12 +134,10 @@
     <apparel>
       <shellRenderedBehindHead>false</shellRenderedBehindHead>
       <bodyPartGroups>
-        <li>Ears
-      </li>
+        <li>Ears</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Earrings
-      </li>
+        <li>LillyClothes_Layer_Earrings</li>
       </layers>
     </apparel>
     <modExtensions>
@@ -168,12 +156,10 @@
     <apparel>
       <shellRenderedBehindHead>false</shellRenderedBehindHead>
       <bodyPartGroups>
-        <li>Eyes
-      </li>
+        <li>Eyes</li>
       </bodyPartGroups>
       <layers>
-        <li>EyeCover
-      </li>
+        <li>EyeCover</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -190,12 +176,10 @@
     <apparel>
       <shellRenderedBehindHead>false</shellRenderedBehindHead>
       <bodyPartGroups>
-        <li>FullHead
-      </li>
+        <li>FullHead</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Overhead
-      </li>
+        <li>LillyClothes_Layer_Overhead</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -209,38 +193,25 @@
   <!-- 일반 의류 공통 추상 Def. 머리부터 발까지 모든 기본 인체 부위 그룹을 덮는다. -->
   <ThingDef Name="LillyClothes_ClothingBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
     <thingCategories>
-      <li>LillyClothes_PresetCategory_Clothing
-      </li>
+      <li>LillyClothes_PresetCategory_Clothing</li>
     </thingCategories>
     <description>외형 꾸미기용 의상입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <apparel>
       <bodyPartGroups>
-        <li>FullHead
-      </li>
-        <li>Neck
-      </li>
-        <li>Torso
-      </li>
-        <li>Shoulders
-      </li>
-        <li>Arms
-      </li>
-        <li>Hands
-      </li>
-        <li>LeftHand
-      </li>
-        <li>RightHand
-      </li>
-        <li>Waist
-      </li>
-        <li>Legs
-      </li>
-        <li>Feet
-      </li>
+        <li>FullHead</li>
+        <li>Neck</li>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
+        <li>Waist</li>
+        <li>Legs</li>
+        <li>Feet</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Outer
-      </li>
+        <li>LillyClothes_Layer_Outer</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -254,30 +225,21 @@
   <!-- 상의 공통 추상 Def. 하의(Layer_Bottom) 위에 그려져 허리 겹침을 덮는다. -->
   <ThingDef Name="LillyClothes_TopBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
     <thingCategories>
-      <li>LillyClothes_PresetCategory_Clothing
-      </li>
+      <li>LillyClothes_PresetCategory_Clothing</li>
     </thingCategories>
     <description>외형 꾸미기용 상의입니다. 하의와 겹쳐 입을 수 있습니다.</description>
     <apparel>
       <bodyPartGroups>
-        <li>Neck
-      </li>
-        <li>Torso
-      </li>
-        <li>Shoulders
-      </li>
-        <li>Arms
-      </li>
-        <li>Hands
-      </li>
-        <li>LeftHand
-      </li>
-        <li>RightHand
-      </li>
+        <li>Neck</li>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Top
-      </li>
+        <li>LillyClothes_Layer_Top</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -291,20 +253,16 @@
   <!-- 하의 공통 추상 Def. 상의(Layer_Top) 아래에 그려진다. -->
   <ThingDef Name="LillyClothes_BottomBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
     <thingCategories>
-      <li>LillyClothes_PresetCategory_Clothing
-      </li>
+      <li>LillyClothes_PresetCategory_Clothing</li>
     </thingCategories>
     <description>외형 꾸미기용 하의입니다. 상의와 겹쳐 입을 수 있습니다.</description>
     <apparel>
       <bodyPartGroups>
-        <li>Waist
-      </li>
-        <li>Legs
-      </li>
+        <li>Waist</li>
+        <li>Legs</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Bottom
-      </li>
+        <li>LillyClothes_Layer_Bottom</li>
       </layers>
     </apparel>
       <modExtensions>
@@ -318,12 +276,10 @@
   <ThingDef Name="LillyClothes_BackAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
     <apparel>
       <bodyPartGroups>
-        <li>Torso
-      </li>
+        <li>Torso</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Back
-      </li>
+        <li>LillyClothes_Layer_Back</li>
       </layers>
     </apparel>
     <modExtensions>
@@ -341,12 +297,10 @@
     <apparel>
       <shellRenderedBehindHead>false</shellRenderedBehindHead>
       <bodyPartGroups>
-        <li>FullHead
-      </li>
+        <li>FullHead</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Halo
-      </li>
+        <li>LillyClothes_Layer_Halo</li>
       </layers>
     </apparel>
     <modExtensions>
@@ -362,34 +316,23 @@
   <!-- 외투 공통 베이스. 드레스와 분리해 겹쳐 입으며 Outer처럼 앞쪽에 그려진다(Behind 아님). -->
   <ThingDef Name="LillyClothes_CoatBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
     <thingCategories>
-      <li>LillyClothes_PresetCategory_Clothing
-      </li>
+      <li>LillyClothes_PresetCategory_Clothing</li>
     </thingCategories>
     <description>외형 꾸미기용 외투입니다. 의상 위에 겹쳐 입을 수 있습니다.</description>
     <apparel>
       <bodyPartGroups>
-        <li>Neck
-      </li>
-        <li>Torso
-      </li>
-        <li>Shoulders
-      </li>
-        <li>Arms
-      </li>
-        <li>Hands
-      </li>
-        <li>LeftHand
-      </li>
-        <li>RightHand
-      </li>
-        <li>Waist
-      </li>
-        <li>Legs
-      </li>
+        <li>Neck</li>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
+        <li>Waist</li>
+        <li>Legs</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Coat
-      </li>
+        <li>LillyClothes_Layer_Coat</li>
       </layers>
     </apparel>
     <modExtensions>
@@ -405,12 +348,10 @@
     <apparel>
       <shellRenderedBehindHead>true</shellRenderedBehindHead>
       <bodyPartGroups>
-        <li>FullHead
-      </li>
+        <li>FullHead</li>
       </bodyPartGroups>
       <layers>
-        <li>LillyClothes_Layer_Overhead
-      </li>
+        <li>LillyClothes_Layer_Overhead</li>
       </layers>
     </apparel>
     <modExtensions>
