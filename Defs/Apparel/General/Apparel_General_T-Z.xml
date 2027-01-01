@@ -1859,4 +1859,26 @@
       <wornGraphicPath>Apparel/General/WhiteRoseBowCamisolePinkSkirtSet/WhiteRoseBowCamisolePinkSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_TopBase">
+    <defName>Lilly_WhiteOffShoulderBlackRibbonTieSleeveBlouse</defName>
+    <label>white off-shoulder black ribbon tie sleeve blouse</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteOffShoulderBlackRibbonTieSleeveBlouse/WhiteOffShoulderBlackRibbonTieSleeveBlouse</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteOffShoulderBlackRibbonTieSleeveBlouse/WhiteOffShoulderBlackRibbonTieSleeveBlouse</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_WhiteFurTrimCoat</defName>
+    <label>white fur trim coat</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteFurTrimCoat/WhiteFurTrimCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteFurTrimCoat/WhiteFurTrimCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

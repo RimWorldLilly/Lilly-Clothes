@@ -1346,4 +1346,26 @@
       <wornGraphicPath>Apparel/General/CreamChunkyCrochetScarf/CreamChunkyCrochetScarf</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CreamWoolBeret</defName>
+    <label>cream wool beret</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamWoolBeret/CreamWoolBeret</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/CreamWoolBeret/CreamWoolBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_GreyCatEarWhiteBowHeadband</defName>
+    <label>grey cat ear white bow headband</label>
+    <graphicData>
+      <texPath>Apparel/General/GreyCatEarWhiteBowHeadband/GreyCatEarWhiteBowHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/GreyCatEarWhiteBowHeadband/GreyCatEarWhiteBowHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

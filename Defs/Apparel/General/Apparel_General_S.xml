@@ -336,4 +336,15 @@
     <graphicData><texPath>Apparel/General/SkyBlueStraplessNavyBowGoldBeadRuffleDress/SkyBlueStraplessNavyBowGoldBeadRuffleDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/SkyBlueStraplessNavyBowGoldBeadRuffleDress/SkyBlueStraplessNavyBowGoldBeadRuffleDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_SkyBlueSailorCoat</defName>
+    <label>sky blue sailor coat</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueSailorCoat/SkyBlueSailorCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/SkyBlueSailorCoat/SkyBlueSailorCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

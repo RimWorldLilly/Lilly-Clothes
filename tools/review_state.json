@@ -846,7 +846,14 @@
   "MauveBowFurCollarRibbonTie",
   "NavySatinBowRibbonTie",
   "NavyStripedRibbonBowTie",
-  "NavyOneShoulderCrimsonLiningCloak"
+  "NavyOneShoulderCrimsonLiningCloak",
+  "WhiteOffShoulderBlackRibbonTieSleeveBlouse",
+  "PinkFurCollarCoat",
+  "RedHoodedCapeCoat",
+  "SkyBlueSailorCoat",
+  "WhiteFurTrimCoat",
+  "CreamWoolBeret",
+  "GreyCatEarWhiteBowHeadband"
  ],
  "failed": [],
  "remake": [
@@ -1074,6 +1081,16 @@
    "name": "PalePinkBowRibbonTie",
    "kind": "clothing",
    "time": 1798812527.1982648
+  },
+  {
+   "name": "DarkGreenLeafWreathWitchHat",
+   "kind": "headwear",
+   "time": 1798815681.9991634
+  },
+  {
+   "name": "DarkNavyPurpleBandVeilWitchHat",
+   "kind": "headwear",
+   "time": 1798815690.943097
   }
  ],
  "instructions": [
@@ -1268,6 +1285,12 @@
    "kind": "clothing",
    "text": "측면 다시",
    "time": 1798806488.4672594
+  },
+  {
+   "name": "WhiteHalterRuffleCollarBlouse",
+   "kind": "clothing",
+   "text": "팔 구멍 안보이게 바꿔",
+   "time": 1798815482.215355
   }
  ],
  "history": [
@@ -25230,6 +25253,315 @@
    "kind": "clothing",
    "was_failed": false,
    "time": 1798812527.198266
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteHalterRuffleCollarBlouse",
+   "kind": "clothing",
+   "text": "팔 구멍 안보이게 바꿔",
+   "was_failed": false,
+   "time": 1798815482.2153563
+  },
+  {
+   "action": "pass",
+   "name": "WhiteOffShoulderBlackRibbonTieSleeveBlouse",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteOffShoulderBlackRibbonTieSleeveBlouse",
+    "docs\\previews\\clothing\\WhiteOffShoulderBlackRibbonTieSleeveBlouse.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteOffShoulderBlackRibbonTieSleeveBlouse": [
+      "  <Lilly_WhiteOffShoulderBlackRibbonTieSleeveBlouse.label>흰 오프숄더 검정 리본 타이 소매 블라우스</Lilly_WhiteOffShoulderBlackRibbonTieSleeveBlouse.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815513.160786
+  },
+  {
+   "action": "pass",
+   "name": "PinkFurCollarCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFurCollarCoat",
+    "docs\\previews\\clothing\\PinkFurCollarCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkFurCollarCoat": [
+      "<Lilly_PinkFurCollarCoat.label>분홍 퍼 칼라 코트</Lilly_PinkFurCollarCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815534.8592691
+  },
+  {
+   "action": "pass",
+   "name": "RedHoodedCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedHoodedCapeCoat",
+    "docs\\previews\\clothing\\RedHoodedCapeCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedHoodedCapeCoat": [
+      "<Lilly_RedHoodedCapeCoat.label>빨강 후드 케이프 코트</Lilly_RedHoodedCapeCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815570.2581306
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueSailorCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueSailorCoat",
+    "docs\\previews\\clothing\\SkyBlueSailorCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SkyBlueSailorCoat": [
+      "<Lilly_SkyBlueSailorCoat.label>하늘색 세일러 코트</Lilly_SkyBlueSailorCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815595.419018
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFurTrimCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFurTrimCoat",
+    "docs\\previews\\clothing\\WhiteFurTrimCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteFurTrimCoat": [
+      "<Lilly_WhiteFurTrimCoat.label>흰색 퍼 트림 코트</Lilly_WhiteFurTrimCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815619.5477962
+  },
+  {
+   "action": "delete",
+   "name": "BlackLaceMiniTopHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000026_BlackLaceMiniTopHat",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceMiniTopHat",
+    "docs\\previews\\headwear\\BlackLaceMiniTopHat.png",
+    "Defs\\Apparel\\General\\Apparel_BlackLaceMiniTopHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackLaceMiniTopHat": [
+      "  <Lilly_BlackLaceMiniTopHat.label>검정 레이스 미니 탑햇</Lilly_BlackLaceMiniTopHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798815626.5151958
+  },
+  {
+   "action": "delete",
+   "name": "BlackRedBandWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000030_BlackRedBandWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRedBandWitchHat",
+    "docs\\previews\\headwear\\BlackRedBandWitchHat.png",
+    "Defs\\Apparel\\General\\Apparel_BlackRedBandWitchHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRedBandWitchHat": [
+      "  <Lilly_BlackRedBandWitchHat.label>빨간 밴드 검정 마녀 모자</Lilly_BlackRedBandWitchHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798815630.2048943
+  },
+  {
+   "action": "delete",
+   "name": "CreamFurEarmuffs",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000036_CreamFurEarmuffs",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurEarmuffs",
+    "docs\\previews\\headwear\\CreamFurEarmuffs.png",
+    "Defs\\Apparel\\General\\Apparel_CreamFurEarmuffs.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamFurEarmuffs": [
+      "  <Lilly_CreamFurEarmuffs.label>크림색 털 귀마개</Lilly_CreamFurEarmuffs.label>\n"
+     ]
+    }
+   },
+   "time": 1798815636.477303
+  },
+  {
+   "action": "pass",
+   "name": "CreamWoolBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamWoolBeret",
+    "docs\\previews\\headwear\\CreamWoolBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamWoolBeret": [
+      "  <Lilly_CreamWoolBeret.label>크림 울 베레모</Lilly_CreamWoolBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815672.9434469
+  },
+  {
+   "action": "remake",
+   "name": "DarkGreenLeafWreathWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798815681.9991646
+  },
+  {
+   "action": "remake",
+   "name": "DarkNavyPurpleBandVeilWitchHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798815690.9430983
+  },
+  {
+   "action": "delete",
+   "name": "DarkPurpleRoseRuffleBonnet",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000134_DarkPurpleRoseRuffleBonnet",
+   "moved": [
+    "Textures\\Apparel\\General\\DarkPurpleRoseRuffleBonnet",
+    "docs\\previews\\headwear\\DarkPurpleRoseRuffleBonnet.png",
+    "Defs\\Apparel\\General\\Apparel_DarkPurpleRoseRuffleBonnet.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "DarkPurpleRoseRuffleBonnet": [
+      "  <Lilly_DarkPurpleRoseRuffleBonnet.label>진보라 장미 러플 보닛</Lilly_DarkPurpleRoseRuffleBonnet.label>\n"
+     ]
+    }
+   },
+   "time": 1798815694.3425016
+  },
+  {
+   "action": "pass",
+   "name": "GreyCatEarWhiteBowHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\GreyCatEarWhiteBowHeadband",
+    "docs\\previews\\headwear\\GreyCatEarWhiteBowHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "GreyCatEarWhiteBowHeadband": [
+      "  <Lilly_GreyCatEarWhiteBowHeadband.label>회색 고양이귀 흰 리본 헤드밴드</Lilly_GreyCatEarWhiteBowHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798815728.8886936
+  },
+  {
+   "action": "delete",
+   "name": "LavenderRibbonBonnet",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000212_LavenderRibbonBonnet",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderRibbonBonnet",
+    "docs\\previews\\headwear\\LavenderRibbonBonnet.png",
+    "Defs\\Apparel\\General\\Apparel_LavenderRibbonBonnet.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "LavenderRibbonBonnet": [
+      "  <Lilly_LavenderRibbonBonnet.label>라벤더 리본 보닛</Lilly_LavenderRibbonBonnet.label>\n"
+     ]
+    }
+   },
+   "time": 1798815732.3657546
+  },
+  {
+   "action": "delete",
+   "name": "MintMacaronHairpin",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000216_MintMacaronHairpin",
+   "moved": [
+    "Textures\\Apparel\\General\\MintMacaronHairpin",
+    "docs\\previews\\headwear\\MintMacaronHairpin.png",
+    "Defs\\Apparel\\General\\Apparel_MintMacaronHairpin.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "MintMacaronHairpin": [
+      "  <Lilly_MintMacaronHairpin.label>민트 마카롱 헤어핀</Lilly_MintMacaronHairpin.label>\n"
+     ]
+    }
+   },
+   "time": 1798815736.3265142
+  },
+  {
+   "action": "delete",
+   "name": "NavyGemWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-000219_NavyGemWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyGemWitchHat",
+    "docs\\previews\\headwear\\NavyGemWitchHat.png",
+    "Defs\\Apparel\\General\\Apparel_NavyGemWitchHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyGemWitchHat": [
+      "  <Lilly_NavyGemWitchHat.label>네이비 보석 마녀 모자</Lilly_NavyGemWitchHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798815739.4631276
   }
  ],
  "coord_done": [

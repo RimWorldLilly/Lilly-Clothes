@@ -1453,4 +1453,26 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_PinkFurCollarCoat</defName>
+    <label>pink fur collar coat</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkFurCollarCoat/PinkFurCollarCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkFurCollarCoat/PinkFurCollarCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_RedHoodedCapeCoat</defName>
+    <label>red hooded cape coat</label>
+    <graphicData>
+      <texPath>Apparel/General/RedHoodedCapeCoat/RedHoodedCapeCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/RedHoodedCapeCoat/RedHoodedCapeCoat</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

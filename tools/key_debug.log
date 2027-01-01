@@ -986,3 +986,39 @@
 21:28:12.015 key keysym='Up' char='' keycode=38 widget=. focus=. flags similar=False settings=False instruction=False
 21:28:12.526 key keysym='Up' char='' keycode=38 widget=. focus=. flags similar=False settings=False instruction=False
 21:28:12.570 key keysym='Up' char='' keycode=38 widget=. focus=. flags similar=False settings=False instruction=False
+23:57:56.324 Q open focus=. ime={'focus_hwnd': 10420796, 'foreground_hwnd': 3022016, 'win_hwnd': 10420796, 'conv': {10420796: 0, 3022016: 0}, 'open': {10420796: False, 3022016: False}}
+23:58:02.213 Q close focus=. ime={'focus_hwnd': 10420796, 'foreground_hwnd': 3022016, 'win_hwnd': 10420796, 'conv': {10420796: 1, 3022016: 1}, 'open': {10420796: True, 3022016: True}}
+23:58:02.214 restore focus=. ime={'focus_hwnd': 10420796, 'foreground_hwnd': 3022016, 'win_hwnd': 10420796, 'conv': {10420796: 0, 3022016: 0}, 'open': {10420796: False, 3022016: False}}
+23:58:02.661 restore focus=. ime={'focus_hwnd': 10420796, 'foreground_hwnd': 3022016, 'win_hwnd': 10420796, 'conv': {10420796: 0, 3022016: 0}, 'open': {10420796: False, 3022016: False}}
+23:58:02.704 restore focus=. ime={'focus_hwnd': 10420796, 'foreground_hwnd': 3022016, 'win_hwnd': 10420796, 'conv': {10420796: 0, 3022016: 0}, 'open': {10420796: False, 3022016: False}}
+23:58:02.727 restore focus=. ime={'focus_hwnd': 10420796, 'foreground_hwnd': 3022016, 'win_hwnd': 10420796, 'conv': {10420796: 0, 3022016: 0}, 'open': {10420796: False, 3022016: False}}
+23:58:05.396 key keysym='1' char='1' keycode=49 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:06.468 key keysym='`' char='`' keycode=192 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:07.516 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.018 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.073 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.123 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.173 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.222 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.271 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.321 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.372 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.423 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.472 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.523 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.572 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:08.622 key keysym='-' char='-' keycode=109 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:09.684 key keysym='+' char='+' keycode=107 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:09.892 key keysym='+' char='+' keycode=107 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:10.068 key keysym='+' char='+' keycode=107 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:13.524 key keysym='3' char='3' keycode=51 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:14.548 key keysym='v' char='v' keycode=86 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.140 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.651 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.708 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.764 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.819 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.876 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.933 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:15.989 key keysym='b' char='b' keycode=66 widget=. focus=. flags similar=False settings=False instruction=False
+23:58:16.516 key keysym='v' char='v' keycode=86 widget=. focus=. flags similar=False settings=False instruction=False

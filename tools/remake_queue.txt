@@ -48,3 +48,5 @@ clothing	GoldStarPendantNecklace
 clothing	GoldTinyPendantNecklace
 clothing	NavySkullFrillChoker
 clothing	PalePinkBowRibbonTie
+headwear	DarkGreenLeafWreathWitchHat
+headwear	DarkNavyPurpleBandVeilWitchHat
