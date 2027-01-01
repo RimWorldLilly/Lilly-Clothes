@@ -1,5 +1,6 @@
 using System;
 using HarmonyLib;
+using Lilly.ApparelLayerManager;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -23,7 +24,7 @@ internal static class ApparelGraphicRecordGetterBodyTypeSuffixPatch
         if (lastLayer == null
             || lastLayer == ApparelLayerDefOf.Overhead
             || lastLayer == ApparelLayerDefOf.EyeCover
-            || !DynamicPawnRenderNodeSetupApparelOverheadPatch.IsCustomHeadLayerName(lastLayer.defName))
+            || !ApparelLayerRenderUtility.IsHeadAttachedLayer(lastLayer))
         {
             return true;
         }
