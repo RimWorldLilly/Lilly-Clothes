@@ -9,3 +9,4 @@ headwear	BlueTeardropEarrings	뒷모습에선　안그리는게　맞음
 headwear	GoldRoundGlasses	뒷모습은　빈　이미지로
 hair	AhogeSideFlipLowTwinTailHair	하단　짤림
 hair	BluntBangsFlipTwinFrontLockHair	측면　눈　안보임
+hair	BluntBangsLongHair	정면 뒷 머리카락이 보여

@@ -707,14 +707,11 @@
       
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackPurpleBowGemChoker</defName>
     <label>black purple bow gem choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
     <graphicData><texPath>Apparel/General/BlackPurpleBowGemChoker/BlackPurpleBowGemChoker</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackPurpleBowGemChoker/BlackPurpleBowGemChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+    <apparel><wornGraphicPath>Apparel/General/BlackPurpleBowGemChoker/BlackPurpleBowGemChoker</wornGraphicPath></apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_HeadwearBase">
     <defName>Lilly_BlackDiagonalHairClips</defName>

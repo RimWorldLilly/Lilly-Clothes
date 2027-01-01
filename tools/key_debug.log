@@ -1,0 +1,9 @@
+13:44:55.552 Q open focus=. ime={'focus_hwnd': 1117768, 'foreground_hwnd': 856248, 'win_hwnd': 1117768, 'conv': {1117768: 0, 856248: 0}, 'open': {1117768: False, 856248: False}}
+13:45:15.946 Q close focus=. ime={'focus_hwnd': 1117768, 'foreground_hwnd': 856248, 'win_hwnd': 1117768, 'conv': {1117768: 1, 856248: 1}, 'open': {1117768: True, 856248: True}}
+13:45:15.949 restore focus=. ime={'focus_hwnd': 1117768, 'foreground_hwnd': 856248, 'win_hwnd': 1117768, 'conv': {1117768: 0, 856248: 0}, 'open': {1117768: False, 856248: False}}
+13:45:16.414 restore focus=. ime={'focus_hwnd': 1117768, 'foreground_hwnd': 856248, 'win_hwnd': 1117768, 'conv': {1117768: 0, 856248: 0}, 'open': {1117768: False, 856248: False}}
+13:45:16.417 restore focus=. ime={'focus_hwnd': 1117768, 'foreground_hwnd': 856248, 'win_hwnd': 1117768, 'conv': {1117768: 0, 856248: 0}, 'open': {1117768: False, 856248: False}}
+13:45:16.454 restore focus=. ime={'focus_hwnd': 1117768, 'foreground_hwnd': 856248, 'win_hwnd': 1117768, 'conv': {1117768: 0, 856248: 0}, 'open': {1117768: False, 856248: False}}
+13:47:09.652 key keysym='Next' char='' keycode=34 widget=. focus=. flags similar=False settings=False instruction=False
+13:47:10.685 key keysym='Next' char='' keycode=34 widget=. focus=. flags similar=False settings=False instruction=False
+13:47:11.364 key keysym='Next' char='' keycode=34 widget=. focus=. flags similar=False settings=False instruction=False

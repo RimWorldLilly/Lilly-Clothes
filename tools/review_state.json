@@ -789,7 +789,8 @@
   "BlackLeafSideHairOrnament",
   "BlackLeatherNewsboyCap",
   "BlackMiniTopHatBowChainHeaddress",
-  "AhogeSideBraidLongHair"
+  "AhogeSideBraidLongHair",
+  "BluntBangsLongFrontLockHair"
  ],
  "failed": [],
  "remake": [
@@ -891,6 +892,12 @@
    "kind": "hair",
    "text": "측면　눈　안보임",
    "time": 1798776265.578947
+  },
+  {
+   "name": "BluntBangsLongHair",
+   "kind": "hair",
+   "text": "정면 뒷 머리카락이 보여",
+   "time": 1798778715.9522743
   }
  ],
  "history": [
@@ -22918,6 +22925,43 @@
    "text": "측면　눈　안보임",
    "was_failed": false,
    "time": 1798776265.578948
+  },
+  {
+   "action": "pass",
+   "name": "BluntBangsLongFrontLockHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BluntBangsLongFrontLockHair",
+    "docs\\previews\\hair\\BluntBangsLongFrontLockHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798778670.0731666
+  },
+  {
+   "action": "delete",
+   "name": "BluntBangsLongFrontLockTwinTailHair",
+   "kind": "hair",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-134449_BluntBangsLongFrontLockTwinTailHair",
+   "moved": [
+    "Textures\\Hair\\General\\BluntBangsLongFrontLockTwinTailHair",
+    "docs\\previews\\hair\\BluntBangsLongFrontLockTwinTailHair.png",
+    "Defs\\Hair\\General\\Hair_BluntBangsLongFrontLockTwinTailHair.xml"
+   ],
+   "injected": {},
+   "time": 1798778689.2657578
+  },
+  {
+   "action": "instruction",
+   "name": "BluntBangsLongHair",
+   "kind": "hair",
+   "text": "정면 뒷 머리카락이 보여",
+   "was_failed": false,
+   "time": 1798778715.9522758
   }
  ],
  "coord_done": [

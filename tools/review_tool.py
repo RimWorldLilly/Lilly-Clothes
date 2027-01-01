@@ -2109,7 +2109,15 @@ def def_info(root):
 
 
 def def_layers(root):
-    return {name: info["layers"] for name, info in def_info(root).items()}
+    """항목명 -> 유효 착용 레이어 (부모 베이스 상속 포함)."""
+    out = {}
+    for name, info in def_info(root).items():
+        layers = set(info["layers"])
+        if not info.get("layers_no_inherit"):
+            layers |= BASE_APPAREL.get(info.get("parent") or "",
+                                       (set(), set()))[0]
+        out[name] = layers
+    return out
 
 
 # Def 분류 캐시: Def 파일이 바뀌면 다시 읽는다 (제작 중 새 항목 반영)
@@ -2149,7 +2157,7 @@ def item_kind_label(item):
     layers, groups = info.get("layers", set()), info.get("groups", set())
     parent = info.get("parent") or ""
     cover = "·".join(sorted(groups)) if groups else None
-    if "EyeCover" in layers:
+    if "EyeCover" in layers or parent == "LillyClothes_EyeCoverAccessoryBase":
         return f"안경·마스크·귀걸이 악세 (EyeCover · 커버 {cover or 'Eyes'})"
     if "LillyClothes_Layer_Top" in layers \
             or parent == "LillyClothes_TopBase":
@@ -2157,11 +2165,17 @@ def item_kind_label(item):
     if "LillyClothes_Layer_Bottom" in layers \
             or parent == "LillyClothes_BottomBase":
         return f"하의 (LillyClothes_Layer_Bottom · 커버 {cover or 'Waist·Legs'})"
-    if "LillyClothes_Layer_Belt" in layers:
+    belt_bases = {"LillyClothes_NeckAccessoryBase": "Neck",
+                  "LillyClothes_WaistAccessoryBase": "Waist",
+                  "LillyClothes_TorsoAccessoryBase": "Torso",
+                  "LillyClothes_LegsAccessoryBase": "Legs"}
+    if "LillyClothes_Layer_Belt" in layers or parent in belt_bases:
         return (f"옷 장식품 (LillyClothes_Layer_Belt · "
-                f"커버 {cover or '부위 미지정'})")
-    if "Overhead" in layers or parent == "LillyClothes_HeadwearBase":
-        return f"모자·머리 악세 (Overhead · 커버 {cover or 'FullHead'})"
+                f"커버 {cover or belt_bases.get(parent, '부위 미지정')})")
+    if any("Overhead" in x for x in layers) \
+            or parent == "LillyClothes_HeadwearBase":
+        return (f"모자·머리 악세 (LillyClothes_Layer_Overhead · "
+                f"커버 {cover or 'FullHead'})")
     if "LillyClothes_Layer_Outer" in layers \
             or parent == "LillyClothes_ClothingBase":
         # ClothingBase 상속이면 전신 11부위라 이름 나열 대신 요약한다.
@@ -2189,7 +2203,7 @@ def item_layer_key(item):
         return "hair"
     info = cached_def_info(item.root).get(item.name) or {}
     layers, parent = info.get("layers", set()), info.get("parent") or ""
-    if "EyeCover" in layers:
+    if "EyeCover" in layers or parent == "LillyClothes_EyeCoverAccessoryBase":
         return "eyecover"
     if "LillyClothes_Layer_Top" in layers \
             or parent == "LillyClothes_TopBase":
@@ -2197,9 +2211,14 @@ def item_layer_key(item):
     if "LillyClothes_Layer_Bottom" in layers \
             or parent == "LillyClothes_BottomBase":
         return "bottom"
-    if "LillyClothes_Layer_Belt" in layers:
+    if "LillyClothes_Layer_Belt" in layers or parent in (
+            "LillyClothes_NeckAccessoryBase",
+            "LillyClothes_WaistAccessoryBase",
+            "LillyClothes_TorsoAccessoryBase",
+            "LillyClothes_LegsAccessoryBase"):
         return "belt"
-    if "Overhead" in layers or parent == "LillyClothes_HeadwearBase":
+    if any("Overhead" in x for x in layers) \
+            or parent == "LillyClothes_HeadwearBase":
         return "overhead"
     if "LillyClothes_Layer_Outer" in layers \
             or parent == "LillyClothes_ClothingBase":
@@ -2213,7 +2232,17 @@ BASE_APPAREL = {
         {"LillyClothes_Layer_Outer"},
         {"FullHead", "Neck", "Torso", "Shoulders", "Arms", "Hands",
          "LeftHand", "RightHand", "Waist", "Legs", "Feet"}),
-    "LillyClothes_HeadwearBase": ({"Overhead"}, {"FullHead"}),
+    "LillyClothes_HeadwearBase": (
+        {"LillyClothes_Layer_Overhead"}, {"FullHead"}),
+    "LillyClothes_NeckAccessoryBase": (
+        {"LillyClothes_Layer_Belt"}, {"Neck"}),
+    "LillyClothes_WaistAccessoryBase": (
+        {"LillyClothes_Layer_Belt"}, {"Waist"}),
+    "LillyClothes_TorsoAccessoryBase": (
+        {"LillyClothes_Layer_Belt"}, {"Torso"}),
+    "LillyClothes_LegsAccessoryBase": (
+        {"LillyClothes_Layer_Belt"}, {"Legs"}),
+    "LillyClothes_EyeCoverAccessoryBase": ({"EyeCover"}, {"Eyes"}),
     "LillyClothes_TopBase": (
         {"LillyClothes_Layer_Top"},
         {"Neck", "Torso", "Shoulders", "Arms", "Hands",

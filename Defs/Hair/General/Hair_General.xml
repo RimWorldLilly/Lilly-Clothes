@@ -218,4 +218,9 @@
     <label>ahoge side braid long hair</label>
     <texPath>Hair/General/AhogeSideBraidLongHair/AhogeSideBraidLongHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BluntBangsLongFrontLockHair</defName>
+    <label>blunt bangs long front lock hair</label>
+    <texPath>Hair/General/BluntBangsLongFrontLockHair/BluntBangsLongFrontLockHair</texPath>
+  </HairDef>
 </Defs>
