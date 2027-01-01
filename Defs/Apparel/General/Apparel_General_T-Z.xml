@@ -1820,4 +1820,10 @@
     <graphicData><texPath>Apparel/General/WhiteStraplessBlueBowDetachedSleeveDress/WhiteStraplessBlueBowDetachedSleeveDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/WhiteStraplessBlueBowDetachedSleeveDress/WhiteStraplessBlueBowDetachedSleeveDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_TopBase">
+    <defName>Lilly_WhiteFrillJabotBlouse</defName>
+    <label>white frill jabot blouse</label>
+    <graphicData><texPath>Apparel/General/WhiteFrillJabotBlouse/WhiteFrillJabotBlouse</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/WhiteFrillJabotBlouse/WhiteFrillJabotBlouse</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

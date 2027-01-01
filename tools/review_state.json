@@ -777,7 +777,8 @@
   "BlackLongTailBowLaceCollarChoker",
   "BlackLongTailBowRibbonTie",
   "BlackPinkBowChoker",
-  "BlackPinkChevronNecktie"
+  "BlackPinkChevronNecktie",
+  "WhiteFrillJabotBlouse"
  ],
  "failed": [],
  "remake": [
@@ -22550,6 +22551,19 @@
    "text": "측면　잘못　그림",
    "was_failed": false,
    "time": 1798771526.9080281
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFrillJabotBlouse",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFrillJabotBlouse",
+    "docs\\previews\\clothing\\WhiteFrillJabotBlouse.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798772070.6470673
   }
  ],
  "coord_done": [
