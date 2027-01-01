@@ -380,6 +380,10 @@ class Item:
             return self.texdir / f"{self.name}_Thin_{direction}.png"
         return self.texdir / f"{self.name}_{direction}.png"
 
+    def mask_path(self, direction):
+        tex = self.tex_path(direction)
+        return tex.with_name(tex.stem + "m.png")
+
     def preview_path(self):
         return self.root / "docs" / "previews" / self.kind / f"{self.name}.png"
 
@@ -1872,6 +1876,32 @@ def ghost(img, factor=GHOST):
     return with_opacity(img, factor)
 
 
+def rainbow_dye_overlay(cloth, item, direction, transform):
+    """염색 마스크 흰 부위를 흐르는 무지개로 표시 (화면 전용)."""
+    import colorsys, time
+    mask = Image.open(item.mask_path(direction)).convert("L")
+    if transform is not None and transform.changed:
+        mask = transform.apply_to_image(
+            mask.convert("RGBA"),
+            pivot=tilt_pivot(item, direction, mask.size)).convert("L")
+    if mask.size != cloth.size:
+        mask = mask.resize(cloth.size, Image.LANCZOS)
+    w, h = cloth.size
+    phase = time.time() * 0.35
+    rainbow = Image.new("RGBA", (w, h))
+    px = rainbow.load()
+    for x in range(w):
+        hue = (x / max(w, 1) + phase) % 1.0
+        r, g, b = (int(c * 255) for c in colorsys.hsv_to_rgb(hue, 0.85, 1.0))
+        for y in range(h):
+            px[x, y] = (r, g, b, 255)
+    # 마스크 흰 부위만 무지개로 교체, 알파는 원본 유지
+    out = cloth.copy()
+    out.paste(rainbow, (0, 0), mask)
+    out.putalpha(cloth.getchannel("A"))
+    return out
+
+
 class Composer:
     """몸/얼굴 기준 png 고정 + 아이템 텍스처 합성. 프리뷰 규격과 동일 기하."""
     def __init__(self, root):
@@ -1917,6 +1947,9 @@ class Composer:
         if transform is not None and transform.changed:
             cloth = transform.apply_to_image(
                 cloth, pivot=tilt_pivot(item, direction, cloth.size))
+        if show_clip and item.mask_path(direction).exists():
+            cloth = rainbow_dye_overlay(
+                cloth, item, direction, transform)
         if item.kind == "hair":
             cloth = with_opacity(cloth, hair_opacity)
         s = cloth.width
@@ -2468,16 +2501,16 @@ BASE_EXTENSION = {
     "LillyClothes_LegsAccessoryBase": ({"TorsoLower"}, False),
     "LillyClothes_BackAccessoryBase": ({"BackAccessory"}, False),
     "LillyClothes_HaloAccessoryBase": ({"HeadTop"}, False),
+    "LillyClothes_EyeCoverAccessoryBase": ({"Eyes"}, False),
+    "LillyClothes_EarringAccessoryBase": ({"Ears"}, False),
+    "LillyClothes_HeadwearBase": ({"HeadTop"}, False),
+    "LillyClothes_HeadBehindBase": ({"HeadTop"}, True),
 }
 # 베이스 방향별 Behind 기본값 (Apparel_Base.xml과 일치)
 BASE_BEHIND_BY_ROT = {
     "LillyClothes_BackAccessoryBase": {"South": True},
     "LillyClothes_HaloAccessoryBase": {"South": True},
     "LillyClothes_EarringAccessoryBase": {"East": False, "West": False},
-    "LillyClothes_EyeCoverAccessoryBase": ({"Eyes"}, False),
-    "LillyClothes_EarringAccessoryBase": ({"Ears"}, False),
-    "LillyClothes_HeadwearBase": ({"HeadTop"}, False),
-    "LillyClothes_HeadBehindBase": ({"HeadTop"}, True),
 }
 
 
@@ -2525,7 +2558,30 @@ def parse_def_values(block):
     if ext is not None:
         ext_ni = ext.get("Inherit") == "False"
         for li in ext.findall("li"):
-            if "ApparelRenderCoverageExtension" in (li.get("Class") or ""):
+            cls = li.get("Class") or ""
+            if cls == "Lilly.ALM.RenderExtension":
+                areas_text = (li.findtext("areas") or "").strip()
+                if areas_text:
+                    areas = {a.strip() for a in areas_text.split(",")
+                             if a.strip()}
+                behind = (li.findtext("behind") or "").strip().lower() \
+                    == "true"
+                for rot in ROTATIONS:
+                    v = li.findtext(rot.lower() + "Behind")
+                    if v is not None:
+                        behind_by_rot[rot] = v.strip().lower() == "true"
+                    ov = (li.findtext(rot.lower() + "Order") or "").strip()
+                    if ov.lstrip("-").isdigit():
+                        order_by_rot[rot] = int(ov)
+                ro = (li.findtext("renderOrder") or "").strip()
+                if ro.lstrip("-").isdigit():
+                    render_order = int(ro)
+                for rot in ROTATIONS:
+                    vv = li.findtext(rot.lower() + "Visible")
+                    if vv is not None:
+                        visible_by_rot[rot] = \
+                            vv.strip().lower() != "false"
+            if "ApparelRenderCoverageExtension" in cls:
                 areas = {x.text.strip() for x in li.findall("areas/li")
                          if x.text and x.text.strip()}
                 behind = (li.findtext("Behind") or "").strip().lower() \
@@ -2648,54 +2704,30 @@ def build_def_block(defname, values, eff):
             or eff.get("render_order") is not None or order_by_rot
             or visible_by_rot):
         lines.append('    <modExtensions Inherit="False">')
-        lines.append('      <li Class="Lilly.ApparelLayerManager.'
-                     'ApparelRenderCoverageExtension">')
-        lines.append("        <areas>")
-        lines += [f"          <li>{a}</li>" for a in KNOWN_AREAS
-                  if a in eff["areas"]]
-        lines.append("        </areas>")
+        lines.append('      <li Class="Lilly.ALM.RenderExtension" '
+                     'MayRequire="Lilly.ApparelLayerManager">')
+        area_list = [a for a in KNOWN_AREAS if a in eff["areas"]]
+        lines.append(f"        <areas>{','.join(area_list)}</areas>")
         if eff["behind"]:
-            lines.append("        <Behind>true</Behind>")
-        if behind_by_rot:
-            lines.append("        <behindByRotation>")
-            for rot in ROTATIONS:
-                if rot in behind_by_rot:
-                    lines.append("          <li>")
-                    lines.append(f"            <rotation>{rot}</rotation>")
-                    lines.append("            <behind>"
-                                 f"{str(behind_by_rot[rot]).lower()}"
-                                 "</behind>")
-                    lines.append("          </li>")
-            lines.append("        </behindByRotation>")
-        if eff.get("inherit_missing"):
-            lines.append("        <inheritLayerBehindDefaults"
-                         "ForMissingRotations>true"
-                         "</inheritLayerBehindDefaults"
-                         "ForMissingRotations>")
+            lines.append("        <behind>true</behind>")
+        for rot in ROTATIONS:
+            if rot in behind_by_rot:
+                lines.append(f"        <{rot.lower()}Behind>"
+                             f"{str(behind_by_rot[rot]).lower()}"
+                             f"</{rot.lower()}Behind>")
         if eff.get("render_order") is not None:
             lines.append(f"        <renderOrder>"
                          f"{eff['render_order']}</renderOrder>")
-        if order_by_rot:
-            lines.append("        <renderOrderByRotation>")
-            for rot in ROTATIONS:
-                if rot in order_by_rot:
-                    lines.append("          <li>")
-                    lines.append(f"            <rotation>{rot}</rotation>")
-                    lines.append(f"            <order>"
-                                 f"{order_by_rot[rot]}</order>")
-                    lines.append("          </li>")
-            lines.append("        </renderOrderByRotation>")
-        if visible_by_rot:
-            lines.append("        <visibilityByRotation>")
-            for rot in ROTATIONS:
-                if rot in visible_by_rot:
-                    lines.append("          <li>")
-                    lines.append(f"            <rotation>{rot}</rotation>")
-                    lines.append("            <visible>"
-                                 f"{str(visible_by_rot[rot]).lower()}"
-                                 "</visible>")
-                    lines.append("          </li>")
-            lines.append("        </visibilityByRotation>")
+        for rot in ROTATIONS:
+            if rot in order_by_rot:
+                lines.append(f"        <{rot.lower()}Order>"
+                             f"{order_by_rot[rot]}"
+                             f"</{rot.lower()}Order>")
+        for rot in ROTATIONS:
+            if rot in visible_by_rot:
+                lines.append(f"        <{rot.lower()}Visible>"
+                             f"{str(visible_by_rot[rot]).lower()}"
+                             f"</{rot.lower()}Visible>")
         lines.append("      </li>")
         lines.append("    </modExtensions>")
     lines.append("  </ThingDef>")
@@ -3918,9 +3950,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             pass
     header_frame = tk.Frame(win, bg="#22242c")
     header_frame.pack(fill="x", padx=10, pady=(8, 2))
-    header = tk.Label(header_frame, bg="#22242c", fg="#ffffff",
-                      font=("Malgun Gothic", 14, "bold"), anchor="w",
-                      cursor="hand2")
+    header = tk.Entry(header_frame, bg="#22242c", fg="#ffffff",
+                      font=("Malgun Gothic", 14, "bold"),
+                      relief="flat", readonlybackground="#22242c",
+                      insertbackground="#ffffff")
+    header.config(state="readonly")
     header.pack(side="left", fill="x", expand=True)
 
     def copy_item_name(_event=None):
@@ -3938,6 +3972,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             status.config(text=f"이름 복사됨: {item.name}")
         except Exception:
             pass
+    def set_header(text):
+        header.config(state="normal")
+        header.delete(0, "end")
+        header.insert(0, text)
+        header.config(state="readonly")
+
     header.bind("<Button-1>", copy_item_name)
     tk.Button(header_frame, text="미리보기 샘플",
               font=("Malgun Gothic", 10),
@@ -4768,7 +4808,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     def refresh(msg=""):
         item = current()
         if item is None:
-            header.config(text="bak에 판정 대기 항목 없음")
+            set_header("bak에 판정 대기 항목 없음")
             status.config(text=msg, fg=mode_colors["judge"])
             for d in DIRS:
                 adjust_labels[d].config(
@@ -4809,7 +4849,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             header_text = (
                 f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
                 f"({item_kind_label(item)}){failed}")
-        header.config(text=header_text)
+        set_header(header_text)
         load_def_editor(item)
         refresh_layer_counts()
         status.config(
@@ -5074,8 +5114,20 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     search_list.bind("<Escape>", lambda e: (win.focus_force(), "break")[1])
     search_list.bind("<Control-f>", lambda e: (focus_search(), "break")[1])
 
-    def preview_thumb(item, size=352):
-        """프리뷰 썸네일. 프리뷰 파일이 없으면 합성해서 만든다."""
+    def preview_thumb(item, size=352, transforms=None):
+        """프리뷰 썸네일. 편집 중(transforms)이면 현재 상태로 합성."""
+        if transforms is not None:
+            img = composer.compose(
+                item, transforms, hair_visible=state["show_hair"],
+                sample_hair=True,
+                hair_opacity=state["settings"]["hair_opacity"],
+                body_opacity=state["settings"]["body_opacity"],
+                show_clip=True, extras=preview_extras(),
+                current_eff=collect_def_eff()
+                if def_edit_state["item"] == item.name else None
+            ).convert("RGB")
+            return ImageTk.PhotoImage(
+                img.resize((size, size), Image.LANCZOS))
         path = item.preview_path()
         if path.exists():
             img = Image.open(path).convert("RGB")
@@ -5131,7 +5183,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         photos = []
         top = tk.Frame(dlg, bg="#22242c")
         top.pack(fill="x", padx=10, pady=8)
-        cand = preview_thumb(item, 288)
+        cand = preview_thumb(item, 288, transforms or state["transforms"])
         photos.append(cand)
         left = tk.Frame(top, bg="#22242c")
         left.pack(side="left")
@@ -5860,6 +5912,16 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     tt.sy = min(3.0, tt.sy + 0.01)
             refresh(f"{edit_scope_label()} 크기 가로 {t.sx:.0%} x 세로 {t.sy:.0%}")
 
+    def rainbow_tick():
+        try:
+            item = current()
+            if item is not None and any(
+                    item.mask_path(d).exists()
+                    for d in ("south", "north", "east")):
+                refresh()
+        finally:
+            win.after(150, rainbow_tick)
+
     def poll_external_state():
         # 외부에서 큐를 비웠으면 판정 큐를 다시 만든다 (현재 항목 유지)
         # 원본 매핑(original_sources.tsv)이 바뀌었으면 다시 읽는다
@@ -5891,6 +5953,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             pass
         win.after(1000, poll_external_state)
 
+    win.after(150, rainbow_tick)
     win.bind_all("<Key>", on_key)  # 버튼 포커스에도 키 먹게
 
     def _report_callback_exception(exc_type, exc, tb):
@@ -5918,7 +5981,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     # 캔버스/상태줄 클릭 시 본 창으로 포커스 복귀
     canvas.bind("<Button-1>", lambda e: win.focus_force())
     status.bind("<Button-1>", lambda e: win.focus_force())
-    header.bind("<Button-1>", lambda e: win.focus_force())
+    header.bind("<Button-1>", copy_item_name, add="+")
 
     def on_window_focus_in(event):
         # 편집창이 다시 활성화되면 영문키로 전환 (단축키가 한글 모드에

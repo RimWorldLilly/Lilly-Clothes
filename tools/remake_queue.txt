@@ -42,3 +42,8 @@ clothing	BlackWhiteDotStudChoker
 clothing	DarkPurpleStraplessPeplumDetachedSleeveDress
 clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress
 clothing	NavyStraplessBeltPleatedBlueSleeveDress
+clothing	GoldCloverChainNecklace
+clothing	GoldRingPendantNecklace
+clothing	GoldStarPendantNecklace
+clothing	GoldTinyPendantNecklace
+clothing	NavySkullFrillChoker

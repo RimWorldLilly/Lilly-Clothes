@@ -832,7 +832,20 @@
   "BurgundyRabbitScarfOuterCoat",
   "BurgundyVelvetBowWhitePompomRibbonTie",
   "BlackZipperPullChoker",
-  "CreamChunkyCrochetScarf"
+  "CreamChunkyCrochetScarf",
+  "CreamFurDuffleOuterCoat",
+  "CreamSailorOuterCoat",
+  "CreamWoolCapeCoat",
+  "GoldLayeredHeartCrossNecklace",
+  "NavyBigBowRibbonTie",
+  "NavyBowGoldCharmRibbonTie",
+  "NavyDoubleBreastedCoat",
+  "CrystalFlowerChoker",
+  "DoublePearlNecklace",
+  "GoldCrestBrooch",
+  "MauveBowFurCollarRibbonTie",
+  "NavySatinBowRibbonTie",
+  "NavyStripedRibbonBowTie"
  ],
  "failed": [],
  "remake": [
@@ -1030,6 +1043,31 @@
    "name": "NavyStraplessBeltPleatedBlueSleeveDress",
    "kind": "clothing",
    "time": 1798792154.799418
+  },
+  {
+   "name": "GoldCloverChainNecklace",
+   "kind": "clothing",
+   "time": 1798806321.3979409
+  },
+  {
+   "name": "GoldRingPendantNecklace",
+   "kind": "clothing",
+   "time": 1798806367.6783006
+  },
+  {
+   "name": "GoldStarPendantNecklace",
+   "kind": "clothing",
+   "time": 1798806370.7023377
+  },
+  {
+   "name": "GoldTinyPendantNecklace",
+   "kind": "clothing",
+   "time": 1798806372.3984647
+  },
+  {
+   "name": "NavySkullFrillChoker",
+   "kind": "clothing",
+   "time": 1798806517.8964825
   }
  ],
  "instructions": [
@@ -1206,6 +1244,24 @@
    "kind": "clothing",
    "text": "끈 빼고 가방만 안 찌그러지게 다시",
    "time": 1798795520.9822323
+  },
+  {
+   "name": "GreyPlaidBowRibbonTie",
+   "kind": "clothing",
+   "text": "정후면 참조해서 측면 다시",
+   "time": 1798803097.1036317
+  },
+  {
+   "name": "LavenderLongCoat",
+   "kind": "clothing",
+   "text": "외투로 할려면 정면에서 뒤게 안보이게 처리하기",
+   "time": 1798806427.4358132
+  },
+  {
+   "name": "MultiStrandPearlOrnateSilverBroochChoker",
+   "kind": "clothing",
+   "text": "측면 다시",
+   "time": 1798806488.4672594
   }
  ],
  "history": [
@@ -24792,6 +24848,356 @@
    },
    "exception_line_added": true,
    "time": 1798795557.388576
+  },
+  {
+   "action": "pass",
+   "name": "CreamFurDuffleOuterCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurDuffleOuterCoat",
+    "docs\\previews\\clothing\\CreamFurDuffleOuterCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamFurDuffleOuterCoat": [
+      "  <Lilly_CreamFurDuffleOuterCoat.label>크림 퍼 더플 외투</Lilly_CreamFurDuffleOuterCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798802026.1427794
+  },
+  {
+   "action": "pass",
+   "name": "CreamSailorOuterCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamSailorOuterCoat",
+    "docs\\previews\\clothing\\CreamSailorOuterCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamSailorOuterCoat": [
+      "  <Lilly_CreamSailorOuterCoat.label>크림 세일러 외투</Lilly_CreamSailorOuterCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798802980.1534784
+  },
+  {
+   "action": "pass",
+   "name": "CreamWoolCapeCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamWoolCapeCoat",
+    "docs\\previews\\clothing\\CreamWoolCapeCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamWoolCapeCoat": [
+      "<Lilly_CreamWoolCapeCoat.label>크림 울 케이프 코트</Lilly_CreamWoolCapeCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798803010.1956859
+  },
+  {
+   "action": "delete",
+   "name": "DenimShorts",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-203030_DenimShorts",
+   "moved": [
+    "Textures\\Apparel\\General\\DenimShorts",
+    "docs\\previews\\clothing\\DenimShorts.png",
+    "Defs\\Apparel\\General\\Apparel_DenimShorts.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "DenimShorts": [
+      "  <Lilly_DenimShorts.label>데님 쇼츠</Lilly_DenimShorts.label>\n"
+     ]
+    }
+   },
+   "time": 1798803030.3940947
+  },
+  {
+   "action": "pass",
+   "name": "GoldLayeredHeartCrossNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GoldLayeredHeartCrossNecklace",
+    "docs\\previews\\clothing\\GoldLayeredHeartCrossNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "GoldLayeredHeartCrossNecklace": [
+      "  <Lilly_GoldLayeredHeartCrossNecklace.label>금 레이어드 하트 십자가 목걸이</Lilly_GoldLayeredHeartCrossNecklace.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798803061.2007182
+  },
+  {
+   "action": "instruction",
+   "name": "GreyPlaidBowRibbonTie",
+   "kind": "clothing",
+   "text": "정후면 참조해서 측면 다시",
+   "was_failed": false,
+   "time": 1798803097.103633
+  },
+  {
+   "action": "delete",
+   "name": "LavenderHighCollarChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-203140_LavenderHighCollarChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderHighCollarChoker",
+    "docs\\previews\\clothing\\LavenderHighCollarChoker.png",
+    "Defs\\Apparel\\General\\Apparel_LavenderHighCollarChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "LavenderHighCollarChoker": [
+      "  <Lilly_LavenderHighCollarChoker.label>라벤더 하이 칼라 초커</Lilly_LavenderHighCollarChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798803100.9955046
+  },
+  {
+   "action": "pass",
+   "name": "NavyBigBowRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyBigBowRibbonTie",
+    "docs\\previews\\clothing\\NavyBigBowRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyBigBowRibbonTie": [
+      "  <Lilly_NavyBigBowRibbonTie.label>네이비 큰 리본 타이</Lilly_NavyBigBowRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798803257.8481705
+  },
+  {
+   "action": "pass",
+   "name": "NavyBowGoldCharmRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyBowGoldCharmRibbonTie",
+    "docs\\previews\\clothing\\NavyBowGoldCharmRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyBowGoldCharmRibbonTie": [
+      "  <Lilly_NavyBowGoldCharmRibbonTie.label>네이비 리본 금 참 리본 타이</Lilly_NavyBowGoldCharmRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798804275.7487032
+  },
+  {
+   "action": "pass",
+   "name": "NavyDoubleBreastedCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyDoubleBreastedCoat",
+    "docs\\previews\\clothing\\NavyDoubleBreastedCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyDoubleBreastedCoat": [
+      "<Lilly_NavyDoubleBreastedCoat.label>네이비 더블버튼 코트</Lilly_NavyDoubleBreastedCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798804304.2707791
+  },
+  {
+   "action": "pass",
+   "name": "CrystalFlowerChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\CrystalFlowerChoker",
+    "docs\\previews\\clothing\\CrystalFlowerChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CrystalFlowerChoker": [
+      "  <Lilly_CrystalFlowerChoker.label>크리스털 꽃 초커</Lilly_CrystalFlowerChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798806274.2806218
+  },
+  {
+   "action": "pass",
+   "name": "DoublePearlNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\DoublePearlNecklace",
+    "docs\\previews\\clothing\\DoublePearlNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "DoublePearlNecklace": [
+      "  <Lilly_DoublePearlNecklace.label>두 줄 진주 목걸이</Lilly_DoublePearlNecklace.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798806314.1789815
+  },
+  {
+   "action": "remake",
+   "name": "GoldCloverChainNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798806321.3979423
+  },
+  {
+   "action": "pass",
+   "name": "GoldCrestBrooch",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\GoldCrestBrooch",
+    "docs\\previews\\clothing\\GoldCrestBrooch.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "GoldCrestBrooch": [
+      "  <Lilly_GoldCrestBrooch.label>금 문장 브로치</Lilly_GoldCrestBrooch.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798806360.7154264
+  },
+  {
+   "action": "remake",
+   "name": "GoldRingPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798806367.6783023
+  },
+  {
+   "action": "remake",
+   "name": "GoldStarPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798806370.7023382
+  },
+  {
+   "action": "remake",
+   "name": "GoldTinyPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798806372.3984659
+  },
+  {
+   "action": "instruction",
+   "name": "LavenderLongCoat",
+   "kind": "clothing",
+   "text": "외투로 할려면 정면에서 뒤게 안보이게 처리하기",
+   "was_failed": false,
+   "time": 1798806427.4358141
+  },
+  {
+   "action": "pass",
+   "name": "MauveBowFurCollarRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\MauveBowFurCollarRibbonTie",
+    "docs\\previews\\clothing\\MauveBowFurCollarRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "MauveBowFurCollarRibbonTie": [
+      "  <Lilly_MauveBowFurCollarRibbonTie.label>모브 리본 퍼 칼라 리본 타이</Lilly_MauveBowFurCollarRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798806479.1458442
+  },
+  {
+   "action": "instruction",
+   "name": "MultiStrandPearlOrnateSilverBroochChoker",
+   "kind": "clothing",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798806488.467261
+  },
+  {
+   "action": "pass",
+   "name": "NavySatinBowRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavySatinBowRibbonTie",
+    "docs\\previews\\clothing\\NavySatinBowRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavySatinBowRibbonTie": [
+      "  <Lilly_NavySatinBowRibbonTie.label>네이비 새틴 리본 타이</Lilly_NavySatinBowRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798806510.0313454
+  },
+  {
+   "action": "remake",
+   "name": "NavySkullFrillChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798806517.8964837
+  },
+  {
+   "action": "pass",
+   "name": "NavyStripedRibbonBowTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyStripedRibbonBowTie",
+    "docs\\previews\\clothing\\NavyStripedRibbonBowTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyStripedRibbonBowTie": [
+      "  <Lilly_NavyStripedRibbonBowTie.label>남색 줄무늬 리본 타이</Lilly_NavyStripedRibbonBowTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798806547.3019536
   }
  ],
  "coord_done": [
