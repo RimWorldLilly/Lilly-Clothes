@@ -50,10 +50,7 @@ internal static class PawnRenderNodeWorkerBodyPatch
             for (int layerIndex = 0; layerIndex < layers.Count; layerIndex++)
             {
                 ApparelLayerDef layer = layers[layerIndex];
-                if (layer != ApparelLayerDefOf.Overhead
-                    && layer != ApparelLayerDefOf.EyeCover
-                    && !string.Equals(layer?.defName,
-                        "LillyClothes_Layer_Overhead", StringComparison.Ordinal))
+                if (!DynamicPawnRenderNodeSetupApparelOverheadPatch.IsHeadLayer(layer))
                 {
                     __result = false;
                     return;

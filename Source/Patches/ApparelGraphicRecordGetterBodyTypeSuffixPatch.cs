@@ -9,8 +9,6 @@ namespace Lilly.Clothes.Patches;
 [HarmonyPatch(typeof(ApparelGraphicRecordGetter), nameof(ApparelGraphicRecordGetter.TryGetGraphicApparel))]
 internal static class ApparelGraphicRecordGetterBodyTypeSuffixPatch
 {
-    private const string TargetLayerDefName = "LillyClothes_Layer_Overhead";
-
     [HarmonyPrefix]
     private static bool Prefix(
         Apparel apparel,
@@ -19,11 +17,13 @@ internal static class ApparelGraphicRecordGetterBodyTypeSuffixPatch
         ref ApparelGraphicRecord rec,
         ref bool __result)
     {
-        // Keep the vanilla method for every other apparel layer.
-        if (!string.Equals(
-                apparel?.def?.apparel?.LastLayer?.defName,
-                TargetLayerDefName,
-                StringComparison.Ordinal))
+        // Keep the vanilla method for vanilla Overhead/EyeCover and every non-head layer.
+        // Only custom layers ending in Overhead/EyeCover need the base path without "_<BodyType>".
+        ApparelLayerDef lastLayer = apparel?.def?.apparel?.LastLayer;
+        if (lastLayer == null
+            || lastLayer == ApparelLayerDefOf.Overhead
+            || lastLayer == ApparelLayerDefOf.EyeCover
+            || !DynamicPawnRenderNodeSetupApparelOverheadPatch.IsCustomHeadLayerName(lastLayer.defName))
         {
             return true;
         }

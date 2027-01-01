@@ -523,12 +523,10 @@ internal static class LillyClothesApparelSettingsApplier
 
     private static ThingCategoryDef GetLillySubcategory(ThingDef def)
     {
-        // 모자·머리 장식(Overhead / LillyClothes_Layer_Overhead), 안경·마스크·귀걸이(EyeCover),
+        // 모자·머리 장식(*Overhead), 안경·마스크·귀걸이(*EyeCover),
         // 옷 장식품(Layer_Belt)은 악세사리, 그 외(Outer/Top/Bottom)는 의류.
         bool accessory = def.apparel?.layers != null && def.apparel.layers.Any(layer =>
-            layer != null && (layer.defName == "Overhead"
-                || layer.defName == "LillyClothes_Layer_Overhead"
-                || layer.defName == "EyeCover"
+            layer != null && (Lilly.Clothes.Patches.DynamicPawnRenderNodeSetupApparelOverheadPatch.IsHeadLayer(layer)
                 || layer.defName == "LillyClothes_Layer_Belt"));
         return DefDatabase<ThingCategoryDef>.GetNamedSilentFail(accessory
             ? "LillyClothes_PresetCategory_Accessory"
