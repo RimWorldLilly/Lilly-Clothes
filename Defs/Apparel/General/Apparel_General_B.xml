@@ -477,111 +477,75 @@
       <wornGraphicPath>Apparel/General/BeigeKnitVestPolkaDotBowPlaidSkirtUniform/BeigeKnitVestPolkaDotBowPlaidSkirtUniform</wornGraphicPath>
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBeadedStatementNecklace</defName>
     <label>black beaded statement necklace</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData>
+<graphicData>
       <texPath>Apparel/General/BlackBeadedStatementNecklace/BlackBeadedStatementNecklace</texPath>
     </graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackBeadedStatementNecklace/BlackBeadedStatementNecklace</wornGraphicPath>
-      <layers Inherit="False">
-        <li>LillyClothes_Layer_Belt</li>
-      </layers>
-      <bodyPartGroups Inherit="False">
-        <li>Neck</li>
-      </bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBeadRosePendantChoker</defName>
     <label>black bead rose pendant choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData>
+<graphicData>
       <texPath>Apparel/General/BlackBeadRosePendantChoker/BlackBeadRosePendantChoker</texPath>
     </graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackBeadRosePendantChoker/BlackBeadRosePendantChoker</wornGraphicPath>
-      <layers Inherit="False">
-        <li>LillyClothes_Layer_Belt</li>
-      </layers>
-      <bodyPartGroups Inherit="False">
-        <li>Neck</li>
-      </bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBellPendantChoker</defName>
     <label>black bell pendant choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackBellPendantChoker/BlackBellPendantChoker</texPath></graphicData>
+<graphicData><texPath>Apparel/General/BlackBellPendantChoker/BlackBellPendantChoker</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackBellPendantChoker/BlackBellPendantChoker</wornGraphicPath>
-      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
-      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBowChoker</defName>
     <label>black bow choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackBowChoker/BlackBowChoker</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackBowChoker/BlackBowChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackBowChoker/BlackBowChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackBowChoker/BlackBowChoker</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBowTieBlueGemChoker</defName>
     <label>black bow tie blue gem choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackBowTieBlueGemChoker/BlackBowTieBlueGemChoker</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackBowTieBlueGemChoker/BlackBowTieBlueGemChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackBowTieBlueGemChoker/BlackBowTieBlueGemChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackBowTieBlueGemChoker/BlackBowTieBlueGemChoker</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackCatPendantChoker</defName>
     <label>black cat pendant choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData>
+<graphicData>
       <texPath>Apparel/General/BlackCatPendantChoker/BlackCatPendantChoker</texPath>
     </graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackCatPendantChoker/BlackCatPendantChoker</wornGraphicPath>
-      <layers Inherit="False">
-        <li>LillyClothes_Layer_Belt</li>
-      </layers>
-      <bodyPartGroups Inherit="False">
-        <li>Neck</li>
-      </bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackChokerBlueGemPendant</defName>
     <label>black choker blue gem pendant</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackChokerBlueGemPendant/BlackChokerBlueGemPendant</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackChokerBlueGemPendant/BlackChokerBlueGemPendant</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackChokerBlueGemPendant/BlackChokerBlueGemPendant</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackChokerBlueGemPendant/BlackChokerBlueGemPendant</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackChokerWhiteBow</defName>
     <label>black choker white bow</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackChokerWhiteBow/BlackChokerWhiteBow</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackChokerWhiteBow/BlackChokerWhiteBow</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackChokerWhiteBow/BlackChokerWhiteBow</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackChokerWhiteBow/BlackChokerWhiteBow</wornGraphicPath></apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackStraplessTealGradientShawlDress</defName>
@@ -677,98 +641,70 @@
     <graphicData><texPath>Apparel/General/AquaGradientIdolDress/AquaGradientIdolDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/AquaGradientIdolDress/AquaGradientIdolDress</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBowGoldBroochRibbonTie</defName>
     <label>black bow gold brooch ribbon tie</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackBowGoldBroochRibbonTie/BlackBowGoldBroochRibbonTie</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackBowGoldBroochRibbonTie/BlackBowGoldBroochRibbonTie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackBowGoldBroochRibbonTie/BlackBowGoldBroochRibbonTie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackBowGoldBroochRibbonTie/BlackBowGoldBroochRibbonTie</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBuckleChoker</defName>
     <label>black buckle choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackBuckleChoker/BlackBuckleChoker</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackBuckleChoker/BlackBuckleChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackBuckleChoker/BlackBuckleChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackBuckleChoker/BlackBuckleChoker</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackChokerRoundPendantNecklace</defName>
     <label>black choker round pendant necklace</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackChokerRoundPendantNecklace/BlackChokerRoundPendantNecklace</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackChokerRoundPendantNecklace/BlackChokerRoundPendantNecklace</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackChokerRoundPendantNecklace/BlackChokerRoundPendantNecklace</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackChokerRoundPendantNecklace/BlackChokerRoundPendantNecklace</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackGoldPendantChoker</defName>
     <label>black gold pendant choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackGoldPendantChoker/BlackGoldPendantChoker</texPath></graphicData>
+<graphicData><texPath>Apparel/General/BlackGoldPendantChoker/BlackGoldPendantChoker</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackGoldPendantChoker/BlackGoldPendantChoker</wornGraphicPath>
-      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
-      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BeigeStripedNecktie</defName>
     <label>beige striped necktie</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BeigeStripedNecktie/BeigeStripedNecktie</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BeigeStripedNecktie/BeigeStripedNecktie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BeigeStripedNecktie/BeigeStripedNecktie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BeigeStripedNecktie/BeigeStripedNecktie</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackLaceChoker</defName>
     <label>black lace choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData>
+<graphicData>
       <texPath>Apparel/General/BlackLaceChoker/BlackLaceChoker</texPath>
     </graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackLaceChoker/BlackLaceChoker</wornGraphicPath>
-      <layers Inherit="False">
-        <li>LillyClothes_Layer_Belt</li>
-      </layers>
-      <bodyPartGroups Inherit="False">
-        <li>Neck</li>
-      </bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackMetalChainCollar</defName>
     <label>black metal chain collar</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackMetalChainCollar/BlackMetalChainCollar</texPath></graphicData>
+<graphicData><texPath>Apparel/General/BlackMetalChainCollar/BlackMetalChainCollar</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackMetalChainCollar/BlackMetalChainCollar</wornGraphicPath>
-      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
-      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackPinkBowChoker</defName>
     <label>black pink bow choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackPinkBowChoker/BlackPinkBowChoker</texPath></graphicData>
+<graphicData><texPath>Apparel/General/BlackPinkBowChoker/BlackPinkBowChoker</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackPinkBowChoker/BlackPinkBowChoker</wornGraphicPath>
-      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
-      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
 </Defs>
