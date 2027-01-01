@@ -22,7 +22,7 @@ Lilly-Clothes는 의상 콘텐츠 측면에서 LillyDress 모드에 의존하지
 - 현대 여성 의상 추가가 핵심 범위입니다.
 - 아이템 Def와 그래픽은 XML 및 이미지 텍스처로 구성하고, 기본 몸체 렌더링 숨김은 `Source/Patches/PawnRenderNodeWorkerBodyPatch.cs`에서 기본 몸체 렌더 노드에만 적용합니다. RimWorld 1.7의 `PawnRenderNodeWorker_Apparel_Body`는 `PawnRenderNodeWorker_Body`를 상속하므로, Apparel 노드를 제외하지 않으면 몸체뿐 아니라 착용 의상 그래픽까지 숨겨집니다. 패치에서 `PawnRenderNode_Apparel`을 제외해 의상 렌더링을 유지합니다. C# 프로젝트는 .NET SDK 10을 대상으로 하며 루트 `Build.bat`과 GitHub Actions 빌드를 사용합니다.
 - 의상 PNG 한 장의 가로·세로 크기는 각각 최대 192px(192×192px)입니다. 방향별 파일도 각각 이 제한을 지킵니다.
-- 일반 의상은 자체 ApparelLayerDef를 사용합니다. Lilly-Clothes 소유 모자와 머리 장식품은 `LillyClothes_Layer_Overhead`(drawOrder 401)를 기본 사용합니다. 전용 Harmony 패치가 원본 `wornGraphicPath`를 직접 사용하므로 체형 접미사(`_Thin` 등)를 붙이지 않고 모든 체형에서 같은 방향별 텍스처를 재사용합니다. 바닐라 `Overhead`는 변경하지 않으며 다른 모드의 기존 장비 동작도 유지합니다.
+- 일반 의상은 자체 ApparelLayerDef를 사용합니다. Lilly-Clothes 소유 모자와 머리 장식품은 `LillyClothes_Layer_Overhead`(drawOrder 401)를 기본 사용합니다. 전용 Harmony Prefix는 Lilly Apparel Layer Manager API가 머리 부착으로 분류한 커스텀 마지막 레이어에 한해 원본 `wornGraphicPath`를 직접 사용하므로 체형 접미사(`_Thin` 등)를 붙이지 않고 모든 체형에서 같은 방향별 텍스처를 재사용합니다. 바닐라 `Overhead`는 변경하지 않으며 다른 모드의 기존 장비 동작도 유지합니다.
 - 모든 장비는 `LillyClothes_EquipmentBase`의 공통 설정을 상속합니다. 일반 의류는 `LillyClothes_ClothingBase` 또는 상의·하의 베이스를, 머리 장식은 `LillyClothes_HeadwearBase`를, 목 장식은 `LillyClothes_NeckAccessoryBase`를 사용합니다. 두 악세사리 베이스는 `LillyClothes_AccessoryBase`를 통해 악세사리 카테고리를 공유합니다.
 - 초기 일반 의상은 Female 체형만 제작합니다. 모자·헤드기어 등 머리 장식품은 성별·체형 변형 없이 방향별 그래픽만 제작합니다.
 - 새 모드의 PackageId는 Lilly.Clothes이며, 별도의 LillyDress 모드 설치나 런타임 참조를 요구하지 않습니다.
