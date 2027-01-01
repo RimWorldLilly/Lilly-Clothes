@@ -340,17 +340,14 @@
     <graphicData><texPath>Apparel/General/BlackBlazerGreyCardiganBurgundyBowPlaidSkirtUniform/BlackBlazerGreyCardiganBurgundyBowPlaidSkirtUniform</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackBlazerGreyCardiganBurgundyBowPlaidSkirtUniform/BlackBlazerGreyCardiganBurgundyBowPlaidSkirtUniform</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackBowPearlHeartBroochChoker</defName>
     <label>black bow pearl heart brooch choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackBowPearlHeartBroochChoker/BlackBowPearlHeartBroochChoker</texPath></graphicData>
+<graphicData><texPath>Apparel/General/BlackBowPearlHeartBroochChoker/BlackBowPearlHeartBroochChoker</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackBowPearlHeartBroochChoker/BlackBowPearlHeartBroochChoker</wornGraphicPath>
-      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
-      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
@@ -527,17 +524,14 @@
       <wornGraphicPath>Apparel/General/BlackBearBlueEyeHairpin/BlackBearBlueEyeHairpin</wornGraphicPath>
     </apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackChokerPurpleGemPendant</defName>
     <label>black choker purple gem pendant</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackChokerPurpleGemPendant/BlackChokerPurpleGemPendant</texPath></graphicData>
+<graphicData><texPath>Apparel/General/BlackChokerPurpleGemPendant/BlackChokerPurpleGemPendant</texPath></graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackChokerPurpleGemPendant/BlackChokerPurpleGemPendant</wornGraphicPath>
-      <layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers>
-      <bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
@@ -546,14 +540,11 @@
     <graphicData><texPath>Apparel/General/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress/BlackColdShoulderWhiteLaceSleeveSideLaceUpDress</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackGiantBowCrossPendantRibbonTie</defName>
     <label>black giant bow cross pendant ribbon tie</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackGiantBowCrossPendantRibbonTie/BlackGiantBowCrossPendantRibbonTie</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackGiantBowCrossPendantRibbonTie/BlackGiantBowCrossPendantRibbonTie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackGiantBowCrossPendantRibbonTie/BlackGiantBowCrossPendantRibbonTie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackGiantBowCrossPendantRibbonTie/BlackGiantBowCrossPendantRibbonTie</wornGraphicPath></apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
     <defName>Lilly_BlackKimonoSleeveMaidDress</defName>
@@ -593,23 +584,16 @@
     <graphicData><texPath>Apparel/General/BlackOffShoulderBowCableKnitPleatedSkirtSet/BlackOffShoulderBowCableKnitPleatedSkirtSet</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderBowCableKnitPleatedSkirtSet/BlackOffShoulderBowCableKnitPleatedSkirtSet</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackLaceChainChoker</defName>
     <label>black lace chain choker</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData>
+<graphicData>
       <texPath>Apparel/General/BlackLaceChainChoker/BlackLaceChainChoker</texPath>
     </graphicData>
     <apparel>
       <wornGraphicPath>Apparel/General/BlackLaceChainChoker/BlackLaceChainChoker</wornGraphicPath>
-      <layers Inherit="False">
-        <li>LillyClothes_Layer_Belt</li>
-      </layers>
-      <bodyPartGroups Inherit="False">
-        <li>Neck</li>
-      </bodyPartGroups>
+      
+      
     </apparel>
   </ThingDef>
   <ThingDef ParentName="LillyClothes_ClothingBase">
@@ -618,13 +602,10 @@
     <graphicData><texPath>Apparel/General/BlackOffShoulderRedBowWhiteFrillDress/BlackOffShoulderRedBowWhiteFrillDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderRedBowWhiteFrillDress/BlackOffShoulderRedBowWhiteFrillDress</wornGraphicPath></apparel>
   </ThingDef>
-  <ThingDef ParentName="LillyClothes_ClothingBase">
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
     <defName>Lilly_BlackLongTailBowRibbonTie</defName>
     <label>black long tail bow ribbon tie</label>
-    <thingCategories Inherit="False">
-      <li>LillyClothes_PresetCategory_Accessory</li>
-    </thingCategories>
-    <graphicData><texPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</texPath></graphicData>
-    <apparel><wornGraphicPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+<graphicData><texPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</wornGraphicPath></apparel>
   </ThingDef>
 </Defs>
