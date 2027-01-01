@@ -1,4 +1,4 @@
-v0.243.158
+v0.243.165
 
 [통합/렌더링] 커스텀 *_Overhead / *_EyeCover 머리 부착 레이어의 실제 분류와 렌더 노드 연결을 필수 의존성 Lilly Apparel Layer Manager로 이관. Clothes의 몸체 숨김 판정은 Manager 공개 ApparelLayerRenderUtility API를 사용하며 Framework의 기본 몸체 숨김 동작은 별도 기능으로 유지.
 [코드 공통화] 커스텀 ApparelLayerDef 등록을 Framework EquipmentApparelLayerManager로 위임하고, 프리셋 drawOrder 적용은 Framework EquipmentApparelLayerDrawOrderExtension을 사용. 기존 ModSettings 및 레거시 Extension 타입은 호환을 위해 유지.
