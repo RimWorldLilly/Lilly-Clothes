@@ -608,4 +608,16 @@
 <graphicData><texPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackBowGoldBroochHeadband</defName>
+    <label>black bow gold brooch headband</label>
+    <graphicData><texPath>Apparel/General/BlackBowGoldBroochHeadband/BlackBowGoldBroochHeadband</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackBowGoldBroochHeadband/BlackBowGoldBroochHeadband</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackCatEarWhiteFrillMaidHeaddress</defName>
+    <label>black cat ear white frill maid headdress</label>
+    <graphicData><texPath>Apparel/General/BlackCatEarWhiteFrillMaidHeaddress/BlackCatEarWhiteFrillMaidHeaddress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackCatEarWhiteFrillMaidHeaddress/BlackCatEarWhiteFrillMaidHeaddress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

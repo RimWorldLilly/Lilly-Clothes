@@ -3,3 +3,5 @@
 #   py -3 tools\review_tool.py --clear-instruction <이름>
 # 형식: 종류<TAB>이름<TAB>지시
 clothing	BlackRedBowChoker	측면　잘못　그림
+headwear	AquaWhiteFlowerBowHat	모자는　작고　악세사리가　큰　디자인이야，　측후면　다시
+headwear	AquaWhiteLilyMiniHat	후면　다시．　각도가　안들어갔어

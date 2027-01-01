@@ -778,7 +778,10 @@
   "BlackLongTailBowRibbonTie",
   "BlackPinkBowChoker",
   "BlackPinkChevronNecktie",
-  "WhiteFrillJabotBlouse"
+  "WhiteFrillJabotBlouse",
+  "BlackRibbonBowGoldBroochChoker",
+  "BlackBowGoldBroochHeadband",
+  "BlackCatEarWhiteFrillMaidHeaddress"
  ],
  "failed": [],
  "remake": [
@@ -839,6 +842,18 @@
    "kind": "clothing",
    "text": "측면　잘못　그림",
    "time": 1798771526.9080267
+  },
+  {
+   "name": "AquaWhiteFlowerBowHat",
+   "kind": "headwear",
+   "text": "모자는　작고　악세사리가　큰　디자인이야，　측후면　다시",
+   "time": 1798773479.9563544
+  },
+  {
+   "name": "AquaWhiteLilyMiniHat",
+   "kind": "headwear",
+   "text": "후면　다시．　각도가　안들어갔어",
+   "time": 1798773493.5140672
   }
  ],
  "history": [
@@ -22564,6 +22579,79 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798772070.6470673
+  },
+  {
+   "action": "pass",
+   "name": "BlackRibbonBowGoldBroochChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRibbonBowGoldBroochChoker",
+    "docs\\previews\\clothing\\BlackRibbonBowGoldBroochChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRibbonBowGoldBroochChoker": [
+      "  <Lilly_BlackRibbonBowGoldBroochChoker.label>검정 리본 금 브로치 초커</Lilly_BlackRibbonBowGoldBroochChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798773438.860011
+  },
+  {
+   "action": "instruction",
+   "name": "AquaWhiteFlowerBowHat",
+   "kind": "headwear",
+   "text": "모자는　작고　악세사리가　큰　디자인이야，　측후면　다시",
+   "was_failed": false,
+   "time": 1798773479.9563558
+  },
+  {
+   "action": "instruction",
+   "name": "AquaWhiteLilyMiniHat",
+   "kind": "headwear",
+   "text": "후면　다시．　각도가　안들어갔어",
+   "was_failed": false,
+   "time": 1798773493.514069
+  },
+  {
+   "action": "pass",
+   "name": "BlackBowGoldBroochHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBowGoldBroochHeadband",
+    "docs\\previews\\headwear\\BlackBowGoldBroochHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackBowGoldBroochHeadband": [
+      "  <Lilly_BlackBowGoldBroochHeadband.label>검정 리본 금 브로치 헤드밴드</Lilly_BlackBowGoldBroochHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798773577.8882043
+  },
+  {
+   "action": "pass",
+   "name": "BlackCatEarWhiteFrillMaidHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackCatEarWhiteFrillMaidHeaddress",
+    "docs\\previews\\headwear\\BlackCatEarWhiteFrillMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackCatEarWhiteFrillMaidHeaddress": [
+      "  <Lilly_BlackCatEarWhiteFrillMaidHeaddress.label>검정 고양이귀 흰 프릴 메이드 헤드드레스</Lilly_BlackCatEarWhiteFrillMaidHeaddress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798773619.6594548
   }
  ],
  "coord_done": [

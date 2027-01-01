@@ -811,4 +811,13 @@
 <graphicData><texPath>Apparel/General/BlackPinkChevronNecktie/BlackPinkChevronNecktie</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackPinkChevronNecktie/BlackPinkChevronNecktie</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackRibbonBowGoldBroochChoker</defName>
+    <label>black ribbon bow gold brooch choker</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackRibbonBowGoldBroochChoker/BlackRibbonBowGoldBroochChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackRibbonBowGoldBroochChoker/BlackRibbonBowGoldBroochChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
 </Defs>

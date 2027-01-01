@@ -38,6 +38,16 @@ Languages)에 넣으면 큐에 자동으로 들어온다. bak에는 About.xml을
            옷 위에, 모자는 샘플 헤어 위에 그려서 보여준다. 헤어 항목
            판정 때는 후보 헤어 자체를 숨겼다 보여준다. 샘플 헤어는
            화면 합성에만 쓰고 저장되는 프리뷰에는 넣지 않는다.
+  Ctrl+F   이름으로 다시 편집: 왼쪽 위 입력칸에 영문 항목명(예:
+           OffShoulderMaidHeaddress)이나 한국어명(예: 오프숄더 메이드
+           헤드드레스, 일부만/초성만도 가능)을 입력하고 Enter를 누르면, 판정
+           큐에 없는 본 폴더 통과 항목이나 bak의 다시 만들기/지시 대기
+           항목도 바로 열어 편집한다. 일부만 입력하면 후보 목록이 뜨고,
+           더블클릭이나 Enter로 고른다. 같은 이름이 본/bak 둘 다 있으면
+           목록에서 어느 쪽인지 골라야 한다. 다시 편집 중 W는 그 자리에
+           반영하고 머무르며, S는 반영 후 판정 큐로 돌아가고(본 폴더
+           항목은 이동/개수 변경 없음, bak 항목은 통과 처리), ESC는
+           반영 없이 판정 큐로 돌아간다.
   O        설정창: 유사도 해시 크기, 검사 거리값(기준 이내 비율),
            헤어 투명도와 바디 투명도를 각각 바꿔
            tools/review_settings.json 에 저장한다. 다음 실행 때도
@@ -357,6 +367,8 @@ class Item:
         self.kind = kind            # clothing | headwear | hair
         self.texdir = Path(texdir)  # 방향 텍스처가 든 폴더
         self.root = Path(root)      # 지금 들어 있는 폴더 (본 폴더 또는 bak)
+        self.ko_label = ""          # 한국어명 (이름 검색용, all_items에서 채움)
+        self.en_label = ""          # 영어 라벨 (이름 검색용)
 
     def tex_path(self, direction):
         if self.kind == "clothing":
@@ -390,6 +402,106 @@ def discover_items(root):
     order = {"clothing": 0, "headwear": 1, "hair": 2}
     items.sort(key=lambda it: (order[it.kind], it.name.lower()))
     return items
+
+
+def normalize_item_query(text):
+    """이름 검색용 정규화: 경로/확장자/방향 접미사/공백을 떼고
+    영숫자·한글·초성만 남긴다.
+
+    OffShoulderMaidHeaddress, offshouldermaidheaddress_south.png,
+    LillyClothes_OffShoulderMaidHeaddress, 오프숄더 메이드 헤드드레스,
+    오프숄더메이드 같은 입력이 모두 같은 항목을 찾게 한다.
+    """
+    text = str(text or "").strip().strip("\"'")
+    text = text.replace("\\", "/").rsplit("/", 1)[-1]
+    text = re.sub(r"\.(png|jpe?g|webp|gif|bmp|xml)$", "", text,
+                  flags=re.I)
+    text = re.sub(r"_(Thin_)?(south|north|east|west|icon)$", "", text,
+                  flags=re.I)
+    return re.sub(r"[^0-9a-z가-힣ㄱ-ㅎ]+", "", text.lower())
+
+
+_CHOSEONG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+
+
+def choseong_of(text):
+    """한글 문자열의 초성만 뽑는다 (오프숄더 -> ㅇㅍㅅㄷ). 초성 검색용."""
+    out = []
+    for ch in str(text or ""):
+        code = ord(ch) - 0xAC00
+        if 0 <= code < 11172:
+            out.append(_CHOSEONG[code // 588])
+    return "".join(out)
+
+
+def load_item_labels(root):
+    """DefInjected 라벨 {항목명: {"ko": 한국어명, "en": 영어명}}.
+
+    한국어명은 Languages/Korean/DefInjected, 영어명은 English 쪽
+    <Lilly_항목명.label>...</...> 줄에서 읽는다. 접두사
+    LillyClothes_/Lilly_를 벗긴 이름과 원래 이름 둘 다 키로 둔다.
+    """
+    labels = {}
+    for lang, key in (("Korean", "ko"), ("English", "en")):
+        folder = Path(root) / "Languages" / lang / "DefInjected"
+        if not folder.is_dir():
+            continue
+        for xml in sorted(folder.rglob("*.xml")):
+            try:
+                text = xml.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            for m in re.finditer(
+                    r"<([A-Za-z0-9_]+)\.label>([^<]+)</\1\.label>", text):
+                name, label = m.group(1), m.group(2).strip()
+                if not label:
+                    continue
+                aliases, stripped = [name], name
+                while stripped.startswith(("LillyClothes_", "Lilly_")):
+                    stripped = stripped.split("_", 1)[1]
+                    aliases.append(stripped)
+                for alias in aliases:
+                    labels.setdefault(alias, {})[key] = label
+    return labels
+
+
+def rank_item_matches(candidates, query):
+    """[(항목, 위치)] 후보를 이름 일치 정도로 정렬해 돌려준다.
+
+    영문 항목명, 한국어명(ko_label), 영어 라벨(en_label) 모두로 찾고,
+    초성만 입력하면 한국어명 초성으로 찾는다.
+    위치는 "본" 또는 "bak". 반환: [(순위, 항목, 위치), ...]
+    순위 0 완전 일치, 1 정규화 일치, 2 앞부분 일치, 3 부분/초성 일치.
+    같은 이름이 본/bak 둘 다 있으면 둘 다 남긴다 (고르는 쪽 몫).
+    """
+    raw = str(query or "").strip()
+    norm = normalize_item_query(raw)
+    if not norm:
+        return []
+    choseong_query = all(ch in _CHOSEONG for ch in norm)
+    ranked = []
+    for item, where in candidates:
+        names = [item.name,
+                 getattr(item, "ko_label", "") or "",
+                 getattr(item, "en_label", "") or ""]
+        norms = [normalize_item_query(n) for n in names if n]
+        if raw in names:
+            rank = 0
+        elif norm in norms:
+            rank = 1
+        elif any(n.startswith(norm) for n in norms):
+            rank = 2
+        elif any(norm in n for n in norms):
+            rank = 3
+        elif choseong_query and norm in choseong_of(names[1]):
+            rank = 3
+        else:
+            continue
+        ranked.append((rank, item, where))
+    where_order = {"본": 0, "bak": 1}
+    ranked.sort(key=lambda r: (r[0], where_order.get(r[2], 2),
+                               r[1].name.lower()))
+    return ranked
 
 
 def read_exception_names(path):
@@ -713,6 +825,45 @@ class ReviewCore:
                 if it.name not in passed and it.name not in remake
                 and it.name not in instructed]
 
+    def all_items(self):
+        """이름 검색용 전체 항목 [(항목, "본"|"bak"), ...].
+
+        판정 큐(bak 미판정)만이 아니라 본 폴더 통과 항목과 bak의
+        다시 만들기/지시 대기 항목까지 전부 포함한다.
+        한국어명/영어 라벨도 함께 채워 한국어명으로 찾을 수 있게 한다.
+        """
+        result = []
+        for root, where in ((self.root, "본"), (self.staging, "bak")):
+            labels = load_item_labels(root)
+            for item in discover_items(root):
+                entry = labels.get(item.name, {})
+                item.ko_label = entry.get("ko", "")
+                item.en_label = entry.get("en", "")
+                result.append((item, where))
+        return result
+
+    def find_items(self, query):
+        """이름으로 항목 찾기. [(순위, 항목, 위치), ...] (rank_item_matches)."""
+        return rank_item_matches(self.all_items(), query)
+
+    def item_status_label(self, item, where, remake=None,
+                          instructed=None, passed=None):
+        """검색 후보/헤더용 위치·상태 표시 (본, bak·큐, bak·다시 만들기 등).
+
+        후보 목록처럼 여러 개를 표시할 때는 집합을 한 번만 구해 넘긴다
+        (passed_names는 예외 파일을 읽으므로 항목마다 부르면 느리다).
+        """
+        if where == "본":
+            return "본"
+        if item.name in (self.remake_names() if remake is None else remake):
+            return "bak·다시 만들기 대기"
+        if item.name in (self.instruction_names()
+                         if instructed is None else instructed):
+            return "bak·지시 대기"
+        if item.name in (self.passed_names() if passed is None else passed):
+            return "bak·통과 기록"
+        return "bak·큐"
+
     def exception_file(self, item):
         if item.kind == "hair":
             return self.tools / "hair_size_exceptions.txt"
@@ -861,7 +1012,12 @@ class ReviewCore:
                 if "DefInjected" in xml.parts]
 
     def extract_injected(self, root, names):
-        """DefInjected에서 names 항목 줄을 빼내 {상대경로:{이름:[줄]}} 반환."""
+        """DefInjected에서 names 항목 줄을 빼내 {상대경로:{이름:[줄]}} 반환.
+
+        실제 라벨 키는 <Lilly_항목명.label>처럼 접두사가 붙어 있어,
+        LillyClothes_/Lilly_ 접두사를 벗긴 이름으로도 맞춘다. 안 그러면
+        항목이 본<->bak로 옮겨갈 때 한국어명이 따라가지 않는다.
+        """
         root = Path(root)
         data = {}
         for xml in self._injected_files(root):
@@ -870,8 +1026,17 @@ class ReviewCore:
             kept, taken = [], {}
             for line in lines:
                 m = re.match(r"\s*<([A-Za-z0-9_]+)\.[^>]+>", line)
-                if m and m.group(1) in names:
-                    taken.setdefault(m.group(1), []).append(line)
+                matched = None
+                if m:
+                    key = m.group(1)
+                    aliases, stripped = [key], key
+                    while stripped.startswith(("LillyClothes_", "Lilly_")):
+                        stripped = stripped.split("_", 1)[1]
+                        aliases.append(stripped)
+                    matched = next((a for a in aliases if a in names),
+                                   None)
+                if matched:
+                    taken.setdefault(matched, []).append(line)
                 else:
                     kept.append(line)
             if taken:
@@ -986,18 +1151,76 @@ class ReviewCore:
              "time": time.time()})
         self.save_state()
 
+    def return_main_to_bak(self, item):
+        """본 폴더 항목을 bak로 되돌린다 (다시 만들기/지시 대기용).
+
+        텍스처/Def/프리뷰/번역을 옮기고 About 개수, 통과 기록, 검사
+        예외 줄까지 함께 되돌린다. Z 복원에 쓸 정보를 돌려준다.
+        bak 항목이면 아무것도 하지 않고 None.
+        """
+        if Path(item.root).resolve() != self.root.resolve():
+            return None
+        # 이동 충돌이면 여기서 예외가 나고 다른 상태는 아직 안 바뀐다
+        moved = self.move_item(item, self.staging)
+        injected = self.extract_injected(self.root, {item.name})
+        self.insert_injected(self.staging, injected)
+        self._adjust_about_count(item.kind, -1)
+        was_passed = item.name in self.state["passed"]
+        if was_passed:
+            self.state["passed"].remove(item.name)
+        exception_lines = self._remove_exception_lines(item)
+        return {"from_main": True, "moved": moved,
+                "injected": injected, "was_passed": was_passed,
+                "exception_lines": exception_lines}
+
+    def _restore_returned_to_main(self, entry):
+        """return_main_to_bak으로 bak에 간 항목을 본 폴더로 되돌린다 (Z)."""
+        name, kind = entry["name"], entry["kind"]
+        item = next((it for it in discover_items(self.staging)
+                     if it.name == name), None)
+        if item is not None:
+            try:
+                self.move_item(item, self.root)
+            except FileExistsError:
+                item = None
+            else:
+                injected = self.extract_injected(self.staging, {name})
+                self.insert_injected(self.root, injected)
+                self._adjust_about_count(kind, +1)
+        if entry.get("was_passed") and name not in self.state["passed"]:
+            self.state["passed"].append(name)
+        lines = entry.get("exception_lines") or []
+        if lines:
+            path = self.exception_file(Item(name, kind, self.root,
+                                            self.root))
+            text = path.read_text(encoding="utf-8") if path.exists() else ""
+            add = [ln for ln in lines if ln.strip() not in text]
+            if add:
+                if text and not text.endswith("\n"):
+                    text += "\n"
+                path.write_text(
+                    text + "".join(ln if ln.endswith("\n") else ln + "\n"
+                                   for ln in add), encoding="utf-8")
+
     # -- R 다시 만들기 (bak에 그대로, remake_queue.txt에 기록, 큐에서 제외)
-    def mark_remake(self, item):
+    #    본 폴더 항목이면 먼저 bak로 되돌리고 기록한다.
+    def mark_remake(self, item, return_info=None):
         was_failed = item.name in self.state["failed"]
         if was_failed:
             self.state["failed"].remove(item.name)
         if item.name not in self.remake_names():
             self.state["remake"].append(
                 {"name": item.name, "kind": item.kind, "time": time.time()})
-        self.state["history"].append(
-            {"action": "remake", "name": item.name, "kind": item.kind,
-             "was_failed": was_failed, "time": time.time()})
+        entry = {"action": "remake", "name": item.name, "kind": item.kind,
+                 "was_failed": was_failed, "time": time.time()}
+        if return_info:
+            entry.update(return_info)
+        self.state["history"].append(entry)
         self.save_state()
+
+    def mark_remake_anywhere(self, item):
+        """bak/본 어느 쪽 항목이든 다시 만들기 대기로 보낸다."""
+        self.mark_remake(item, self.return_main_to_bak(item))
 
     def clear_remake(self, names):
         """다시 만들기 완료 후 판정 큐로 되돌린다. 지운 이름 목록 반환."""
@@ -1011,19 +1234,26 @@ class ReviewCore:
 
     # -- Q 지시 입력 중 바로 처리 못 한 것 (bak에 그대로,
     #    instruction_queue.txt에 기록, 처리 전까지 큐에서 제외)
-    def mark_instruction(self, item, text):
+    def mark_instruction(self, item, text, return_info=None):
         was_failed = item.name in self.state["failed"]
         if was_failed:
             self.state["failed"].remove(item.name)
         entry = {"name": item.name, "kind": item.kind,
                  "text": text.strip(), "time": time.time()}
         self.state["instructions"].append(entry)
-        self.state["history"].append(
-            {"action": "instruction", "name": item.name,
-             "kind": item.kind, "text": entry["text"],
-             "was_failed": was_failed, "time": time.time()})
+        history = {"action": "instruction", "name": item.name,
+                   "kind": item.kind, "text": entry["text"],
+                   "was_failed": was_failed, "time": time.time()}
+        if return_info:
+            history.update(return_info)
+        self.state["history"].append(history)
         self.save_state()
         return entry
+
+    def mark_instruction_anywhere(self, item, text):
+        """bak/본 어느 쪽 항목이든 지시 대기로 보낸다 (본이면 bak로)."""
+        return self.mark_instruction(item, text,
+                                     self.return_main_to_bak(item))
 
     def record_instruction_edit(self, item, text, changed, backup_dir):
         self.state["history"].append(
@@ -1268,6 +1498,8 @@ class ReviewCore:
             if entry.get("was_failed") and \
                     name not in self.state["failed"]:
                 self.state["failed"].append(name)
+            if entry.get("from_main"):
+                self._restore_returned_to_main(entry)
         elif entry["action"] == "instruction":
             # 같은 이름의 지시가 여럿이면 마지막 것만 되돌린다
             for i in range(len(self.state["instructions"]) - 1, -1, -1):
@@ -1279,6 +1511,8 @@ class ReviewCore:
             if entry.get("was_failed") and \
                     name not in self.state["failed"]:
                 self.state["failed"].append(name)
+            if entry.get("from_main"):
+                self._restore_returned_to_main(entry)
         elif entry["action"] == "instruction_edit":
             item = next((it for it in discover_items(self.staging)
                          if it.name == name), None)
@@ -2938,6 +3172,62 @@ def switch_input_mode(win, korean=False, focus=True):
         pass
 
 
+# 두벌식 자판에서 각 영문 키가 내는 자모. IME가 한글 모드인 채로
+# 단축키를 누르면 keysym/char가 자모로 들어와 S/W/Q 등이 안 먹으므로,
+# 자모를 원래 키로 되돌린다.
+_JAMO_TO_KEY = {
+    "ㅂ": "q", "ㅈ": "w", "ㄷ": "e", "ㄱ": "r", "ㅅ": "t", "ㅛ": "y",
+    "ㅕ": "u", "ㅑ": "i", "ㅐ": "o", "ㅔ": "p", "ㅁ": "a", "ㄴ": "s",
+    "ㅇ": "d", "ㄹ": "f", "ㅎ": "g", "ㅗ": "h", "ㅓ": "j", "ㅏ": "k",
+    "ㅣ": "l", "ㅋ": "z", "ㅌ": "x", "ㅊ": "c", "ㅍ": "v", "ㅠ": "b",
+    "ㅜ": "n", "ㅡ": "m",
+    "ㅃ": "q", "ㅉ": "w", "ㄸ": "e", "ㄲ": "r", "ㅆ": "t", "ㅒ": "o",
+    "ㅖ": "p",
+}
+
+
+def normalize_shortcut_key(keysym, char="", keycode=None):
+    """단축키 판정용 키 이름. 한글 모드 자모와 Windows 가상키 코드도
+    원래 영문 키로 되돌린다 (지시 입력 후 IME가 한글로 남아 있어도
+    단축키가 먹게)."""
+    key = str(keysym or "").lower()
+    if len(key) == 1 and "a" <= key <= "z":
+        return key
+    if char in _JAMO_TO_KEY:
+        return _JAMO_TO_KEY[char]
+    if key in _JAMO_TO_KEY:
+        return _JAMO_TO_KEY[key]
+    if keycode is not None and 65 <= keycode <= 90:   # Windows VK_A~VK_Z
+        return chr(keycode + 32)
+    return key
+
+
+def restore_main_focus(win):
+    """모달 입력창이 닫힌 뒤 본 창 활성화/포커스를 되찾고 영문 모드로.
+
+    focus_force만으로는 Windows에서 본 창이 활성화되지 않아 다른
+    창으로 갔다 와야 단축키가 먹는 경우가 있어 SetForegroundWindow까지
+    같이 건다.
+    """
+    try:
+        win.lift()
+    except Exception:
+        pass
+    try:
+        import ctypes
+        if hasattr(ctypes, "windll"):
+            user32 = ctypes.windll.user32
+            hwnd = win.winfo_id()
+            root = user32.GetAncestor(hwnd, 2) or hwnd   # GA_ROOT
+            user32.SetForegroundWindow(root)
+            user32.BringWindowToTop(root)
+    except Exception:
+        pass
+    win.focus_force()
+    win.focus_set()
+    switch_to_english_input(win)
+
+
 def switch_to_english_input(win):
     switch_input_mode(win, korean=False)
 
@@ -2989,6 +3279,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
              "instruction_dialog": False,
              "show_hair": True,   # E로 샘플 헤어 표시/숨김
              "coord": None,       # 좌표 보정 모드 {cands, index}
+             "direct": None,      # 이름 입력으로 연 항목 (큐 밖 가능)
              "layer_filter": None,  # 레이어 필터 (None=전체)
              "all_dirs": False,  # ` 키: 3방향 동시 편집
              "settings": settings}
@@ -3070,6 +3361,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             messagebox.showinfo("좌표 보정", "보정 대상이 없습니다.")
             return
         state["coord"] = {"cands": cands, "index": 0}
+        state["direct"] = None
         load_coord()
 
     def mark_coord_done(name):
@@ -3079,6 +3371,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             core.save_state()
 
     def coord_next(msg=""):
+        invalidate_search_cache()
         state["coord"]["index"] += 1
         load_coord()
         if msg and state.get("coord"):
@@ -3124,6 +3417,29 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     # 레이어별 개수: 누르면 그 레이어 항목부터 편집하도록 큐를 재배열
     layer_frame = tk.Frame(left_frame, bg="#22242c")
     layer_frame.pack(side="left", anchor="n", padx=(0, 8))
+    # 이름으로 다시 편집: 본 폴더 통과 항목/bak 대기 항목도 이름 입력으로 연다
+    tk.Label(layer_frame, text="이름으로 다시 편집 (Ctrl+F)",
+             bg="#22242c", fg="#ffffff",
+             font=("Malgun Gothic", 11, "bold"), anchor="w").pack(fill="x")
+    search_var = tk.StringVar()
+    search_entry = tk.Entry(layer_frame, textvariable=search_var, width=30,
+                            font=("Malgun Gothic", 10))
+    search_entry.pack(fill="x", pady=(2, 2))
+    search_button = tk.Button(
+        layer_frame, text="입력한 항목 열기 (Enter)", anchor="w",
+        font=("Malgun Gothic", 10),
+        command=lambda: open_search_result())
+    search_button.pack(fill="x", pady=1)
+    search_list = tk.Listbox(layer_frame, width=30, height=6,
+                             font=("Malgun Gothic", 9),
+                             bg="#2c2f3a", fg="#cfd3dc",
+                             selectbackground="#3d5a80",
+                             selectforeground="#ffffff",
+                             activestyle="none", exportselection=False)
+    search_list.pack(fill="x", pady=(2, 8))
+    search_matches = []        # [(항목, 위치), ...] 목록 표시 순서
+    search_shown_query = [None]  # 후보를 보여준 입력값 (Enter 재입력 판정)
+    all_items_cache = [None]   # 이름 검색용 전체 항목 (쓸 때만 읽음)
     tk.Label(layer_frame, text="레이어별", bg="#22242c", fg="#ffffff",
              font=("Malgun Gothic", 11, "bold"), anchor="w").pack(fill="x")
     layer_buttons = {}
@@ -3288,7 +3604,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
-        ("common", "[공통] 1/2/3 정/후/측면 선택 · E 샘플 헤어 표시/숨김 · "
+        ("common", "[공통] Ctrl+F 이름으로 다시 편집(영문/한국어명, 본/bak 전체) · "
+                   "1/2/3 정/후/측면 선택 · E 샘플 헤어 표시/숨김 · "
                    "R 다시 만들기 · Q 지시 입력(처리 후 다음) · "
                    "O 설정(해시 크기/검사 거리/헤어·바디 투명도)"),
     ]
@@ -3351,7 +3668,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             cands = state["coord"]["cands"]
             idx = state["coord"]["index"]
             return cands[idx][0] if idx < len(cands) else None
+        if state.get("direct") is not None:
+            return state["direct"]
         return queue[state["index"]] if queue else None
+
+    def is_main_item(item):
+        return item is not None and \
+            Path(item.root).resolve() == Path(root).resolve()
 
     def refresh_layer_counts():
         counts = {}
@@ -3376,6 +3699,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             queue.sort(key=lambda it: 0 if item_layer_key(it) == key else 1)
         state["index"] = 0
         state["coord"] = None
+        state["direct"] = None
         reset_transforms()
         label = dict(LAYER_FILTERS)[key]
         refresh(f"레이어 필터: {label}부터 편집")
@@ -3411,6 +3735,16 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 f"{len(state['coord']['cands'])}  {item.name}  "
                 f"({item_kind_label(item)}){failed}  "
                 f"W 적용(머무름) · S 적용+다음 · N 건너뛰기 · R 다시 만들기 · Delete 삭제 · ESC 종료")
+        elif state.get("direct") is not None:
+            where = "본" if is_main_item(item) else "bak"
+            status_label = core.item_status_label(item, where)
+            finish = ("S 반영+큐 복귀" if where == "본"
+                      else "S 반영+통과")
+            ko = f" · {item.ko_label}" if getattr(item, "ko_label", "") else ""
+            header_text = (
+                f"[다시 편집·{status_label}]  {item.name}{ko}  "
+                f"({item_kind_label(item)}){failed}  "
+                f"W 반영(머무름) · {finish} · ESC 큐 복귀")
         else:
             header_text = (
                 f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
@@ -3471,13 +3805,194 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         state["all_dirs"] = False
 
     def advance(msg=""):
+        # 이름 입력으로 연 항목은 큐 항목이 아니므로 큐를 건드리지 않고
+        # 다시 편집만 끝내고 원래 큐 자리로 돌아간다
+        if state.get("direct") is not None:
+            state["direct"] = None
+            invalidate_search_cache()
+            reset_transforms()
+            refresh(msg)
+            return
         # 판정된 항목은 큐에서 빼고 같은 자리(다음 항목)를 보여준다
         if queue:
             queue.pop(state["index"])
             if state["index"] >= len(queue):
                 state["index"] = max(0, len(queue) - 1)
+        invalidate_search_cache()
         reset_transforms()
         refresh(msg)
+
+    # ---- 이름으로 다시 편집 (본 폴더 통과 항목/bak 대기 항목 포함)
+    def invalidate_search_cache():
+        # 항목이 이동/삭제됐으니 후보 목록을 비우고 다음 검색 때 다시 읽는다
+        all_items_cache[0] = None
+        search_matches[:] = []
+        search_list.delete(0, "end")
+
+    def update_search_candidates(*_args, preserve_selection=False):
+        query = search_var.get()
+        if all_items_cache[0] is None:
+            if not query.strip():
+                search_matches[:] = []
+                search_list.delete(0, "end")
+                return
+            all_items_cache[0] = core.all_items()
+        ranked = rank_item_matches(all_items_cache[0], query)[:50]
+        search_matches[:] = [(item, where) for _rank, item, where in ranked]
+        prev = search_list.curselection()
+        search_list.delete(0, "end")
+        remake = core.remake_names()
+        instructed = core.instruction_names()
+        passed = core.passed_names()
+        korean_query = any("\uac00" <= ch <= "\ud7a3" or ch in _CHOSEONG
+                           for ch in query)
+        for item, where in search_matches:
+            label = core.item_status_label(
+                item, where, remake=remake, instructed=instructed,
+                passed=passed)
+            if item.ko_label and korean_query:
+                text = f"[{label}] {item.ko_label} ({item.name})"
+            elif item.ko_label:
+                text = f"[{label}] {item.name} · {item.ko_label}"
+            else:
+                text = f"[{label}] {item.name}"
+            search_list.insert("end", text)
+        if search_matches:
+            idx = prev[0] if preserve_selection and prev \
+                and prev[0] < len(search_matches) else 0
+            search_list.selection_clear(0, "end")
+            search_list.selection_set(idx)
+            search_list.activate(idx)
+            search_list.see(idx)
+
+    def focus_search():
+        search_entry.focus_force()
+        search_entry.selection_range(0, "end")
+        search_entry.icursor("end")
+        # 영문명/한국어명 둘 다 입력할 수 있게 IME 모드는 건드리지 않는다
+        if all_items_cache[0] is None and search_var.get().strip():
+            update_search_candidates()
+
+    def confirm_discard_transforms(destination, same_name=None):
+        if not any(t.changed for t in state["transforms"].values()):
+            return True
+        cur = current()
+        if cur is not None and same_name and cur.name == same_name:
+            return True
+        return messagebox.askokcancel(
+            "반영 안 한 편집값",
+            f"{cur.name if cur else ''} 편집값이 아직 반영(W)되지 "
+            f"않았습니다.\n{destination} 이동하면 편집값은 버려집니다.\n"
+            "이동할까요?", parent=win)
+
+    def open_found_item(item, where):
+        """찾은 항목을 편집 화면에 연다. 큐에 있으면 그 자리로, 없으면
+        다시 편집(direct)으로 연다."""
+        if not confirm_discard_transforms(f"{item.name}으로",
+                                          same_name=item.name):
+            focus_search()
+            return False
+        state["coord"] = None
+        queue_names = [it.name for it in queue]
+        if where == "bak" and item.name in queue_names:
+            state["direct"] = None
+            state["index"] = queue_names.index(item.name)
+            ko = f" · {item.ko_label}" if item.ko_label else ""
+            msg = f"큐에서 열음: {item.name}{ko} [bak·큐]"
+        else:
+            state["direct"] = item
+            label = core.item_status_label(item, where)
+            ko = f" · {item.ko_label}" if item.ko_label else ""
+            msg = (f"다시 편집: {item.name}{ko} [{label}] · "
+                   "W 반영(머무름) · "
+                   + ("S 반영 후 큐 복귀 · " if where == "본"
+                      else "S 반영+통과 · ")
+                   + "ESC 큐 복귀")
+        reset_transforms()
+        refresh(msg)
+        win.focus_force()
+        win.focus_set()
+        switch_to_english_input(win)
+        return True
+
+    def open_search_result(chosen=None):
+        """입력칸 이름으로 항목을 찾아 연다.
+
+        정확히 하나면 바로 열고, 후보가 여럿이면 목록을 보여준 뒤
+        Enter를 다시 누르거나 더블클릭하면 선택한 후보를 연다.
+        """
+        # 열 때는 최신 폴더 상태로 다시 찾는다 (방금 통과/제작된 항목 포함)
+        all_items_cache[0] = core.all_items()
+        if chosen is not None:
+            item, where = chosen
+            # 목록이 낡았을 수 있으니 같은 이름/위치로 다시 확인한다
+            fresh = [(it, w) for it, w in all_items_cache[0]
+                     if it.name == item.name and w == where]
+            if not fresh:
+                update_search_candidates()
+                refresh(f"항목이 이동/삭제됨: {item.name} [{where}]")
+                focus_search()
+                return
+            open_found_item(fresh[0][0], fresh[0][1])
+            return
+        query = search_var.get().strip()
+        if not query:
+            focus_search()
+            return
+        ranked = rank_item_matches(all_items_cache[0], query)
+        update_search_candidates(preserve_selection=True)
+        if not ranked:
+            search_shown_query[0] = None
+            refresh(f"이름으로 찾은 항목 없음: {query} "
+                    "(본 폴더와 bak 전체에서 검색)")
+            focus_search()
+            return
+        exact = [r for r in ranked if r[0] <= 1]
+        if len(exact) == 1:
+            search_shown_query[0] = None
+            open_found_item(exact[0][1], exact[0][2])
+            return
+        if len(ranked) == 1:
+            search_shown_query[0] = None
+            open_found_item(ranked[0][1], ranked[0][2])
+            return
+        # 후보 여럿: 처음 Enter는 목록 제시, 같은 입력으로 다시 Enter면 선택 열기
+        selection = search_list.curselection()
+        if search_shown_query[0] == query and selection:
+            idx = selection[0]
+            if idx < len(search_matches):
+                search_shown_query[0] = None
+                open_found_item(*search_matches[idx])
+                return
+        search_shown_query[0] = query
+        if exact:
+            msg = (f"같은 이름이 {len(exact)}곳에 있음: {query} · "
+                   "목록에서 본/bak를 골라 더블클릭하거나 Enter")
+        else:
+            msg = (f"후보 {len(ranked)}개: {query} · "
+                   "목록에서 골라 더블클릭하거나 Enter")
+        refresh(msg)
+        focus_search()
+
+    def on_search_list_open(_event=None):
+        selection = search_list.curselection()
+        if selection and selection[0] < len(search_matches):
+            search_shown_query[0] = None
+            open_search_result(chosen=search_matches[selection[0]])
+        return "break"
+
+    search_var.trace_add("write", update_search_candidates)
+    search_entry.bind("<Return>", lambda e: (open_search_result(), "break")[1])
+    search_entry.bind("<KP_Enter>", lambda e: (open_search_result(), "break")[1])
+    search_entry.bind("<Down>", lambda e: (search_list.focus_force(),
+                                           "break")[1])
+    search_entry.bind("<Escape>", lambda e: (win.focus_force(), "break")[1])
+    search_entry.bind("<Control-f>", lambda e: (focus_search(), "break")[1])
+    search_list.bind("<Double-Button-1>", on_search_list_open)
+    search_list.bind("<Return>", on_search_list_open)
+    search_list.bind("<KP_Enter>", on_search_list_open)
+    search_list.bind("<Escape>", lambda e: (win.focus_force(), "break")[1])
+    search_list.bind("<Control-f>", lambda e: (focus_search(), "break")[1])
 
     def preview_thumb(item, size=352):
         """프리뷰 썸네일. 프리뷰 파일이 없으면 합성해서 만든다."""
@@ -3696,7 +4211,17 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 win.focus_force()
                 refresh("입력 잠금 해제 (ESC)")
             return    # 모달 창이 떠 있는 동안 본 창 키는 무시
-        key = event.keysym.lower()
+        # 이름 입력칸/후보 목록에 포커스가 있으면 단축키로 가로채지 않는다
+        # (입력 중 s/w/q 같은 글자가 판정/편집 키로 먹으면 안 된다)
+        if str(getattr(event, "widget", "")) in (
+                str(search_entry), str(search_list)):
+            return
+        key = normalize_shortcut_key(
+            event.keysym, getattr(event, "char", ""),
+            getattr(event, "keycode", None))
+        if key == "f" and (event.state & 0x0004):   # Ctrl+F 이름 검색
+            focus_search()
+            return "break"
         _kc0 = getattr(event, "keycode", None)
         if getattr(event, "char", "") in ("+", "=") or key in (
                 "plus", "equal", "kp_add") or _kc0 in (187, 107):
@@ -3760,15 +4285,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 coord_next(f"건너뜀: {item.name}")
             elif key == "r":
                 try:
-                    if not item.root.name.endswith(" bak"):
-                        core.move_item(item, core.staging)
-                        injected = core.extract_injected(
-                            core.root, {item.name})
-                        core.insert_injected(core.staging, injected)
-                        core._adjust_about_count(item.kind, -1)
-                        if item.name in core.state["passed"]:
-                            core.state["passed"].remove(item.name)
-                    core.mark_remake(item)
+                    # 본 폴더 항목은 bak로 되돌리며 통과 기록/예외까지 정리
+                    core.mark_remake_anywhere(item)
                 except Exception as exc:
                     refresh(f"다시 만들기 실패: {exc}")
                     return
@@ -3839,9 +4357,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else:
                     advance(msg)
 
-            # 지시 입력창이 뜨면 한글 모드로, 닫히면 영문으로 되돌린다
+            # 지시 입력창이 뜨면 한글 모드로, 닫히면 영문으로 되돌린다.
+            # 짧게 입력하고 빨리 닫으면 늦은 타이머가 닫힌 뒤에 발동해
+            # IME를 다시 한글로 바꿔 단축키가 안 먹으므로, 창이 아직
+            # 떠 있을 때만 전환한다.
             for _delay in (150, 400, 900):
-                win.after(_delay, lambda: switch_to_korean_input(win))
+                win.after(_delay, lambda: state.get("instruction_dialog")
+                          and switch_to_korean_input(win))
             state["instruction_dialog"] = True
             try:
                 text = simpledialog.askstring(
@@ -3854,9 +4376,19 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     parent=win)
             finally:
                 state["instruction_dialog"] = False
-            switch_to_english_input(win)
-            win.focus_force()
-            win.focus_set()
+            def _restore_after_q():
+                if state.get("instruction_dialog"):
+                    return
+                try:
+                    focused = win.focus_get()
+                except Exception:
+                    focused = None
+                if focused in (search_entry, search_list):
+                    return   # 이름 입력 중이면 포커스를 뺏지 않는다
+                restore_main_focus(win)
+            _restore_after_q()
+            for _delay in (60, 180):
+                win.after(_delay, _restore_after_q)
             if not text or not text.strip():
                 refresh("지시 취소")
                 return
@@ -3864,7 +4396,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 text, selected_dir=state["dir"],
                 editing=state["mode"] != "judge")
             if parsed is None:
-                core.mark_instruction(item, text)
+                try:
+                    # 본 폴더 항목이면 bak로 되돌리고 지시 대기에 넣는다
+                    core.mark_instruction_anywhere(item, text)
+                except FileExistsError as e:
+                    refresh(f"지시 기록 실패: {e}")
+                    return
                 next_after_q(f"{item.name} 지시 기록: {text.strip()} "
                         f"(tools/instruction_queue.txt, 총 "
                         f"{len(core.state['instructions'])}개)")
@@ -3885,6 +4422,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     item, text, changed, backup_dir)
                 next_after_q(f"{item.name} 지시 처리: {summary} "
                         f"(반영: {', '.join(DIR_LABEL[d] for d in changed)})")
+            elif action == "pass" and is_main_item(item):
+                # 이미 본 폴더에 있는 항목: 반영만 하고 큐로 돌아간다
+                changed = apply_edits(core, composer, item,
+                                      state["transforms"])
+                next_after_q(f"{item.name} 지시 처리: 본 폴더 그대로 반영"
+                        f"({', '.join(DIR_LABEL[d] for d in changed) if changed else '변경 없음'})")
             elif action == "pass":
                 choice = confirm_similar(item, state["transforms"])
                 if choice == "delete":
@@ -3914,7 +4457,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else:
                     refresh("삭제 취소")
             elif action == "remake":
-                core.mark_remake(item)
+                try:
+                    core.mark_remake_anywhere(item)
+                except FileExistsError as e:
+                    refresh(f"다시 만들기 실패: {e}")
+                    return
                 next_after_q(f"{item.name} 지시 처리: 다시 만들기 대기 "
                         f"(총 {len(core.state['remake'])}개)")
             elif action == "fail":
@@ -3931,6 +4478,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 refresh("첫 보정 대상")
             return
         if not state.get("coord") and key in ("next", "prior"):
+            if state.get("direct") is not None:
+                refresh("다시 편집 중: ESC로 큐에 돌아간 뒤 이동")
+                return
             if key == "next" and state["index"] < len(queue) - 1:
                 state["index"] += 1
                 reset_transforms()
@@ -3945,7 +4495,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             if name is None:
                 refresh("복원할 판정 없음")
                 return
+            state["direct"] = None
             queue[:] = core.queue()
+            invalidate_search_cache()
             names = [it.name for it in queue]
             state["index"] = names.index(name) if name in names else 0
             reset_transforms()
@@ -3954,7 +4506,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         if item is None:
             return
         if key == "r":
-            core.mark_remake(item)
+            try:
+                # 본 폴더 항목이면 bak로 되돌리고 다시 만들기 대기로
+                core.mark_remake_anywhere(item)
+            except FileExistsError as e:
+                refresh(f"다시 만들기 실패: {e}")
+                return
             advance(f"{item.name} 다시 만들기 대기 "
                     f"(tools/remake_queue.txt, 총 "
                     f"{len(core.state['remake'])}개)")
@@ -3978,7 +4535,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh(f"{edit_scope_label()} 크기 {t.sx:.0%} x {t.sy:.0%}")
             return
         if state["mode"] == "judge":
-            if key == "s":
+            if key == "s" and is_main_item(item):
+                # 이미 본 폴더에 있는 항목: 이동/개수 변경 없이 큐 복귀
+                advance(f"{item.name} 본 폴더 그대로 · 큐 복귀")
+            elif key == "s":
                 choice = confirm_similar(item)
                 if choice == "delete":
                     core.delete_item(item)
@@ -3995,7 +4555,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 advance(f"{item.name} 통과 - 본 폴더로 이동")
             elif key == "delete":
                 targets = core.delete_targets(item)
-                listing = "\n".join(str(p.relative_to(core.staging))
+                listing = "\n".join(str(p.relative_to(item.root))
                                     for p in targets)
                 if messagebox.askokcancel(
                         "삭제 확인",
@@ -4011,6 +4571,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 core.mark_fail(item)
                 state["mode"] = "move"
                 refresh("실패 - 편집 모드")
+            elif key in ("n", "p") and state.get("direct") is not None:
+                refresh("다시 편집 중: ESC로 큐에 돌아간 뒤 이동")
             elif key in ("n", "next") and state["index"] < len(queue) - 1:  # PgDn=next
                 state["index"] += 1
                 reset_transforms()
@@ -4043,7 +4605,15 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 tt.sy = max(0.1, min(3.0, tt.sy + delta))
             refresh(f"{edit_scope_label()} 크기 {t.sx:.0%} x {t.sy:.0%}")
             return
-        if key == "s":
+        if key == "s" and is_main_item(item):
+            # 이름 입력으로 연 본 폴더 항목: 그 자리에 반영하고 큐 복귀.
+            # 통과 이동/유사 비교/About 개수 변경은 하지 않는다.
+            changed = apply_edits(core, composer, item,
+                                  state["transforms"])
+            advance(f"{item.name} 편집 반영"
+                    f"({', '.join(DIR_LABEL[d] for d in changed) if changed else '변경 없음'})"
+                    " · 본 폴더 그대로 · 큐 복귀")
+        elif key == "s":
             # 편집 반영(W) 후 바로 통과(S): bak -> 본 폴더 이동, 다음 항목
             # 유사 비교는 편집값을 적용한 모습으로, 파일 반영 전에 한다.
             # 보류하면 편집값과 모드를 그대로 유지한다.
@@ -4139,8 +4709,21 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     tt.dy += 1
             refresh()
         elif key == "escape":
-            state["mode"] = "move"
-            refresh()
+            if state["mode"] == "size":
+                state["mode"] = "move"
+                refresh("이동 모드")
+            elif state.get("direct") is not None:
+                # 다시 편집 종료: 반영 안 한 편집값이 있으면 먼저 묻는다
+                if confirm_discard_transforms("판정 큐로"):
+                    name = item.name
+                    state["direct"] = None
+                    reset_transforms()
+                    refresh(f"{name} 다시 편집 종료 · 큐 복귀")
+                else:
+                    refresh("다시 편집 계속 (W 반영 · S 반영+큐 복귀)")
+            else:
+                state["mode"] = "move"
+                refresh()
         elif key == "x":
             # X는 사이즈 조정 모드 토글: 이동 <-> 사이즈 조정
             state["mode"] = "move" if state["mode"] == "size" else "size"
@@ -4187,9 +4770,16 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             if reload_original_sources_if_changed():
                 refresh_original(current())
             if core.reload_state_if_changed():
+                queue[:] = core.queue()
+                invalidate_search_cache()
+                if state.get("direct") is not None:
+                    # 다시 편집 중인 항목은 그대로 두고 큐만 갱신한다
+                    state["index"] = min(state["index"],
+                                         max(len(queue) - 1, 0))
+                    win.after(1000, poll_external_state)
+                    return
                 cur = current()
                 cur_name = cur.name if cur else None
-                queue[:] = core.queue()
                 if cur_name:
                     names = [it.name for it in queue]
                     state["index"] = (names.index(cur_name)
@@ -4309,6 +4899,9 @@ def main():
     parser.add_argument("--check-similar", metavar="이름",
                         help="그 항목과 비슷한 본 폴더 기존 항목 목록 출력 "
                              "(해시 캐시도 갱신)")
+    parser.add_argument("--find-item", metavar="이름",
+                        help="이름으로 항목 찾기 (본 폴더+bak 전체, "
+                             "부분 일치 포함). GUI 이름 입력과 같은 검색")
     args = parser.parse_args()
     root = Path(args.root).resolve() if args.root else \
         Path(__file__).resolve().parent.parent
@@ -4382,6 +4975,16 @@ def main():
             and not 0 <= args.similar_threshold <= 1:
         print("--similar-threshold는 0~1 사이여야 합니다")
         return 1
+    if args.find_item:
+        core = ReviewCore(root)
+        ranked = core.find_items(args.find_item)
+        for _rank, item, where in ranked:
+            print(f"[{core.item_status_label(item, where)}]\t"
+                  f"{item.kind}\t{item.name}\t{item.ko_label}\t"
+                  f"{item.texdir}")
+        print(f"{args.find_item} 검색 결과 {len(ranked)}개 "
+              "(본 폴더+bak 전체)")
+        return 0 if ranked else 1
     if args.check_similar:
         core = ReviewCore(root)
         item = next((it for it in core.items
