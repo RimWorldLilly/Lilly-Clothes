@@ -814,7 +814,14 @@
   "BlackBatWings",
   "NavyStarBackRibbon",
   "BlackRibbonTieChoker",
-  "BlueFurCollarDuffleOuterCoat"
+  "BlueFurCollarDuffleOuterCoat",
+  "NavyBlazerBowTieLongSkirtSheerTrainUniform",
+  "WhiteBlueTrimStraplessDress",
+  "WhiteHalterRuffleCollarBlouseDenimShortsSet",
+  "WhiteRoseBowCamisolePinkSkirtSet",
+  "GreenGemDropEarrings",
+  "OrangeAviatorSunglasses",
+  "PinkRoundSunglasses"
  ],
  "failed": [],
  "remake": [
@@ -997,6 +1004,21 @@
    "name": "BlackWhiteDotStudChoker",
    "kind": "clothing",
    "time": 1798787472.1483786
+  },
+  {
+   "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
+   "kind": "clothing",
+   "time": 1798792001.8937445
+  },
+  {
+   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
+   "kind": "clothing",
+   "time": 1798792153.6076164
+  },
+  {
+   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
+   "kind": "clothing",
+   "time": 1798792154.799418
   }
  ],
  "instructions": [
@@ -1131,6 +1153,30 @@
    "kind": "clothing",
    "text": "측면 이상함",
    "time": 1798787488.1601846
+  },
+  {
+   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "측면 다시",
+   "time": 1798792025.3141487
+  },
+  {
+   "name": "WhiteOneShoulderBowSatinGown",
+   "kind": "clothing",
+   "text": "본체랑 뒷 스커트 분리",
+   "time": 1798792247.746606
+  },
+  {
+   "name": "WhitePrincessLayeredBridalGown",
+   "kind": "clothing",
+   "text": "림월드에 맞게 상체 비율 변경",
+   "time": 1798792263.9805999
+  },
+  {
+   "name": "RedRoundBallTasselEarrings",
+   "kind": "headwear",
+   "text": "사이즈 달라",
+   "time": 1798792885.9415169
   }
  ],
  "history": [
@@ -24188,6 +24234,214 @@
    },
    "exception_line_added": true,
    "time": 1798788206.843879
+  },
+  {
+   "action": "remake",
+   "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798792001.893746
+  },
+  {
+   "action": "instruction",
+   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798792025.3141499
+  },
+  {
+   "action": "pass",
+   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyBlazerBowTieLongSkirtSheerTrainUniform",
+    "docs\\previews\\clothing\\NavyBlazerBowTieLongSkirtSheerTrainUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyBlazerBowTieLongSkirtSheerTrainUniform": [
+      "  <Lilly_NavyBlazerBowTieLongSkirtSheerTrainUniform.label>남색 블레이저 리본 타이 롱스커트 시어 트레인 교복</Lilly_NavyBlazerBowTieLongSkirtSheerTrainUniform.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792140.041568
+  },
+  {
+   "action": "remake",
+   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798792153.6076179
+  },
+  {
+   "action": "remake",
+   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798792154.7994192
+  },
+  {
+   "action": "delete",
+   "name": "PinkCableKnitChainHalterMiniDress",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-172917_PinkCableKnitChainHalterMiniDress",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkCableKnitChainHalterMiniDress",
+    "docs\\previews\\clothing\\PinkCableKnitChainHalterMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_PinkCableKnitChainHalterMiniDress.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkCableKnitChainHalterMiniDress": [
+      "  <Lilly_PinkCableKnitChainHalterMiniDress.label>분홍 케이블 니트 체인 홀터 미니드레스</Lilly_PinkCableKnitChainHalterMiniDress.label>\n"
+     ]
+    }
+   },
+   "time": 1798792157.8809733
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlueTrimStraplessDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlueTrimStraplessDress",
+    "docs\\previews\\clothing\\WhiteBlueTrimStraplessDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteBlueTrimStraplessDress": [
+      "  <Lilly_WhiteBlueTrimStraplessDress.label>흰색 파란 트림 스트랩리스 드레스</Lilly_WhiteBlueTrimStraplessDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792192.1574094
+  },
+  {
+   "action": "pass",
+   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteHalterRuffleCollarBlouseDenimShortsSet",
+    "docs\\previews\\clothing\\WhiteHalterRuffleCollarBlouseDenimShortsSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteHalterRuffleCollarBlouseDenimShortsSet": [
+      "  <Lilly_WhiteHalterRuffleCollarBlouseDenimShortsSet.label>흰 홀터 러플 칼라 블라우스 데님 쇼츠 세트</Lilly_WhiteHalterRuffleCollarBlouseDenimShortsSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792227.6285107
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteOneShoulderBowSatinGown",
+   "kind": "clothing",
+   "text": "본체랑 뒷 스커트 분리",
+   "was_failed": false,
+   "time": 1798792247.746607
+  },
+  {
+   "action": "instruction",
+   "name": "WhitePrincessLayeredBridalGown",
+   "kind": "clothing",
+   "text": "림월드에 맞게 상체 비율 변경",
+   "was_failed": false,
+   "time": 1798792263.980601
+  },
+  {
+   "action": "pass",
+   "name": "WhiteRoseBowCamisolePinkSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteRoseBowCamisolePinkSkirtSet",
+    "docs\\previews\\clothing\\WhiteRoseBowCamisolePinkSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteRoseBowCamisolePinkSkirtSet": [
+      "  <Lilly_WhiteRoseBowCamisolePinkSkirtSet.label>흰 장미 리본 캐미솔 분홍 스커트 세트</Lilly_WhiteRoseBowCamisolePinkSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792362.030352
+  },
+  {
+   "action": "pass",
+   "name": "GreenGemDropEarrings",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\GreenGemDropEarrings",
+    "docs\\previews\\headwear\\GreenGemDropEarrings.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "GreenGemDropEarrings": [
+      "  <Lilly_GreenGemDropEarrings.label>초록 보석 드롭 귀걸이</Lilly_GreenGemDropEarrings.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792847.0878918
+  },
+  {
+   "action": "pass",
+   "name": "OrangeAviatorSunglasses",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\OrangeAviatorSunglasses",
+    "docs\\previews\\headwear\\OrangeAviatorSunglasses.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "OrangeAviatorSunglasses": [
+      "  <Lilly_OrangeAviatorSunglasses.label>주황 에비에이터 선글라스</Lilly_OrangeAviatorSunglasses.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792852.6339464
+  },
+  {
+   "action": "pass",
+   "name": "PinkRoundSunglasses",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkRoundSunglasses",
+    "docs\\previews\\headwear\\PinkRoundSunglasses.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkRoundSunglasses": [
+      "  <Lilly_PinkRoundSunglasses.label>분홍 둥근 선글라스</Lilly_PinkRoundSunglasses.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798792876.7554562
+  },
+  {
+   "action": "instruction",
+   "name": "RedRoundBallTasselEarrings",
+   "kind": "headwear",
+   "text": "사이즈 달라",
+   "was_failed": false,
+   "time": 1798792885.9415183
   }
  ],
  "coord_done": [

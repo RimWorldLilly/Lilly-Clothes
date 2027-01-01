@@ -740,4 +740,15 @@
       <wornGraphicPath>Apparel/General/NavyStarBackRibbon/NavyStarBackRibbon</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_NavyBlazerBowTieLongSkirtSheerTrainUniform</defName>
+    <label>navy blazer bow tie long skirt sheer train uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyBlazerBowTieLongSkirtSheerTrainUniform/NavyBlazerBowTieLongSkirtSheerTrainUniform</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/NavyBlazerBowTieLongSkirtSheerTrainUniform/NavyBlazerBowTieLongSkirtSheerTrainUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

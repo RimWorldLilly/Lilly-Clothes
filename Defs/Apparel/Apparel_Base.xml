@@ -133,6 +133,25 @@
   </ThingDef>
 
   <!-- 안경·마스크·귀걸이 공통 베이스. 모자와 겹쳐 착용된다. -->
+  <ThingDef Name="LillyClothes_EarringAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <bodyPartGroups>
+        <li>Ears</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Earrings</li>
+      </layers>
+    </apparel>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>Ears</li>
+        </areas>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
   <ThingDef Name="LillyClothes_EyeCoverAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
     <apparel>
       <shellRenderedBehindHead>false</shellRenderedBehindHead>

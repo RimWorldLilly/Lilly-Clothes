@@ -32,4 +32,10 @@
     <label>Lilly Clothes Coat</label>
     <drawOrder>349</drawOrder>
   </ApparelLayerDef>
+  <!-- 귀걸이 전용 레이어. 모자(401) 위. -->
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Earrings</defName>
+    <label>Lilly Clothes Earrings</label>
+    <drawOrder>402</drawOrder>
+  </ApparelLayerDef>
 </Defs>

@@ -168,7 +168,8 @@ def default_settings():
     return {"hash_size": DEFAULT_HASH_SIZE,
             "similarity_threshold": SIMILARITY_THRESHOLD,
             "hair_opacity": DEFAULT_HAIR_OPACITY,
-            "body_opacity": DEFAULT_BODY_OPACITY}
+            "body_opacity": DEFAULT_BODY_OPACITY,
+            "preview_extras": []}
 
 
 def normalize_settings(data):
@@ -197,6 +198,10 @@ def normalize_settings(data):
             opacity = default
         if 0 <= opacity <= 1:
             settings[key] = round(opacity, 4)
+    extras = data.get("preview_extras")
+    if isinstance(extras, list):
+        settings["preview_extras"] = [str(x) for x in extras
+                                      if isinstance(x, str)][:30]
     return settings
 
 
@@ -1896,7 +1901,8 @@ class Composer:
     def panel(self, item, direction, transform, bottom,
               hair_visible=True, sample_hair=False,
               hair_opacity=DEFAULT_HAIR_OPACITY,
-              body_opacity=DEFAULT_BODY_OPACITY, show_clip=False):
+              body_opacity=DEFAULT_BODY_OPACITY, show_clip=False,
+              extras=None, current_eff=None):
         """192x288 패널 한 장. bottom=True면 아래 절반(몸 반투명 우선).
 
         sample_hair=True면 Matriarch 샘플 헤어를 화면 합성에만 얹는다
@@ -1945,38 +1951,96 @@ class Composer:
                 sample, _sx = head_scaled(sample)
             if sample is not None:
                 sample = with_opacity(sample, hair_opacity)
-        show_item = True   # 헤어 항목도 토글과 무관하게 항상 표시
+        # def 옵션 반영 합성: 현재 항목 + 지정 샘플들을 한 스택으로.
+        rot_name = direction.capitalize()
+        layer_order = {"LillyClothes_Layer_Bottom": 20,
+                       "LillyClothes_Layer_Top": 25,
+                       "LillyClothes_Layer_Outer": 30,
+                       "LillyClothes_Layer_Coat": 35,
+                       "LillyClothes_Layer_Belt": 45, "Belt": 45,
+                       "LillyClothes_Layer_Overhead": 50, "Overhead": 50,
+                       "EyeCover": 55,
+                       "LillyClothes_Layer_Earrings": 52,
+                       "OnSkin": 10, "Middle": 15,
+                       "Shell": 32}
+        entries = []
+
+        def add_entry(it, eff, img, x, y):
+            eff = eff or {}
+            visible = (eff.get("visible_by_rot") or {}).get(rot_name)
+            if visible is False:
+                return
+            behind = (eff.get("behind_by_rot") or {}).get(
+                rot_name, eff.get("behind", False))
+            order = (eff.get("order_by_rot") or {}).get(
+                rot_name, eff.get("render_order"))
+            if order is None:
+                order = max([layer_order.get(l, 30)
+                             for l in (eff.get("layers") or [])] or [30])
+                if it.kind == "hair":
+                    order = 48
+            entries.append({"img": img, "x": x, "y": y,
+                            "behind": bool(behind), "order": order,
+                            "kind": it.kind})
+
+        add_entry(item, current_eff, cloth, cx, item_y + cx)
+        for ex in (extras or []):
+            it, eff = ex["item"], ex.get("eff") or {}
+            if it.name == item.name:
+                continue
+            try:
+                img = Image.open(it.tex_path(direction)).convert("RGBA")
+            except (OSError, ValueError):
+                continue
+            if img.width != s:
+                img = img.resize((s, s), Image.LANCZOS)
+            if it.kind in ("hair", "headwear"):
+                img, ex_x = head_scaled(img)
+                if direction == "east":
+                    ex_x += round(HEAD_EAST_SHIFT * s / 128)
+                add_entry(it, eff, img, ex_x, hy + ex_x)
+            else:
+                add_entry(it, eff, img, 0, y)
+        entries.sort(key=lambda e: e["order"])
         panel = Image.new("RGBA", (s, int(s * 1.5)), (0, 0, 0, 0))
-        if bottom:  # 아이템 뒤, 몸/머리 앞 반투명
-            if sample is not None and item.kind == "headwear":
-                panel.alpha_composite(sample, (hx, hy + hx))   # 모자 아래
-            if show_item:
-                panel.alpha_composite(cloth, (cx, item_y + cx))
-            if sample is not None and item.kind != "headwear":
-                panel.alpha_composite(sample, (hx, hy + hx))   # 옷 위
-            if item.kind != "hair":   # 헤어는 몸통 그릴 이유 없음
+        if bottom:  # 아이템 스택 뒤, 몸/머리 앞 반투명
+            sample_done = False
+            for e in entries:
+                if sample is not None and not sample_done and \
+                        not e["behind"] and e["order"] >= 48:
+                    panel.alpha_composite(sample, (hx, hy + hx))
+                    sample_done = True
+                panel.alpha_composite(e["img"], (e["x"], e["y"]))
+            if sample is not None and not sample_done:
+                panel.alpha_composite(sample, (hx, hy + hx))
+            if item.kind != "hair":
                 panel.alpha_composite(
                     ghost(body, GHOST * body_opacity), (0, y))
             panel.alpha_composite(
                 ghost(head, GHOST * body_opacity), (hx, hy + hx))
-        else:       # 위: 몸 뒤, 옷, 머리 앞 (헤어/모자는 아이템 앞)
-            if item.kind != "hair":   # 헤어는 몸통 그릴 이유 없음
+        else:
+            for e in entries:
+                if e["behind"]:
+                    panel.alpha_composite(e["img"], (e["x"], e["y"]))
+            if item.kind != "hair" or extras:
                 panel.alpha_composite(with_opacity(body, body_opacity),
                                       (0, y))
-            if item.kind == "clothing":
-                if show_item:
-                    panel.alpha_composite(cloth, (cx, item_y + cx))
-                panel.alpha_composite(with_opacity(head, body_opacity),
-                                      (hx, hy + hx))   # 머리 옷 앞
-            else:
+            head_done = False
+            for e in entries:
+                if e["behind"]:
+                    continue
+                if not head_done and e["order"] >= 48:
+                    panel.alpha_composite(
+                        with_opacity(head, body_opacity), (hx, hy + hx))
+                    if sample is not None:
+                        panel.alpha_composite(sample, (hx, hy + hx))
+                    head_done = True
+                panel.alpha_composite(e["img"], (e["x"], e["y"]))
+            if not head_done:
                 panel.alpha_composite(with_opacity(head, body_opacity),
                                       (hx, hy + hx))
-                if sample is not None and item.kind == "headwear":
+                if sample is not None:
                     panel.alpha_composite(sample, (hx, hy + hx))
-                if show_item:
-                    panel.alpha_composite(cloth, (cx, item_y + cx))
-            if sample is not None and item.kind != "headwear":
-                panel.alpha_composite(sample, (hx, hy + hx))   # 옷 위
         if show_clip:
             # 텍스처 캔버스 밖(잘리는 영역)을 붉게 표시
             x0, y0 = cx, item_y + cx
@@ -1994,7 +2058,8 @@ class Composer:
     def compose(self, item, transforms, hair_visible=True,
                 sample_hair=False,
                 hair_opacity=DEFAULT_HAIR_OPACITY,
-                body_opacity=DEFAULT_BODY_OPACITY, show_clip=False):
+                body_opacity=DEFAULT_BODY_OPACITY, show_clip=False,
+                extras=None, current_eff=None):
         """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선).
 
         기본값은 저장 프리뷰용이라 샘플 헤어를 넣지 않는다. 판정
@@ -2008,14 +2073,16 @@ class Composer:
                            hair_visible=hair_visible,
                            sample_hair=sample_hair,
                            hair_opacity=hair_opacity,
-                           body_opacity=body_opacity, show_clip=show_clip),
+                           body_opacity=body_opacity, show_clip=show_clip,
+                           extras=extras, current_eff=current_eff),
                 (i * 192, 0))
             canvas.alpha_composite(
                 self.panel(item, d, t, bottom=True,
                            hair_visible=hair_visible,
                            sample_hair=sample_hair,
                            hair_opacity=hair_opacity,
-                           body_opacity=body_opacity, show_clip=show_clip),
+                           body_opacity=body_opacity, show_clip=show_clip,
+                           extras=extras, current_eff=current_eff),
                 (i * 192, 288))
         return canvas
 
@@ -2157,8 +2224,11 @@ def item_kind_label(item):
     layers, groups = info.get("layers", set()), info.get("groups", set())
     parent = info.get("parent") or ""
     cover = "·".join(sorted(groups)) if groups else None
+    if "LillyClothes_Layer_Earrings" in layers \
+            or parent == "LillyClothes_EarringAccessoryBase":
+        return f"귀걸이 악세 (LillyClothes_Layer_Earrings · 커버 {cover or 'Ears'})"
     if "EyeCover" in layers or parent == "LillyClothes_EyeCoverAccessoryBase":
-        return f"안경·마스크·귀걸이 악세 (EyeCover · 커버 {cover or 'Eyes'})"
+        return f"안경·마스크 악세 (EyeCover · 커버 {cover or 'Eyes'})"
     if "LillyClothes_Layer_Top" in layers \
             or parent == "LillyClothes_TopBase":
         return f"상의 (LillyClothes_Layer_Top · 커버 {cover or 'Torso·Arms'})"
@@ -2204,7 +2274,8 @@ LAYER_FILTERS = [
     ("back", "등 악세 Behind"),
     ("headbehind", "머리 뒤 악세 Behind"),
     ("overhead", "모자·머리 Overhead"),
-    ("eyecover", "안경·귀걸이 EyeCover"),
+    ("eyecover", "안경·마스크 EyeCover"),
+    ("earrings", "귀걸이 Earrings"),
     ("hair", "헤어"),
     ("unknown", "레이어 없음"),
 ]
@@ -2216,6 +2287,9 @@ def item_layer_key(item):
         return "hair"
     info = cached_def_info(item.root).get(item.name) or {}
     layers, parent = info.get("layers", set()), info.get("parent") or ""
+    if "LillyClothes_Layer_Earrings" in layers \
+            or parent == "LillyClothes_EarringAccessoryBase":
+        return "earrings"
     if "EyeCover" in layers or parent == "LillyClothes_EyeCoverAccessoryBase":
         return "eyecover"
     if "LillyClothes_Layer_Top" in layers \
@@ -2263,6 +2337,8 @@ BASE_APPAREL = {
     "LillyClothes_LegsAccessoryBase": (
         {"LillyClothes_Layer_Belt"}, {"Legs"}),
     "LillyClothes_EyeCoverAccessoryBase": ({"EyeCover"}, {"Eyes"}),
+    "LillyClothes_EarringAccessoryBase": (
+        {"LillyClothes_Layer_Earrings"}, {"Ears"}),
     "LillyClothes_TopBase": (
         {"LillyClothes_Layer_Top"},
         {"Neck", "Torso", "Shoulders", "Arms", "Hands",
@@ -2289,6 +2365,7 @@ BASE_APPAREL = {
 KNOWN_LAYERS = ["LillyClothes_Layer_Bottom", "LillyClothes_Layer_Top",
                 "LillyClothes_Layer_Outer", "LillyClothes_Layer_Coat",
                 "LillyClothes_Layer_Belt", "LillyClothes_Layer_Overhead",
+                "LillyClothes_Layer_Earrings",
                 "EyeCover", "OnSkin", "Middle", "Shell", "Belt",
                 "Overhead"]
 KNOWN_GROUPS = ["FullHead", "UpperHead", "Eyes", "Ears", "Neck", "Torso",
@@ -2306,6 +2383,7 @@ KNOWN_BASES = ["LillyClothes_ClothingBase", "LillyClothes_TopBase",
                "LillyClothes_LegsAccessoryBase",
                "LillyClothes_BackAccessoryBase",
                "LillyClothes_EyeCoverAccessoryBase",
+               "LillyClothes_EarringAccessoryBase",
                "LillyClothes_HeadwearBase",
                "LillyClothes_HeadBehindBase"]
 # 베이스별 확장 기본값 (areas, Behind) - Apparel_Base.xml과 일치해야 한다
@@ -2320,6 +2398,7 @@ BASE_EXTENSION = {
     "LillyClothes_LegsAccessoryBase": ({"TorsoLower"}, False),
     "LillyClothes_BackAccessoryBase": ({"BackAccessory"}, True),
     "LillyClothes_EyeCoverAccessoryBase": ({"Eyes"}, False),
+    "LillyClothes_EarringAccessoryBase": ({"Ears"}, False),
     "LillyClothes_HeadwearBase": ({"HeadTop"}, False),
     "LillyClothes_HeadBehindBase": ({"HeadTop"}, True),
 }
@@ -3778,6 +3857,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         except Exception:
             pass
     header.bind("<Button-1>", copy_item_name)
+    tk.Button(header_frame, text="미리보기 샘플",
+              font=("Malgun Gothic", 10),
+              command=lambda: open_preview_samples()).pack(
+                  side="right", padx=(0, 6))
     settings_button = tk.Button(
         header_frame, text="설정 (O)", font=("Malgun Gothic", 10),
         command=lambda: open_settings())
@@ -3937,105 +4020,141 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         layer_buttons[key] = btn
     # Def XML 편집: 프리뷰와 레이어별 패널 사이 영역.
     # 레이어/커버파츠/영역은 체크박스로 켜고 끄고, 저장하면 XML에 반영.
-    def_edit_frame = tk.Frame(left_frame, bg="#22242c", width=350,
+    def_edit_frame = tk.Frame(left_frame, bg="#22242c", width=560,
                               height=700)
     def_edit_frame.pack(side="left", anchor="n", padx=(0, 8))
     def_edit_frame.pack_propagate(False)
     tk.Label(def_edit_frame, text="Def XML 편집", bg="#22242c",
              fg="#ffffff", font=("Malgun Gothic", 11, "bold"),
              anchor="w").pack(fill="x")
+    _def_cols = tk.Frame(def_edit_frame, bg="#22242c")
+    _def_cols.pack(fill="both", expand=True)
+    def_col_left = tk.Frame(_def_cols, bg="#22242c", width=272)
+    def_col_left.pack(side="left", anchor="n", fill="y", padx=(0, 8))
+    def_col_left.pack_propagate(False)
+    def_col_right = tk.Frame(_def_cols, bg="#22242c", width=272)
+    def_col_right.pack(side="left", anchor="n", fill="y")
+    def_col_right.pack_propagate(False)
     def_parent_var = tk.StringVar()
-    tk.Label(def_edit_frame, text="부모 Def", bg="#22242c", fg="#8b8fa3",
+    tk.Label(def_col_left, text="부모 Def", bg="#22242c", fg="#8b8fa3",
              font=("Malgun Gothic", 9), anchor="w").pack(fill="x")
-    def_parent_menu = tk.OptionMenu(def_edit_frame, def_parent_var,
+    def_parent_menu = tk.OptionMenu(def_col_left, def_parent_var,
                                     *KNOWN_BASES)
     def_parent_menu.config(font=("Malgun Gothic", 9), anchor="w")
     def_parent_menu.pack(fill="x")
     def_label_var = tk.StringVar()
-    tk.Label(def_edit_frame, text="영어 라벨", bg="#22242c", fg="#8b8fa3",
+    tk.Label(def_col_left, text="영어 라벨", bg="#22242c", fg="#8b8fa3",
              font=("Malgun Gothic", 9), anchor="w").pack(fill="x")
-    tk.Entry(def_edit_frame, textvariable=def_label_var,
+    tk.Entry(def_col_left, textvariable=def_label_var,
              font=("Malgun Gothic", 10)).pack(fill="x")
     def_ko_var = tk.StringVar()
-    tk.Label(def_edit_frame, text="한국어 라벨", bg="#22242c",
+    tk.Label(def_col_left, text="한국어 라벨", bg="#22242c",
              fg="#8b8fa3", font=("Malgun Gothic", 9),
              anchor="w").pack(fill="x")
-    tk.Entry(def_edit_frame, textvariable=def_ko_var,
+    tk.Entry(def_col_left, textvariable=def_ko_var,
              font=("Malgun Gothic", 10)).pack(fill="x")
 
-    def _check_group(title, names, columns=3):
-        tk.Label(def_edit_frame, text=title, bg="#22242c", fg="#8b8fa3",
+    def _check_group(title, names, columns=3, parent=None):
+        parent = parent or def_col_left
+        tk.Label(parent, text=title, bg="#22242c", fg="#8b8fa3",
                  font=("Malgun Gothic", 9), anchor="w").pack(
                      fill="x", pady=(6, 0))
-        frame = tk.Frame(def_edit_frame, bg="#22242c")
+        frame = tk.Frame(parent, bg="#22242c")
         frame.pack(fill="x")
+        for c in range(columns):
+            frame.columnconfigure(c, weight=1, uniform="chk")
         vars_ = {}
         for i, name in enumerate(names):
             var = tk.BooleanVar()
             short = name.replace("LillyClothes_Layer_", "").replace("Accessory", "Acc")
-            tk.Checkbutton(
+            btn = tk.Checkbutton(
                 frame, text=short, variable=var, bg="#22242c",
                 fg="#cfd3dc", selectcolor="#3d5a80",
-                activebackground="#22242c", activeforeground="#ffffff",
+                activebackground="#3d5a80", activeforeground="#ffffff",
                 font=("Malgun Gothic", 9), anchor="w",
-                padx=0, pady=0).grid(row=i // columns,
-                                     column=i % columns, sticky="w")
+                padx=0, pady=0)
+            btn.grid(row=i // columns, column=i % columns, sticky="ew")
+
+            def _hl(*_a, b=btn, v=var):
+                on = v.get()
+                b.config(bg="#3d5a80" if on else "#22242c",
+                         fg="#ffffff" if on else "#cfd3dc",
+                         font=("Malgun Gothic", 9, "bold") if on
+                         else ("Malgun Gothic", 9))
+            var.trace_add("write", _hl)
+            _hl()
             vars_[name] = var
         return vars_
 
     def_layer_vars = _check_group("레이어", KNOWN_LAYERS)
     def_group_vars = _check_group("커버파츠", KNOWN_GROUPS)
     def_behind_var = tk.BooleanVar()
-    tk.Checkbutton(def_edit_frame, text="Behind (몸통/머리 뒤 렌더)",
-                   variable=def_behind_var, bg="#22242c", fg="#cfd3dc",
-                   selectcolor="#3d5a80", activebackground="#22242c",
-                   activeforeground="#ffffff",
-                   font=("Malgun Gothic", 10), anchor="w").pack(
-                       fill="x", pady=(6, 0))
+    _behind_btn = tk.Checkbutton(
+        def_col_right, text="Behind (몸통/머리 뒤 렌더)",
+        variable=def_behind_var, bg="#22242c", fg="#cfd3dc",
+        selectcolor="#3d5a80", activebackground="#3d5a80",
+        activeforeground="#ffffff",
+        font=("Malgun Gothic", 10), anchor="w")
+    _behind_btn.pack(fill="x", pady=(6, 0))
     def_shell_var = tk.BooleanVar()
-    tk.Checkbutton(def_edit_frame,
-                   text="shellRenderedBehindHead",
-                   variable=def_shell_var, bg="#22242c", fg="#cfd3dc",
-                   selectcolor="#3d5a80", activebackground="#22242c",
-                   activeforeground="#ffffff",
-                   font=("Malgun Gothic", 10), anchor="w").pack(fill="x")
+    _shell_btn = tk.Checkbutton(
+        def_col_right, text="shellRenderedBehindHead",
+        variable=def_shell_var, bg="#22242c", fg="#cfd3dc",
+        selectcolor="#3d5a80", activebackground="#3d5a80",
+        activeforeground="#ffffff",
+        font=("Malgun Gothic", 10), anchor="w")
+    _shell_btn.pack(fill="x")
     def_inherit_var = tk.BooleanVar()
-    tk.Checkbutton(
-        def_edit_frame,
+    _inherit_btn = tk.Checkbutton(
+        def_col_right,
         text="방향 미지정 시 레이어 Behind 기본값 상속",
         variable=def_inherit_var, bg="#22242c", fg="#cfd3dc",
-        selectcolor="#3d5a80", activebackground="#22242c",
+        selectcolor="#3d5a80", activebackground="#3d5a80",
         activeforeground="#ffffff", font=("Malgun Gothic", 10),
-        anchor="w").pack(fill="x")
-    tk.Label(def_edit_frame,
+        anchor="w")
+    _inherit_btn.pack(fill="x")
+    for _btn, _var in ((_behind_btn, def_behind_var),
+                       (_shell_btn, def_shell_var),
+                       (_inherit_btn, def_inherit_var)):
+        def _hl2(*_a, b=_btn, v=_var):
+            on = v.get()
+            b.config(bg="#3d5a80" if on else "#22242c",
+                     fg="#ffffff" if on else "#cfd3dc",
+                     font=("Malgun Gothic", 10, "bold") if on
+                     else ("Malgun Gothic", 10))
+        _var.trace_add("write", _hl2)
+        _hl2()
+    tk.Label(def_col_right,
              text="방향별 설정 (Behind / 순서 0~100 / 표시)",
              bg="#22242c", fg="#8b8fa3", font=("Malgun Gothic", 9),
              anchor="w").pack(fill="x", pady=(6, 0))
     def_rot_behind_vars = {}
     def_rot_order_vars = {}
     def_rot_visible_vars = {}
-    _rot_frame = tk.Frame(def_edit_frame, bg="#22242c")
+    _rot_frame = tk.Frame(def_col_right, bg="#22242c")
     _rot_frame.pack(fill="x")
+    for _c in range(4):
+        _rot_frame.columnconfigure(_c, weight=1, uniform="rot")
     for _i, _rot in enumerate(ROTATIONS):
         tk.Label(_rot_frame, text=_rot, bg="#22242c", fg="#cfd3dc",
                  font=("Malgun Gothic", 9), anchor="w",
-                 width=6).grid(row=_i, column=0, sticky="w")
+                 width=6).grid(row=_i, column=0, sticky="ew")
         _bv = tk.StringVar(value="공통")
         _bm = tk.OptionMenu(_rot_frame, _bv, "공통", "뒤", "앞")
         _bm.config(font=("Malgun Gothic", 9), width=4)
-        _bm.grid(row=_i, column=1, sticky="w")
+        _bm.grid(row=_i, column=1, sticky="ew")
         def_rot_behind_vars[_rot] = _bv
         _ov = tk.StringVar()
         tk.Entry(_rot_frame, textvariable=_ov, width=5,
                  font=("Malgun Gothic", 10)).grid(
-                     row=_i, column=2, sticky="w", padx=(4, 0))
+                     row=_i, column=2, sticky="ew", padx=(4, 0))
         def_rot_order_vars[_rot] = _ov
         _vv = tk.StringVar(value="기본")
         _vm = tk.OptionMenu(_rot_frame, _vv, "기본", "표시", "숨김")
         _vm.config(font=("Malgun Gothic", 9), width=4)
-        _vm.grid(row=_i, column=3, sticky="w", padx=(4, 0))
+        _vm.grid(row=_i, column=3, sticky="ew", padx=(4, 0))
         def_rot_visible_vars[_rot] = _vv
-    _order_row = tk.Frame(def_edit_frame, bg="#22242c")
+    _order_row = tk.Frame(def_col_right, bg="#22242c")
     _order_row.pack(fill="x", pady=(2, 0))
     tk.Label(_order_row, text="공통 renderOrder (빈칸=바닐라)",
              bg="#22242c", fg="#cfd3dc", font=("Malgun Gothic", 9),
@@ -4043,7 +4162,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     def_order_var = tk.StringVar()
     tk.Entry(_order_row, textvariable=def_order_var, width=6,
              font=("Malgun Gothic", 10)).pack(side="left", padx=(4, 0))
-    def_area_vars = _check_group("가림 영역 (areas)", KNOWN_AREAS)
+    def_area_vars = _check_group("가림 영역 (areas)", KNOWN_AREAS,
+                                 columns=2, parent=def_col_right)
     def_edit_state = {"item": None}
 
     def load_def_editor(item):
@@ -4081,35 +4201,39 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             def_rot_visible_vars[rot].set(
                 "기본" if vv is None else ("표시" if vv else "숨김"))
 
+
+    def collect_def_eff():
+        def _int_or_none(text):
+            text = (text or "").strip()
+            return int(text) if text.lstrip("-").isdigit() else None
+        return {"parent": def_parent_var.get(),
+                "label": def_label_var.get().strip(),
+                "layers": {n for n, v in def_layer_vars.items() if v.get()},
+                "groups": {n for n, v in def_group_vars.items() if v.get()},
+                "areas": {n for n, v in def_area_vars.items() if v.get()},
+                "behind": def_behind_var.get(),
+                "shell_behind_head": def_shell_var.get(),
+                "inherit_missing": def_inherit_var.get(),
+                "render_order": _int_or_none(def_order_var.get()),
+                "behind_by_rot": {
+                    r: def_rot_behind_vars[r].get() == "뒤"
+                    for r in ROTATIONS
+                    if def_rot_behind_vars[r].get() != "공통"},
+                "order_by_rot": {
+                    r: _int_or_none(def_rot_order_vars[r].get())
+                    for r in ROTATIONS
+                    if _int_or_none(def_rot_order_vars[r].get())
+                    is not None},
+                "visible_by_rot": {
+                    r: def_rot_visible_vars[r].get() == "표시"
+                    for r in ROTATIONS
+                    if def_rot_visible_vars[r].get() != "기본"}}
+
     def save_def_editor():
         item = current()
         if item is None:
             return
-        def _int_or_none(text):
-            text = (text or "").strip()
-            return int(text) if text.lstrip("-").isdigit() else None
-        eff = {"parent": def_parent_var.get(),
-               "label": def_label_var.get().strip(),
-               "layers": {n for n, v in def_layer_vars.items() if v.get()},
-               "groups": {n for n, v in def_group_vars.items() if v.get()},
-               "areas": {n for n, v in def_area_vars.items() if v.get()},
-               "behind": def_behind_var.get(),
-               "shell_behind_head": def_shell_var.get(),
-               "inherit_missing": def_inherit_var.get(),
-               "render_order": _int_or_none(def_order_var.get()),
-               "behind_by_rot": {
-                   r: def_rot_behind_vars[r].get() == "뒤"
-                   for r in ROTATIONS
-                   if def_rot_behind_vars[r].get() != "공통"},
-               "order_by_rot": {
-                   r: _int_or_none(def_rot_order_vars[r].get())
-                   for r in ROTATIONS
-                   if _int_or_none(def_rot_order_vars[r].get())
-                   is not None},
-               "visible_by_rot": {
-                   r: def_rot_visible_vars[r].get() == "표시"
-                   for r in ROTATIONS
-                   if def_rot_visible_vars[r].get() != "기본"}}
+        eff = collect_def_eff()
         try:
             fname = save_def_values(item.root, item.name, eff,
                                     ko_label=def_ko_var.get().strip()
@@ -4125,31 +4249,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         """W/S 반영 시 Def 편집값도 같이 저장 (실패해도 편집 반영은 계속)."""
         if item is None or def_edit_state["item"] != item.name:
             return
-        def _int_or_none(text):
-            text = (text or "").strip()
-            return int(text) if text.lstrip("-").isdigit() else None
-        eff = {"parent": def_parent_var.get(),
-               "label": def_label_var.get().strip(),
-               "layers": {n for n, v in def_layer_vars.items() if v.get()},
-               "groups": {n for n, v in def_group_vars.items() if v.get()},
-               "areas": {n for n, v in def_area_vars.items() if v.get()},
-               "behind": def_behind_var.get(),
-               "shell_behind_head": def_shell_var.get(),
-               "inherit_missing": def_inherit_var.get(),
-               "render_order": _int_or_none(def_order_var.get()),
-               "behind_by_rot": {
-                   r: def_rot_behind_vars[r].get() == "뒤"
-                   for r in ROTATIONS
-                   if def_rot_behind_vars[r].get() != "공통"},
-               "order_by_rot": {
-                   r: _int_or_none(def_rot_order_vars[r].get())
-                   for r in ROTATIONS
-                   if _int_or_none(def_rot_order_vars[r].get())
-                   is not None},
-               "visible_by_rot": {
-                   r: def_rot_visible_vars[r].get() == "표시"
-                   for r in ROTATIONS
-                   if def_rot_visible_vars[r].get() != "기본"}}
+        eff = collect_def_eff()
         try:
             save_def_values(item.root, item.name, eff,
                             ko_label=def_ko_var.get().strip() or None)
@@ -4157,9 +4257,6 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         except Exception:
             pass
 
-    tk.Button(def_edit_frame, text="Def XML 저장", anchor="w",
-              font=("Malgun Gothic", 11, "bold"),
-              command=save_def_editor).pack(fill="x", pady=(8, 0))
     canvas = tk.Canvas(left_frame, width=576, height=576, bg="#343742",
                        highlightthickness=0)
     canvas.pack(side="left")
@@ -4409,6 +4506,183 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         refresh(f"레이어 필터: {label}부터 편집")
         win.focus_force()
 
+
+    _extras_cache = {}
+
+    def preview_extras():
+        """설정에 지정된 샘플 항목들을 (항목, def값)으로 해석."""
+        names = state["settings"].get("preview_extras") or []
+        if not names:
+            return []
+        if all_items_cache[0] is None:
+            all_items_cache[0] = core.all_items()
+        by_name = {}
+        for it, _where in all_items_cache[0]:
+            by_name.setdefault(it.name, it)
+        out = []
+        for name in names:
+            it = by_name.get(name)
+            if it is None:
+                continue
+            if name not in _extras_cache:
+                eff = {}
+                for base in (root, core.staging):
+                    found = find_def_block(base, name)
+                    if found:
+                        eff = effective_def_values(
+                            parse_def_values(found[1]))
+                        break
+                _extras_cache[name] = eff
+            out.append({"item": it, "eff": _extras_cache[name]})
+        return out
+
+    def open_preview_samples():
+        """미리보기에 같이 입힐 헤어/의상/악세 지정 창."""
+        win2 = tk.Toplevel(win)
+        win2.title("미리보기 샘플 지정")
+        win2.geometry("440x680")
+        win2.configure(bg="#22242c")
+        tk.Label(win2, text="같이 입힐 항목 선택 (검색 후 클릭, 여러 개 가능)",
+                 bg="#22242c", fg="#cfd3dc",
+                 font=("Malgun Gothic", 10)).pack(fill="x", padx=8, pady=6)
+        query = tk.StringVar()
+        tk.Entry(win2, textvariable=query,
+                 font=("Malgun Gothic", 11)).pack(fill="x", padx=8)
+        filter_key = [None]
+        filter_frame = tk.Frame(win2, bg="#22242c")
+        filter_frame.pack(fill="x", padx=8, pady=(6, 0))
+        filter_buttons = {}
+
+        def set_filter(key):
+            filter_key[0] = key
+            for k, b in filter_buttons.items():
+                b.config(bg="#3d5a80" if k == key else "#2c2f3a",
+                         fg="#ffffff" if k == key else "#cfd3dc")
+            refill()
+
+        for i, (key, label) in enumerate(LAYER_FILTERS):
+            btn = tk.Button(filter_frame, text=label,
+                            font=("Malgun Gothic", 9),
+                            bg="#2c2f3a", fg="#cfd3dc",
+                            command=lambda k=key: set_filter(k))
+            btn.grid(row=i // 3, column=i % 3, sticky="ew",
+                     padx=1, pady=1)
+            filter_buttons[key] = btn
+        for c in range(3):
+            filter_frame.columnconfigure(c, weight=1)
+        # 32px 아이콘 바둑판
+        grid_frame = tk.Frame(win2, bg="#22242c")
+        grid_frame.pack(fill="both", expand=True, padx=8, pady=6)
+        canvas2 = tk.Canvas(grid_frame, bg="#2c2f3a",
+                            highlightthickness=0)
+        scrollbar = tk.Scrollbar(grid_frame, orient="vertical",
+                                 command=canvas2.yview)
+        canvas2.configure(yscrollcommand=scrollbar.set)
+        scrollbar.pack(side="right", fill="y")
+        canvas2.pack(side="left", fill="both", expand=True)
+        hover_label = tk.Label(win2, text="", bg="#22242c",
+                               fg="#cfd3dc", font=("Malgun Gothic", 9),
+                               anchor="w")
+        hover_label.pack(fill="x", padx=8)
+        if all_items_cache[0] is None:
+            all_items_cache[0] = core.all_items()
+        selected = set(state["settings"].get("preview_extras") or [])
+        shown = []
+        icon_refs = []
+        cell = 40
+        cols = 9
+
+        def save_selected():
+            state["settings"]["preview_extras"] = sorted(selected)
+            core.save_settings(state["settings"])
+            refresh()
+
+        def refill(*_a):
+            q = query.get().strip().lower()
+            shown.clear()
+            icon_refs.clear()
+            canvas2.delete("all")
+            items = []
+            for it, _where in all_items_cache[0]:
+                if filter_key[0] is not None and \
+                        item_layer_key(it) != filter_key[0]:
+                    continue
+                if q and q not in it.name.lower() and \
+                        q not in (it.ko_label or ""):
+                    continue
+                items.append(it)
+                if len(items) >= 600:
+                    break
+            for i, it in enumerate(items):
+                shown.append(it.name)
+                x, y = (i % cols) * cell, (i // cols) * cell
+                bg = "#3d5a80" if it.name in selected else "#343742"
+                canvas2.create_rectangle(
+                    x + 1, y + 1, x + cell - 1, y + cell - 1,
+                    fill=bg, outline="#4a7db5" if it.name in selected
+                    else "#22242c", width=2 if it.name in selected else 1,
+                    tags=(f"cell{i}",))
+                try:
+                    img = Image.open(it.tex_path("south")).convert("RGBA")
+                    bbox = img.getbbox()
+                    if bbox:
+                        img = img.crop(bbox)
+                    img.thumbnail((32, 32), Image.LANCZOS)
+                    photo_img = ImageTk.PhotoImage(img)
+                    icon_refs.append(photo_img)
+                    canvas2.create_image(x + cell // 2, y + cell // 2,
+                                         image=photo_img,
+                                         tags=(f"cell{i}",))
+                except (OSError, ValueError):
+                    canvas2.create_text(x + cell // 2, y + cell // 2,
+                                        text="?", fill="#cfd3dc",
+                                        tags=(f"cell{i}",))
+            rows = (len(items) + cols - 1) // cols
+            canvas2.configure(scrollregion=(0, 0, cols * cell,
+                                           max(rows * cell, 1)))
+
+        def cell_index(event):
+            x = canvas2.canvasx(event.x)
+            y = canvas2.canvasy(event.y)
+            i = int(y // cell) * cols + int(x // cell)
+            return i if 0 <= i < len(shown) else None
+
+        def on_click(event):
+            i = cell_index(event)
+            if i is None:
+                return
+            name = shown[i]
+            if name in selected:
+                selected.discard(name)
+            else:
+                selected.add(name)
+            save_selected()
+            refill()
+
+        def on_hover(event):
+            i = cell_index(event)
+            hover_label.config(
+                text=shown[i] if i is not None else "")
+
+        canvas2.bind("<Button-1>", on_click)
+        canvas2.bind("<Motion>", on_hover)
+        canvas2.bind("<MouseWheel>",
+                     lambda e: canvas2.yview_scroll(
+                         -1 if e.delta > 0 else 1, "units"))
+        query.trace_add("write", refill)
+
+        def clear_all():
+            selected.clear()
+            save_selected()
+            refill()
+
+        tk.Button(win2, text="전부 해제", font=("Malgun Gothic", 10),
+                  command=clear_all).pack(fill="x", padx=8,
+                                          pady=(0, 8))
+        set_filter(None)
+        query_entry = win2.winfo_children()[1]
+        query_entry.focus_set()
+
     def refresh(msg=""):
         item = current()
         if item is None:
@@ -4488,7 +4762,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             hair_visible=state["show_hair"], sample_hair=True,
             hair_opacity=state["settings"]["hair_opacity"],
             body_opacity=state["settings"]["body_opacity"],
-            show_clip=True)
+            show_clip=True, extras=preview_extras(),
+            current_eff=collect_def_eff()
+            if def_edit_state["item"] == item.name else None)
         photo["img"] = ImageTk.PhotoImage(img)
         canvas.delete("all")
         canvas.create_image(0, 0, anchor="nw", image=photo["img"])
@@ -4501,6 +4777,24 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                                         width=2)
         canvas.create_line(0, 288, 576, 288, fill="#22242c", width=2)
         refresh_original(item)
+
+
+    _def_refresh_job = [None]
+
+    def _def_changed(*_a):
+        if _def_refresh_job[0] is not None:
+            win.after_cancel(_def_refresh_job[0])
+        _def_refresh_job[0] = win.after(150, lambda: refresh())
+
+    for _v in ([def_behind_var, def_shell_var, def_inherit_var,
+                def_order_var]
+               + list(def_layer_vars.values())
+               + list(def_group_vars.values())
+               + list(def_area_vars.values())
+               + list(def_rot_behind_vars.values())
+               + list(def_rot_order_vars.values())
+               + list(def_rot_visible_vars.values())):
+        _v.trace_add("write", _def_changed)
 
     def reset_transforms():
         state["transforms"] = {d: Transform() for d in DIRS}

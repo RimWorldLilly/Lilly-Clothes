@@ -1311,4 +1311,39 @@
       <wornGraphicPath>Apparel/General/CreamRoseBeret/CreamRoseBeret</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_EarringAccessoryBase">
+    <defName>Lilly_GreenGemDropEarrings</defName>
+    <label>green gem drop earrings</label>
+    <graphicData>
+      <texPath>Apparel/General/GreenGemDropEarrings/GreenGemDropEarrings</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/GreenGemDropEarrings/GreenGemDropEarrings</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>Ears</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>North</rotation>
+            <behind>true</behind>
+          </li>
+          <li>
+            <rotation>South</rotation>
+            <behind>false</behind>
+          </li>
+          <li>
+            <rotation>East</rotation>
+            <behind>false</behind>
+          </li>
+          <li>
+            <rotation>West</rotation>
+            <behind>false</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

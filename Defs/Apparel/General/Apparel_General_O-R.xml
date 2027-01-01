@@ -1394,4 +1394,56 @@
     <graphicData><texPath>Apparel/General/RedOffShoulderWhiteFrillDetachedSleeveDress/RedOffShoulderWhiteFrillDetachedSleeveDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/RedOffShoulderWhiteFrillDetachedSleeveDress/RedOffShoulderWhiteFrillDetachedSleeveDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_EyeCoverAccessoryBase">
+    <defName>Lilly_OrangeAviatorSunglasses</defName>
+    <label>orange aviator sunglasses</label>
+    <graphicData>
+      <texPath>Apparel/General/OrangeAviatorSunglasses/OrangeAviatorSunglasses</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/OrangeAviatorSunglasses/OrangeAviatorSunglasses</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>Eyes</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>North</rotation>
+            <behind>true</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_EyeCoverAccessoryBase">
+    <defName>Lilly_PinkRoundSunglasses</defName>
+    <label>pink round sunglasses</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkRoundSunglasses/PinkRoundSunglasses</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkRoundSunglasses/PinkRoundSunglasses</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>Eyes</li>
+        </areas>
+        <behindByRotation>
+          <li>
+            <rotation>North</rotation>
+            <behind>true</behind>
+          </li>
+          <li>
+            <rotation>South</rotation>
+            <behind>false</behind>
+          </li>
+        </behindByRotation>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

@@ -2,5 +2,6 @@
  "hash_size": 8,
  "similarity_threshold": 0.12,
  "hair_opacity": 1.0,
- "body_opacity": 1.0
+ "body_opacity": 1.0,
+ "preview_extras": []
 }
