@@ -27,3 +27,10 @@ hair	SideSweptBangsLayeredLongHair
 hair	SideSweptCurlFrontLockFloorLengthHair
 hair	StraightWavyEndHimeLongHair
 headwear	BlueWhiteRoseHairpin
+clothing	CreamSailorBackCapelet
+clothing	MidnightBlueLinedWitchCape
+clothing	MintSailorBackCape
+clothing	VioletGoldLowBatWings
+clothing	BlackBurgundyLapelOuterCoat
+headwear	BlackWhiteNunVeil
+headwear	RedLaceHood

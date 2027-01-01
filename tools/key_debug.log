@@ -405,3 +405,18 @@
 15:38:10.707 restore focus=. ime={'focus_hwnd': 462982, 'foreground_hwnd': 1118602, 'win_hwnd': 462982, 'conv': {462982: 0, 1118602: 0}, 'open': {462982: False, 1118602: False}}
 15:38:10.780 restore focus=. ime={'focus_hwnd': 462982, 'foreground_hwnd': 1118602, 'win_hwnd': 462982, 'conv': {462982: 0, 1118602: 0}, 'open': {462982: False, 1118602: False}}
 15:38:11.107 restore focus=. ime={'focus_hwnd': 462982, 'foreground_hwnd': 1118602, 'win_hwnd': 462982, 'conv': {462982: 0, 1118602: 0}, 'open': {462982: False, 1118602: False}}
+15:57:42.129 Q open focus=. ime={'focus_hwnd': 1049454, 'foreground_hwnd': 1052830, 'win_hwnd': 1049454, 'conv': {1049454: 0, 1052830: 0}, 'open': {1049454: False, 1052830: False}}
+15:57:46.826 Q close focus=. ime={'focus_hwnd': 1049454, 'foreground_hwnd': 1052830, 'win_hwnd': 1049454, 'conv': {1049454: 1, 1052830: 1}, 'open': {1049454: True, 1052830: True}}
+15:57:46.827 restore focus=. ime={'focus_hwnd': 1049454, 'foreground_hwnd': 1052830, 'win_hwnd': 1049454, 'conv': {1049454: 0, 1052830: 0}, 'open': {1049454: False, 1052830: False}}
+15:57:46.896 restore focus=. ime={'focus_hwnd': 1049454, 'foreground_hwnd': 1052830, 'win_hwnd': 1049454, 'conv': {1049454: 0, 1052830: 0}, 'open': {1049454: False, 1052830: False}}
+15:57:47.019 restore focus=. ime={'focus_hwnd': 1049454, 'foreground_hwnd': 1052830, 'win_hwnd': 1049454, 'conv': {1049454: 0, 1052830: 0}, 'open': {1049454: False, 1052830: False}}
+15:57:47.328 restore focus=. ime={'focus_hwnd': 1049454, 'foreground_hwnd': 1052830, 'win_hwnd': 1049454, 'conv': {1049454: 0, 1052830: 0}, 'open': {1049454: False, 1052830: False}}
+15:58:21.089 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:22.833 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:24.057 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:28.961 key keysym='e' char='e' keycode=69 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:34.569 key keysym='3' char='3' keycode=51 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:35.913 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:37.961 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:44.113 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False
+15:58:44.889 key keysym='r' char='r' keycode=82 widget=. focus=. flags similar=False settings=False instruction=False

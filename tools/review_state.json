@@ -810,7 +810,9 @@
   "BrownCorduroyBeret",
   "CreamBowTiltedBeret",
   "CreamFoxEarHeadband",
-  "CreamRoseBeret"
+  "CreamRoseBeret",
+  "BlackBatWings",
+  "NavyStarBackRibbon"
  ],
  "failed": [],
  "remake": [
@@ -933,6 +935,41 @@
    "name": "BlueWhiteRoseHairpin",
    "kind": "headwear",
    "time": 1798785361.137264
+  },
+  {
+   "name": "CreamSailorBackCapelet",
+   "kind": "clothing",
+   "time": 1798786701.0906408
+  },
+  {
+   "name": "MidnightBlueLinedWitchCape",
+   "kind": "clothing",
+   "time": 1798786702.834082
+  },
+  {
+   "name": "MintSailorBackCape",
+   "kind": "clothing",
+   "time": 1798786704.058038
+  },
+  {
+   "name": "VioletGoldLowBatWings",
+   "kind": "clothing",
+   "time": 1798786715.9145393
+  },
+  {
+   "name": "BlackBurgundyLapelOuterCoat",
+   "kind": "clothing",
+   "time": 1798786717.9626193
+  },
+  {
+   "name": "BlackWhiteNunVeil",
+   "kind": "headwear",
+   "time": 1798786724.1145866
+  },
+  {
+   "name": "RedLaceHood",
+   "kind": "headwear",
+   "time": 1798786724.8904798
   }
  ],
  "instructions": [
@@ -1049,6 +1086,12 @@
    "kind": "headwear",
    "text": "정후면 배치 안맞음, 후면 다시",
    "time": 1798785490.5969882
+  },
+  {
+   "name": "BlackMagentaHoodedBackCape",
+   "kind": "clothing",
+   "text": "부피가 너무 커",
+   "time": 1798786666.8291793
   }
  ],
  "history": [
@@ -23680,6 +23723,321 @@
    "text": "정후면 배치 안맞음, 후면 다시",
    "was_failed": false,
    "time": 1798785490.5969892
+  },
+  {
+   "action": "pass",
+   "name": "BlackBatWings",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackBatWings",
+    "docs\\previews\\clothing\\BlackBatWings.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackBatWings": [
+      "  <Lilly_BlackBatWings.label>검정 박쥐 날개</Lilly_BlackBatWings.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798786185.391728
+  },
+  {
+   "action": "delete",
+   "name": "BlackDemonWings",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-154950_BlackDemonWings",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackDemonWings",
+    "docs\\previews\\clothing\\BlackDemonWings.png",
+    "Defs\\Apparel\\General\\Apparel_BlackDemonWings.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackDemonWings": [
+      "  <Lilly_BlackDemonWings.label>검정 악마 날개</Lilly_BlackDemonWings.label>\n"
+     ]
+    }
+   },
+   "time": 1798786190.7333984
+  },
+  {
+   "action": "delete",
+   "name": "CreamFurBackCape",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-154956_CreamFurBackCape",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFurBackCape",
+    "docs\\previews\\clothing\\CreamFurBackCape.png",
+    "Defs\\Apparel\\General\\Apparel_CreamFurBackCape.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamFurBackCape": [
+      "  <Lilly_CreamFurBackCape.label>크림 퍼 등 케이프</Lilly_CreamFurBackCape.label>\n"
+     ]
+    }
+   },
+   "time": 1798786196.6378245
+  },
+  {
+   "action": "delete",
+   "name": "LavenderFairyWings",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-154959_LavenderFairyWings",
+   "moved": [
+    "Textures\\Apparel\\General\\LavenderFairyWings",
+    "docs\\previews\\clothing\\LavenderFairyWings.png",
+    "Defs\\Apparel\\General\\Apparel_LavenderFairyWings.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "LavenderFairyWings": [
+      "  <Lilly_LavenderFairyWings.label>라벤더 요정 날개</Lilly_LavenderFairyWings.label>\n"
+     ]
+    }
+   },
+   "time": 1798786199.12471
+  },
+  {
+   "action": "pass",
+   "name": "NavyStarBackRibbon",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyStarBackRibbon",
+    "docs\\previews\\clothing\\NavyStarBackRibbon.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyStarBackRibbon": [
+      "  <Lilly_NavyStarBackRibbon.label>남색 별 등 리본</Lilly_NavyStarBackRibbon.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798786269.7417746
+  },
+  {
+   "action": "delete",
+   "name": "PinkLargeBackRibbon",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155111_PinkLargeBackRibbon",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkLargeBackRibbon",
+    "docs\\previews\\clothing\\PinkLargeBackRibbon.png",
+    "Defs\\Apparel\\General\\Apparel_PinkLargeBackRibbon.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkLargeBackRibbon": [
+      "  <Lilly_PinkLargeBackRibbon.label>분홍 큰 등 리본</Lilly_PinkLargeBackRibbon.label>\n"
+     ]
+    }
+   },
+   "time": 1798786271.2387607
+  },
+  {
+   "action": "delete",
+   "name": "RedVelvetBackCape",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155112_RedVelvetBackCape",
+   "moved": [
+    "Textures\\Apparel\\General\\RedVelvetBackCape",
+    "docs\\previews\\clothing\\RedVelvetBackCape.png",
+    "Defs\\Apparel\\General\\Apparel_RedVelvetBackCape.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedVelvetBackCape": [
+      "  <Lilly_RedVelvetBackCape.label>빨간 벨벳 등 케이프</Lilly_RedVelvetBackCape.label>\n"
+     ]
+    }
+   },
+   "time": 1798786272.381593
+  },
+  {
+   "action": "delete",
+   "name": "SkyBlueButterflyWings",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155113_SkyBlueButterflyWings",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueButterflyWings",
+    "docs\\previews\\clothing\\SkyBlueButterflyWings.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBlueButterflyWings.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SkyBlueButterflyWings": [
+      "  <Lilly_SkyBlueButterflyWings.label>하늘색 나비 날개</Lilly_SkyBlueButterflyWings.label>\n"
+     ]
+    }
+   },
+   "time": 1798786273.299786
+  },
+  {
+   "action": "delete",
+   "name": "WhiteAngelWings",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155114_WhiteAngelWings",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteAngelWings",
+    "docs\\previews\\clothing\\WhiteAngelWings.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteAngelWings.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteAngelWings": [
+      "  <Lilly_WhiteAngelWings.label>흰 천사 날개</Lilly_WhiteAngelWings.label>\n"
+     ]
+    }
+   },
+   "time": 1798786274.4717696
+  },
+  {
+   "action": "delete",
+   "name": "WhiteLaceBackCapelet",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155116_WhiteLaceBackCapelet",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteLaceBackCapelet",
+    "docs\\previews\\clothing\\WhiteLaceBackCapelet.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteLaceBackCapelet.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteLaceBackCapelet": [
+      "  <Lilly_WhiteLaceBackCapelet.label>흰 레이스 등 케이플릿</Lilly_WhiteLaceBackCapelet.label>\n"
+     ]
+    }
+   },
+   "time": 1798786276.1277409
+  },
+  {
+   "action": "delete",
+   "name": "BeigeTrenchCoat",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155119_BeigeTrenchCoat",
+   "moved": [
+    "Textures\\Apparel\\General\\BeigeTrenchCoat",
+    "docs\\previews\\clothing\\BeigeTrenchCoat.png",
+    "Defs\\Apparel\\General\\Apparel_BeigeTrenchCoat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BeigeTrenchCoat": [
+      "<Lilly_BeigeTrenchCoat.label>베이지 트렌치코트</Lilly_BeigeTrenchCoat.label>\n"
+     ]
+    }
+   },
+   "time": 1798786279.0705714
+  },
+  {
+   "action": "delete",
+   "name": "BlackLongCapeCoat",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-155122_BlackLongCapeCoat",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLongCapeCoat",
+    "docs\\previews\\clothing\\BlackLongCapeCoat.png",
+    "Defs\\Apparel\\General\\Apparel_BlackLongCapeCoat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackLongCapeCoat": [
+      "<Lilly_BlackLongCapeCoat.label>검정 롱 케이프 코트</Lilly_BlackLongCapeCoat.label>\n"
+     ]
+    }
+   },
+   "time": 1798786282.527456
+  },
+  {
+   "action": "instruction",
+   "name": "BlackMagentaHoodedBackCape",
+   "kind": "clothing",
+   "text": "부피가 너무 커",
+   "was_failed": false,
+   "time": 1798786666.8291807
+  },
+  {
+   "action": "remake",
+   "name": "CreamSailorBackCapelet",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798786701.090642
+  },
+  {
+   "action": "remake",
+   "name": "MidnightBlueLinedWitchCape",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798786702.8340828
+  },
+  {
+   "action": "remake",
+   "name": "MintSailorBackCape",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798786704.0580385
+  },
+  {
+   "action": "remake",
+   "name": "VioletGoldLowBatWings",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798786715.9145403
+  },
+  {
+   "action": "remake",
+   "name": "BlackBurgundyLapelOuterCoat",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798786717.9626203
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteNunVeil",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798786724.1145873
+  },
+  {
+   "action": "remake",
+   "name": "RedLaceHood",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798786724.8904808
   }
  ],
  "coord_done": [

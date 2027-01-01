@@ -311,4 +311,25 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <!-- 머리 뒤 악세서리(베일·긴 뒷리본·후드) 공통 베이스. 머리 뒤쪽(Behind)에 그려진다. -->
+  <ThingDef Name="LillyClothes_HeadBehindBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
+    <description>외형 꾸미기용 머리 뒤 장식품입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
+    <apparel>
+      <shellRenderedBehindHead>true</shellRenderedBehindHead>
+      <bodyPartGroups>
+        <li>FullHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Overhead</li>
+      </layers>
+    </apparel>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>HeadTop</li>
+        </areas>
+        <Behind>true</Behind>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

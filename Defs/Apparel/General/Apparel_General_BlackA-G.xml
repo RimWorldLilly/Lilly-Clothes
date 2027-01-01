@@ -648,4 +648,14 @@
       <wornGraphicPath>Apparel/General/BlackWhiteFrillMaidHeaddress/BlackWhiteFrillMaidHeaddress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_BackAccessoryBase">
+    <defName>Lilly_BlackBatWings</defName>
+    <label>black bat wings</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackBatWings/BlackBatWings</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackBatWings/BlackBatWings</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

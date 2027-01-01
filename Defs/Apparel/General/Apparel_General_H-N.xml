@@ -730,4 +730,14 @@
       <wornGraphicPath>Apparel/General/NavyWitchSailorDress/NavyWitchSailorDress</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_BackAccessoryBase">
+    <defName>Lilly_NavyStarBackRibbon</defName>
+    <label>navy star back ribbon</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyStarBackRibbon/NavyStarBackRibbon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/NavyStarBackRibbon/NavyStarBackRibbon</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
