@@ -78,10 +78,12 @@ Apparel and headwear PNGs contain their finished colors and shading. Stuff remai
 
 ## Abstract Def hierarchy and actual hairstyles
 
-- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Fabric costs, durability, and work amount, and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
-- `LillyClothes_HeadwearBase` covers the entire head with `FullHead` and uses `LillyClothes_Layer_Overhead`.
-- `LillyClothes_ClothingBase` covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, using `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
-- Concrete wearable items inherit one of the apparel category bases and define their own names, icon and worn-graphic paths, materials, and crafting settings.
+- `LillyClothes_EquipmentBase` is the common abstract ThingDef derived from `ApparelMakeableBase`. It centralizes Cloth cost (1), maximum hit points (10000), work amount (1000), and mass (0.5), and routes automatically generated apparel recipes to `LillyClothes_TailoringBench` through `recipeMaker.recipeUsers`.
+- `LillyClothes_AccessoryBase` inherits `LillyClothes_EquipmentBase` and provides the shared accessory ThingCategory and description.
+- `LillyClothes_HeadwearBase` inherits `LillyClothes_AccessoryBase`, covers the entire head with `FullHead`, and uses `LillyClothes_Layer_Overhead`.
+- `LillyClothes_NeckAccessoryBase` inherits `LillyClothes_AccessoryBase` and defines the shared `Neck` body-part group and `LillyClothes_Layer_Belt` layer. Chokers, necklaces, and neckties inherit this base without repeating category, layer, or body-part XML.
+- `LillyClothes_ClothingBase` inherits `LillyClothes_EquipmentBase`, covers the full pawn from `FullHead` through the neck, torso, shoulders, arms, hands, waist, legs, and feet, and uses `LillyClothes_Layer_Outer`. Only items that intentionally need narrower coverage should override the inherited body-part groups.
+- Concrete wearable items inherit the appropriate apparel, headwear, or accessory base and define their own `defName`, label, texture path, and worn-graphic path. Shared categories, layers, body-part groups, and crafting defaults belong in the abstract bases.
 - Actual hairstyles use `HairDef`, not an apparel `ThingDef`. `Defs/Hair/Hair_Base.xml` defines `LillyClothes_HairBase` as a separate abstract `HairDef` base with `styleGender` set to `Any` by default. Each concrete hairstyle Def supplies its `label`, `texPath`, and any required style tags; it can override `styleGender` when needed. Hairstyles are style definitions, not inventory apparel or crafting recipes, so they do not inherit the apparel bases or use the tailoring bench.
 - Thirty-nine individual HairDefs and their directional textures are included. Each hairstyle is tinted with the pawn's hair color and can be selected independently of apparel.
 
