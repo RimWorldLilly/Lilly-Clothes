@@ -17,6 +17,11 @@
       <steamWorkshopUrl>steam://url/CommunityFilePage/3863028579</steamWorkshopUrl>
     </li>
     <li>
+      <packageId>Lilly.ApparelLayerManager</packageId>
+      <displayName>Lilly Apparel Layer Manager</displayName>
+      <downloadUrl>https://github.com/RimWorldLilly/Lilly-Apparel-Layer-Manager</downloadUrl>
+    </li>
+    <li>
       <packageId>brrainz.harmony</packageId>
       <displayName>Harmony</displayName>
       <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
@@ -25,6 +30,7 @@
   </modDependencies>
   <loadAfter>
     <li>Lilly.Framework</li>
+    <li>Lilly.ApparelLayerManager</li>
     <li>brrainz.harmony</li>
   </loadAfter>
   <description><![CDATA[
@@ -40,7 +46,7 @@ Lilly-Clothes는 RimWorld 1.7용 현대 여성 의상·헤드웨어 및 외형 �
 • 랜덤 의류 Def, 스탯, 전용 작업대와 레시피, 텍스처 풀 관리는 독립 모드 Lilly Random Apparel가 전적으로 담당합니다. 랜덤 텍스처 관리 UI는 해당 모드의 자체 설정창에서만 제공합니다. Lilly-Clothes는 자체 의류와 제작 설정만 관리합니다: https://github.com/RimWorldLilly/Lilly-Random-Apparel
 • 의류별 염색 허용은 체크박스 대신 의상 아이콘 타일 전체 클릭으로 전환
 • 모든 작업대의 Lilly-Clothes 제작 Bill 일괄 제거 및 레시피 비활성 상태 저장 지원
-• Lilly Framework 기반 공통 의상 설정: Lilly-Clothes 소유 의류 Def를 직접 수정하며 검색·다중 선택 및 대상별 프리셋 연결 지원. 커스텀 *_Overhead / *_EyeCover 레이어는 Framework의 공통 머리 렌더 노드 처리 사용
+• Lilly Framework 기반 공통 의상 설정: Lilly-Clothes 소유 의류 Def를 직접 수정하며 검색·다중 선택 및 대상별 프리셋 연결 지원. 커스텀 *_Overhead / *_EyeCover 레이어의 머리 렌더 노드 연결과 패턴 판정은 필수 의존성 Lilly Apparel Layer Manager가 담당하며 Clothes는 공개 API를 사용
 • 모드 옵션 메인 화면의 외형·로그, Bill 기본값, 의상 관리 도구 3열 배치와 의류별 염색 아이콘 타일 그리드
 • 텍스처 다시 불러오기 버튼으로 현재 세션의 모드 텍스처·ThingDef 아이콘·폰 렌더 캐시 갱신 (XML Def와 C# 변경은 재시작 필요)
 • 기본 몸체 숨김은 몸체 렌더 노드에만 적용하고 Apparel 렌더 노드는 유지하여 착용 의상이 정상 표시됨
@@ -67,7 +73,7 @@ Features:
 • Base / Factor / Offset stat operations, comparison Defs, and common stat templates
 • Runtime custom ApparelLayerDefs, preset-specific layer draw order, tab/list templates, and full XML backup/restore
 • Individual recipe registration, bulk Bill creation, and per-workbench recipe refresh (remove and recreate Lilly-Clothes Bills on that bench); new Bills support TargetCount / RepeatCount / Forever; equipped-item counting also synchronizes existing Bills, and the Add Bill button remains available beyond the vanilla 15-Bill threshold
-• Lilly Framework-powered apparel settings and presets, shared head render-node support for custom *_Overhead / *_EyeCover layers, base-body hiding without suppressing apparel render nodes, per-apparel CompColorable dye permissions in an apparel icon-tile grid, and a three-column main Mod Options layout with a runtime texture reload action for owned graphics and icons; XML Def and C# changes still require a restart. Stuff color-transfer prevention, Beauty 0 for dropped apparel, and storage classification under Apparel > Lilly-Clothes
+• Lilly Framework-powered apparel settings and presets; required Lilly Apparel Layer Manager integration for custom *_Overhead / *_EyeCover head render-node routing and classification; base-body hiding without suppressing apparel render nodes, per-apparel CompColorable dye permissions in an apparel icon-tile grid, and a three-column main Mod Options layout with a runtime texture reload action for owned graphics and icons; XML Def and C# changes still require a restart. Stuff color-transfer prevention, Beauty 0 for dropped apparel, and storage classification under Apparel > Lilly-Clothes
 
 The default focus is visual customization, with no combat, movement, or survival bonuses. Stat overrides apply only when explicitly configured.
 
