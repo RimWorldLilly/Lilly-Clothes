@@ -131,7 +131,8 @@ except ImportError:
     raise SystemExit(1)
 
 DIRS = ["south", "north", "east"]
-DIR_LABEL = {"south": "정면", "north": "후면", "east": "측면"}
+ALL_DIRS = DIRS + ["west"]
+DIR_LABEL = {"south": "정면", "north": "후면", "east": "측면", "west": "서측"}
 KIND_LABEL = {"clothing": "옷", "headwear": "모자", "hair": "헤어"}
 GHOST = 0.25
 # 머리 배치 (2026-12-26 공식 기준): Thin BodyTypeDef headOffset
@@ -1914,9 +1915,14 @@ class Composer:
         return self._cache[path].copy()
 
     def body(self, direction):
-        return self._load(self.ref / f"Naked_Thin_{direction}.png")
+        path = self.ref / f"Naked_Thin_{direction}.png"
+        if not path.exists() and direction == "west":
+            return self.body("east")  # west는 우측 몸통 기준
+        return self._load(path)
 
     def head(self, direction):
+        if direction == "west":
+            return self.head("east")  # west는 우측 기준
         for prefix in ("Thin_Average_Normal", "Female_Average_Normal"):
             path = self.ref / f"{prefix}_{direction}.png"
             if path.exists():
@@ -1926,6 +1932,9 @@ class Composer:
     def sample_hair(self, direction):
         """샘플 헤어 Matriarch_<방향>.png. 없으면 None (표시만 생략)."""
         path = self.ref / f"Matriarch_{direction}.png"
+        if not path.exists() and direction == "west":
+            east = self.sample_hair("east")
+            return east
         return self._load(path) if path.exists() else None
 
     def panel(self, item, direction, transform, bottom,
@@ -1965,11 +1974,11 @@ class Composer:
             ns = round(s * HEAD_SCALE)
             return img.resize((ns, ns), Image.LANCZOS), -round((ns - s) / 2)
         head, hx = head_scaled(head)
-        if direction == "east":
+        if direction in ("east", "west"):
             hx += round(HEAD_EAST_SHIFT * s / 128)
         if item.kind in ("hair", "headwear"):
             cloth, cx = head_scaled(cloth)
-            if direction == "east":
+            if direction in ("east", "west"):
                 cx += round(HEAD_EAST_SHIFT * s / 128)
         else:
             cx = 0
@@ -2071,7 +2080,7 @@ class Composer:
                 img = img.resize((s, s), Image.LANCZOS)
             if it.kind in ("hair", "headwear"):
                 img, ex_x = head_scaled(img)
-                if direction == "east":
+                if direction in ("east", "west"):
                     ex_x += round(HEAD_EAST_SHIFT * s / 128)
                 add_entry(it, eff, img, ex_x, hy + ex_x)
             else:
@@ -2141,14 +2150,15 @@ class Composer:
                 sample_hair=False,
                 hair_opacity=DEFAULT_HAIR_OPACITY,
                 body_opacity=DEFAULT_BODY_OPACITY, show_clip=False,
-                extras=None, current_eff=None):
+                extras=None, current_eff=None, dirs=None):
         """576x576 전체 (위 아이템 우선 / 아래 몸 반투명 우선).
 
         기본값은 저장 프리뷰용이라 샘플 헤어를 넣지 않는다. 판정
         화면에서만 sample_hair=True로 Matriarch를 얹어 보여준다.
         """
-        canvas = Image.new("RGBA", (576, 576), BG)
-        for i, d in enumerate(DIRS):
+        dirs = dirs or DIRS
+        canvas = Image.new("RGBA", (192 * len(dirs), 576), BG)
+        for i, d in enumerate(dirs):
             t = transforms.get(d) if transforms else None
             canvas.alpha_composite(
                 self.panel(item, d, t, bottom=False,
@@ -3378,7 +3388,7 @@ def parse_instruction(text, selected_dir="south", editing=False):
                re.split(r"[,;·/]|그리고|(?<=[고며])\s+|하고(?=\s)", raw) if c.strip()]
     if not clauses:
         return None
-    transforms = {d: Transform() for d in DIRS}
+    transforms = {d: Transform() for d in ALL_DIRS}
     summaries = []
     for clause in clauses:
         dirs = _instruction_dirs(clause, selected_dir, editing)
@@ -3922,7 +3932,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     queue_order = {it.name: i for i, it in enumerate(queue)}
     state = {"index": 0, "mode": "move",   # judge | move | size
              "dir": "south",
-             "transforms": {d: Transform() for d in DIRS},
+             "transforms": {d: Transform() for d in ALL_DIRS},
              "similar_dialog": False, "settings_dialog": False,
              "instruction_dialog": False, "debug_keys_left": 0,
              "show_hair": True,   # E로 샘플 헤어 표시/숨김
@@ -4879,8 +4889,11 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 else "#8b8fa3",
                 font=("Malgun Gothic", 10, "bold") if group == active_group
                 else ("Malgun Gothic", 10))
+        dirs = DIRS + (["west"] if item.tex_path("west").exists()
+                       else [])
+        canvas.config(width=192 * len(dirs))
         img = composer.compose(
-            item, state["transforms"],
+            item, state["transforms"], dirs=dirs,
             hair_visible=state["show_hair"], sample_hair=True,
             hair_opacity=state["settings"]["hair_opacity"],
             body_opacity=state["settings"]["body_opacity"],
@@ -4890,14 +4903,17 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         photo["img"] = ImageTk.PhotoImage(img)
         canvas.delete("all")
         canvas.create_image(0, 0, anchor="nw", image=photo["img"])
-        sel_dirs = DIRS if state.get("all_dirs") else [state["dir"]]
+        sel_dirs = dirs if state.get("all_dirs") else [state["dir"]]
         for d in sel_dirs:
-            x = DIRS.index(d) * 192
+            if d not in dirs:
+                continue
+            x = dirs.index(d) * 192
             for y in (0, 288):
                 canvas.create_rectangle(x + 1, y + 1, x + 191, y + 287,
                                         outline=mode_colors[state["mode"]],
                                         width=2)
-        canvas.create_line(0, 288, 576, 288, fill="#22242c", width=2)
+        canvas.create_line(0, 288, 192 * len(dirs), 288,
+                           fill="#22242c", width=2)
         refresh_original(item)
 
 
@@ -4919,7 +4935,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         _v.trace_add("write", _def_changed)
 
     def reset_transforms():
-        state["transforms"] = {d: Transform() for d in DIRS}
+        state["transforms"] = {d: Transform() for d in ALL_DIRS}
         state["mode"] = "move"
         state["dir"] = "south"
         state["all_dirs"] = False
@@ -5378,13 +5394,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         # 0/1/2/3이 먹게 char와 Windows 가상키 코드로도 판정한다.
         _char = getattr(event, "char", "")
         _kc = getattr(event, "keycode", None)
-        if _char in ("0", "1", "2", "3"):
+        if _char in ("0", "1", "2", "3", "4"):
             key = _char
-        elif key in ("kp_0", "kp_1", "kp_2", "kp_3"):
+        elif key in ("kp_0", "kp_1", "kp_2", "kp_3", "kp_4"):
             key = key[-1]
-        elif _kc in (48, 49, 50, 51):        # 상단 숫자열 0~3
+        elif _kc in (48, 49, 50, 51, 52):        # 상단 숫자열 0~4
             key = str(_kc - 48)
-        elif _kc in (96, 97, 98, 99):        # 키패드 0~3
+        elif _kc in (96, 97, 98, 99, 100):        # 키패드 0~4
             key = str(_kc - 96)
         shift = bool(event.state & 0x0001)
         item = current()
@@ -5662,8 +5678,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     f"(tools/remake_queue.txt, 총 "
                     f"{len(core.state['remake'])}개)")
             return
-        if key in ("1", "2", "3"):
-            state["dir"] = DIRS[int(key) - 1]
+        if key in ("1", "2", "3", "4"):
+            state["dir"] = ALL_DIRS[int(key) - 1]
             state["all_dirs"] = False   # 방향 선택하면 동시 편집 자동 해제
             refresh()
             return

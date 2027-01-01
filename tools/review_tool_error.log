@@ -74,3 +74,468 @@ Traceback (most recent call last):
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 TypeError: 'tuple' object is not a mapping
 
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5108, in on_search_list_open
+    open_search_result(chosen=search_matches[selection[0]])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5063, in open_search_result
+    open_found_item(fresh[0][0], fresh[0][1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 895, in callit
+    func(*args, **kw)
+    ~~~~^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4916, in <lambda>
+    _def_refresh_job[0] = win.after(150, lambda: refresh())
+                                                 ~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5108, in on_search_list_open
+    open_search_result(chosen=search_matches[selection[0]])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5063, in open_search_result
+    open_found_item(fresh[0][0], fresh[0][1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4123, in <lambda>
+    command=lambda: open_search_result())
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5080, in open_search_result
+    open_found_item(exact[0][1], exact[0][2])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4123, in <lambda>
+    command=lambda: open_search_result())
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5080, in open_search_result
+    open_found_item(exact[0][1], exact[0][2])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4123, in <lambda>
+    command=lambda: open_search_result())
+                    ~~~~~~~~~~~~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5080, in open_search_result
+    open_found_item(exact[0][1], exact[0][2])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5108, in on_search_list_open
+    open_search_result(chosen=search_matches[selection[0]])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5063, in open_search_result
+    open_found_item(fresh[0][0], fresh[0][1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5108, in on_search_list_open
+    open_search_result(chosen=search_matches[selection[0]])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5063, in open_search_result
+    open_found_item(fresh[0][0], fresh[0][1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5108, in on_search_list_open
+    open_search_result(chosen=search_matches[selection[0]])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5063, in open_search_result
+    open_found_item(fresh[0][0], fresh[0][1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5108, in on_search_list_open
+    open_search_result(chosen=search_matches[selection[0]])
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5063, in open_search_result
+    open_found_item(fresh[0][0], fresh[0][1])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5039, in open_found_item
+    refresh(msg)
+    ~~~~~~~^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4886, in refresh
+    img = composer.compose(
+        item, state["transforms"], dirs=dirs,
+    ...<4 lines>...
+        current_eff=collect_def_eff()
+        if def_edit_state["item"] == item.name else None)
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 2155, in compose
+    self.panel(item, d, t, bottom=False,
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+               hair_visible=hair_visible,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+               body_opacity=body_opacity, show_clip=show_clip,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               extras=extras, current_eff=current_eff),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1956, in panel
+    body, head = self.body(direction), self.head(direction)
+                 ~~~~~~~~~^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1917, in body
+    return self._load(self.ref / f"Naked_Thin_{direction}.png")
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 1913, in _load
+    self._cache[path] = Image.open(path).convert("RGBA")
+                        ~~~~~~~~~~^^^^^^
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'G:\\SteamLibrary\\steamapps\\common\\RimWorld\\Mods\\Lilly-Clothes\\docs\\body-reference\\Naked_Thin_west.png'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5684, in on_key
+    refresh()
+    ~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4868, in refresh
+    f"{'전 방향 동시(3방향)' if state.get('all_dirs') else DIR_LABEL[state['dir']]}"
+                                                           ~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'west'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5684, in on_key
+    refresh()
+    ~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4868, in refresh
+    f"{'전 방향 동시(3방향)' if state.get('all_dirs') else DIR_LABEL[state['dir']]}"
+                                                           ~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'west'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5684, in on_key
+    refresh()
+    ~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4868, in refresh
+    f"{'전 방향 동시(3방향)' if state.get('all_dirs') else DIR_LABEL[state['dir']]}"
+                                                           ~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'west'
+
+Traceback (most recent call last):
+  File "C:\Users\lilly\AppData\Local\Programs\Python\Python315\Lib\tkinter\__init__.py", line 2185, in __call__
+    return self.func(*args)
+           ~~~~~~~~~^^^^^^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 5684, in on_key
+    refresh()
+    ~~~~~~~^^
+  File "G:\SteamLibrary\steamapps\common\RimWorld\Mods\Lilly-Clothes\tools\review_tool.py", line 4868, in refresh
+    f"{'전 방향 동시(3방향)' if state.get('all_dirs') else DIR_LABEL[state['dir']]}"
+                                                           ~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'west'
+

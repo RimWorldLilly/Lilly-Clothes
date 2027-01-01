@@ -35,3 +35,4 @@ clothing	GreyPlaidBowRibbonTie	정후면 참조해서 측면 다시
 clothing	LavenderLongCoat	외투로 할려면 정면에서 뒤게 안보이게 처리하기
 clothing	MultiStrandPearlOrnateSilverBroochChoker	측면 다시
 clothing	WhiteHalterRuffleCollarBlouse	팔 구멍 안보이게 바꿔
+headwear	BlackTealBowButterflyHairpin	정면만 괜찬음

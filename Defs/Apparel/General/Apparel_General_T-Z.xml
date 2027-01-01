@@ -1881,4 +1881,48 @@
       <wornGraphicPath>Apparel/General/WhiteFurTrimCoat/WhiteFurTrimCoat</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteStraplessDetachedSleevePanelDress</defName>
+    <label>white strapless detached sleeve panel dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteStraplessDetachedSleevePanelDress/WhiteStraplessDetachedSleevePanelDress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteStraplessDetachedSleevePanelDress/WhiteStraplessDetachedSleevePanelDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteStraplessGiantSideBowRuffleDress</defName>
+    <label>white strapless giant side bow ruffle dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteStraplessGiantSideBowRuffleDress/WhiteStraplessGiantSideBowRuffleDress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteStraplessGiantSideBowRuffleDress/WhiteStraplessGiantSideBowRuffleDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteStraplessGoldDiamondTealShawlLongGown</defName>
+    <label>white strapless gold diamond teal shawl long gown</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteStraplessGoldDiamondTealShawlLongGown/WhiteStraplessGoldDiamondTealShawlLongGown</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteStraplessGoldDiamondTealShawlLongGown/WhiteStraplessGoldDiamondTealShawlLongGown</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WhiteStraplessPinkBowDetachedPuffSleeveDress</defName>
+    <label>white strapless pink bow detached puff sleeve dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteStraplessPinkBowDetachedPuffSleeveDress/WhiteStraplessPinkBowDetachedPuffSleeveDress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteStraplessPinkBowDetachedPuffSleeveDress/WhiteStraplessPinkBowDetachedPuffSleeveDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

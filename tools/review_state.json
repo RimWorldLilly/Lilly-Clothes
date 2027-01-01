@@ -853,7 +853,11 @@
   "SkyBlueSailorCoat",
   "WhiteFurTrimCoat",
   "CreamWoolBeret",
-  "GreyCatEarWhiteBowHeadband"
+  "GreyCatEarWhiteBowHeadband",
+  "WhiteStraplessDetachedSleevePanelDress",
+  "WhiteStraplessGiantSideBowRuffleDress",
+  "WhiteStraplessGoldDiamondTealShawlLongGown",
+  "WhiteStraplessPinkBowDetachedPuffSleeveDress"
  ],
  "failed": [],
  "remake": [
@@ -1291,6 +1295,12 @@
    "kind": "clothing",
    "text": "팔 구멍 안보이게 바꿔",
    "time": 1798815482.215355
+  },
+  {
+   "name": "BlackTealBowButterflyHairpin",
+   "kind": "headwear",
+   "text": "정면만 괜찬음",
+   "time": 1798818924.5571191
   }
  ],
  "history": [
@@ -25562,6 +25572,90 @@
     }
    },
    "time": 1798815739.4631276
+  },
+  {
+   "action": "instruction",
+   "name": "BlackTealBowButterflyHairpin",
+   "kind": "headwear",
+   "text": "정면만 괜찬음",
+   "was_failed": false,
+   "time": 1798818924.5571206
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessDetachedSleevePanelDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessDetachedSleevePanelDress",
+    "docs\\previews\\clothing\\WhiteStraplessDetachedSleevePanelDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessDetachedSleevePanelDress": [
+      "  <Lilly_WhiteStraplessDetachedSleevePanelDress.label>흰 스트랩리스 분리 소매 패널 드레스</Lilly_WhiteStraplessDetachedSleevePanelDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798819127.268297
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessGiantSideBowRuffleDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessGiantSideBowRuffleDress",
+    "docs\\previews\\clothing\\WhiteStraplessGiantSideBowRuffleDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessGiantSideBowRuffleDress": [
+      "  <Lilly_WhiteStraplessGiantSideBowRuffleDress.label>흰 스트랩리스 큰 옆 리본 러플 드레스</Lilly_WhiteStraplessGiantSideBowRuffleDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798819163.7734947
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessGoldDiamondTealShawlLongGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessGoldDiamondTealShawlLongGown",
+    "docs\\previews\\clothing\\WhiteStraplessGoldDiamondTealShawlLongGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessGoldDiamondTealShawlLongGown": [
+      "  <Lilly_WhiteStraplessGoldDiamondTealShawlLongGown.label>흰 스트랩리스 금 다이아 청록 숄 롱가운</Lilly_WhiteStraplessGoldDiamondTealShawlLongGown.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798819205.0871878
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessPinkBowDetachedPuffSleeveDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessPinkBowDetachedPuffSleeveDress",
+    "docs\\previews\\clothing\\WhiteStraplessPinkBowDetachedPuffSleeveDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessPinkBowDetachedPuffSleeveDress": [
+      "  <Lilly_WhiteStraplessPinkBowDetachedPuffSleeveDress.label>흰 스트랩리스 분홍 리본 분리 퍼프 소매 드레스</Lilly_WhiteStraplessPinkBowDetachedPuffSleeveDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798819249.3534884
   }
  ],
  "coord_done": [
