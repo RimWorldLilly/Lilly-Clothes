@@ -751,4 +751,24 @@
       <wornGraphicPath>Apparel/General/NavyBlazerBowTieLongSkirtSheerTrainUniform/NavyBlazerBowTieLongSkirtSheerTrainUniform</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_BackAccessoryBase">
+    <defName>Lilly_NavyOneShoulderCrimsonLiningCloak</defName>
+    <label>navy one-shoulder crimson lining cloak</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyOneShoulderCrimsonLiningCloak/NavyOneShoulderCrimsonLiningCloak</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/NavyOneShoulderCrimsonLiningCloak/NavyOneShoulderCrimsonLiningCloak</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+        <areas>BackAccessory</areas>
+        <northBehind>false</northBehind>
+        <southBehind>true</southBehind>
+        <eastBehind>false</eastBehind>
+        <westBehind>true</westBehind>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

@@ -845,7 +845,8 @@
   "GoldCrestBrooch",
   "MauveBowFurCollarRibbonTie",
   "NavySatinBowRibbonTie",
-  "NavyStripedRibbonBowTie"
+  "NavyStripedRibbonBowTie",
+  "NavyOneShoulderCrimsonLiningCloak"
  ],
  "failed": [],
  "remake": [
@@ -1068,6 +1069,11 @@
    "name": "NavySkullFrillChoker",
    "kind": "clothing",
    "time": 1798806517.8964825
+  },
+  {
+   "name": "PalePinkBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798812527.1982648
   }
  ],
  "instructions": [
@@ -25198,6 +25204,32 @@
    },
    "exception_line_added": true,
    "time": 1798806547.3019536
+  },
+  {
+   "action": "pass",
+   "name": "NavyOneShoulderCrimsonLiningCloak",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyOneShoulderCrimsonLiningCloak",
+    "docs\\previews\\clothing\\NavyOneShoulderCrimsonLiningCloak.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyOneShoulderCrimsonLiningCloak": [
+      "  <Lilly_NavyOneShoulderCrimsonLiningCloak.label>네이비 한쪽 어깨 진홍 안감 망토</Lilly_NavyOneShoulderCrimsonLiningCloak.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798812362.5389366
+  },
+  {
+   "action": "remake",
+   "name": "PalePinkBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798812527.198266
   }
  ],
  "coord_done": [

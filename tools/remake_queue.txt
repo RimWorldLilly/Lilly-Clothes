@@ -47,3 +47,4 @@ clothing	GoldRingPendantNecklace
 clothing	GoldStarPendantNecklace
 clothing	GoldTinyPendantNecklace
 clothing	NavySkullFrillChoker
+clothing	PalePinkBowRibbonTie
