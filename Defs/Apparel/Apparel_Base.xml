@@ -55,7 +55,7 @@
     </thingCategories>
     <description>외형 꾸미기용 머리 장식품입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <apparel>
-      <shellRenderedBehindHead>true</shellRenderedBehindHead>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
       <bodyPartGroups>
         <li>FullHead</li>
       </bodyPartGroups>
