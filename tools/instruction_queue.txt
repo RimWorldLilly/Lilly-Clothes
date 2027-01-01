@@ -2,6 +2,4 @@
 # 아래 지시를 처리한 뒤, 아래 명령으로 판정 큐에 되돌린다:
 #   py -3 tools\review_tool.py --clear-instruction <이름>
 # 형식: 종류<TAB>이름<TAB>지시
-clothing	LavenderStraplessRuffleTrainDetachedSleeveDress	너무 각졌여
-clothing	NavyOffShoulderPurpleBowWhiteApronMaidDress	팔어깨　때문인지　몰라도　어색
-clothing	WhiteHalterRuffleCollarBlouseDenimShortsSet	측면 이상한게 덧그려짐
+clothing	BlackRedBowChoker	측면　잘못　그림

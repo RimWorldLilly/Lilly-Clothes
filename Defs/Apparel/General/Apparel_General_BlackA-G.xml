@@ -618,4 +618,13 @@
     <graphicData><texPath>Apparel/General/BlackOffShoulderRedBowWhiteFrillDress/BlackOffShoulderRedBowWhiteFrillDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackOffShoulderRedBowWhiteFrillDress/BlackOffShoulderRedBowWhiteFrillDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLongTailBowRibbonTie</defName>
+    <label>black long tail bow ribbon tie</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackLongTailBowRibbonTie/BlackLongTailBowRibbonTie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
 </Defs>

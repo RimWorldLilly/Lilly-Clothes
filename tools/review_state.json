@@ -770,30 +770,17 @@
   "WhiteShortSleeveShirtGreyPlaidLongSkirtUniform",
   "WhiteShortSleeveShirtNavyPlaidBowPleatedSkirtUniform",
   "WhiteStraplessBlackStrapFlaredMiniDress",
-  "WhiteStraplessBlueBowDetachedSleeveDress"
+  "WhiteStraplessBlueBowDetachedSleeveDress",
+  "BlackLaceChoker",
+  "BlackMetalChainCollar",
+  "BlackMiniSkirt",
+  "BlackLongTailBowLaceCollarChoker",
+  "BlackLongTailBowRibbonTie",
+  "BlackPinkBowChoker",
+  "BlackPinkChevronNecktie"
  ],
  "failed": [],
  "remake": [
-  {
-   "name": "DarkPurpleStraplessPeplumDetachedSleeveDress",
-   "kind": "clothing",
-   "time": 1798460477.7843974
-  },
-  {
-   "name": "NavyBlazerBowTieLongSkirtSheerTrainUniform",
-   "kind": "clothing",
-   "time": 1798461490.8992972
-  },
-  {
-   "name": "NavyStraplessBeltPleatedBlueSleeveDress",
-   "kind": "clothing",
-   "time": 1798557573.112816
-  },
-  {
-   "name": "PinkCableKnitChainHalterMiniDress",
-   "kind": "clothing",
-   "time": 1798557707.978314
-  },
   {
    "name": "WhiteOffShoulderBowFrillSleeveSideBowDress",
    "kind": "clothing",
@@ -847,22 +834,10 @@
  ],
  "instructions": [
   {
-   "name": "LavenderStraplessRuffleTrainDetachedSleeveDress",
+   "name": "BlackRedBowChoker",
    "kind": "clothing",
-   "text": "너무 각졌여",
-   "time": 1798460775.0266929
-  },
-  {
-   "name": "NavyOffShoulderPurpleBowWhiteApronMaidDress",
-   "kind": "clothing",
-   "text": "팔어깨　때문인지　몰라도　어색",
-   "time": 1798461543.1379194
-  },
-  {
-   "name": "WhiteHalterRuffleCollarBlouseDenimShortsSet",
-   "kind": "clothing",
-   "text": "측면 이상한게 덧그려짐",
-   "time": 1798603603.9409819
+   "text": "측면　잘못　그림",
+   "time": 1798771526.9080267
   }
  ],
  "history": [
@@ -22476,6 +22451,105 @@
    "injected": {},
    "exception_line_added": true,
    "time": 1798727442.8764255
+  },
+  {
+   "action": "pass",
+   "name": "BlackLaceChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLaceChoker",
+    "docs\\previews\\clothing\\BlackLaceChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798769815.972095
+  },
+  {
+   "action": "pass",
+   "name": "BlackMetalChainCollar",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackMetalChainCollar",
+    "docs\\previews\\clothing\\BlackMetalChainCollar.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798770104.4482226
+  },
+  {
+   "action": "pass",
+   "name": "BlackMiniSkirt",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackMiniSkirt",
+    "docs\\previews\\clothing\\BlackMiniSkirt.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798770142.4479244
+  },
+  {
+   "action": "pass",
+   "name": "BlackLongTailBowLaceCollarChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLongTailBowLaceCollarChoker",
+    "docs\\previews\\clothing\\BlackLongTailBowLaceCollarChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798771152.962362
+  },
+  {
+   "action": "pass",
+   "name": "BlackLongTailBowRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLongTailBowRibbonTie",
+    "docs\\previews\\clothing\\BlackLongTailBowRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798771206.0730314
+  },
+  {
+   "action": "pass",
+   "name": "BlackPinkBowChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPinkBowChoker",
+    "docs\\previews\\clothing\\BlackPinkBowChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798771405.5702655
+  },
+  {
+   "action": "pass",
+   "name": "BlackPinkChevronNecktie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPinkChevronNecktie",
+    "docs\\previews\\clothing\\BlackPinkChevronNecktie.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798771445.0797777
+  },
+  {
+   "action": "instruction",
+   "name": "BlackRedBowChoker",
+   "kind": "clothing",
+   "text": "측면　잘못　그림",
+   "was_failed": false,
+   "time": 1798771526.9080281
   }
  ],
  "coord_done": [

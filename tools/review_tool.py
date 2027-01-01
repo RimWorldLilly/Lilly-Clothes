@@ -1333,6 +1333,180 @@ class ReviewCore:
         return name
 
 # ---------------------------------------------------------------- 합성/편집
+
+def adjust_vertical_thickness(img, factor):
+    """상하 두께만 줄이거나 늘리되 굴곡(중심선)은 그대로 둔다.
+
+    세로 크기(sy)를 줄이면 밴드 전체가 납작해져 굴곡까지 눌린다.
+    대신 열(column)마다 알파 구간(run)의 중심 y를 구해 그 중심선을
+    고정한 채 구간 두께만 factor배로 바꾼다. 중심선 곡선이 그대로라
+    아치 굴곡은 유지되고 밴드만 얇아진다. 위/아래 가장자리 4px
+    (외곽선)은 압축하지 않아 외곽선 두께도 유지한다. 키가 큰
+    구간(몸통·긴 꼬리 등)은 적용을 점차 줄여(48px 이하 전부,
+    96px 이상 없음) 전체 실루엣이 찌그러지지 않게 한다.
+    """
+    if abs(factor - 1.0) < 0.005:
+        return img
+    img = img.convert("RGBA")
+    w, h = img.size
+    px = img.load()
+    # 열마다 알파 구간 수집
+    col_runs = []
+    for x in range(w):
+        runs = []
+        y = 0
+        while y < h:
+            if px[x, y][3] > 8:
+                y0 = y
+                while y < h and px[x, y][3] > 8:
+                    y += 1
+                if y - y0 >= 3:
+                    runs.append([x, y0, y - 1])
+            else:
+                y += 1
+        col_runs.append(runs)
+    # 겹치는 구간끼리 트랙으로 이어 중심선을 부드럽게 다듬는다
+    tracks = []
+    prev = {}  # track id -> (x, y0, y1)
+    for x, runs in enumerate(col_runs):
+        used = set()
+        for run in runs:
+            best = None
+            for tid, (pxx, py0, py1) in prev.items():
+                if pxx == x - 1 and tid not in used and \
+                        run[1] <= py1 and py0 <= run[2]:
+                    best = tid
+                    break
+            if best is None:
+                best = len(tracks)
+                tracks.append([])
+            used.add(best)
+            run.append(best)
+            tracks[best].append(run)
+        prev = {run[3]: (x, run[1], run[2]) for run in runs}
+    # 트랙별 중심/반두께 이동평균 (창 5)
+    smoothed = {}
+    for tid, runs in enumerate(tracks):
+        centers = [(r[1] + r[2]) / 2 for r in runs]
+        halves = [(r[2] - r[1] + 1) / 2 for r in runs]
+        if len(runs) >= 5:
+            def avg(vals, i):
+                lo = max(0, i - 2)
+                hi = min(len(vals), i + 3)
+                return sum(vals[lo:hi]) / (hi - lo)
+            centers = [avg(centers, i) for i in range(len(runs))]
+            halves = [avg(halves, i) for i in range(len(runs))]
+        for r, c, half in zip(runs, centers, halves):
+            smoothed[(r[0], r[1])] = (c, half)
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    opx = out.load()
+    all_runs = [r for runs in col_runs for r in runs]
+    # 큰 구간부터 그려 작은 장식이 위에 오게 한다
+    all_runs.sort(key=lambda r: r[2] - r[1], reverse=True)
+    for x, y0, y1, _tid in all_runs:
+        c, half = smoothed[(x, y0)]
+        height = half * 2
+        taper = max(0.0, min(1.0, (96.0 - height) / 48.0))
+        eff = 1.0 + (factor - 1.0) * taper
+        if abs(eff - 1.0) < 0.005:
+            out.alpha_composite(img.crop((x, y0, x + 1, y1 + 1)), (x, y0))
+            continue
+        new_half = max(1.5, half * eff)
+        e_src = min(4.0, half * 0.45)
+        e_dst = min(e_src, new_half * 0.8)
+        oy0 = max(0, int(c - new_half))
+        oy1 = min(h - 1, int(c + new_half + 0.5))
+        for oy in range(oy0, oy1 + 1):
+            v = oy + 0.5 - (c + 0.5)
+            av = abs(v)
+            if av > new_half:
+                continue
+            if av >= new_half - e_dst and e_dst > 0:
+                u = (half - (new_half - av) * (e_src / e_dst))
+                if v < 0:
+                    u = -u
+            else:
+                denom = max(new_half - e_dst, 0.5)
+                u = v * (half - e_src) / denom
+            sy = c + 0.5 + u - 0.5
+            y_lo = int(sy // 1)
+            frac = sy - y_lo
+            acc = [0.0, 0.0, 0.0, 0.0]
+            for yy, wt in ((y_lo, 1 - frac), (y_lo + 1, frac)):
+                if 0 <= yy < h and wt > 0:
+                    r, g, b, a = px[x, yy]
+                    acc[0] += r * a * wt
+                    acc[1] += g * a * wt
+                    acc[2] += b * a * wt
+                    acc[3] += a * wt
+            if acc[3] <= 0:
+                continue
+            a_out = int(round(acc[3]))
+            if a_out <= 0:
+                continue
+            rgb = tuple(int(round(acc[i] / acc[3])) for i in range(3))
+            old = opx[x, oy]
+            if old[3] == 0:
+                opx[x, oy] = rgb + (a_out,)
+            else:
+                # 이미 그려진 구간 위에 알파 합성
+                aa = a_out / 255
+                opx[x, oy] = tuple(
+                    int(round(rgb[i] * aa + old[i] * (1 - aa)))
+                    for i in range(3)) + (max(old[3], a_out),)
+    return out
+
+
+
+def bend_vertical(img, amount):
+    """휘어짐: 좌우 가장자리는 올리고 가운데는 내리는 오목 효과.
+
+    amount(px) 양수 = 오목(가장자리 위, 가운데 아래), 음수 = 볼록.
+    내용 bbox를 기준으로 열마다 포물선만큼 세로 이동만 시키므로
+    밴드 두께는 그대로 유지되고 곡선만 휘어진다. 가운데는
+    +amount/2, 가장자리는 -amount/2만큼 움직여 전체 위치는 유지된다.
+    """
+    if not amount:
+        return img
+    img = img.convert("RGBA")
+    w, h = img.size
+    bbox = img.getchannel("A").getbbox()
+    if not bbox:
+        return img
+    x0, y0, x1, y1 = bbox
+    cx = (x0 + x1 - 1) / 2
+    half_w = max((x1 - x0) / 2, 1.0)
+    px = img.load()
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    opx = out.load()
+    pad = int(abs(amount)) + 2
+    oy0 = max(0, y0 - pad)
+    oy1 = min(h - 1, y1 - 1 + pad)
+    for x in range(x0, x1):
+        u = max(-1.0, min(1.0, (x - cx) / half_w))
+        shift = amount * (0.5 - u * u)
+        for oy in range(oy0, oy1 + 1):
+            sy = oy - shift
+            y_lo = int(sy // 1)
+            frac = sy - y_lo
+            acc = [0.0, 0.0, 0.0, 0.0]
+            for yy, wt in ((y_lo, 1 - frac), (y_lo + 1, frac)):
+                if 0 <= yy < h and wt > 0:
+                    r, g, b, a = px[x, yy]
+                    if a:
+                        acc[0] += r * a * wt
+                        acc[1] += g * a * wt
+                        acc[2] += b * a * wt
+                        acc[3] += a * wt
+            if acc[3] <= 0:
+                continue
+            a_out = int(round(acc[3]))
+            if a_out > 0:
+                opx[x, oy] = tuple(
+                    int(round(acc[i] / acc[3])) for i in range(3)) + (a_out,)
+    return out
+
+
 class Transform:
     """방향 하나의 편집값. dx/dy는 텍스처 픽셀, sx/sy는 배율.
 
@@ -1351,12 +1525,14 @@ class Transform:
         self.shear_comp = Transform.shear_comp_default
         self.flip = False  # 좌우 반전 (H 키 / 버튼)
         self.flip_y = False  # 상하 반전 (Shift+H / 버튼)
+        self.thick = 1.0  # 상하 두께 배율 (T 줄이기 / Shift+T 늘리기)
+        self.bend = 0.0  # 휘어짐 px (U 오목 / Y 볼록, 두께 유지)
 
     @property
     def changed(self):
         return (self.dx or self.dy or self.sx != 1.0 or self.sy != 1.0
                 or self.angle != 0.0 or self.shear != 0.0 or self.flip
-                or self.flip_y)
+                or self.flip_y or self.thick != 1.0 or self.bend != 0.0)
 
     def apply_to_image(self, img, pivot=None):
         """원본 캔버스 크기 그대로 확대/축소 + 이동 + 기울인 이미지.
@@ -1370,6 +1546,8 @@ class Transform:
             img = img.transpose(Image.FLIP_LEFT_RIGHT)
         if self.flip_y:
             img = img.transpose(Image.FLIP_TOP_BOTTOM)
+        if self.thick != 1.0:
+            img = adjust_vertical_thickness(img, self.thick)
         nw = max(1, round(w * self.sx))
         nh = max(1, round(h * self.sy))
         resized = img.resize((nw, nh), Image.LANCZOS) \
@@ -1378,6 +1556,8 @@ class Transform:
         canvas.alpha_composite(
             resized, (round((w - nw) / 2) + self.dx,
                       round((h - nh) / 2) + self.dy))
+        if self.bend:
+            canvas = bend_vertical(canvas, self.bend)
         if self.shear:
             py = (pivot or (w / 2, h / 2))[1]
             canvas = canvas.transform(
@@ -1402,7 +1582,9 @@ class Transform:
                 f"가로 {self.sx * 100:.0f}%  세로 {self.sy * 100:.0f}%  "
                 f"기울기 {self.angle:+g}°  비틀기 {self.shear:+.2f}"
                 + ("  좌우 반전" if self.flip else "")
-                + ("  상하 반전" if self.flip_y else ""))
+                + ("  상하 반전" if self.flip_y else "")
+                + (f"  두께 {self.thick:.0%}" if self.thick != 1.0 else "")
+                + (f"  휘어짐 {self.bend:+g}px" if self.bend else ""))
 
     def describe_compact(self, include_angle=False):
         text = (f"이동 {self.dx:+d},{self.dy:+d}px · "
@@ -1417,6 +1599,10 @@ class Transform:
             text += " · 좌우 반전"
         if self.flip_y:
             text += " · 상하 반전"
+        if self.thick != 1.0:
+            text += f" · 두께 {self.thick:.0%}"
+        if self.bend:
+            text += f" · 휘어짐 {self.bend:+g}px"
         return text
 
 
@@ -3057,13 +3243,48 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     tk.Button(size_button_frame, text="비틀기 회전보정(G)",
               font=("Malgun Gothic", 10),
               command=toggle_shear_comp).pack(side="left", padx=2)
+
+    def adjust_thickness(delta):
+        if state["mode"] == "judge":
+            state["mode"] = "move"
+        targets = edit_targets()
+        for t in targets:
+            t.thick = max(0.4, min(1.5, t.thick + delta))
+        refresh(f"{edit_scope_label()} 상하 두께 {targets[0].thick:.0%} "
+                "(굴곡 유지)")
+        win.focus_force()
+
+    tk.Button(size_button_frame, text="두께 -5%(T)",
+              font=("Malgun Gothic", 10),
+              command=lambda: adjust_thickness(-0.05)).pack(side="left", padx=2)
+    tk.Button(size_button_frame, text="두께 +5%(Shift+T)",
+              font=("Malgun Gothic", 10),
+              command=lambda: adjust_thickness(0.05)).pack(side="left", padx=2)
+
+    def adjust_bend(delta):
+        if state["mode"] == "judge":
+            state["mode"] = "move"
+        targets = edit_targets()
+        for t in targets:
+            t.bend = max(-40.0, min(40.0, t.bend + delta))
+        refresh(f"{edit_scope_label()} 휘어짐 {targets[0].bend:+g}px "
+                + ("(오목)" if targets[0].bend > 0 else
+                   "(볼록)" if targets[0].bend < 0 else ""))
+        win.focus_force()
+
+    tk.Button(size_button_frame, text="오목(U)",
+              font=("Malgun Gothic", 10),
+              command=lambda: adjust_bend(2.0)).pack(side="left", padx=2)
+    tk.Button(size_button_frame, text="볼록(Y)",
+              font=("Malgun Gothic", 10),
+              command=lambda: adjust_bend(-2.0)).pack(side="left", padx=2)
     # 하단 설명은 모드별로 분류하고, 현재 모드 줄만 모드 색으로 강조한다
     help_lines = [
         ("judge", "[판정] S 통과(유사 비교 후 본 폴더) · Delete 삭제 · F 실패/편집 · "
                   "Z 복원 · PgDn/PgUp·N/P 다음/이전"),
         ("move", "[편집-이동] 방향키 이동 · A/D 기울기(정/후/측면, A 반시계/D 시계, "
                  "Shift 5°) · X 사이즈 조정 모드 · "
-                 "` 3방향 동시 · H 좌우 반전 · Shift+H 상하 반전 · V/B 비틀기 · G 회전보정 · W 반영 · S 반영+통과 · ESC 판정"),
+                 "` 3방향 동시 · H 좌우 반전 · Shift+H 상하 반전 · V/B 비틀기 · G 회전보정 · T/Shift+T 상하 두께 · U 오목/Y 볼록 휘어짐(두께 유지) · W 반영 · S 반영+통과 · ESC 판정"),
         ("size", "[편집-사이즈] ←→ 가로 크기 · ↑↓ 세로 크기 · "
                  "Shift+방향키 이동 조정 · A/D 기울기(정/후/측면) · "
                  "W 반영 · S 반영+통과 · X 다시/ESC 이동"),
@@ -3467,10 +3688,22 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     def on_key(event):
         if (state["similar_dialog"] or state["settings_dialog"]
                 or state.get("instruction_dialog")):
+            if event.keysym.lower() == "escape":
+                # 창이 닫혔는데 플래그만 남아 키가 전부 막힌 경우 복구
+                state["similar_dialog"] = False
+                state["settings_dialog"] = False
+                state["instruction_dialog"] = False
+                win.focus_force()
+                refresh("입력 잠금 해제 (ESC)")
             return    # 모달 창이 떠 있는 동안 본 창 키는 무시
         key = event.keysym.lower()
-        if getattr(event, "char", "") in ("+", "-"):
-            key = "plus" if event.char == "+" else "minus"
+        _kc0 = getattr(event, "keycode", None)
+        if getattr(event, "char", "") in ("+", "=") or key in (
+                "plus", "equal", "kp_add") or _kc0 in (187, 107):
+            key = "plus"
+        elif getattr(event, "char", "") in ("-", "_") or key in (
+                "minus", "underscore", "kp_subtract") or _kc0 in (189, 109):
+            key = "minus"
         # 숫자 키 정규화: 키패드(KP_1 등)·한글 입력기·Shift 상태에서도
         # 0/1/2/3이 먹게 char와 Windows 가상키 코드로도 판정한다.
         _char = getattr(event, "char", "")
@@ -3731,6 +3964,19 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             state["all_dirs"] = False   # 방향 선택하면 동시 편집 자동 해제
             refresh()
             return
+        if key in ("plus", "minus"):
+            if state["mode"] == "judge":
+                state["mode"] = "move"
+            big = shift and getattr(event, "keycode", None) != 187
+            delta = 0.05 if big else 0.02
+            if key == "minus":
+                delta = -delta
+            for tt in edit_targets():
+                tt.sx = max(0.1, min(3.0, tt.sx + delta))
+                tt.sy = max(0.1, min(3.0, tt.sy + delta))
+            t = state["transforms"][state["dir"]]
+            refresh(f"{edit_scope_label()} 크기 {t.sx:.0%} x {t.sy:.0%}")
+            return
         if state["mode"] == "judge":
             if key == "s":
                 choice = confirm_similar(item)
@@ -3787,10 +4033,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             else:
                 refresh("삭제 취소")
             return
-        if key in ("plus", "equal", "minus", "underscore",
-                   "kp_add", "kp_subtract"):
-            delta = 0.05 if shift else 0.01
-            if key in ("minus", "underscore", "kp_subtract"):
+        if key in ("plus", "minus"):
+            big = shift and getattr(event, "keycode", None) != 187
+            delta = 0.05 if big else 0.02
+            if key == "minus":
                 delta = -delta
             for tt in edit_targets():
                 tt.sx = max(0.1, min(3.0, tt.sx + delta))
@@ -3854,6 +4100,21 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             for tt in edit_targets():
                 tt.shear = max(-1.0, min(1.0, tt.shear + (step if key == "b" else -step)))
             refresh(f"{edit_scope_label()} 비틀기 {t.shear:+.2f}")
+        elif key == "t":
+            # 상하 두께: T 줄이기 / Shift+T 늘리기 (중심선 굴곡 유지)
+            delta = 0.05 if shift else -0.05
+            for tt in edit_targets():
+                tt.thick = max(0.4, min(1.5, tt.thick + delta))
+            refresh(f"{edit_scope_label()} 상하 두께 {t.thick:.0%} (굴곡 유지)")
+        elif key in ("u", "y"):
+            # 휘어짐: U 오목(가장자리 위·가운데 아래) / Y 볼록, Shift 10px
+            step = 10.0 if shift else 2.0
+            delta = step if key == "u" else -step
+            for tt in edit_targets():
+                tt.bend = max(-40.0, min(40.0, tt.bend + delta))
+            refresh(f"{edit_scope_label()} 휘어짐 {t.bend:+g}px "
+                    + ("(오목)" if t.bend > 0 else
+                       "(볼록)" if t.bend < 0 else ""))
         elif key in ("a", "d"):
             # 기울기: 정/후/측면 모두 선택 방향에 적용.
             # A 반시계 / D 시계, Shift면 5도씩.
@@ -3943,6 +4204,33 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         win.after(1000, poll_external_state)
 
     win.bind_all("<Key>", on_key)  # 버튼 포커스에도 키 먹게
+
+    def _report_callback_exception(exc_type, exc, tb):
+        # 콜백 예외로 모달 플래그가 남아 키가 전부 막히는 것을 방지
+        import traceback
+        try:
+            log = root / "tools" / "review_tool_error.log"
+            with open(log, "a", encoding="utf-8") as f:
+                f.write("".join(traceback.format_exception(
+                    exc_type, exc, tb)) + "\n")
+        except Exception:
+            pass
+        state["similar_dialog"] = False
+        state["settings_dialog"] = False
+        state["instruction_dialog"] = False
+        try:
+            status.config(text=f"오류 발생: {exc} "
+                               "(tools/review_tool_error.log 기록, "
+                               "키는 계속 동작)")
+            win.focus_force()
+        except Exception:
+            pass
+
+    win.report_callback_exception = _report_callback_exception
+    # 캔버스/상태줄 클릭 시 본 창으로 포커스 복귀
+    canvas.bind("<Button-1>", lambda e: win.focus_force())
+    status.bind("<Button-1>", lambda e: win.focus_force())
+    header.bind("<Button-1>", lambda e: win.focus_force())
 
     def on_window_focus_in(event):
         # 편집창이 다시 활성화되면 영문키로 전환 (단축키가 한글 모드에

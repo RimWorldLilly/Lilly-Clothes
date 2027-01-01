@@ -793,4 +793,28 @@
     <graphicData><texPath>Apparel/General/BlackTailJacketWhiteTieredRuffleSkirtDress/BlackTailJacketWhiteTieredRuffleSkirtDress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackTailJacketWhiteTieredRuffleSkirtDress/BlackTailJacketWhiteTieredRuffleSkirtDress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_BottomBase">
+    <defName>Lilly_BlackMiniSkirt</defName>
+    <label>black mini skirt</label>
+    <graphicData><texPath>Apparel/General/BlackMiniSkirt/BlackMiniSkirt</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackMiniSkirt/BlackMiniSkirt</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackLongTailBowLaceCollarChoker</defName>
+    <label>black long tail bow lace collar choker</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackLongTailBowLaceCollarChoker/BlackLongTailBowLaceCollarChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackLongTailBowLaceCollarChoker/BlackLongTailBowLaceCollarChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPinkChevronNecktie</defName>
+    <label>black pink chevron necktie</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackPinkChevronNecktie/BlackPinkChevronNecktie</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackPinkChevronNecktie/BlackPinkChevronNecktie</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
 </Defs>
