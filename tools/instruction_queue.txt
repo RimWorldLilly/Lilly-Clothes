@@ -22,3 +22,5 @@ headwear	BlueTwinHairRibbons	측면 리본 꼬리 어색
 headwear	CreamLaceBowHairpin	전면에 맞게 측후면 다시
 headwear	CreamTwinBigHairBows	정후면 배치 안맞음, 후면 다시
 clothing	BlackMagentaHoodedBackCape	부피가 너무 커
+clothing	BlackThinVelvetChoker	측면 이상함
+clothing	BlueCordChoker	측면 이상함

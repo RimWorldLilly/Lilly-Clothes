@@ -34,3 +34,8 @@ clothing	VioletGoldLowBatWings
 clothing	BlackBurgundyLapelOuterCoat
 headwear	BlackWhiteNunVeil
 headwear	RedLaceHood
+clothing	BlackStarPendantLongNecklace
+clothing	BlackStripedBowRibbonTie
+clothing	BlackThinLongTailBowRibbonTie
+clothing	BlackVelvetBowRibbonTie
+clothing	BlackWhiteDotStudChoker

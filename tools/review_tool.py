@@ -2280,6 +2280,333 @@ BASE_APPAREL = {
 }
 
 
+
+# ---------------------------------------------------------------- Def XML 편집
+# 미리보기와 레이어별 패널 사이 영역에서 현재 항목 Def 값을 직접 수정한다.
+# 레이어/커버파츠/영역은 알려진 목록을 체크박스로 켜고 끄며, 저장 시
+# 자식 Def 블록을 XML 파일에 다시 쓴다. 베이스 기본값과 같으면 자식
+# 재기재를 지워 상속으로 돌아간다.
+KNOWN_LAYERS = ["LillyClothes_Layer_Bottom", "LillyClothes_Layer_Top",
+                "LillyClothes_Layer_Outer", "LillyClothes_Layer_Coat",
+                "LillyClothes_Layer_Belt", "LillyClothes_Layer_Overhead",
+                "EyeCover", "OnSkin", "Middle", "Shell", "Belt",
+                "Overhead"]
+KNOWN_GROUPS = ["FullHead", "UpperHead", "Eyes", "Ears", "Neck", "Torso",
+                "Shoulders", "Arms", "Hands", "LeftHand", "RightHand",
+                "Waist", "Legs", "Feet"]
+ROTATIONS = ["North", "South", "East", "West"]
+KNOWN_AREAS = ["TorsoUpper", "TorsoLower", "ChestAccessory",
+               "WaistAccessory", "BackAccessory", "Eyes", "Ears",
+               "HeadTop"]
+KNOWN_BASES = ["LillyClothes_ClothingBase", "LillyClothes_TopBase",
+               "LillyClothes_BottomBase", "LillyClothes_CoatBase",
+               "LillyClothes_NeckAccessoryBase",
+               "LillyClothes_WaistAccessoryBase",
+               "LillyClothes_TorsoAccessoryBase",
+               "LillyClothes_LegsAccessoryBase",
+               "LillyClothes_BackAccessoryBase",
+               "LillyClothes_EyeCoverAccessoryBase",
+               "LillyClothes_HeadwearBase",
+               "LillyClothes_HeadBehindBase"]
+# 베이스별 확장 기본값 (areas, Behind) - Apparel_Base.xml과 일치해야 한다
+BASE_EXTENSION = {
+    "LillyClothes_ClothingBase": ({"TorsoUpper", "TorsoLower"}, False),
+    "LillyClothes_TopBase": ({"TorsoUpper"}, False),
+    "LillyClothes_BottomBase": ({"TorsoLower"}, False),
+    "LillyClothes_CoatBase": ({"TorsoUpper", "TorsoLower"}, True),
+    "LillyClothes_NeckAccessoryBase": ({"ChestAccessory"}, False),
+    "LillyClothes_WaistAccessoryBase": ({"WaistAccessory"}, False),
+    "LillyClothes_TorsoAccessoryBase": ({"ChestAccessory"}, False),
+    "LillyClothes_LegsAccessoryBase": ({"TorsoLower"}, False),
+    "LillyClothes_BackAccessoryBase": ({"BackAccessory"}, True),
+    "LillyClothes_EyeCoverAccessoryBase": ({"Eyes"}, False),
+    "LillyClothes_HeadwearBase": ({"HeadTop"}, False),
+    "LillyClothes_HeadBehindBase": ({"HeadTop"}, True),
+}
+
+
+def find_def_block(root, name):
+    """항목 Def 블록이 있는 (파일, 블록텍스트, defName) 또는 None."""
+    root = Path(root)
+    defs = root / "Defs"
+    if not defs.is_dir():
+        return None
+    for xml in sorted(defs.rglob("*.xml")):
+        try:
+            text = xml.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for m in re.finditer(r"[ \t]*<(\w+Def)(?:\s[^>]*)?>.*?</\1>\n?",
+                             text, re.S):
+            block = m.group(0)
+            dn = re.search(r"<defName>([^<]+)</defName>", block)
+            if dn and (dn.group(1) == name
+                       or dn.group(1).endswith("_" + name)):
+                return xml, block, dn.group(1)
+    return None
+
+
+def parse_def_values(block):
+    """Def 블록에서 편집 가능한 값들을 읽는다."""
+    import xml.etree.ElementTree as ET
+    node = ET.fromstring(block.strip())
+    apparel = node.find("apparel")
+    def li_set(parent, tag):
+        if parent is None:
+            return set(), False
+        el = parent.find(tag)
+        if el is None:
+            return set(), False
+        return ({li.text.strip() for li in el.findall("li")
+                 if li.text and li.text.strip()},
+                el.get("Inherit") == "False")
+    layers, layers_ni = li_set(apparel, "layers")
+    groups, groups_ni = li_set(apparel, "bodyPartGroups")
+    areas, behind, ext_ni = set(), False, False
+    behind_by_rot, order_by_rot, visible_by_rot = {}, {}, {}
+    inherit_missing, render_order = False, None
+    ext = node.find("modExtensions")
+    if ext is not None:
+        ext_ni = ext.get("Inherit") == "False"
+        for li in ext.findall("li"):
+            if "ApparelRenderCoverageExtension" in (li.get("Class") or ""):
+                areas = {x.text.strip() for x in li.findall("areas/li")
+                         if x.text and x.text.strip()}
+                behind = (li.findtext("Behind") or "").strip().lower() \
+                    == "true"
+                for entry in li.findall("behindByRotation/li"):
+                    rot = (entry.findtext("rotation") or "").strip()
+                    if rot in ROTATIONS:
+                        behind_by_rot[rot] = (
+                            entry.findtext("behind") or ""
+                        ).strip().lower() == "true"
+                inherit_missing = (
+                    li.findtext(
+                        "inheritLayerBehindDefaultsForMissingRotations")
+                    or "").strip().lower() == "true"
+                ro = (li.findtext("renderOrder") or "").strip()
+                render_order = int(ro) if ro.lstrip("-").isdigit() \
+                    else None
+                for entry in li.findall("renderOrderByRotation/li"):
+                    rot = (entry.findtext("rotation") or "").strip()
+                    val = (entry.findtext("order") or "").strip()
+                    if rot in ROTATIONS and val.lstrip("-").isdigit():
+                        order_by_rot[rot] = int(val)
+                for entry in li.findall("visibilityByRotation/li"):
+                    rot = (entry.findtext("rotation") or "").strip()
+                    if rot in ROTATIONS:
+                        visible_by_rot[rot] = (
+                            entry.findtext("visible") or ""
+                        ).strip().lower() != "false"
+    shell = None
+    if apparel is not None:
+        v = apparel.findtext("shellRenderedBehindHead")
+        if v is not None:
+            shell = v.strip().lower() == "true"
+    return {"parent": node.get("ParentName") or "",
+            "label": node.findtext("label") or "",
+            "texPath": node.findtext("graphicData/texPath") or "",
+            "wornGraphicPath":
+                node.findtext("apparel/wornGraphicPath") or "",
+            "layers": layers, "layers_no_inherit": layers_ni,
+            "groups": groups, "groups_no_inherit": groups_ni,
+            "areas": areas, "behind": behind, "ext_no_inherit": ext_ni,
+            "behind_by_rot": behind_by_rot,
+            "inherit_missing": inherit_missing,
+            "render_order": render_order,
+            "order_by_rot": order_by_rot,
+            "visible_by_rot": visible_by_rot,
+            "shell_behind_head": shell}
+
+
+def effective_def_values(values):
+    """자식 값 + 베이스 상속을 합친 실제 적용값."""
+    parent = values["parent"]
+    base_layers, base_groups = BASE_APPAREL.get(parent, (set(), set()))
+    base_areas, base_behind = BASE_EXTENSION.get(parent, (set(), False))
+    return {
+        "parent": parent, "label": values["label"],
+        "layers": values["layers"] if values["layers_no_inherit"]
+        else values["layers"] | base_layers,
+        "groups": values["groups"] if values["groups_no_inherit"]
+        else values["groups"] | base_groups,
+        "areas": values["areas"] if values["ext_no_inherit"]
+        else values["areas"] | base_areas,
+        "behind": values["behind"] if values["ext_no_inherit"]
+        else (values["behind"] or base_behind),
+        "shell_behind_head": values["shell_behind_head"],
+        "behind_by_rot": dict(values.get("behind_by_rot") or {}),
+        "inherit_missing": bool(values.get("inherit_missing")),
+        "render_order": values.get("render_order"),
+        "order_by_rot": dict(values.get("order_by_rot") or {}),
+        "visible_by_rot": dict(values.get("visible_by_rot") or {}),
+    }
+
+
+def build_def_block(defname, values, eff):
+    """편집값으로 자식 Def 블록을 다시 만든다.
+
+    베이스 기본값과 같은 레이어/커버/확장은 재기재하지 않는다.
+    """
+    parent = eff["parent"]
+    base_layers, base_groups = BASE_APPAREL.get(parent, (set(), set()))
+    base_areas, base_behind = BASE_EXTENSION.get(parent, (set(), False))
+    lines = [f'  <ThingDef ParentName="{parent}">',
+             f"    <defName>{defname}</defName>",
+             f"    <label>{eff['label']}</label>",
+             "    <graphicData>",
+             f"      <texPath>{values['texPath']}</texPath>",
+             "    </graphicData>",
+             "    <apparel>"]
+    if eff["shell_behind_head"] is not None:
+        lines.append("      <shellRenderedBehindHead>"
+                     f"{str(eff['shell_behind_head']).lower()}"
+                     "</shellRenderedBehindHead>")
+    if eff["groups"] != base_groups:
+        lines.append('      <bodyPartGroups Inherit="False">')
+        lines += [f"        <li>{g}</li>" for g in KNOWN_GROUPS
+                  if g in eff["groups"]]
+        lines += [f"        <li>{g}</li>"
+                  for g in sorted(eff["groups"] - set(KNOWN_GROUPS))]
+        lines.append("      </bodyPartGroups>")
+    if eff["layers"] != base_layers:
+        lines.append('      <layers Inherit="False">')
+        lines += [f"        <li>{x}</li>" for x in KNOWN_LAYERS
+                  if x in eff["layers"]]
+        lines += [f"        <li>{x}</li>"
+                  for x in sorted(eff["layers"] - set(KNOWN_LAYERS))]
+        lines.append("      </layers>")
+    lines.append("      <wornGraphicPath>"
+                 f"{values['wornGraphicPath']}</wornGraphicPath>")
+    lines.append("    </apparel>")
+    behind_by_rot = eff.get("behind_by_rot") or {}
+    order_by_rot = eff.get("order_by_rot") or {}
+    visible_by_rot = eff.get("visible_by_rot") or {}
+    if (eff["areas"] != base_areas or eff["behind"] != base_behind
+            or behind_by_rot or eff.get("inherit_missing")
+            or eff.get("render_order") is not None or order_by_rot
+            or visible_by_rot):
+        lines.append('    <modExtensions Inherit="False">')
+        lines.append('      <li Class="Lilly.ApparelLayerManager.'
+                     'ApparelRenderCoverageExtension">')
+        lines.append("        <areas>")
+        lines += [f"          <li>{a}</li>" for a in KNOWN_AREAS
+                  if a in eff["areas"]]
+        lines.append("        </areas>")
+        if eff["behind"]:
+            lines.append("        <Behind>true</Behind>")
+        if behind_by_rot:
+            lines.append("        <behindByRotation>")
+            for rot in ROTATIONS:
+                if rot in behind_by_rot:
+                    lines.append("          <li>")
+                    lines.append(f"            <rotation>{rot}</rotation>")
+                    lines.append("            <behind>"
+                                 f"{str(behind_by_rot[rot]).lower()}"
+                                 "</behind>")
+                    lines.append("          </li>")
+            lines.append("        </behindByRotation>")
+        if eff.get("inherit_missing"):
+            lines.append("        <inheritLayerBehindDefaults"
+                         "ForMissingRotations>true"
+                         "</inheritLayerBehindDefaults"
+                         "ForMissingRotations>")
+        if eff.get("render_order") is not None:
+            lines.append(f"        <renderOrder>"
+                         f"{eff['render_order']}</renderOrder>")
+        if order_by_rot:
+            lines.append("        <renderOrderByRotation>")
+            for rot in ROTATIONS:
+                if rot in order_by_rot:
+                    lines.append("          <li>")
+                    lines.append(f"            <rotation>{rot}</rotation>")
+                    lines.append(f"            <order>"
+                                 f"{order_by_rot[rot]}</order>")
+                    lines.append("          </li>")
+            lines.append("        </renderOrderByRotation>")
+        if visible_by_rot:
+            lines.append("        <visibilityByRotation>")
+            for rot in ROTATIONS:
+                if rot in visible_by_rot:
+                    lines.append("          <li>")
+                    lines.append(f"            <rotation>{rot}</rotation>")
+                    lines.append("            <visible>"
+                                 f"{str(visible_by_rot[rot]).lower()}"
+                                 "</visible>")
+                    lines.append("          </li>")
+            lines.append("        </visibilityByRotation>")
+        lines.append("      </li>")
+        lines.append("    </modExtensions>")
+    lines.append("  </ThingDef>")
+    return "\n".join(lines) + "\n"
+
+
+def save_def_values(root, name, eff, ko_label=None):
+    """편집값을 Def XML(과 한국어 DefInjected)에 저장. 저장 파일명 반환."""
+    found = find_def_block(root, name)
+    if not found:
+        raise FileNotFoundError(f"Def 블록 없음: {name}")
+    xml, block, defname = found
+    values = parse_def_values(block)
+    new_block = build_def_block(defname, values, eff)
+    text = xml.read_text(encoding="utf-8", errors="ignore")
+    if block not in text:
+        raise RuntimeError("Def 파일이 그 사이 바뀜 - 다시 열어라")
+    xml.write_text(text.replace(block, new_block, 1), encoding="utf-8")
+    if ko_label is not None:
+        save_ko_label(root, defname, ko_label)
+    return xml.name
+
+
+
+def find_ko_label(root, defname):
+    """한국어 DefInjected에서 라벨 읽기 (없으면 빈 문자열)."""
+    lang = Path(root) / "Languages" / "Korean" / "DefInjected"
+    if not lang.is_dir():
+        return ""
+    tag = re.escape(f"{defname}.label")
+    for xml in sorted(lang.rglob("*.xml")):
+        try:
+            text = xml.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        m = re.search(rf"<{tag}>(.*?)</{tag}>", text)
+        if m:
+            return m.group(1).strip()
+    return ""
+
+def save_ko_label(root, defname, ko_label):
+    """한국어 DefInjected 라벨 저장 (있는 파일 갱신, 없으면 추가)."""
+    root = Path(root)
+    tag = f"{defname}.label"
+    lang = root / "Languages" / "Korean" / "DefInjected"
+    target = None
+    if lang.is_dir():
+        for xml in sorted(lang.rglob("*.xml")):
+            text = xml.read_text(encoding="utf-8", errors="ignore")
+            if f"<{tag}>" in text:
+                text = re.sub(rf"<{re.escape(tag)}>.*?</{re.escape(tag)}>",
+                              f"<{tag}>{ko_label}</{tag}>", text, count=1)
+                xml.write_text(text, encoding="utf-8")
+                return xml.name
+            if target is None and xml.name == "ThingDef.xml":
+                target = xml
+    if target is None:
+        target = lang / "ThingDef" / "ThingDef.xml"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text('<?xml version="1.0" encoding="utf-8"?>\n'
+                          "<LanguageData>\n</LanguageData>\n",
+                          encoding="utf-8")
+    text = target.read_text(encoding="utf-8", errors="ignore")
+    line = f"  <{tag}>{ko_label}</{tag}>\n"
+    if "</LanguageData>" in text:
+        text = text.replace("</LanguageData>", line + "</LanguageData>", 1)
+    else:
+        text = text.rstrip() + "\n" + line
+    target.write_text(text, encoding="utf-8")
+    return target.name
+
+
 def def_display_text(item):
     """편집창 왼쪽 패널용 Def 레이어/커버파츠 상세. 커버는 복수 나열."""
     if item.kind == "hair":
@@ -3414,6 +3741,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
 
     win = tk.Tk()
     win.title("Lilly-Clothes bak 판정/편집 - 통과만 본 폴더로")
+    win.geometry("1960x1080")
     win.configure(bg="#22242c")
 
     def key_debug(msg):
@@ -3430,8 +3758,26 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     header_frame = tk.Frame(win, bg="#22242c")
     header_frame.pack(fill="x", padx=10, pady=(8, 2))
     header = tk.Label(header_frame, bg="#22242c", fg="#ffffff",
-                      font=("Malgun Gothic", 14, "bold"), anchor="w")
+                      font=("Malgun Gothic", 14, "bold"), anchor="w",
+                      cursor="hand2")
     header.pack(side="left", fill="x", expand=True)
+
+    def copy_item_name(_event=None):
+        """헤더(이름) 클릭 시 현재 항목명을 클립보드에 복사."""
+        try:
+            item = current()
+        except Exception:
+            item = None
+        if item is None:
+            return
+        win.clipboard_clear()
+        win.clipboard_append(item.name)
+        win.update_idletasks()
+        try:
+            status.config(text=f"이름 복사됨: {item.name}")
+        except Exception:
+            pass
+    header.bind("<Button-1>", copy_item_name)
     settings_button = tk.Button(
         header_frame, text="설정 (O)", font=("Malgun Gothic", 10),
         command=lambda: open_settings())
@@ -3589,13 +3935,231 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                         command=lambda k=key: apply_layer_filter(k))
         btn.pack(fill="x", pady=1)
         layer_buttons[key] = btn
-    # Def 레이어/커버파츠 정보: 프리뷰 왼쪽에 세로 패널로 표시
-    # (커버가 복수일 수 있어 줄 단위 나열)
-    def_info_label = tk.Label(left_frame, text="", bg="#22242c",
-                              fg="#cfd3dc", font=("Malgun Gothic", 10),
-                              anchor="nw", justify="left", width=34,
-                              wraplength=240)
-    def_info_label.pack(side="left", anchor="n", padx=(0, 8))
+    # Def XML 편집: 프리뷰와 레이어별 패널 사이 영역.
+    # 레이어/커버파츠/영역은 체크박스로 켜고 끄고, 저장하면 XML에 반영.
+    def_edit_frame = tk.Frame(left_frame, bg="#22242c", width=350,
+                              height=700)
+    def_edit_frame.pack(side="left", anchor="n", padx=(0, 8))
+    def_edit_frame.pack_propagate(False)
+    tk.Label(def_edit_frame, text="Def XML 편집", bg="#22242c",
+             fg="#ffffff", font=("Malgun Gothic", 11, "bold"),
+             anchor="w").pack(fill="x")
+    def_parent_var = tk.StringVar()
+    tk.Label(def_edit_frame, text="부모 Def", bg="#22242c", fg="#8b8fa3",
+             font=("Malgun Gothic", 9), anchor="w").pack(fill="x")
+    def_parent_menu = tk.OptionMenu(def_edit_frame, def_parent_var,
+                                    *KNOWN_BASES)
+    def_parent_menu.config(font=("Malgun Gothic", 9), anchor="w")
+    def_parent_menu.pack(fill="x")
+    def_label_var = tk.StringVar()
+    tk.Label(def_edit_frame, text="영어 라벨", bg="#22242c", fg="#8b8fa3",
+             font=("Malgun Gothic", 9), anchor="w").pack(fill="x")
+    tk.Entry(def_edit_frame, textvariable=def_label_var,
+             font=("Malgun Gothic", 10)).pack(fill="x")
+    def_ko_var = tk.StringVar()
+    tk.Label(def_edit_frame, text="한국어 라벨", bg="#22242c",
+             fg="#8b8fa3", font=("Malgun Gothic", 9),
+             anchor="w").pack(fill="x")
+    tk.Entry(def_edit_frame, textvariable=def_ko_var,
+             font=("Malgun Gothic", 10)).pack(fill="x")
+
+    def _check_group(title, names, columns=3):
+        tk.Label(def_edit_frame, text=title, bg="#22242c", fg="#8b8fa3",
+                 font=("Malgun Gothic", 9), anchor="w").pack(
+                     fill="x", pady=(6, 0))
+        frame = tk.Frame(def_edit_frame, bg="#22242c")
+        frame.pack(fill="x")
+        vars_ = {}
+        for i, name in enumerate(names):
+            var = tk.BooleanVar()
+            short = name.replace("LillyClothes_Layer_", "").replace("Accessory", "Acc")
+            tk.Checkbutton(
+                frame, text=short, variable=var, bg="#22242c",
+                fg="#cfd3dc", selectcolor="#3d5a80",
+                activebackground="#22242c", activeforeground="#ffffff",
+                font=("Malgun Gothic", 9), anchor="w",
+                padx=0, pady=0).grid(row=i // columns,
+                                     column=i % columns, sticky="w")
+            vars_[name] = var
+        return vars_
+
+    def_layer_vars = _check_group("레이어", KNOWN_LAYERS)
+    def_group_vars = _check_group("커버파츠", KNOWN_GROUPS)
+    def_behind_var = tk.BooleanVar()
+    tk.Checkbutton(def_edit_frame, text="Behind (몸통/머리 뒤 렌더)",
+                   variable=def_behind_var, bg="#22242c", fg="#cfd3dc",
+                   selectcolor="#3d5a80", activebackground="#22242c",
+                   activeforeground="#ffffff",
+                   font=("Malgun Gothic", 10), anchor="w").pack(
+                       fill="x", pady=(6, 0))
+    def_shell_var = tk.BooleanVar()
+    tk.Checkbutton(def_edit_frame,
+                   text="shellRenderedBehindHead",
+                   variable=def_shell_var, bg="#22242c", fg="#cfd3dc",
+                   selectcolor="#3d5a80", activebackground="#22242c",
+                   activeforeground="#ffffff",
+                   font=("Malgun Gothic", 10), anchor="w").pack(fill="x")
+    def_inherit_var = tk.BooleanVar()
+    tk.Checkbutton(
+        def_edit_frame,
+        text="방향 미지정 시 레이어 Behind 기본값 상속",
+        variable=def_inherit_var, bg="#22242c", fg="#cfd3dc",
+        selectcolor="#3d5a80", activebackground="#22242c",
+        activeforeground="#ffffff", font=("Malgun Gothic", 10),
+        anchor="w").pack(fill="x")
+    tk.Label(def_edit_frame,
+             text="방향별 설정 (Behind / 순서 0~100 / 표시)",
+             bg="#22242c", fg="#8b8fa3", font=("Malgun Gothic", 9),
+             anchor="w").pack(fill="x", pady=(6, 0))
+    def_rot_behind_vars = {}
+    def_rot_order_vars = {}
+    def_rot_visible_vars = {}
+    _rot_frame = tk.Frame(def_edit_frame, bg="#22242c")
+    _rot_frame.pack(fill="x")
+    for _i, _rot in enumerate(ROTATIONS):
+        tk.Label(_rot_frame, text=_rot, bg="#22242c", fg="#cfd3dc",
+                 font=("Malgun Gothic", 9), anchor="w",
+                 width=6).grid(row=_i, column=0, sticky="w")
+        _bv = tk.StringVar(value="공통")
+        _bm = tk.OptionMenu(_rot_frame, _bv, "공통", "뒤", "앞")
+        _bm.config(font=("Malgun Gothic", 9), width=4)
+        _bm.grid(row=_i, column=1, sticky="w")
+        def_rot_behind_vars[_rot] = _bv
+        _ov = tk.StringVar()
+        tk.Entry(_rot_frame, textvariable=_ov, width=5,
+                 font=("Malgun Gothic", 10)).grid(
+                     row=_i, column=2, sticky="w", padx=(4, 0))
+        def_rot_order_vars[_rot] = _ov
+        _vv = tk.StringVar(value="기본")
+        _vm = tk.OptionMenu(_rot_frame, _vv, "기본", "표시", "숨김")
+        _vm.config(font=("Malgun Gothic", 9), width=4)
+        _vm.grid(row=_i, column=3, sticky="w", padx=(4, 0))
+        def_rot_visible_vars[_rot] = _vv
+    _order_row = tk.Frame(def_edit_frame, bg="#22242c")
+    _order_row.pack(fill="x", pady=(2, 0))
+    tk.Label(_order_row, text="공통 renderOrder (빈칸=바닐라)",
+             bg="#22242c", fg="#cfd3dc", font=("Malgun Gothic", 9),
+             anchor="w").pack(side="left")
+    def_order_var = tk.StringVar()
+    tk.Entry(_order_row, textvariable=def_order_var, width=6,
+             font=("Malgun Gothic", 10)).pack(side="left", padx=(4, 0))
+    def_area_vars = _check_group("가림 영역 (areas)", KNOWN_AREAS)
+    def_edit_state = {"item": None}
+
+    def load_def_editor(item):
+        """항목이 바뀔 때만 편집 패널 값을 XML에서 다시 읽는다."""
+        if item is None or def_edit_state["item"] == item.name:
+            return
+        def_edit_state["item"] = item.name
+        found = find_def_block(item.root, item.name)
+        if not found:
+            return
+        _xml, block, _dn = found
+        ko_found = find_ko_label(item.root, _dn)
+        eff = effective_def_values(parse_def_values(block))
+        def_parent_var.set(eff["parent"] or KNOWN_BASES[0])
+        def_label_var.set(eff["label"])
+        def_ko_var.set(ko_found or getattr(item, "ko_label", "") or "")
+        for name, var in def_layer_vars.items():
+            var.set(name in eff["layers"])
+        for name, var in def_group_vars.items():
+            var.set(name in eff["groups"])
+        for name, var in def_area_vars.items():
+            var.set(name in eff["areas"])
+        def_behind_var.set(eff["behind"])
+        def_shell_var.set(bool(eff["shell_behind_head"]))
+        def_inherit_var.set(bool(eff.get("inherit_missing")))
+        def_order_var.set("" if eff.get("render_order") is None
+                          else str(eff["render_order"]))
+        for rot in ROTATIONS:
+            bv = (eff.get("behind_by_rot") or {}).get(rot)
+            def_rot_behind_vars[rot].set(
+                "공통" if bv is None else ("뒤" if bv else "앞"))
+            ov = (eff.get("order_by_rot") or {}).get(rot)
+            def_rot_order_vars[rot].set("" if ov is None else str(ov))
+            vv = (eff.get("visible_by_rot") or {}).get(rot)
+            def_rot_visible_vars[rot].set(
+                "기본" if vv is None else ("표시" if vv else "숨김"))
+
+    def save_def_editor():
+        item = current()
+        if item is None:
+            return
+        def _int_or_none(text):
+            text = (text or "").strip()
+            return int(text) if text.lstrip("-").isdigit() else None
+        eff = {"parent": def_parent_var.get(),
+               "label": def_label_var.get().strip(),
+               "layers": {n for n, v in def_layer_vars.items() if v.get()},
+               "groups": {n for n, v in def_group_vars.items() if v.get()},
+               "areas": {n for n, v in def_area_vars.items() if v.get()},
+               "behind": def_behind_var.get(),
+               "shell_behind_head": def_shell_var.get(),
+               "inherit_missing": def_inherit_var.get(),
+               "render_order": _int_or_none(def_order_var.get()),
+               "behind_by_rot": {
+                   r: def_rot_behind_vars[r].get() == "뒤"
+                   for r in ROTATIONS
+                   if def_rot_behind_vars[r].get() != "공통"},
+               "order_by_rot": {
+                   r: _int_or_none(def_rot_order_vars[r].get())
+                   for r in ROTATIONS
+                   if _int_or_none(def_rot_order_vars[r].get())
+                   is not None},
+               "visible_by_rot": {
+                   r: def_rot_visible_vars[r].get() == "표시"
+                   for r in ROTATIONS
+                   if def_rot_visible_vars[r].get() != "기본"}}
+        try:
+            fname = save_def_values(item.root, item.name, eff,
+                                    ko_label=def_ko_var.get().strip()
+                                    or None)
+        except Exception as exc:
+            status.config(text=f"Def 저장 실패: {exc}")
+            return
+        item.ko_label = def_ko_var.get().strip()
+        def_edit_state["item"] = None
+        refresh(f"Def XML 저장됨: {item.name} ({fname})")
+
+    def save_def_editor_quiet(item):
+        """W/S 반영 시 Def 편집값도 같이 저장 (실패해도 편집 반영은 계속)."""
+        if item is None or def_edit_state["item"] != item.name:
+            return
+        def _int_or_none(text):
+            text = (text or "").strip()
+            return int(text) if text.lstrip("-").isdigit() else None
+        eff = {"parent": def_parent_var.get(),
+               "label": def_label_var.get().strip(),
+               "layers": {n for n, v in def_layer_vars.items() if v.get()},
+               "groups": {n for n, v in def_group_vars.items() if v.get()},
+               "areas": {n for n, v in def_area_vars.items() if v.get()},
+               "behind": def_behind_var.get(),
+               "shell_behind_head": def_shell_var.get(),
+               "inherit_missing": def_inherit_var.get(),
+               "render_order": _int_or_none(def_order_var.get()),
+               "behind_by_rot": {
+                   r: def_rot_behind_vars[r].get() == "뒤"
+                   for r in ROTATIONS
+                   if def_rot_behind_vars[r].get() != "공통"},
+               "order_by_rot": {
+                   r: _int_or_none(def_rot_order_vars[r].get())
+                   for r in ROTATIONS
+                   if _int_or_none(def_rot_order_vars[r].get())
+                   is not None},
+               "visible_by_rot": {
+                   r: def_rot_visible_vars[r].get() == "표시"
+                   for r in ROTATIONS
+                   if def_rot_visible_vars[r].get() != "기본"}}
+        try:
+            save_def_values(item.root, item.name, eff,
+                            ko_label=def_ko_var.get().strip() or None)
+            item.ko_label = def_ko_var.get().strip()
+        except Exception:
+            pass
+
+    tk.Button(def_edit_frame, text="Def XML 저장", anchor="w",
+              font=("Malgun Gothic", 11, "bold"),
+              command=save_def_editor).pack(fill="x", pady=(8, 0))
     canvas = tk.Canvas(left_frame, width=576, height=576, bg="#343742",
                        highlightthickness=0)
     canvas.pack(side="left")
@@ -3605,7 +4169,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                               fg="#ffffff", font=("Malgun Gothic", 11, "bold"),
                               anchor="w")
     original_title.pack(fill="x")
-    original_canvas = tk.Canvas(original_frame, width=576, height=576,
+    original_canvas = tk.Canvas(original_frame, width=461, height=576,
                                 bg="#343742", highlightthickness=0)
     original_canvas.pack()
     original_name = tk.Label(original_frame, text="", bg="#22242c",
@@ -3784,7 +4348,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 original_name.config(
                     text="원본 없음 (tools/original_sources.tsv 에 매핑 없음)")
             original_canvas.create_text(
-                288, 288, text="원본 없음", fill="#8b8fa3",
+                230, 288, text="원본 없음", fill="#8b8fa3",
                 font=("Malgun Gothic", 16, "bold"))
             return
         try:
@@ -3794,12 +4358,12 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             photo["original"] = None
             original_name.config(text=f"원본 열기 실패: {path}")
             original_canvas.create_text(
-                288, 288, text="원본 열기 실패", fill="#8b8fa3",
+                230, 288, text="원본 열기 실패", fill="#8b8fa3",
                 font=("Malgun Gothic", 16, "bold"))
             return
-        img.thumbnail((576, 576), Image.LANCZOS)
+        img.thumbnail((461, 576), Image.LANCZOS)
         photo["original"] = ImageTk.PhotoImage(img)
-        original_canvas.create_image(288, 288, anchor="center",
+        original_canvas.create_image(230, 288, anchor="center",
                                      image=photo["original"])
         original_name.config(text=str(path))
 
@@ -3860,7 +4424,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 label.config(fg=mode_colors["judge"] if group == "judge"
                              else "#8b8fa3")
             canvas.delete("all")
-            def_info_label.config(text="")
+            def_edit_state["item"] = None
             refresh_layer_counts()
             refresh_original(None)
             return
@@ -3890,7 +4454,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 f"[bak] {state['index'] + 1}/{len(queue)}  {item.name}  "
                 f"({item_kind_label(item)}){failed}")
         header.config(text=header_text)
-        def_info_label.config(text=def_display_text(item))
+        load_def_editor(item)
         refresh_layer_counts()
         status.config(
             fg=mode_colors[state["mode"]],
@@ -4452,6 +5016,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             elif key in ("w", "s"):
                 changed = apply_edits(core, composer, item,
                                       state["transforms"])
+                save_def_editor_quiet(item)
                 if item.kind == "hair":
                     for d in DIRS:
                         path = item.tex_path(d)
@@ -4700,6 +5265,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 if not choice:
                     refresh(f"{item.name} 비슷한 기존 항목 있어 반영 보류")
                     return
+                save_def_editor_quiet(item)
                 try:
                     core.mark_pass(item)
                 except FileExistsError as e:
@@ -4763,6 +5329,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             # 통과 이동/유사 비교/About 개수 변경은 하지 않는다.
             changed = apply_edits(core, composer, item,
                                   state["transforms"])
+            save_def_editor_quiet(item)
             advance(f"{item.name} 편집 반영"
                     f"({', '.join(DIR_LABEL[d] for d in changed) if changed else '변경 없음'})"
                     " · 본 폴더 그대로 · 큐 복귀")
@@ -4781,6 +5348,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 return
             changed = apply_edits(core, composer, item,
                                   state["transforms"])
+            save_def_editor_quiet(item)
             try:
                 core.mark_pass(item)
             except FileExistsError as e:
@@ -4884,6 +5452,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     if state["mode"] == "size" else "이동 모드")
         elif key == "w":
             changed = apply_edits(core, composer, item, state["transforms"])
+            save_def_editor_quiet(item)
             reset_transforms()
             refresh("반영: " + (", ".join(DIR_LABEL[d] for d in changed)
                                 if changed else "변경 없음"))

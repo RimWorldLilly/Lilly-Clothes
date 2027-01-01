@@ -853,4 +853,10 @@
     <graphicData><texPath>Apparel/General/BlackWhiteFrillHeadband/BlackWhiteFrillHeadband</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackWhiteFrillHeadband/BlackWhiteFrillHeadband</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BlackRibbonTieChoker</defName>
+    <label>black ribbon tie choker</label>
+    <graphicData><texPath>Apparel/General/BlackRibbonTieChoker/BlackRibbonTieChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackRibbonTieChoker/BlackRibbonTieChoker</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

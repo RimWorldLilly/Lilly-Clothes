@@ -777,4 +777,23 @@
       <wornGraphicPath>Apparel/General/BrownCorduroyBeret/BrownCorduroyBeret</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_CoatBase">
+    <defName>Lilly_BlueFurCollarDuffleOuterCoat</defName>
+    <label>blue fur collar duffle outer coat</label>
+    <graphicData>
+      <texPath>Apparel/General/BlueFurCollarDuffleOuterCoat/BlueFurCollarDuffleOuterCoat</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/BlueFurCollarDuffleOuterCoat/BlueFurCollarDuffleOuterCoat</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>TorsoUpper</li>
+          <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

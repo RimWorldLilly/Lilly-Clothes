@@ -812,7 +812,9 @@
   "CreamFoxEarHeadband",
   "CreamRoseBeret",
   "BlackBatWings",
-  "NavyStarBackRibbon"
+  "NavyStarBackRibbon",
+  "BlackRibbonTieChoker",
+  "BlueFurCollarDuffleOuterCoat"
  ],
  "failed": [],
  "remake": [
@@ -970,6 +972,31 @@
    "name": "RedLaceHood",
    "kind": "headwear",
    "time": 1798786724.8904798
+  },
+  {
+   "name": "BlackStarPendantLongNecklace",
+   "kind": "clothing",
+   "time": 1798787391.7543383
+  },
+  {
+   "name": "BlackStripedBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798787399.9945292
+  },
+  {
+   "name": "BlackThinLongTailBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798787441.7231083
+  },
+  {
+   "name": "BlackVelvetBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798787466.4843996
+  },
+  {
+   "name": "BlackWhiteDotStudChoker",
+   "kind": "clothing",
+   "time": 1798787472.1483786
   }
  ],
  "instructions": [
@@ -1092,6 +1119,18 @@
    "kind": "clothing",
    "text": "부피가 너무 커",
    "time": 1798786666.8291793
+  },
+  {
+   "name": "BlackThinVelvetChoker",
+   "kind": "clothing",
+   "text": "측면 이상함",
+   "time": 1798787463.7440784
+  },
+  {
+   "name": "BlueCordChoker",
+   "kind": "clothing",
+   "text": "측면 이상함",
+   "time": 1798787488.1601846
   }
  ],
  "history": [
@@ -24038,6 +24077,117 @@
    "kind": "headwear",
    "was_failed": false,
    "time": 1798786724.8904808
+  },
+  {
+   "action": "pass",
+   "name": "BlackRibbonTieChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRibbonTieChoker",
+    "docs\\previews\\clothing\\BlackRibbonTieChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRibbonTieChoker": [
+      "  <Lilly_BlackRibbonTieChoker.label>검정 리본 타이 초커</Lilly_BlackRibbonTieChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798787387.5447652
+  },
+  {
+   "action": "remake",
+   "name": "BlackStarPendantLongNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798787391.7543397
+  },
+  {
+   "action": "remake",
+   "name": "BlackStripedBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798787399.994531
+  },
+  {
+   "action": "remake",
+   "name": "BlackThinLongTailBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798787441.7231095
+  },
+  {
+   "action": "instruction",
+   "name": "BlackThinVelvetChoker",
+   "kind": "clothing",
+   "text": "측면 이상함",
+   "was_failed": false,
+   "time": 1798787463.7440794
+  },
+  {
+   "action": "remake",
+   "name": "BlackVelvetBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798787466.4844007
+  },
+  {
+   "action": "remake",
+   "name": "BlackWhiteDotStudChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798787472.1483793
+  },
+  {
+   "action": "instruction",
+   "name": "BlueCordChoker",
+   "kind": "clothing",
+   "text": "측면 이상함",
+   "was_failed": false,
+   "time": 1798787488.1601856
+  },
+  {
+   "action": "delete",
+   "name": "BlackThighStrapGarter",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-162311_BlackThighStrapGarter",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackThighStrapGarter",
+    "docs\\previews\\clothing\\BlackThighStrapGarter.png",
+    "Defs\\Apparel\\General\\Apparel_BlackThighStrapGarter.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackThighStrapGarter": [
+      "  <Lilly_BlackThighStrapGarter.label>검정 허벅지 스트랩 가터</Lilly_BlackThighStrapGarter.label>\n"
+     ]
+    }
+   },
+   "time": 1798788191.2848449
+  },
+  {
+   "action": "pass",
+   "name": "BlueFurCollarDuffleOuterCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlueFurCollarDuffleOuterCoat",
+    "docs\\previews\\clothing\\BlueFurCollarDuffleOuterCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlueFurCollarDuffleOuterCoat": [
+      "  <Lilly_BlueFurCollarDuffleOuterCoat.label>파란 퍼칼라 더플 외투</Lilly_BlueFurCollarDuffleOuterCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798788206.843879
   }
  ],
  "coord_done": [
