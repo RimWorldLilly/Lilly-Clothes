@@ -638,4 +638,14 @@
     <graphicData><texPath>Apparel/General/BlackMiniTopHatBowChainHeaddress/BlackMiniTopHatBowChainHeaddress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackMiniTopHatBowChainHeaddress/BlackMiniTopHatBowChainHeaddress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackWhiteFrillMaidHeaddress</defName>
+    <label>black white frill maid headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackWhiteFrillMaidHeaddress/BlackWhiteFrillMaidHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackWhiteFrillMaidHeaddress/BlackWhiteFrillMaidHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

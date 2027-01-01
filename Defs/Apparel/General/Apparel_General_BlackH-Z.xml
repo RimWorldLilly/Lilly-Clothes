@@ -817,4 +817,40 @@
     <graphicData><texPath>Apparel/General/BlackRibbonBowGoldBroochChoker/BlackRibbonBowGoldBroochChoker</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackRibbonBowGoldBroochChoker/BlackRibbonBowGoldBroochChoker</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BlackRibbonCrossStrapChoker</defName>
+    <label>black ribbon cross strap choker</label>
+    <graphicData><texPath>Apparel/General/BlackRibbonCrossStrapChoker/BlackRibbonCrossStrapChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackRibbonCrossStrapChoker/BlackRibbonCrossStrapChoker</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_BlackRibbonSilverCrossNecklace</defName>
+    <label>black ribbon silver cross necklace</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackRibbonSilverCrossNecklace/BlackRibbonSilverCrossNecklace</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackRibbonSilverCrossNecklace/BlackRibbonSilverCrossNecklace</wornGraphicPath>
+      
+      
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackSkullNavyBowHairpin</defName>
+    <label>black skull navy bow hairpin</label>
+    <graphicData><texPath>Apparel/General/BlackSkullNavyBowHairpin/BlackSkullNavyBowHairpin</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackSkullNavyBowHairpin/BlackSkullNavyBowHairpin</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackWhiteCatEarMaidBonnet</defName>
+    <label>black white cat ear maid bonnet</label>
+    <graphicData><texPath>Apparel/General/BlackWhiteCatEarMaidBonnet/BlackWhiteCatEarMaidBonnet</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackWhiteCatEarMaidBonnet/BlackWhiteCatEarMaidBonnet</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackWhiteFrillHeadband</defName>
+    <label>black white frill headband</label>
+    <graphicData><texPath>Apparel/General/BlackWhiteFrillHeadband/BlackWhiteFrillHeadband</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackWhiteFrillHeadband/BlackWhiteFrillHeadband</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

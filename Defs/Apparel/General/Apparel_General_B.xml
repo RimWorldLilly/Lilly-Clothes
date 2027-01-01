@@ -735,4 +735,46 @@
       <wornGraphicPath>Apparel/General/BlackLeatherNewsboyCap/BlackLeatherNewsboyCap</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackSequinBowBeret</defName>
+    <label>black sequin bow beret</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackSequinBowBeret/BlackSequinBowBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackSequinBowBeret/BlackSequinBowBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackStuddedHeadband</defName>
+    <label>black studded headband</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackStuddedHeadband/BlackStuddedHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackStuddedHeadband/BlackStuddedHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackWhiteFurCatEarHeadband</defName>
+    <label>black white fur cat ear headband</label>
+    <graphicData><texPath>Apparel/General/BlackWhiteFurCatEarHeadband/BlackWhiteFurCatEarHeadband</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackWhiteFurCatEarHeadband/BlackWhiteFurCatEarHeadband</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackWhiteRedTrimWitchHat</defName>
+    <label>black white red trim witch hat</label>
+    <graphicData><texPath>Apparel/General/BlackWhiteRedTrimWitchHat/BlackWhiteRedTrimWitchHat</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackWhiteRedTrimWitchHat/BlackWhiteRedTrimWitchHat</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BrownCorduroyBeret</defName>
+    <label>brown corduroy beret</label>
+    <graphicData>
+      <texPath>Apparel/General/BrownCorduroyBeret/BrownCorduroyBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BrownCorduroyBeret/BrownCorduroyBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

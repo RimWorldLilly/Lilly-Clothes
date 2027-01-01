@@ -1283,4 +1283,32 @@
       <wornGraphicPath>Apparel/General/GreyOffShoulderBeltSweaterSet/GreyOffShoulderBeltSweaterSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CreamBowTiltedBeret</defName>
+    <label>cream bow tilted beret</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamBowTiltedBeret/CreamBowTiltedBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamBowTiltedBeret/CreamBowTiltedBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CreamFoxEarHeadband</defName>
+    <label>cream fox ear headband</label>
+    <graphicData><texPath>Apparel/General/CreamFoxEarHeadband/CreamFoxEarHeadband</texPath></graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamFoxEarHeadband/CreamFoxEarHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CreamRoseBeret</defName>
+    <label>cream rose beret</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamRoseBeret/CreamRoseBeret</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/CreamRoseBeret/CreamRoseBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

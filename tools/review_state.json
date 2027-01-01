@@ -790,7 +790,27 @@
   "BlackLeatherNewsboyCap",
   "BlackMiniTopHatBowChainHeaddress",
   "AhogeSideBraidLongHair",
-  "BluntBangsLongFrontLockHair"
+  "BluntBangsLongFrontLockHair",
+  "BluntBangsLowTwinBraidHair",
+  "BluntBangsSingleSideBraidHair",
+  "CenterPartTwinDrillCurlHair",
+  "HighPonytailLongWaveHair",
+  "SidePonytailLongHair",
+  "SideSweptBangsLongWaveHair",
+  "BlackRibbonCrossStrapChoker",
+  "BlackRibbonSilverCrossNecklace",
+  "BlackSequinBowBeret",
+  "BlackSkullNavyBowHairpin",
+  "BlackStuddedHeadband",
+  "BlackWhiteCatEarMaidBonnet",
+  "BlackWhiteFrillHeadband",
+  "BlackWhiteFrillMaidHeaddress",
+  "BlackWhiteFurCatEarHeadband",
+  "BlackWhiteRedTrimWitchHat",
+  "BrownCorduroyBeret",
+  "CreamBowTiltedBeret",
+  "CreamFoxEarHeadband",
+  "CreamRoseBeret"
  ],
  "failed": [],
  "remake": [
@@ -848,6 +868,71 @@
    "name": "AhogeLongWaveHair",
    "kind": "hair",
    "time": 1798776206.6275568
+  },
+  {
+   "name": "CenterPartThinFrontBraidLongHair",
+   "kind": "hair",
+   "time": 1798781720.8102589
+  },
+  {
+   "name": "DiagonalBangsFloorLengthTiedHair",
+   "kind": "hair",
+   "time": 1798781742.9545019
+  },
+  {
+   "name": "DrillCurlFloorLengthHair",
+   "kind": "hair",
+   "time": 1798781744.5703866
+  },
+  {
+   "name": "FloorLengthBangsLongHair",
+   "kind": "hair",
+   "time": 1798781747.0583699
+  },
+  {
+   "name": "HighTwinTailLongHair",
+   "kind": "hair",
+   "time": 1798783237.5094812
+  },
+  {
+   "name": "HimeCutHair",
+   "kind": "hair",
+   "time": 1798783241.8774843
+  },
+  {
+   "name": "LowThickTwinBraidHair",
+   "kind": "hair",
+   "time": 1798783245.4459567
+  },
+  {
+   "name": "LowTwinTieLongHair",
+   "kind": "hair",
+   "time": 1798783254.6856122
+  },
+  {
+   "name": "PointedBangsFloorLengthWaveHair",
+   "kind": "hair",
+   "time": 1798783256.1417913
+  },
+  {
+   "name": "SideSweptBangsLayeredLongHair",
+   "kind": "hair",
+   "time": 1798783366.1510122
+  },
+  {
+   "name": "SideSweptCurlFrontLockFloorLengthHair",
+   "kind": "hair",
+   "time": 1798783451.688082
+  },
+  {
+   "name": "StraightWavyEndHimeLongHair",
+   "kind": "hair",
+   "time": 1798783453.4562418
+  },
+  {
+   "name": "BlueWhiteRoseHairpin",
+   "kind": "headwear",
+   "time": 1798785361.137264
   }
  ],
  "instructions": [
@@ -898,6 +983,72 @@
    "kind": "hair",
    "text": "정면 뒷 머리카락이 보여",
    "time": 1798778715.9522743
+  },
+  {
+   "name": "BluntBangsSideFloorLengthTiedHair",
+   "kind": "hair",
+   "text": "크기가 커",
+   "time": 1798781699.1986387
+  },
+  {
+   "name": "SideDoubleBunSpiralLockHair",
+   "kind": "hair",
+   "text": "측면  다시. 꽁지가 측면이 아니라 뒷머리쪽에 가잇어",
+   "time": 1798783317.1110876
+  },
+  {
+   "name": "SideSweptBangsLongStraightHair",
+   "kind": "hair",
+   "text": "측면 우측하단부분 어두운색 머리카락이 쓸데없이 있음",
+   "time": 1798783410.3754091
+  },
+  {
+   "name": "BlackQuiltedGoldChainBag",
+   "kind": "clothing",
+   "text": "가방을 살ㄹ작 옆에 드는 모양처럼",
+   "time": 1798783475.5447834
+  },
+  {
+   "name": "BlackVeilMiniHat",
+   "kind": "headwear",
+   "text": "후면을 기울이게",
+   "time": 1798784623.8345938
+  },
+  {
+   "name": "BlackVelvetLongTailHairBow",
+   "kind": "headwear",
+   "text": "3면 모두 비율이 안맞아",
+   "time": 1798785178.5531392
+  },
+  {
+   "name": "BlueBowWhiteCatHairpin",
+   "kind": "headwear",
+   "text": "회전각 안맞음",
+   "time": 1798785330.6759558
+  },
+  {
+   "name": "BlueButterflyBlackBowHairpin",
+   "kind": "headwear",
+   "text": "리본 길이 맞추기",
+   "time": 1798785343.240469
+  },
+  {
+   "name": "BlueTwinHairRibbons",
+   "kind": "headwear",
+   "text": "측면 리본 꼬리 어색",
+   "time": 1798785355.2000532
+  },
+  {
+   "name": "CreamLaceBowHairpin",
+   "kind": "headwear",
+   "text": "전면에 맞게 측후면 다시",
+   "time": 1798785455.540575
+  },
+  {
+   "name": "CreamTwinBigHairBows",
+   "kind": "headwear",
+   "text": "정후면 배치 안맞음, 후면 다시",
+   "time": 1798785490.5969882
   }
  ],
  "history": [
@@ -22962,6 +23113,573 @@
    "text": "정면 뒷 머리카락이 보여",
    "was_failed": false,
    "time": 1798778715.9522758
+  },
+  {
+   "action": "pass",
+   "name": "BluntBangsLowTwinBraidHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BluntBangsLowTwinBraidHair",
+    "docs\\previews\\hair\\BluntBangsLowTwinBraidHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798781656.585951
+  },
+  {
+   "action": "instruction",
+   "name": "BluntBangsSideFloorLengthTiedHair",
+   "kind": "hair",
+   "text": "크기가 커",
+   "was_failed": false,
+   "time": 1798781699.1986399
+  },
+  {
+   "action": "pass",
+   "name": "BluntBangsSingleSideBraidHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\BluntBangsSingleSideBraidHair",
+    "docs\\previews\\hair\\BluntBangsSingleSideBraidHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798781718.6066217
+  },
+  {
+   "action": "remake",
+   "name": "CenterPartThinFrontBraidLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798781720.8102605
+  },
+  {
+   "action": "pass",
+   "name": "CenterPartTwinDrillCurlHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\CenterPartTwinDrillCurlHair",
+    "docs\\previews\\hair\\CenterPartTwinDrillCurlHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798781741.233423
+  },
+  {
+   "action": "remake",
+   "name": "DiagonalBangsFloorLengthTiedHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798781742.954503
+  },
+  {
+   "action": "remake",
+   "name": "DrillCurlFloorLengthHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798781744.5703876
+  },
+  {
+   "action": "remake",
+   "name": "FloorLengthBangsLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798781747.0583708
+  },
+  {
+   "action": "pass",
+   "name": "HighPonytailLongWaveHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\HighPonytailLongWaveHair",
+    "docs\\previews\\hair\\HighPonytailLongWaveHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798783235.563832
+  },
+  {
+   "action": "remake",
+   "name": "HighTwinTailLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783237.509482
+  },
+  {
+   "action": "remake",
+   "name": "HimeCutHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783241.8774855
+  },
+  {
+   "action": "remake",
+   "name": "LowThickTwinBraidHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783245.4459574
+  },
+  {
+   "action": "remake",
+   "name": "LowTwinTieLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783254.6856134
+  },
+  {
+   "action": "remake",
+   "name": "PointedBangsFloorLengthWaveHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783256.141792
+  },
+  {
+   "action": "instruction",
+   "name": "SideDoubleBunSpiralLockHair",
+   "kind": "hair",
+   "text": "측면  다시. 꽁지가 측면이 아니라 뒷머리쪽에 가잇어",
+   "was_failed": false,
+   "time": 1798783317.1110897
+  },
+  {
+   "action": "pass",
+   "name": "SidePonytailLongHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\SidePonytailLongHair",
+    "docs\\previews\\hair\\SidePonytailLongHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798783361.38573
+  },
+  {
+   "action": "remake",
+   "name": "SideSweptBangsLayeredLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783366.1510131
+  },
+  {
+   "action": "instruction",
+   "name": "SideSweptBangsLongStraightHair",
+   "kind": "hair",
+   "text": "측면 우측하단부분 어두운색 머리카락이 쓸데없이 있음",
+   "was_failed": false,
+   "time": 1798783410.37541
+  },
+  {
+   "action": "pass",
+   "name": "SideSweptBangsLongWaveHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\SideSweptBangsLongWaveHair",
+    "docs\\previews\\hair\\SideSweptBangsLongWaveHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798783448.8839214
+  },
+  {
+   "action": "remake",
+   "name": "SideSweptCurlFrontLockFloorLengthHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783451.6880827
+  },
+  {
+   "action": "remake",
+   "name": "StraightWavyEndHimeLongHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798783453.456243
+  },
+  {
+   "action": "instruction",
+   "name": "BlackQuiltedGoldChainBag",
+   "kind": "clothing",
+   "text": "가방을 살ㄹ작 옆에 드는 모양처럼",
+   "was_failed": false,
+   "time": 1798783475.5447843
+  },
+  {
+   "action": "pass",
+   "name": "BlackRibbonCrossStrapChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRibbonCrossStrapChoker",
+    "docs\\previews\\clothing\\BlackRibbonCrossStrapChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRibbonCrossStrapChoker": [
+      "  <Lilly_BlackRibbonCrossStrapChoker.label>검정 리본 크로스 스트랩 초커</Lilly_BlackRibbonCrossStrapChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798784461.223347
+  },
+  {
+   "action": "pass",
+   "name": "BlackRibbonSilverCrossNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRibbonSilverCrossNecklace",
+    "docs\\previews\\clothing\\BlackRibbonSilverCrossNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRibbonSilverCrossNecklace": [
+      "  <Lilly_BlackRibbonSilverCrossNecklace.label>검정 리본 은 십자가 목걸이</Lilly_BlackRibbonSilverCrossNecklace.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798784498.3512292
+  },
+  {
+   "action": "delete",
+   "name": "BlackRedGemWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-152152_BlackRedGemWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRedGemWitchHat",
+    "docs\\previews\\headwear\\BlackRedGemWitchHat.png",
+    "Defs\\Apparel\\General\\Apparel_BlackRedGemWitchHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRedGemWitchHat": [
+      "  <Lilly_BlackRedGemWitchHat.label>검정 빨간 보석 마녀 모자</Lilly_BlackRedGemWitchHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798784512.2408252
+  },
+  {
+   "action": "delete",
+   "name": "BlackRoseFloralHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-152156_BlackRoseFloralHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackRoseFloralHeaddress",
+    "docs\\previews\\headwear\\BlackRoseFloralHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_BlackRoseFloralHeaddress.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackRoseFloralHeaddress": [
+      "  <Lilly_BlackRoseFloralHeaddress.label>검정 장미 플로럴 헤드드레스</Lilly_BlackRoseFloralHeaddress.label>\n"
+     ]
+    }
+   },
+   "time": 1798784516.6022482
+  },
+  {
+   "action": "pass",
+   "name": "BlackSequinBowBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSequinBowBeret",
+    "docs\\previews\\headwear\\BlackSequinBowBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackSequinBowBeret": [
+      "  <Lilly_BlackSequinBowBeret.label>검정 스팽글 리본 베레모</Lilly_BlackSequinBowBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798784552.0184944
+  },
+  {
+   "action": "pass",
+   "name": "BlackSkullNavyBowHairpin",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackSkullNavyBowHairpin",
+    "docs\\previews\\headwear\\BlackSkullNavyBowHairpin.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackSkullNavyBowHairpin": [
+      "  <Lilly_BlackSkullNavyBowHairpin.label>검정 해골 네이비 리본 헤어핀</Lilly_BlackSkullNavyBowHairpin.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798784577.7947202
+  },
+  {
+   "action": "pass",
+   "name": "BlackStuddedHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackStuddedHeadband",
+    "docs\\previews\\headwear\\BlackStuddedHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackStuddedHeadband": [
+      "  <Lilly_BlackStuddedHeadband.label>검정 스터드 헤어밴드</Lilly_BlackStuddedHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798784601.5914161
+  },
+  {
+   "action": "instruction",
+   "name": "BlackVeilMiniHat",
+   "kind": "headwear",
+   "text": "후면을 기울이게",
+   "was_failed": false,
+   "time": 1798784623.8345947
+  },
+  {
+   "action": "instruction",
+   "name": "BlackVelvetLongTailHairBow",
+   "kind": "headwear",
+   "text": "3면 모두 비율이 안맞아",
+   "was_failed": false,
+   "time": 1798785178.5531402
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteCatEarMaidBonnet",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteCatEarMaidBonnet",
+    "docs\\previews\\headwear\\BlackWhiteCatEarMaidBonnet.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackWhiteCatEarMaidBonnet": [
+      "  <Lilly_BlackWhiteCatEarMaidBonnet.label>검정 흰 고양이귀 메이드 보닛</Lilly_BlackWhiteCatEarMaidBonnet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785205.0872471
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteFrillHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteFrillHeadband",
+    "docs\\previews\\headwear\\BlackWhiteFrillHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackH-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackWhiteFrillHeadband": [
+      "  <Lilly_BlackWhiteFrillHeadband.label>검정 흰 프릴 헤드밴드</Lilly_BlackWhiteFrillHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785234.6867979
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteFrillMaidHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteFrillMaidHeaddress",
+    "docs\\previews\\headwear\\BlackWhiteFrillMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackWhiteFrillMaidHeaddress": [
+      "  <Lilly_BlackWhiteFrillMaidHeaddress.label>검정 흰 프릴 메이드 헤드드레스</Lilly_BlackWhiteFrillMaidHeaddress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785266.127649
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteFurCatEarHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteFurCatEarHeadband",
+    "docs\\previews\\headwear\\BlackWhiteFurCatEarHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackWhiteFurCatEarHeadband": [
+      "  <Lilly_BlackWhiteFurCatEarHeadband.label>검정 흰 퍼 고양이귀 헤드밴드</Lilly_BlackWhiteFurCatEarHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785281.1452115
+  },
+  {
+   "action": "pass",
+   "name": "BlackWhiteRedTrimWitchHat",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackWhiteRedTrimWitchHat",
+    "docs\\previews\\headwear\\BlackWhiteRedTrimWitchHat.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackWhiteRedTrimWitchHat": [
+      "  <Lilly_BlackWhiteRedTrimWitchHat.label>검정 흰 빨간 트림 마녀 모자</Lilly_BlackWhiteRedTrimWitchHat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785310.972555
+  },
+  {
+   "action": "instruction",
+   "name": "BlueBowWhiteCatHairpin",
+   "kind": "headwear",
+   "text": "회전각 안맞음",
+   "was_failed": false,
+   "time": 1798785330.6759565
+  },
+  {
+   "action": "instruction",
+   "name": "BlueButterflyBlackBowHairpin",
+   "kind": "headwear",
+   "text": "리본 길이 맞추기",
+   "was_failed": false,
+   "time": 1798785343.24047
+  },
+  {
+   "action": "instruction",
+   "name": "BlueTwinHairRibbons",
+   "kind": "headwear",
+   "text": "측면 리본 꼬리 어색",
+   "was_failed": false,
+   "time": 1798785355.2000542
+  },
+  {
+   "action": "remake",
+   "name": "BlueWhiteRoseHairpin",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798785361.137265
+  },
+  {
+   "action": "pass",
+   "name": "BrownCorduroyBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BrownCorduroyBeret",
+    "docs\\previews\\headwear\\BrownCorduroyBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BrownCorduroyBeret": [
+      "  <Lilly_BrownCorduroyBeret.label>갈색 코듀로이 베레모</Lilly_BrownCorduroyBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785381.8702748
+  },
+  {
+   "action": "pass",
+   "name": "CreamBowTiltedBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamBowTiltedBeret",
+    "docs\\previews\\headwear\\CreamBowTiltedBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamBowTiltedBeret": [
+      "  <Lilly_CreamBowTiltedBeret.label>크림 리본 기울인 베레모</Lilly_CreamBowTiltedBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785406.4204412
+  },
+  {
+   "action": "pass",
+   "name": "CreamFoxEarHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamFoxEarHeadband",
+    "docs\\previews\\headwear\\CreamFoxEarHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamFoxEarHeadband": [
+      "  <Lilly_CreamFoxEarHeadband.label>크림 여우귀 헤어밴드</Lilly_CreamFoxEarHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785438.0713847
+  },
+  {
+   "action": "instruction",
+   "name": "CreamLaceBowHairpin",
+   "kind": "headwear",
+   "text": "전면에 맞게 측후면 다시",
+   "was_failed": false,
+   "time": 1798785455.5405762
+  },
+  {
+   "action": "pass",
+   "name": "CreamRoseBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamRoseBeret",
+    "docs\\previews\\headwear\\CreamRoseBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamRoseBeret": [
+      "  <Lilly_CreamRoseBeret.label>크림 장미 베레모</Lilly_CreamRoseBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798785470.778986
+  },
+  {
+   "action": "instruction",
+   "name": "CreamTwinBigHairBows",
+   "kind": "headwear",
+   "text": "정후면 배치 안맞음, 후면 다시",
+   "was_failed": false,
+   "time": 1798785490.5969892
   }
  ],
  "coord_done": [

@@ -223,4 +223,34 @@
     <label>blunt bangs long front lock hair</label>
     <texPath>Hair/General/BluntBangsLongFrontLockHair/BluntBangsLongFrontLockHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BluntBangsLowTwinBraidHair</defName>
+    <label>blunt bangs low twin braid hair</label>
+    <texPath>Hair/General/BluntBangsLowTwinBraidHair/BluntBangsLowTwinBraidHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_BluntBangsSingleSideBraidHair</defName>
+    <label>blunt bangs single side braid hair</label>
+    <texPath>Hair/General/BluntBangsSingleSideBraidHair/BluntBangsSingleSideBraidHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_CenterPartTwinDrillCurlHair</defName>
+    <label>center part twin drill curl hair</label>
+    <texPath>Hair/General/CenterPartTwinDrillCurlHair/CenterPartTwinDrillCurlHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_HighPonytailLongWaveHair</defName>
+    <label>high ponytail long wave hair</label>
+    <texPath>Hair/General/HighPonytailLongWaveHair/HighPonytailLongWaveHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SidePonytailLongHair</defName>
+    <label>side ponytail long hair</label>
+    <texPath>Hair/General/SidePonytailLongHair/SidePonytailLongHair</texPath>
+  </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_SideSweptBangsLongWaveHair</defName>
+    <label>side swept bangs long wave hair</label>
+    <texPath>Hair/General/SideSweptBangsLongWaveHair/SideSweptBangsLongWaveHair</texPath>
+  </HairDef>
 </Defs>

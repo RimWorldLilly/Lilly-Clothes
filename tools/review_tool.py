@@ -2165,6 +2165,13 @@ def item_kind_label(item):
     if "LillyClothes_Layer_Bottom" in layers \
             or parent == "LillyClothes_BottomBase":
         return f"하의 (LillyClothes_Layer_Bottom · 커버 {cover or 'Waist·Legs'})"
+    if "LillyClothes_Layer_Coat" in layers \
+            or parent == "LillyClothes_CoatBase":
+        return (f"외투 (LillyClothes_Layer_Coat · Behind · "
+                f"커버 {cover or 'Torso·Arms·Legs'})")
+    if parent == "LillyClothes_BackAccessoryBase":
+        return (f"등 악세 (LillyClothes_Layer_Belt · Behind · "
+                f"커버 {cover or 'Torso'})")
     belt_bases = {"LillyClothes_NeckAccessoryBase": "Neck",
                   "LillyClothes_WaistAccessoryBase": "Waist",
                   "LillyClothes_TorsoAccessoryBase": "Torso",
@@ -2190,6 +2197,8 @@ LAYER_FILTERS = [
     ("top", "상의 Top"),
     ("bottom", "하의 Bottom"),
     ("belt", "옷 장식품 Belt"),
+    ("coat", "외투 Coat"),
+    ("back", "등 악세 Behind"),
     ("overhead", "모자·머리 Overhead"),
     ("eyecover", "안경·귀걸이 EyeCover"),
     ("hair", "헤어"),
@@ -2211,6 +2220,11 @@ def item_layer_key(item):
     if "LillyClothes_Layer_Bottom" in layers \
             or parent == "LillyClothes_BottomBase":
         return "bottom"
+    if "LillyClothes_Layer_Coat" in layers \
+            or parent == "LillyClothes_CoatBase":
+        return "coat"
+    if parent == "LillyClothes_BackAccessoryBase":
+        return "back"
     if "LillyClothes_Layer_Belt" in layers or parent in (
             "LillyClothes_NeckAccessoryBase",
             "LillyClothes_WaistAccessoryBase",
@@ -2249,6 +2263,12 @@ BASE_APPAREL = {
          "LeftHand", "RightHand"}),
     "LillyClothes_BottomBase": (
         {"LillyClothes_Layer_Bottom"}, {"Waist", "Legs"}),
+    "LillyClothes_BackAccessoryBase": (
+        {"LillyClothes_Layer_Belt"}, {"Torso"}),
+    "LillyClothes_CoatBase": (
+        {"LillyClothes_Layer_Coat"},
+        {"Neck", "Torso", "Shoulders", "Arms", "Hands",
+         "LeftHand", "RightHand", "Waist", "Legs"}),
 }
 
 

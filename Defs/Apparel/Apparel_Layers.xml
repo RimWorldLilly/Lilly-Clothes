@@ -26,4 +26,10 @@
     <label>Lilly Clothes Top</label>
     <drawOrder>289</drawOrder>
   </ApparelLayerDef>
+  <!-- 외투 전용 레이어. 옷 본체(299) 위, 장식품(399) 아래. Behind 렌더링은 확장으로 처리한다. -->
+  <ApparelLayerDef>
+    <defName>LillyClothes_Layer_Coat</defName>
+    <label>Lilly Clothes Coat</label>
+    <drawOrder>349</drawOrder>
+  </ApparelLayerDef>
 </Defs>

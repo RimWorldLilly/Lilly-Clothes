@@ -10,3 +10,14 @@ headwear	GoldRoundGlasses	뒷모습은　빈　이미지로
 hair	AhogeSideFlipLowTwinTailHair	하단　짤림
 hair	BluntBangsFlipTwinFrontLockHair	측면　눈　안보임
 hair	BluntBangsLongHair	정면 뒷 머리카락이 보여
+hair	BluntBangsSideFloorLengthTiedHair	크기가 커
+hair	SideDoubleBunSpiralLockHair	측면  다시. 꽁지가 측면이 아니라 뒷머리쪽에 가잇어
+hair	SideSweptBangsLongStraightHair	측면 우측하단부분 어두운색 머리카락이 쓸데없이 있음
+clothing	BlackQuiltedGoldChainBag	가방을 살ㄹ작 옆에 드는 모양처럼
+headwear	BlackVeilMiniHat	후면을 기울이게
+headwear	BlackVelvetLongTailHairBow	3면 모두 비율이 안맞아
+headwear	BlueBowWhiteCatHairpin	회전각 안맞음
+headwear	BlueButterflyBlackBowHairpin	리본 길이 맞추기
+headwear	BlueTwinHairRibbons	측면 리본 꼬리 어색
+headwear	CreamLaceBowHairpin	전면에 맞게 측후면 다시
+headwear	CreamTwinBigHairBows	정후면 배치 안맞음, 후면 다시

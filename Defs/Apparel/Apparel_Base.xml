@@ -66,6 +66,13 @@
         <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>ChestAccessory</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 허리 장식 공통 베이스. -->
@@ -78,6 +85,13 @@
         <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>WaistAccessory</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 몸통 장식(브로치 등) 공통 베이스. -->
@@ -90,6 +104,13 @@
         <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>ChestAccessory</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 다리 장식(가터 등) 공통 베이스. -->
@@ -102,6 +123,13 @@
         <li>LillyClothes_Layer_Belt</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 안경·마스크·귀걸이 공통 베이스. 모자와 겹쳐 착용된다. -->
@@ -115,6 +143,13 @@
         <li>EyeCover</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>Eyes</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 모드 소유 모자·머리 장식품 공통 추상 Def. 전용 레이어와 체형 접미사 생략 패치를 사용한다. -->
@@ -129,6 +164,13 @@
         <li>LillyClothes_Layer_Overhead</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>HeadTop</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 일반 의류 공통 추상 Def. 머리부터 발까지 모든 기본 인체 부위 그룹을 덮는다. -->
@@ -155,6 +197,14 @@
         <li>LillyClothes_Layer_Outer</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>TorsoUpper</li>
+        <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 상의 공통 추상 Def. 하의(Layer_Bottom) 위에 그려져 허리 겹침을 덮는다. -->
@@ -177,6 +227,13 @@
         <li>LillyClothes_Layer_Top</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>TorsoUpper</li>
+        </areas>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- 하의 공통 추상 Def. 상의(Layer_Top) 아래에 그려진다. -->
@@ -194,5 +251,64 @@
         <li>LillyClothes_Layer_Bottom</li>
       </layers>
     </apparel>
+      <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+        <li>TorsoLower</li>
+        </areas>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <!-- 등 악세서리(날개·등 리본·케이프 단품) 공통 베이스. 몸통 뒤쪽(Behind)에 그려진다. -->
+  <ThingDef Name="LillyClothes_BackAccessoryBase" ParentName="LillyClothes_AccessoryBase" Abstract="True">
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Belt</li>
+      </layers>
+    </apparel>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>BackAccessory</li>
+        </areas>
+        <Behind>true</Behind>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 외투 공통 베이스. 드레스와 분리해 겹쳐 입으며 몸통 뒤쪽(Behind)에 그려진다. -->
+  <ThingDef Name="LillyClothes_CoatBase" ParentName="LillyClothes_EquipmentBase" Abstract="True">
+    <thingCategories>
+      <li>LillyClothes_PresetCategory_Clothing</li>
+    </thingCategories>
+    <description>외형 꾸미기용 외투입니다. 의상 위에 겹쳐 입을 수 있습니다.</description>
+    <apparel>
+      <bodyPartGroups>
+        <li>Neck</li>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>LeftHand</li>
+        <li>RightHand</li>
+        <li>Waist</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>LillyClothes_Layer_Coat</li>
+      </layers>
+    </apparel>
+    <modExtensions>
+      <li Class="Lilly.ApparelLayerManager.ApparelRenderCoverageExtension">
+        <areas>
+          <li>TorsoUpper</li>
+          <li>TorsoLower</li>
+        </areas>
+        <Behind>true</Behind>
+      </li>
+    </modExtensions>
   </ThingDef>
 </Defs>
