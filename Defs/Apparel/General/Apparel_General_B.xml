@@ -707,4 +707,35 @@
       
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_BlackPurpleBowGemChoker</defName>
+    <label>black purple bow gem choker</label>
+    <thingCategories Inherit="False">
+      <li>LillyClothes_PresetCategory_Accessory</li>
+    </thingCategories>
+    <graphicData><texPath>Apparel/General/BlackPurpleBowGemChoker/BlackPurpleBowGemChoker</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackPurpleBowGemChoker/BlackPurpleBowGemChoker</wornGraphicPath><layers Inherit="False"><li>LillyClothes_Layer_Belt</li></layers><bodyPartGroups Inherit="False"><li>Neck</li></bodyPartGroups></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackDiagonalHairClips</defName>
+    <label>black diagonal hair clips</label>
+    <graphicData><texPath>Apparel/General/BlackDiagonalHairClips/BlackDiagonalHairClips</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackDiagonalHairClips/BlackDiagonalHairClips</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackLeafSideHairOrnament</defName>
+    <label>black leaf side hair ornament</label>
+    <graphicData><texPath>Apparel/General/BlackLeafSideHairOrnament/BlackLeafSideHairOrnament</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackLeafSideHairOrnament/BlackLeafSideHairOrnament</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackLeatherNewsboyCap</defName>
+    <label>black leather newsboy cap</label>
+    <graphicData>
+      <texPath>Apparel/General/BlackLeatherNewsboyCap/BlackLeatherNewsboyCap</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Apparel/General/BlackLeatherNewsboyCap/BlackLeatherNewsboyCap</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

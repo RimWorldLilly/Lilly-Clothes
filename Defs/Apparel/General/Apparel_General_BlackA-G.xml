@@ -620,4 +620,22 @@
     <graphicData><texPath>Apparel/General/BlackCatEarWhiteFrillMaidHeaddress/BlackCatEarWhiteFrillMaidHeaddress</texPath></graphicData>
     <apparel><wornGraphicPath>Apparel/General/BlackCatEarWhiteFrillMaidHeaddress/BlackCatEarWhiteFrillMaidHeaddress</wornGraphicPath></apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackFrillTwinSideHairRibbons</defName>
+    <label>black frill twin side hair ribbons</label>
+    <graphicData><texPath>Apparel/General/BlackFrillTwinSideHairRibbons/BlackFrillTwinSideHairRibbons</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackFrillTwinSideHairRibbons/BlackFrillTwinSideHairRibbons</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackGiantBowBeret</defName>
+    <label>black giant bow beret</label>
+    <graphicData><texPath>Apparel/General/BlackGiantBowBeret/BlackGiantBowBeret</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackGiantBowBeret/BlackGiantBowBeret</wornGraphicPath></apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_BlackMiniTopHatBowChainHeaddress</defName>
+    <label>black mini top hat bow chain headdress</label>
+    <graphicData><texPath>Apparel/General/BlackMiniTopHatBowChainHeaddress/BlackMiniTopHatBowChainHeaddress</texPath></graphicData>
+    <apparel><wornGraphicPath>Apparel/General/BlackMiniTopHatBowChainHeaddress/BlackMiniTopHatBowChainHeaddress</wornGraphicPath></apparel>
+  </ThingDef>
 </Defs>

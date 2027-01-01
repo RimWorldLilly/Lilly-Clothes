@@ -3129,47 +3129,117 @@ def show_settings_dialog(parent, settings):
     return result["settings"]
 
 
-def switch_input_mode(win, korean=False, focus=True):
-    """Q 지시 입력 후 IME를 영문 모드로 되돌린다 (Windows 전용).
-
-    한글로 지시를 입력한 뒤 단축키(S/F/R 등)가 한글 모드라 안 먹는
-    것을 막는다. IME_CMODE_NATIVE(한글) 비트만 끄므로 이미 영문이면
-    아무것도 하지 않는다.
-    """
+def _win32_ime():
+    """(ctypes, user32, imm32) 또는 None. HWND/HIMC는 포인터 크기라
+    서명을 지정하지 않으면 64비트에서 값이 잘려 호출이 조용히 실패한다."""
     try:
         import ctypes
         if not hasattr(ctypes, "windll"):
-            return
+            return None
         user32 = ctypes.windll.user32
         imm32 = ctypes.windll.imm32
+        vp = ctypes.c_void_p
+        user32.GetFocus.restype = vp
+        user32.GetForegroundWindow.restype = vp
+        user32.GetAncestor.argtypes = [vp, ctypes.c_uint]
+        user32.GetAncestor.restype = vp
+        user32.SetForegroundWindow.argtypes = [vp]
+        user32.BringWindowToTop.argtypes = [vp]
+        user32.SetFocus.argtypes = [vp]
+        user32.SetFocus.restype = vp
+        imm32.ImmGetContext.argtypes = [vp]
+        imm32.ImmGetContext.restype = vp
+        imm32.ImmReleaseContext.argtypes = [vp, vp]
+        imm32.ImmGetConversionStatus.argtypes = [
+            vp, ctypes.POINTER(ctypes.c_ulong),
+            ctypes.POINTER(ctypes.c_ulong)]
+        imm32.ImmSetConversionStatus.argtypes = [
+            vp, ctypes.c_ulong, ctypes.c_ulong]
+        imm32.ImmGetOpenStatus.argtypes = [vp]
+        imm32.ImmSetOpenStatus.argtypes = [vp, ctypes.c_bool]
+        return ctypes, user32, imm32
+    except Exception:
+        return None
+
+
+def _ime_hwnds(win, user32):
+    """IME/포커스를 걸어볼 창 핸들들 (포커스 창, 전경 창, 본 창, 루트)."""
+    hwnds = []
+    for hwnd in (user32.GetFocus(), user32.GetForegroundWindow(),
+                 win.winfo_id()):
+        if hwnd and hwnd not in hwnds:
+            hwnds.append(hwnd)
+    for hwnd in list(hwnds):
+        root = user32.GetAncestor(hwnd, 2)   # GA_ROOT
+        if root and root not in hwnds:
+            hwnds.append(root)
+    return hwnds
+
+
+def ime_status(win):
+    """진단용: 포커스/전경 HWND와 IME 변환·열림 상태."""
+    got = _win32_ime()
+    if not got:
+        return {}
+    ctypes, user32, imm32 = got
+    status = {"focus_hwnd": user32.GetFocus(),
+              "foreground_hwnd": user32.GetForegroundWindow(),
+              "win_hwnd": win.winfo_id()}
+    for hwnd in _ime_hwnds(win, user32):
+        himc = imm32.ImmGetContext(hwnd)
+        if not himc:
+            continue
+        try:
+            conv, sent = ctypes.c_ulong(0), ctypes.c_ulong(0)
+            if imm32.ImmGetConversionStatus(
+                    himc, ctypes.byref(conv), ctypes.byref(sent)):
+                status.setdefault("conv", {})[hwnd] = conv.value
+                status.setdefault("open", {})[hwnd] = bool(
+                    imm32.ImmGetOpenStatus(himc))
+        finally:
+            imm32.ImmReleaseContext(hwnd, himc)
+    return status
+
+
+def switch_input_mode(win, korean=False, focus=True):
+    """IME를 한글/영문 모드로 바꾼다 (Windows 전용).
+
+    영문으로 바꿀 때는 변환 모드만이 아니라 IME 자체를 닫는다
+    (ImmSetOpenStatus False). MS 한글 IME는 변환 모드만 끄면 조합이
+    남아 단축키를 삼키는 경우가 있다. 포커스 창만이 아니라 전경 창과
+    본 창 루트에도 같이 건다.
+    """
+    got = _win32_ime()
+    if not got:
+        return {}
+    ctypes, user32, imm32 = got
+    try:
         if focus:
             win.focus_force()
         win.update_idletasks()
-        # IME 컨텍스트는 포커스 받은 입력 위젯 기준이라 GetFocus 우선
-        hwnd = user32.GetFocus() or user32.GetForegroundWindow()
-        if not hwnd:
-            hwnd = win.winfo_id()
-        himc = imm32.ImmGetContext(hwnd)
-        if not himc:
-            return
-        try:
-            conv = ctypes.c_ulong(0)
-            sent = ctypes.c_ulong(0)
-            if imm32.ImmGetConversionStatus(
-                    himc, ctypes.byref(conv), ctypes.byref(sent)):
-                IME_CMODE_NATIVE = 0x0001
+        IME_CMODE_NATIVE = 0x0001
+        for hwnd in _ime_hwnds(win, user32):
+            himc = imm32.ImmGetContext(hwnd)
+            if not himc:
+                continue
+            try:
+                conv, sent = ctypes.c_ulong(0), ctypes.c_ulong(0)
+                if not imm32.ImmGetConversionStatus(
+                        himc, ctypes.byref(conv), ctypes.byref(sent)):
+                    continue
                 if korean:
                     imm32.ImmSetOpenStatus(himc, True)
-                    if not (conv.value & IME_CMODE_NATIVE):
-                        imm32.ImmSetConversionStatus(
-                            himc, conv.value | IME_CMODE_NATIVE, sent.value)
-                elif not korean and (conv.value & IME_CMODE_NATIVE):
+                    imm32.ImmSetConversionStatus(
+                        himc, conv.value | IME_CMODE_NATIVE, sent.value)
+                else:
                     imm32.ImmSetConversionStatus(
                         himc, conv.value & ~IME_CMODE_NATIVE, sent.value)
-        finally:
-            imm32.ImmReleaseContext(hwnd, himc)
+                    imm32.ImmSetOpenStatus(himc, False)
+            finally:
+                imm32.ImmReleaseContext(hwnd, himc)
     except Exception:
         pass
+    return ime_status(win)
 
 
 # 두벌식 자판에서 각 영문 키가 내는 자모. IME가 한글 모드인 채로
@@ -3213,23 +3283,24 @@ def restore_main_focus(win):
         win.lift()
     except Exception:
         pass
-    try:
-        import ctypes
-        if hasattr(ctypes, "windll"):
-            user32 = ctypes.windll.user32
+    got = _win32_ime()
+    if got:
+        _ctypes, user32, _imm32 = got
+        try:
             hwnd = win.winfo_id()
             root = user32.GetAncestor(hwnd, 2) or hwnd   # GA_ROOT
             user32.SetForegroundWindow(root)
             user32.BringWindowToTop(root)
-    except Exception:
-        pass
+            user32.SetFocus(hwnd)
+        except Exception:
+            pass
     win.focus_force()
     win.focus_set()
-    switch_to_english_input(win)
+    return switch_to_english_input(win)
 
 
 def switch_to_english_input(win):
-    switch_input_mode(win, korean=False)
+    return switch_input_mode(win, korean=False)
 
 
 def switch_to_korean_input(win):
@@ -3276,7 +3347,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
              "dir": "south",
              "transforms": {d: Transform() for d in DIRS},
              "similar_dialog": False, "settings_dialog": False,
-             "instruction_dialog": False,
+             "instruction_dialog": False, "debug_keys_left": 0,
              "show_hair": True,   # E로 샘플 헤어 표시/숨김
              "coord": None,       # 좌표 보정 모드 {cands, index}
              "direct": None,      # 이름 입력으로 연 항목 (큐 밖 가능)
@@ -3287,6 +3358,18 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     win = tk.Tk()
     win.title("Lilly-Clothes bak 판정/편집 - 통과만 본 폴더로")
     win.configure(bg="#22242c")
+
+    def key_debug(msg):
+        """지시 입력 후 단축키가 안 먹는 문제 진단 로그 (tools/key_debug.log)."""
+        try:
+            path = core.tools / "key_debug.log"
+            if path.exists() and path.stat().st_size > 300_000:
+                path.write_text("", encoding="utf-8")
+            stamp = datetime.datetime.now().strftime("%H:%M:%S.%f")[:-3]
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(f"{stamp} {msg}\n")
+        except Exception:
+            pass
     header_frame = tk.Frame(win, bg="#22242c")
     header_frame.pack(fill="x", padx=10, pady=(8, 2))
     header = tk.Label(header_frame, bg="#22242c", fg="#ffffff",
@@ -4201,6 +4284,19 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         return result["choice"]
 
     def on_key(event):
+        if state.get("debug_keys_left", 0) > 0:
+            state["debug_keys_left"] -= 1
+            try:
+                focused = win.focus_get()
+            except Exception:
+                focused = None
+            key_debug(
+                f"key keysym={event.keysym!r} char={getattr(event, 'char', '')!r} "
+                f"keycode={getattr(event, 'keycode', None)} "
+                f"widget={getattr(event, 'widget', '')} focus={focused} "
+                f"flags similar={state['similar_dialog']} "
+                f"settings={state['settings_dialog']} "
+                f"instruction={state.get('instruction_dialog')}")
         if (state["similar_dialog"] or state["settings_dialog"]
                 or state.get("instruction_dialog")):
             if event.keysym.lower() == "escape":
@@ -4365,6 +4461,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 win.after(_delay, lambda: state.get("instruction_dialog")
                           and switch_to_korean_input(win))
             state["instruction_dialog"] = True
+            key_debug(f"Q open focus={win.focus_get()} ime={ime_status(win)}")
             try:
                 text = simpledialog.askstring(
                 f"지시 - {item.name}",
@@ -4376,18 +4473,17 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                     parent=win)
             finally:
                 state["instruction_dialog"] = False
+            state["debug_keys_left"] = 30
+            key_debug(f"Q close focus={win.focus_get()} ime={ime_status(win)}")
             def _restore_after_q():
                 if state.get("instruction_dialog"):
                     return
-                try:
-                    focused = win.focus_get()
-                except Exception:
-                    focused = None
-                if focused in (search_entry, search_list):
-                    return   # 이름 입력 중이면 포커스를 뺏지 않는다
-                restore_main_focus(win)
+                # 이름 입력칸에 포커스가 남아 있어도 단축키가 죽으므로
+                # 지시 직후에는 무조건 본 창으로 되돌린다
+                status = restore_main_focus(win)
+                key_debug(f"restore focus={win.focus_get()} ime={status}")
             _restore_after_q()
-            for _delay in (60, 180):
+            for _delay in (60, 180, 500):
                 win.after(_delay, _restore_after_q)
             if not text or not text.strip():
                 refresh("지시 취소")

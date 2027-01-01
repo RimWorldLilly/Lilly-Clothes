@@ -213,4 +213,9 @@
     <label>blunt bangs high ponytail curl hair</label>
     <texPath>Hair/General/BluntBangsHighPonytailCurlHair/BluntBangsHighPonytailCurlHair</texPath>
   </HairDef>
+  <HairDef ParentName="LillyClothes_HairBase">
+    <defName>LillyClothes_Hair_AhogeSideBraidLongHair</defName>
+    <label>ahoge side braid long hair</label>
+    <texPath>Hair/General/AhogeSideBraidLongHair/AhogeSideBraidLongHair</texPath>
+  </HairDef>
 </Defs>

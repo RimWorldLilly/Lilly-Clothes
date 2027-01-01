@@ -13,3 +13,4 @@ clothing	WhiteLongGownBlackBoleroRedNeckerchiefDress
 clothing	WhiteOffShoulderVNeckKnitBlackTieredRuffleSkirtSet
 clothing	WhiteSatinOffShoulderPuffSleeveBallGown
 clothing	WhiteShirtRedBowTieRedPlaidSkirtSet
+hair	AhogeLongWaveHair

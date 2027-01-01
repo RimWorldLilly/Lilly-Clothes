@@ -781,7 +781,15 @@
   "WhiteFrillJabotBlouse",
   "BlackRibbonBowGoldBroochChoker",
   "BlackBowGoldBroochHeadband",
-  "BlackCatEarWhiteFrillMaidHeaddress"
+  "BlackCatEarWhiteFrillMaidHeaddress",
+  "BlackPurpleBowGemChoker",
+  "BlackDiagonalHairClips",
+  "BlackFrillTwinSideHairRibbons",
+  "BlackGiantBowBeret",
+  "BlackLeafSideHairOrnament",
+  "BlackLeatherNewsboyCap",
+  "BlackMiniTopHatBowChainHeaddress",
+  "AhogeSideBraidLongHair"
  ],
  "failed": [],
  "remake": [
@@ -834,6 +842,11 @@
    "name": "WhiteShirtRedBowTieRedPlaidSkirtSet",
    "kind": "clothing",
    "time": 1798727321.1355765
+  },
+  {
+   "name": "AhogeLongWaveHair",
+   "kind": "hair",
+   "time": 1798776206.6275568
   }
  ],
  "instructions": [
@@ -854,6 +867,30 @@
    "kind": "headwear",
    "text": "후면　다시．　각도가　안들어갔어",
    "time": 1798773493.5140672
+  },
+  {
+   "name": "BlueTeardropEarrings",
+   "kind": "headwear",
+   "text": "뒷모습에선　안그리는게　맞음",
+   "time": 1798776109.8121402
+  },
+  {
+   "name": "GoldRoundGlasses",
+   "kind": "headwear",
+   "text": "뒷모습은　빈　이미지로",
+   "time": 1798776163.8256905
+  },
+  {
+   "name": "AhogeSideFlipLowTwinTailHair",
+   "kind": "hair",
+   "text": "하단　짤림",
+   "time": 1798776248.8274868
+  },
+  {
+   "name": "BluntBangsFlipTwinFrontLockHair",
+   "kind": "hair",
+   "text": "측면　눈　안보임",
+   "time": 1798776265.578947
   }
  ],
  "history": [
@@ -22652,6 +22689,235 @@
    },
    "exception_line_added": true,
    "time": 1798773619.6594548
+  },
+  {
+   "action": "pass",
+   "name": "BlackPurpleBowGemChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackPurpleBowGemChoker",
+    "docs\\previews\\clothing\\BlackPurpleBowGemChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackPurpleBowGemChoker": [
+      "  <Lilly_BlackPurpleBowGemChoker.label>검정 보라 리본 보석 초커</Lilly_BlackPurpleBowGemChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798775822.6102695
+  },
+  {
+   "action": "delete",
+   "name": "BlackCrochetBucketHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-125728_BlackCrochetBucketHat",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackCrochetBucketHat",
+    "docs\\previews\\headwear\\BlackCrochetBucketHat.png",
+    "Defs\\Apparel\\General\\Apparel_BlackCrochetBucketHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackCrochetBucketHat": [
+      "  <Lilly_BlackCrochetBucketHat.label>검정 크로셰 버킷햇</Lilly_BlackCrochetBucketHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798775848.640245
+  },
+  {
+   "action": "pass",
+   "name": "BlackDiagonalHairClips",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackDiagonalHairClips",
+    "docs\\previews\\headwear\\BlackDiagonalHairClips.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackDiagonalHairClips": [
+      "  <Lilly_BlackDiagonalHairClips.label>검정 사선 헤어핀</Lilly_BlackDiagonalHairClips.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798775892.2714922
+  },
+  {
+   "action": "pass",
+   "name": "BlackFrillTwinSideHairRibbons",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackFrillTwinSideHairRibbons",
+    "docs\\previews\\headwear\\BlackFrillTwinSideHairRibbons.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackFrillTwinSideHairRibbons": [
+      "  <Lilly_BlackFrillTwinSideHairRibbons.label>검정 프릴 트윈 옆머리 리본</Lilly_BlackFrillTwinSideHairRibbons.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798775920.5282724
+  },
+  {
+   "action": "pass",
+   "name": "BlackGiantBowBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackGiantBowBeret",
+    "docs\\previews\\headwear\\BlackGiantBowBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackGiantBowBeret": [
+      "  <Lilly_BlackGiantBowBeret.label>검정 큰 리본 베레모</Lilly_BlackGiantBowBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798775949.5704377
+  },
+  {
+   "action": "pass",
+   "name": "BlackLeafSideHairOrnament",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLeafSideHairOrnament",
+    "docs\\previews\\headwear\\BlackLeafSideHairOrnament.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackLeafSideHairOrnament": [
+      "  <Lilly_BlackLeafSideHairOrnament.label>검정 잎사귀 옆 머리 장식</Lilly_BlackLeafSideHairOrnament.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798775969.3475852
+  },
+  {
+   "action": "pass",
+   "name": "BlackLeatherNewsboyCap",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackLeatherNewsboyCap",
+    "docs\\previews\\headwear\\BlackLeatherNewsboyCap.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackLeatherNewsboyCap": [
+      "  <Lilly_BlackLeatherNewsboyCap.label>검정 가죽 뉴스보이 캡</Lilly_BlackLeatherNewsboyCap.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798776002.307723
+  },
+  {
+   "action": "pass",
+   "name": "BlackMiniTopHatBowChainHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\BlackMiniTopHatBowChainHeaddress",
+    "docs\\previews\\headwear\\BlackMiniTopHatBowChainHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_BlackA-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "BlackMiniTopHatBowChainHeaddress": [
+      "  <Lilly_BlackMiniTopHatBowChainHeaddress.label>검정 미니 탑햇 리본 체인 헤드드레스</Lilly_BlackMiniTopHatBowChainHeaddress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798776038.9392715
+  },
+  {
+   "action": "instruction",
+   "name": "BlueTeardropEarrings",
+   "kind": "headwear",
+   "text": "뒷모습에선　안그리는게　맞음",
+   "was_failed": false,
+   "time": 1798776109.8121417
+  },
+  {
+   "action": "instruction",
+   "name": "GoldRoundGlasses",
+   "kind": "headwear",
+   "text": "뒷모습은　빈　이미지로",
+   "was_failed": false,
+   "time": 1798776163.8256922
+  },
+  {
+   "action": "delete",
+   "name": "RedBallGagMask",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270101-130251_RedBallGagMask",
+   "moved": [
+    "Textures\\Apparel\\General\\RedBallGagMask",
+    "docs\\previews\\headwear\\RedBallGagMask.png",
+    "Defs\\Apparel\\General\\Apparel_RedBallGagMask.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedBallGagMask": [
+      "  <Lilly_RedBallGagMask.label>빨간 볼 개그 마스크</Lilly_RedBallGagMask.label>\n"
+     ]
+    }
+   },
+   "time": 1798776171.432838
+  },
+  {
+   "action": "remake",
+   "name": "AhogeLongWaveHair",
+   "kind": "hair",
+   "was_failed": false,
+   "time": 1798776206.6275585
+  },
+  {
+   "action": "pass",
+   "name": "AhogeSideBraidLongHair",
+   "kind": "hair",
+   "moved": [
+    "Textures\\Hair\\General\\AhogeSideBraidLongHair",
+    "docs\\previews\\hair\\AhogeSideBraidLongHair.png",
+    "Defs\\Hair\\General\\Hair_General.xml"
+   ],
+   "injected": {},
+   "exception_line_added": true,
+   "time": 1798776223.101871
+  },
+  {
+   "action": "instruction",
+   "name": "AhogeSideFlipLowTwinTailHair",
+   "kind": "hair",
+   "text": "하단　짤림",
+   "was_failed": false,
+   "time": 1798776248.827488
+  },
+  {
+   "action": "instruction",
+   "name": "BluntBangsFlipTwinFrontLockHair",
+   "kind": "hair",
+   "text": "측면　눈　안보임",
+   "was_failed": false,
+   "time": 1798776265.578948
   }
  ],
  "coord_done": [
