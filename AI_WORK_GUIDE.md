@@ -23,7 +23,11 @@
 ### PackageId 및 독립성
 
 - 이 저장소의 PackageId는 `Lilly.Clothes`다.
-- Lilly-Clothes는 별도의 LillyDress 모드나 저장소를 런타임·빌드 의존성으로 사용하지 않는다.
+- Lilly-Clothes는 LillyDress 모드를 런타임·빌드 의존성으로 사용하지 않는다. 필수 런타임·빌드 의존성은 Lilly Framework와 Lilly Apparel Layer Manager이며 Harmony 3.0이 필요하다.
+- 머리 부착 레이어 분류와 렌더 노드 연결은 `Lilly.ApparelLayerManager.ApparelLayerRenderUtility`가 소유한다. Clothes의 새 코드는 이 API를 직접 사용하며 Framework의 레거시 `EquipmentApparelLayerUtility`를 참조하지 않는다.
+- 커스텀 레이어 등록은 `LillyClothesCustomApparelLayerManager` 호환 어댑터가 저장된 Clothes 설정을 Framework `EquipmentCustomApparelLayer` 모델로 변환해 `EquipmentApparelLayerManager`에 위임한다. DefName 검증도 Framework API를 사용한다.
+- 프리셋의 레이어 drawOrder는 Framework `EquipmentApparelLayerDrawOrderExtension`으로 적용한다. `LillyClothesApparelLayerDrawOrderExtension` 타입은 기존 Def 호환을 위해 유지하지만 새 적용 경로에서 생성하지 않는다.
+- 기본 몸체 숨김은 Clothes 자체 옵션과 Framework `HideBaseBodyWhenWorn`의 별도 정책이다. 두 기능 모두 Apparel render node를 숨기지 않도록 유지한다.
 - 기존에 다른 프로젝트에서 가져온 의상 에셋은 출처와 필요한 저작권·라이선스 고지를 유지한다. 새 의상 제작의 기준 텍스처로 그 저장소를 참조하지 않는다.
 
 ## 2. 확정된 사용자 요구사항
@@ -305,7 +309,7 @@
 - Apparel Tags: `apparel.tags`를 유지+추가 또는 교체한다.
 - Body Parts: `apparel.bodyPartGroups`를 선택 BodyPartGroupDef로 교체한다. 명시적으로 빈 목록을 고른 경우 빈 목록도 적용한다.
 - Apparel Layers: `apparel.layers`를 유효 DefName 목록으로 교체한다. 유효한 ApparelLayerDef가 하나도 없으면 빈 레이어로 바꾸지 말고 원본 레이어를 유지한다.
-- Custom Apparel Layers: 사용자 입력의 DefName·label·drawOrder를 설정에 저장하고, `LillyClothesCustomApparelLayerManager`가 게임 초기/적용 시점에 DefDatabase에 동적 등록한다. 기존 DefName 충돌 시 원본 Def를 수정하지 않고 등록을 거부한다. shortHash는 현재 DefDatabase에서 미사용 값을 찾아 할당한다. 설정에서 삭제한 런타임 Def는 현 세션의 DefDatabase에서 안전하게 제거하지 않으므로 실제 제거는 게임 재시작 후 반영된다.
+- Custom Apparel Layers: 사용자 입력 DefName·label·drawOrder는 기존 Clothes ModSettings 스키마에 저장한다. `LillyClothesCustomApparelLayerManager`는 호환 어댑터로 동작하고 실제 DefDatabase 등록, 충돌 거부 및 고유 shortHash 할당은 Framework `EquipmentApparelLayerManager`에 위임한다. 설정에서 삭제한 런타임 Def는 현 세션의 DefDatabase에서 안전하게 제거하지 않으므로 실제 제거는 게임 재시작 후 반영된다.
 - Layer drawOrder override: `LillyClothesApparelLayerDrawOrderExtension`에 대상 마지막 레이어와 drawOrder를 저장하고, `PawnApparelTrackerDrawOrderPatch`가 기존 정렬 후 안정 정렬을 적용한다. 전역 ApparelLayerDef.drawOrder는 바꾸지 않는다.
 
 ### 스냅샷·복원·적용 수명주기

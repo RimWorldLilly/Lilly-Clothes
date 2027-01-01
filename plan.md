@@ -845,3 +845,12 @@ ApparelMakeableBase
 - 구체 Def에는 공통 항목을 작성하지 않고 defName·label·texPath·wornGraphicPath만 기록. 방향 텍스처 160px, 아이콘 224px.
 - 창작마당 프리뷰 총 182종 13장 구성으로 재배치, About Preview 아이콘 격자 193개.
 - [ ] 게임 로드, Styling Station 헤어 표시·틴트, 착용 테스트
+
+
+## 2027-01-01 C# 공통화 범위
+
+- [x] 커스텀 머리 부착 레이어 분류 호출은 필수 의존성 Lilly Apparel Layer Manager의 공개 API로 통일했다.
+- [x] Clothes의 커스텀 ApparelLayerDef 등록기는 기존 ModSettings를 유지하는 얇은 호환 어댑터가 되었고 실제 등록·충돌 검사·shortHash 관리는 Framework API로 위임했다.
+- [x] 프리셋별 마지막 레이어 drawOrder 적용은 Framework 공통 Extension으로 전달한다. 기존 Clothes Extension 타입과 저장된 프리셋 데이터는 제거하지 않는다.
+- [x] About, csproj, Build.bat 및 GitHub Actions에서 Lilly Apparel Layer Manager를 필수 의존성으로 연결했다.
+- [ ] Def/XML 변경은 별도 작업 범위이므로 이 코드 정리에서는 수정하지 않았다. 실제 게임 렌더 결과 검증은 별도 수행한다.

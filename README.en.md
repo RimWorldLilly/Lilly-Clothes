@@ -2,13 +2,15 @@
 
 A modern women's apparel and visual-customization mod for RimWorld 1.7.
 
+Required dependencies: [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework), [Lilly Apparel Layer Manager](https://github.com/RimWorldLilly/Lilly-Apparel-Layer-Manager), and Harmony 3.0.
+
 ## Project goal
 
 The goal is visual customization of pawns through modern women's clothing, not gameplay power. Apparel uses project-specific wear-layer definitions. Optional shared Stat Base, Factor, and Offset settings are available in Mod Settings, but are disabled by default; clothing grants no additional performance bonuses unless the user explicitly enables those settings.
 
 ## Pawn body and head reference
 
-Lilly-Clothes does not depend on another mod or apparel repository. For apparel alignment, use the Core pawn body and head textures from the active RimWorld 1.7 installation.
+Lilly-Clothes does not depend on LillyDress for apparel content. Lilly Framework is required for shared apparel settings, and Lilly Apparel Layer Manager is required for custom head-layer render-node routing and classification. For apparel alignment, use the Core pawn body and head textures from the active RimWorld 1.7 installation.
 
 Inspect the actual PNG filenames, pixel dimensions, transparent bounds, body variants, and direction conventions before creating apparel artwork. Do not guess dimensions or offsets that have not been verified. Do not copy or modify the Core reference textures into this repository.
 
@@ -59,7 +61,7 @@ The **Apparel Preset Manager** in Mod Settings edits existing apparel ThingDefs 
 - **ThingCategory and tags**: All Lilly-Clothes apparel and headwear are assigned to `Items > Apparel > Lilly-Clothes > clothing/accessory` by default. Each preset can keep the original categories, replace them with selected categories, or explicitly use the dedicated category. Trade Tags and Apparel Tags are selectable from mod-grouped lists and can replace or extend the original lists.
 - **Crafting materials and Stuff**: Configure fixed ingredients and counts, Stuff usage, Stuff count, and allowed StuffCategoryDefs for each preset.
 - **Crafting options and worktables**: Configure product count, work amount, and recipe worktable users. Worktable modes are Keep Original, Add Selected, Replace with Selected, and No Recipe.
-- **Apparel properties**: Replace BodyPartGroupDef and ApparelLayerDef lists. Register custom ApparelLayerDefs at runtime and override draw order per preset for the selected final apparel layer.
+- **Apparel properties**: Replace BodyPartGroupDef and ApparelLayerDef lists. Runtime custom ApparelLayerDef registration uses Framework's shared EquipmentApparelLayerManager API. Preset-specific draw-order overrides use Framework's EquipmentApparelLayerDrawOrderExtension. Head-attached layer classification uses the Lilly Apparel Layer Manager API.
 - **Tab and list templates**: Save/load/copy/paste the settings of each editor tab and the selected tag/Def lists. Apply-target selections can also be saved as named lists.
 - **Full settings backup**: Save and restore categories, presets, target assignments, list/tab templates, common stat templates, and custom apparel layers as XML files under `Config/LillyClothes/`.
 

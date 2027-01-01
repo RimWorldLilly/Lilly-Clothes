@@ -2,13 +2,15 @@
 
 RimWorld 1.7용 현대 여성 의상 및 외형 꾸미기 모드입니다.
 
+필수 의존성: [Lilly Framework](https://github.com/RimWorldLilly/Lilly-Framework), [Lilly Apparel Layer Manager](https://github.com/RimWorldLilly/Lilly-Apparel-Layer-Manager), Harmony 3.0.
+
 ## 개발 목표
 
 현대적인 여성 의상으로 폰의 외형을 꾸미는 것이 목적입니다. 기본 설정에서는 전투력이나 생존 성능 보너스를 제공하지 않습니다. 모드 옵션에서 공통 Stat Base, Factor, Offset을 사용자가 직접 활성화할 수 있으며 기본값은 모두 비활성화입니다. 의상은 프로젝트 전용 착용 레이어를 사용합니다.
 
 ## 체형 및 머리 기준 이미지
 
-Lilly-Clothes는 다른 모드 저장소나 별도 의상 모드에 의존하지 않습니다. 의상 텍스처의 크기와 위치를 맞출 때는 현재 사용하는 RimWorld 1.7 설치본의 Core Pawn body/head 텍스처를 기준으로 삼습니다.
+Lilly-Clothes는 의상 콘텐츠 측면에서 LillyDress 모드에 의존하지 않습니다. 공통 의상 설정에는 Lilly Framework가, 커스텀 머리 레이어의 렌더 노드 연결과 패턴 분류에는 Lilly Apparel Layer Manager가 필요합니다. 의상 텍스처의 크기와 위치를 맞출 때는 현재 사용하는 RimWorld 1.7 설치본의 Core Pawn body/head 텍스처를 기준으로 삼습니다.
 
 실제 설치본의 PNG 파일명, 픽셀 크기, 투명 영역, 체형 변형 및 방향 규칙을 먼저 확인한 뒤 의상 오버레이를 제작합니다. 확인되지 않은 크기나 오프셋을 추측하지 않습니다. Core 기준 텍스처를 이 저장소에 복사하거나 수정하지 않습니다.
 
@@ -59,7 +61,7 @@ Lilly-Clothes는 다른 모드 저장소나 별도 의상 모드에 의존하지
 - **ThingCategory 및 태그**: 모든 Lilly-Clothes 의류·헤드웨어는 기본적으로 `물건 > 의류 > Lilly-Clothes > 의류/악세사리`에 자동 분류됩니다. 프리셋별로 원본 분류 유지, 선택 분류로 교체, 또는 전용 분류 사용을 선택할 수 있습니다. Trade Tags와 Apparel Tags도 검색·모드별 그룹에서 다중 선택하며 원본 교체 또는 기존 항목에 추가할 수 있습니다.
 - **제작 재료 및 Stuff**: 고정 재료와 수량, Stuff 사용 여부·수량·허용 StuffCategory를 프리셋마다 설정합니다. 직접 구성한 고정 재료 목록이 비어 있으면 고정 재료를 요구하지 않습니다.
 - **제작 옵션 및 작업대**: 제작 결과 수량, 작업량과 레시피 제작대 허용 목록을 설정합니다. 레시피 제작대는 원본 유지, 선택 작업대 추가, 선택 작업대로 교체, 레시피 없음 중 선택합니다.
-- **의류 속성**: BodyPartGroupDef 및 ApparelLayerDef 목록을 교체할 수 있습니다. 커스텀 ApparelLayerDef를 런타임 등록하고, 선택한 마지막 레이어의 프리셋별 drawOrder를 재정의할 수 있습니다.
+- **의류 속성**: BodyPartGroupDef 및 ApparelLayerDef 목록을 교체할 수 있습니다. 커스텀 ApparelLayerDef 런타임 등록은 Framework의 EquipmentApparelLayerManager 공통 API를 사용하고, 선택한 마지막 레이어의 프리셋별 drawOrder는 Framework의 EquipmentApparelLayerDrawOrderExtension으로 전달합니다. 머리 부착 레이어 분류는 Lilly Apparel Layer Manager API를 사용합니다.
 - **탭·목록 템플릿**: 각 편집 탭의 설정과 태그·Def 선택 목록을 저장·불러오기·복사·붙여넣기할 수 있습니다. 적용대상 선택 목록도 이름을 붙여 저장할 수 있습니다.
 - **전체 설정 백업**: 분류, 프리셋, 적용대상 연결, 목록/탭 템플릿, 공통 스탯 템플릿 및 커스텀 레이어를 `Config/LillyClothes/` 아래 XML로 백업·복원합니다.
 
