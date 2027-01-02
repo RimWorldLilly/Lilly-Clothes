@@ -81816,6 +81816,258 @@
      0.1209
     ]
    }
+  },
+  "8/clothing/WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet/south": {
+   "mtime_ns": 1798863979944691200,
+   "size": 19761,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0e4d00",
+     "00200cb2b230320c"
+    ],
+    "hist": [
+     0.434,
+     0.0094,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5566,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet/north": {
+   "mtime_ns": 1798863979952707600,
+   "size": 17545,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d0e4d00",
+     "00200cb2b230320c"
+    ],
+    "hist": [
+     0.3061,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6939,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet/east": {
+   "mtime_ns": 1798863979963735200,
+   "size": 18297,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004104d4d9d8804",
+     "00100cb2b2627418"
+    ],
+    "hist": [
+     0.4194,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5699,
+     0.0108,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform/south": {
+   "mtime_ns": 1798865176708853100,
+   "size": 16216,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d0d0e4d00",
+     "002014aa2871b24c"
+    ],
+    "hist": [
+     0.0185,
+     0.0,
+     0.0,
+     0.0,
+     0.0093,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.037,
+     0.7222,
+     0.1852,
+     0.0,
+     0.0278
+    ]
+   }
+  },
+  "8/clothing/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform/north": {
+   "mtime_ns": 1798865176715611600,
+   "size": 9370,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0004004d0d0e4d00",
+     "002004b23071b24c"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.7818,
+     0.2182,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "8/clothing/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform/east": {
+   "mtime_ns": 1798865176726123600,
+   "size": 13573,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "000c004d4d9d1a04",
+     "00100cb2b2626418"
+    ],
+    "hist": [
+     0.0345,
+     0.0115,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.6897,
+     0.2414,
+     0.0,
+     0.023
+    ]
+   }
+  },
+  "8/clothing/WineFurCollarCapeletScallopCoatDress/south": {
+   "mtime_ns": 1798865311807141000,
+   "size": 17235,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d4d4d8e0f",
+     "00100c4cb2327130"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0217,
+     0.8623,
+     0.0,
+     0.029,
+     0.087
+    ]
+   }
+  },
+  "8/clothing/WineFurCollarCapeletScallopCoatDress/north": {
+   "mtime_ns": 1798339198720827600,
+   "size": 16780,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0814084d0d8e8e0f",
+     "00300c6832716970"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.025,
+     0.875,
+     0.0,
+     0.025,
+     0.075
+    ]
+   }
+  },
+  "8/clothing/WineFurCollarCapeletScallopCoatDress/east": {
+   "mtime_ns": 1798865311822660000,
+   "size": 18442,
+   "hashes": {
+    "hash_size": 8,
+    "hash": [
+     "0804080d4d181d08",
+     "083048243260e234"
+    ],
+    "hist": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0075,
+     0.8872,
+     0.015,
+     0.0451,
+     0.0451
+    ]
+   }
   }
  }
 }

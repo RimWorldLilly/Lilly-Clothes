@@ -866,7 +866,10 @@
   "WhiteTweedFurCapeCoatDress",
   "WhiteWavyCollarBlouseBeigeWrapSkirtSet",
   "WineBowCollarCableKnitBlackRuffleSkirtSet",
-  "WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet"
+  "WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet",
+  "WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform",
+  "WineFurCollarCapeletScallopCoatDress",
+  "WineOffShoulderBowCardiganPlaidSkirtSet"
  ],
  "failed": [],
  "remake": [
@@ -25890,6 +25893,63 @@
    },
    "exception_line_added": true,
    "time": 1798863980.0755167
+  },
+  {
+   "action": "pass",
+   "name": "WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform",
+    "docs\\previews\\clothing\\WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform": [
+      "  <Lilly_WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform.label>와인 문장 크롭 블레이저 줄무늬 타이 검정 미니스커트 교복</Lilly_WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798865176.8101938
+  },
+  {
+   "action": "pass",
+   "name": "WineFurCollarCapeletScallopCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineFurCollarCapeletScallopCoatDress",
+    "docs\\previews\\clothing\\WineFurCollarCapeletScallopCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineFurCollarCapeletScallopCoatDress": [
+      "  <Lilly_WineFurCollarCapeletScallopCoatDress.label>와인 퍼 칼라 케이플릿 스캘럽 코트 드레스</Lilly_WineFurCollarCapeletScallopCoatDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798865311.9176602
+  },
+  {
+   "action": "pass",
+   "name": "WineOffShoulderBowCardiganPlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineOffShoulderBowCardiganPlaidSkirtSet",
+    "docs\\previews\\clothing\\WineOffShoulderBowCardiganPlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineOffShoulderBowCardiganPlaidSkirtSet": [
+      "  <Lilly_WineOffShoulderBowCardiganPlaidSkirtSet.label>와인 오프숄더 리본 가디건 체크 스커트 세트</Lilly_WineOffShoulderBowCardiganPlaidSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798865350.8655884
   }
  ],
  "coord_done": [

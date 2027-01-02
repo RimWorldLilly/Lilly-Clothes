@@ -2024,4 +2024,37 @@
       <wornGraphicPath>Apparel/General/WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet/WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform</defName>
+    <label>wine crest cropped blazer striped tie black mini skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform/WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineFurCollarCapeletScallopCoatDress</defName>
+    <label>wine fur collar capelet scallop coat dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WineFurCollarCapeletScallopCoatDress/WineFurCollarCapeletScallopCoatDress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineFurCollarCapeletScallopCoatDress/WineFurCollarCapeletScallopCoatDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineOffShoulderBowCardiganPlaidSkirtSet</defName>
+    <label>wine off-shoulder bow cardigan plaid skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WineOffShoulderBowCardiganPlaidSkirtSet/WineOffShoulderBowCardiganPlaidSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineOffShoulderBowCardiganPlaidSkirtSet/WineOffShoulderBowCardiganPlaidSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
