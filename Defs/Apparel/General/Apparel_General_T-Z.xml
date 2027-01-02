@@ -2145,4 +2145,37 @@
       <wornGraphicPath>Apparel/General/WhiteBlueBandSideBowBeret/WhiteBlueBandSideBowBeret</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_WaistAccessoryBase">
+    <defName>Lilly_TanBowBuckleBelt</defName>
+    <label>tan bow buckle belt</label>
+    <graphicData>
+      <texPath>Apparel/General/TanBowBuckleBelt/TanBowBuckleBelt</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/TanBowBuckleBelt/TanBowBuckleBelt</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_WhiteBurgundyStripedBowRibbonTie</defName>
+    <label>white burgundy striped bow ribbon tie</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBurgundyStripedBowRibbonTie/WhiteBurgundyStripedBowRibbonTie</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteBurgundyStripedBowRibbonTie/WhiteBurgundyStripedBowRibbonTie</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_WhiteFuzzyKnitLongTailScarf</defName>
+    <label>white fuzzy knit long tail scarf</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteFuzzyKnitLongTailScarf/WhiteFuzzyKnitLongTailScarf</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteFuzzyKnitLongTailScarf/WhiteFuzzyKnitLongTailScarf</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

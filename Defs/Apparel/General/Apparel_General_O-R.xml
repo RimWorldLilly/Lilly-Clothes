@@ -1564,4 +1564,59 @@
       <wornGraphicPath>Apparel/General/RedWoolBeret/RedWoolBeret</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_OrangeBowGemChoker</defName>
+    <label>orange bow gem choker</label>
+    <graphicData>
+      <texPath>Apparel/General/OrangeBowGemChoker/OrangeBowGemChoker</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/OrangeBowGemChoker/OrangeBowGemChoker</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_PinkBowPearlLaceChoker</defName>
+    <label>pink bow pearl lace choker</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkBowPearlLaceChoker/PinkBowPearlLaceChoker</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkBowPearlLaceChoker/PinkBowPearlLaceChoker</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_PinkSatinBowRibbonTie</defName>
+    <label>pink satin bow ribbon tie</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkSatinBowRibbonTie/PinkSatinBowRibbonTie</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkSatinBowRibbonTie/PinkSatinBowRibbonTie</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_RedPlaidShortNecktie</defName>
+    <label>red plaid short necktie</label>
+    <graphicData>
+      <texPath>Apparel/General/RedPlaidShortNecktie/RedPlaidShortNecktie</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/RedPlaidShortNecktie/RedPlaidShortNecktie</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_RedTeardropGemPendantNecklace</defName>
+    <label>red teardrop gem pendant necklace</label>
+    <graphicData>
+      <texPath>Apparel/General/RedTeardropGemPendantNecklace/RedTeardropGemPendantNecklace</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/RedTeardropGemPendantNecklace/RedTeardropGemPendantNecklace</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

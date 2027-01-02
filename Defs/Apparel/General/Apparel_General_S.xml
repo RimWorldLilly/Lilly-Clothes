@@ -369,4 +369,26 @@
       <wornGraphicPath>Apparel/General/SkyBlueLongTailTwinHairRibbons/SkyBlueLongTailTwinHairRibbons</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_SilverCameoPendantNecklace</defName>
+    <label>silver cameo pendant necklace</label>
+    <graphicData>
+      <texPath>Apparel/General/SilverCameoPendantNecklace/SilverCameoPendantNecklace</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/SilverCameoPendantNecklace/SilverCameoPendantNecklace</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_NeckAccessoryBase">
+    <defName>Lilly_SilverHeartOutlineChainChoker</defName>
+    <label>silver heart outline chain choker</label>
+    <graphicData>
+      <texPath>Apparel/General/SilverHeartOutlineChainChoker/SilverHeartOutlineChainChoker</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/SilverHeartOutlineChainChoker/SilverHeartOutlineChainChoker</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

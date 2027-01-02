@@ -60,3 +60,7 @@ headwear	SkyBlueSideBowHairRibbon	측면 다시
 headwear	TealCatEarWhiteBowHeadband	측면 다시
 headwear	TealLargeFloralTopBowHairRibbon	측면 다시
 headwear	WhiteBigBowHeadband	측면 다시
+clothing	RedRoseChoker	후면 다시
+clothing	SilverBowHeartPendantNecklace	측면 다시
+clothing	WhiteBunnyFaceBowBrooch	측면의 방향이 살작 화면 보도록
+clothing	WhiteLavenderStripedBowRibbonTie	측후면 다시

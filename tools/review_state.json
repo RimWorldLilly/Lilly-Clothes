@@ -892,7 +892,17 @@
   "RedWoolBeret",
   "SilverWingBowHairOrnament",
   "SkyBlueLongTailTwinHairRibbons",
-  "WhiteBlueBandSideBowBeret"
+  "WhiteBlueBandSideBowBeret",
+  "OrangeBowGemChoker",
+  "PinkBowPearlLaceChoker",
+  "PinkSatinBowRibbonTie",
+  "RedPlaidShortNecktie",
+  "RedTeardropGemPendantNecklace",
+  "SilverCameoPendantNecklace",
+  "SilverHeartOutlineChainChoker",
+  "TanBowBuckleBelt",
+  "WhiteBurgundyStripedBowRibbonTie",
+  "WhiteFuzzyKnitLongTailScarf"
  ],
  "failed": [],
  "remake": [
@@ -1165,6 +1175,166 @@
    "name": "RedTwinBigBowHeadband",
    "kind": "headwear",
    "time": 1798876617.4964411
+  },
+  {
+   "name": "GoldHeartPompomPendantNecklace",
+   "kind": "clothing",
+   "time": 1798878138.6998107
+  },
+  {
+   "name": "PaleBlueRoseCharmChoker",
+   "kind": "clothing",
+   "time": 1798878230.6688673
+  },
+  {
+   "name": "PinkJewelGiantBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798878307.6377118
+  },
+  {
+   "name": "RedBowWhitePompomChoker",
+   "kind": "clothing",
+   "time": 1798878365.7264266
+  },
+  {
+   "name": "RedNecktieBlackChoker",
+   "kind": "clothing",
+   "time": 1798878374.2706902
+  },
+  {
+   "name": "RedStripedBowTie",
+   "kind": "clothing",
+   "time": 1798878455.4245102
+  },
+  {
+   "name": "RedTieWhiteCollarChoker",
+   "kind": "clothing",
+   "time": 1798879557.1741986
+  },
+  {
+   "name": "RedVelvetBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798879558.5420742
+  },
+  {
+   "name": "SilverCoinChainBelt",
+   "kind": "clothing",
+   "time": 1798879650.46348
+  },
+  {
+   "name": "SilverCrossPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879652.6314716
+  },
+  {
+   "name": "SilverDoubleChainPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879653.7675705
+  },
+  {
+   "name": "SilverFlowerPendantChoker",
+   "kind": "clothing",
+   "time": 1798879655.2634623
+  },
+  {
+   "name": "SilverHeartPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879687.184086
+  },
+  {
+   "name": "SilverLargeMedallionNecklace",
+   "kind": "clothing",
+   "time": 1798879689.5440614
+  },
+  {
+   "name": "SilverLayeredStarPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879694.4161606
+  },
+  {
+   "name": "SilverLetterCharmChainChoker",
+   "kind": "clothing",
+   "time": 1798879696.632143
+  },
+  {
+   "name": "SilverSquarePendantNecklace",
+   "kind": "clothing",
+   "time": 1798879698.504049
+  },
+  {
+   "name": "SilverStarChainBelt",
+   "kind": "clothing",
+   "time": 1798879699.9523659
+  },
+  {
+   "name": "SilverThinChainRoundPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879703.6403449
+  },
+  {
+   "name": "SilverTinyPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879704.9282153
+  },
+  {
+   "name": "SilverTinySquarePendantNecklace",
+   "kind": "clothing",
+   "time": 1798879709.2885303
+  },
+  {
+   "name": "SkyBlueGiantBowBlackTrimRibbonTie",
+   "kind": "clothing",
+   "time": 1798879714.864274
+  },
+  {
+   "name": "TealGemPendantNecklace",
+   "kind": "clothing",
+   "time": 1798879781.9531796
+  },
+  {
+   "name": "WhiteCollarGoldTagChoker",
+   "kind": "clothing",
+   "time": 1798879851.9540565
+  },
+  {
+   "name": "WhiteCollarLavenderCrossRibbonChoker",
+   "kind": "clothing",
+   "time": 1798879853.8580737
+  },
+  {
+   "name": "WhiteCollarRedRibbonTieChoker",
+   "kind": "clothing",
+   "time": 1798879856.098065
+  },
+  {
+   "name": "WhiteDoubleBowRibbonTie",
+   "kind": "clothing",
+   "time": 1798879858.8744774
+  },
+  {
+   "name": "WhiteLaceBlackBowThighGarter",
+   "kind": "clothing",
+   "time": 1798879902.2428029
+  },
+  {
+   "name": "WhiteLaceChoker",
+   "kind": "clothing",
+   "time": 1798879906.3788626
+  },
+  {
+   "name": "WhiteSatinBowChoker",
+   "kind": "clothing",
+   "time": 1798879943.611982
+  },
+  {
+   "name": "WineBowFurCollarRibbonTie",
+   "kind": "clothing",
+   "time": 1798879944.8200185
+  },
+  {
+   "name": "WineFurTrimBowMuffBag",
+   "kind": "clothing",
+   "time": 1798880005.0847514
   }
  ],
  "instructions": [
@@ -1515,6 +1685,30 @@
    "kind": "headwear",
    "text": "측면 다시",
    "time": 1798876747.610071
+  },
+  {
+   "name": "RedRoseChoker",
+   "kind": "clothing",
+   "text": "후면 다시",
+   "time": 1798878450.8400986
+  },
+  {
+   "name": "SilverBowHeartPendantNecklace",
+   "kind": "clothing",
+   "text": "측면 다시",
+   "time": 1798879581.032081
+  },
+  {
+   "name": "WhiteBunnyFaceBowBrooch",
+   "kind": "clothing",
+   "text": "측면의 방향이 살작 화면 보도록",
+   "time": 1798879814.5158176
+  },
+  {
+   "name": "WhiteLavenderStripedBowRibbonTie",
+   "kind": "clothing",
+   "text": "측후면 다시",
+   "time": 1798879932.443152
   }
  ],
  "history": [
@@ -26908,6 +27102,716 @@
    },
    "exception_line_added": true,
    "time": 1798876785.994486
+  },
+  {
+   "action": "remake",
+   "name": "GoldHeartPompomPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798878138.6998124
+  },
+  {
+   "action": "pass",
+   "name": "OrangeBowGemChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\OrangeBowGemChoker",
+    "docs\\previews\\clothing\\OrangeBowGemChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "OrangeBowGemChoker": [
+      "  <Lilly_OrangeBowGemChoker.label>오렌지 리본 보석 초커</Lilly_OrangeBowGemChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798878188.4161067
+  },
+  {
+   "action": "remake",
+   "name": "PaleBlueRoseCharmChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798878230.6688685
+  },
+  {
+   "action": "delete",
+   "name": "PearlBowChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172420_PearlBowChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\PearlBowChoker",
+    "docs\\previews\\clothing\\PearlBowChoker.png",
+    "Defs\\Apparel\\General\\Apparel_PearlBowChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PearlBowChoker": [
+      "  <Lilly_PearlBowChoker.label>진주 리본 초커</Lilly_PearlBowChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798878260.9253097
+  },
+  {
+   "action": "pass",
+   "name": "PinkBowPearlLaceChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkBowPearlLaceChoker",
+    "docs\\previews\\clothing\\PinkBowPearlLaceChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkBowPearlLaceChoker": [
+      "  <Lilly_PinkBowPearlLaceChoker.label>분홍 리본 진주 레이스 초커</Lilly_PinkBowPearlLaceChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798878305.330258
+  },
+  {
+   "action": "remake",
+   "name": "PinkJewelGiantBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798878307.637713
+  },
+  {
+   "action": "delete",
+   "name": "PinkKnitChainStrapChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172511_PinkKnitChainStrapChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkKnitChainStrapChoker",
+    "docs\\previews\\clothing\\PinkKnitChainStrapChoker.png",
+    "Defs\\Apparel\\General\\Apparel_PinkKnitChainStrapChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkKnitChainStrapChoker": [
+      "  <Lilly_PinkKnitChainStrapChoker.label>분홍 니트 체인 스트랩 초커</Lilly_PinkKnitChainStrapChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798878311.3808384
+  },
+  {
+   "action": "delete",
+   "name": "PinkPolkaDotNeckerchiefTie",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172514_PinkPolkaDotNeckerchiefTie",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkPolkaDotNeckerchiefTie",
+    "docs\\previews\\clothing\\PinkPolkaDotNeckerchiefTie.png",
+    "Defs\\Apparel\\General\\Apparel_PinkPolkaDotNeckerchiefTie.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkPolkaDotNeckerchiefTie": [
+      "  <Lilly_PinkPolkaDotNeckerchiefTie.label>분홍 물방울 넥커치프 타이</Lilly_PinkPolkaDotNeckerchiefTie.label>\n"
+     ]
+    }
+   },
+   "time": 1798878314.7963827
+  },
+  {
+   "action": "pass",
+   "name": "PinkSatinBowRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkSatinBowRibbonTie",
+    "docs\\previews\\clothing\\PinkSatinBowRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkSatinBowRibbonTie": [
+      "  <Lilly_PinkSatinBowRibbonTie.label>분홍 새틴 리본 타이</Lilly_PinkSatinBowRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798878354.7601433
+  },
+  {
+   "action": "delete",
+   "name": "RedBlackTrimBuckleChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172600_RedBlackTrimBuckleChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\RedBlackTrimBuckleChoker",
+    "docs\\previews\\clothing\\RedBlackTrimBuckleChoker.png",
+    "Defs\\Apparel\\General\\Apparel_RedBlackTrimBuckleChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedBlackTrimBuckleChoker": [
+      "  <Lilly_RedBlackTrimBuckleChoker.label>빨간 검정 트림 버클 초커</Lilly_RedBlackTrimBuckleChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798878360.6785808
+  },
+  {
+   "action": "remake",
+   "name": "RedBowWhitePompomChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798878365.7264273
+  },
+  {
+   "action": "delete",
+   "name": "RedCordKnotPendantNecklace",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172607_RedCordKnotPendantNecklace",
+   "moved": [
+    "Textures\\Apparel\\General\\RedCordKnotPendantNecklace",
+    "docs\\previews\\clothing\\RedCordKnotPendantNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_RedCordKnotPendantNecklace.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedCordKnotPendantNecklace": [
+      "  <Lilly_RedCordKnotPendantNecklace.label>빨간 끈 매듭 펜던트 목걸이</Lilly_RedCordKnotPendantNecklace.label>\n"
+     ]
+    }
+   },
+   "time": 1798878367.605405
+  },
+  {
+   "action": "delete",
+   "name": "RedGemGoldOrnateChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172609_RedGemGoldOrnateChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\RedGemGoldOrnateChoker",
+    "docs\\previews\\clothing\\RedGemGoldOrnateChoker.png",
+    "Defs\\Apparel\\General\\Apparel_RedGemGoldOrnateChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedGemGoldOrnateChoker": [
+      "  <Lilly_RedGemGoldOrnateChoker.label>빨간 보석 금 장식 초커</Lilly_RedGemGoldOrnateChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798878369.1973054
+  },
+  {
+   "action": "delete",
+   "name": "RedNeckerchiefTie",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172610_RedNeckerchiefTie",
+   "moved": [
+    "Textures\\Apparel\\General\\RedNeckerchiefTie",
+    "docs\\previews\\clothing\\RedNeckerchiefTie.png",
+    "Defs\\Apparel\\General\\Apparel_RedNeckerchiefTie.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedNeckerchiefTie": [
+      "  <Lilly_RedNeckerchiefTie.label>빨간 넥커치프 타이</Lilly_RedNeckerchiefTie.label>\n"
+     ]
+    }
+   },
+   "time": 1798878370.4304004
+  },
+  {
+   "action": "remake",
+   "name": "RedNecktieBlackChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798878374.2706914
+  },
+  {
+   "action": "pass",
+   "name": "RedPlaidShortNecktie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedPlaidShortNecktie",
+    "docs\\previews\\clothing\\RedPlaidShortNecktie.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedPlaidShortNecktie": [
+      "  <Lilly_RedPlaidShortNecktie.label>빨간 체크 짧은 넥타이</Lilly_RedPlaidShortNecktie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798878417.2387073
+  },
+  {
+   "action": "delete",
+   "name": "RedRopeCrossTieChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-172659_RedRopeCrossTieChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\RedRopeCrossTieChoker",
+    "docs\\previews\\clothing\\RedRopeCrossTieChoker.png",
+    "Defs\\Apparel\\General\\Apparel_RedRopeCrossTieChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedRopeCrossTieChoker": [
+      "  <Lilly_RedRopeCrossTieChoker.label>빨간 로프 교차 타이 초커</Lilly_RedRopeCrossTieChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798878419.9580884
+  },
+  {
+   "action": "instruction",
+   "name": "RedRoseChoker",
+   "kind": "clothing",
+   "text": "후면 다시",
+   "was_failed": false,
+   "time": 1798878450.8400996
+  },
+  {
+   "action": "remake",
+   "name": "RedStripedBowTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798878455.424511
+  },
+  {
+   "action": "pass",
+   "name": "RedTeardropGemPendantNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\RedTeardropGemPendantNecklace",
+    "docs\\previews\\clothing\\RedTeardropGemPendantNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedTeardropGemPendantNecklace": [
+      "  <Lilly_RedTeardropGemPendantNecklace.label>빨간 물방울 보석 펜던트 목걸이</Lilly_RedTeardropGemPendantNecklace.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798879551.843161
+  },
+  {
+   "action": "remake",
+   "name": "RedTieWhiteCollarChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879557.1741998
+  },
+  {
+   "action": "remake",
+   "name": "RedVelvetBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879558.5420752
+  },
+  {
+   "action": "delete",
+   "name": "RedVelvetChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-174601_RedVelvetChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\RedVelvetChoker",
+    "docs\\previews\\clothing\\RedVelvetChoker.png",
+    "Defs\\Apparel\\General\\Apparel_RedVelvetChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedVelvetChoker": [
+      "  <Lilly_RedVelvetChoker.label>빨간 벨벳 초커</Lilly_RedVelvetChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798879561.0294068
+  },
+  {
+   "action": "instruction",
+   "name": "SilverBowHeartPendantNecklace",
+   "kind": "clothing",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798879581.0320823
+  },
+  {
+   "action": "pass",
+   "name": "SilverCameoPendantNecklace",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SilverCameoPendantNecklace",
+    "docs\\previews\\clothing\\SilverCameoPendantNecklace.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SilverCameoPendantNecklace": [
+      "  <Lilly_SilverCameoPendantNecklace.label>은색 카메오 펜던트 목걸이</Lilly_SilverCameoPendantNecklace.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798879605.012846
+  },
+  {
+   "action": "remake",
+   "name": "SilverCoinChainBelt",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879650.4634812
+  },
+  {
+   "action": "remake",
+   "name": "SilverCrossPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879652.6314728
+  },
+  {
+   "action": "remake",
+   "name": "SilverDoubleChainPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879653.7675722
+  },
+  {
+   "action": "remake",
+   "name": "SilverFlowerPendantChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879655.2634635
+  },
+  {
+   "action": "pass",
+   "name": "SilverHeartOutlineChainChoker",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\SilverHeartOutlineChainChoker",
+    "docs\\previews\\clothing\\SilverHeartOutlineChainChoker.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SilverHeartOutlineChainChoker": [
+      "  <Lilly_SilverHeartOutlineChainChoker.label>은색 하트 아웃라인 체인 초커</Lilly_SilverHeartOutlineChainChoker.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798879683.4153504
+  },
+  {
+   "action": "remake",
+   "name": "SilverHeartPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879687.1840868
+  },
+  {
+   "action": "remake",
+   "name": "SilverLargeMedallionNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879689.5440626
+  },
+  {
+   "action": "remake",
+   "name": "SilverLayeredStarPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879694.4161618
+  },
+  {
+   "action": "remake",
+   "name": "SilverLetterCharmChainChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879696.6321445
+  },
+  {
+   "action": "remake",
+   "name": "SilverSquarePendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879698.5040503
+  },
+  {
+   "action": "remake",
+   "name": "SilverStarChainBelt",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879699.952367
+  },
+  {
+   "action": "remake",
+   "name": "SilverThinChainRoundPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879703.6403458
+  },
+  {
+   "action": "remake",
+   "name": "SilverTinyPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879704.9282165
+  },
+  {
+   "action": "remake",
+   "name": "SilverTinySquarePendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879709.2885318
+  },
+  {
+   "action": "delete",
+   "name": "SkyBlueCollarBowChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-174831_SkyBlueCollarBowChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueCollarBowChoker",
+    "docs\\previews\\clothing\\SkyBlueCollarBowChoker.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBlueCollarBowChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SkyBlueCollarBowChoker": [
+      "  <Lilly_SkyBlueCollarBowChoker.label>하늘색 칼라 리본 초커</Lilly_SkyBlueCollarBowChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798879711.904219
+  },
+  {
+   "action": "remake",
+   "name": "SkyBlueGiantBowBlackTrimRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879714.864275
+  },
+  {
+   "action": "delete",
+   "name": "SkyBluePlainBandChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-174836_SkyBluePlainBandChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBluePlainBandChoker",
+    "docs\\previews\\clothing\\SkyBluePlainBandChoker.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBluePlainBandChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SkyBluePlainBandChoker": [
+      "  <Lilly_SkyBluePlainBandChoker.label>하늘색 무지 밴드 초커</Lilly_SkyBluePlainBandChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798879716.5919187
+  },
+  {
+   "action": "pass",
+   "name": "TanBowBuckleBelt",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\TanBowBuckleBelt",
+    "docs\\previews\\clothing\\TanBowBuckleBelt.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "TanBowBuckleBelt": [
+      "  <Lilly_TanBowBuckleBelt.label>황갈색 리본 버클 벨트</Lilly_TanBowBuckleBelt.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798879779.6261911
+  },
+  {
+   "action": "remake",
+   "name": "TealGemPendantNecklace",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879781.9531822
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBunnyFaceBowBrooch",
+   "kind": "clothing",
+   "text": "측면의 방향이 살작 화면 보도록",
+   "was_failed": false,
+   "time": 1798879814.5158186
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBurgundyStripedBowRibbonTie",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBurgundyStripedBowRibbonTie",
+    "docs\\previews\\clothing\\WhiteBurgundyStripedBowRibbonTie.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteBurgundyStripedBowRibbonTie": [
+      "  <Lilly_WhiteBurgundyStripedBowRibbonTie.label>흰 버건디 줄무늬 리본 타이</Lilly_WhiteBurgundyStripedBowRibbonTie.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798879847.4729161
+  },
+  {
+   "action": "remake",
+   "name": "WhiteCollarGoldTagChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879851.9540575
+  },
+  {
+   "action": "remake",
+   "name": "WhiteCollarLavenderCrossRibbonChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879853.858075
+  },
+  {
+   "action": "remake",
+   "name": "WhiteCollarRedRibbonTieChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879856.0980656
+  },
+  {
+   "action": "remake",
+   "name": "WhiteDoubleBowRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879858.8744783
+  },
+  {
+   "action": "delete",
+   "name": "WhiteFrillRedGemChoker",
+   "kind": "clothing",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-175101_WhiteFrillRedGemChoker",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFrillRedGemChoker",
+    "docs\\previews\\clothing\\WhiteFrillRedGemChoker.png",
+    "Defs\\Apparel\\General\\Apparel_WhiteFrillRedGemChoker.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteFrillRedGemChoker": [
+      "  <Lilly_WhiteFrillRedGemChoker.label>흰 프릴 빨간 보석 초커</Lilly_WhiteFrillRedGemChoker.label>\n"
+     ]
+    }
+   },
+   "time": 1798879861.625674
+  },
+  {
+   "action": "pass",
+   "name": "WhiteFuzzyKnitLongTailScarf",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteFuzzyKnitLongTailScarf",
+    "docs\\previews\\clothing\\WhiteFuzzyKnitLongTailScarf.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteFuzzyKnitLongTailScarf": [
+      "  <Lilly_WhiteFuzzyKnitLongTailScarf.label>흰 퍼지 니트 긴 꼬리 목도리</Lilly_WhiteFuzzyKnitLongTailScarf.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798879897.567518
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLaceBlackBowThighGarter",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879902.2428038
+  },
+  {
+   "action": "remake",
+   "name": "WhiteLaceChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879906.3788636
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteLavenderStripedBowRibbonTie",
+   "kind": "clothing",
+   "text": "측후면 다시",
+   "was_failed": false,
+   "time": 1798879932.4431527
+  },
+  {
+   "action": "remake",
+   "name": "WhiteSatinBowChoker",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879943.6119826
+  },
+  {
+   "action": "remake",
+   "name": "WineBowFurCollarRibbonTie",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798879944.8200192
+  },
+  {
+   "action": "remake",
+   "name": "WineFurTrimBowMuffBag",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798880005.0847518
   }
  ],
  "coord_done": [
