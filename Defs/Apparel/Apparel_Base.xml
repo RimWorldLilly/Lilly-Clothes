@@ -198,7 +198,7 @@
     <description>외형 꾸미기용 의상입니다. 전투·이동·환경 성능 보너스를 제공하지 않습니다.</description>
     <apparel>
       <bodyPartGroups>
-        <li>FullHead</li>
+        <!-- <li>FullHead</li> -->
         <li>Neck</li>
         <li>Torso</li>
         <li>Shoulders</li>

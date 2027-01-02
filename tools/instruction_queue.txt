@@ -36,3 +36,6 @@ clothing	LavenderLongCoat	외투로 할려면 정면에서 뒤게 안보이게 �
 clothing	MultiStrandPearlOrnateSilverBroochChoker	측면 다시
 clothing	WhiteHalterRuffleCollarBlouse	팔 구멍 안보이게 바꿔
 headwear	BlackTealBowButterflyHairpin	정면만 괜찬음
+clothing	WhiteStraplessDrapedRoseOverskirtGown	림월드 체형에 맞게 비율 맞추기
+clothing	WhiteStraplessPinkWaistBowTieredRuffleDress	이미지 잘못 잘랐어
+clothing	WhiteStraplessSilverFloralWrapDetachedSleeveDress	팔이 너무 붕 떠

@@ -50,3 +50,4 @@ clothing	NavySkullFrillChoker
 clothing	PalePinkBowRibbonTie
 headwear	DarkGreenLeafWreathWitchHat
 headwear	DarkNavyPurpleBandVeilWitchHat
+clothing	WhiteStraplessMagentaBandLavenderSleeveDress

@@ -4186,6 +4186,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
     tk.Entry(def_col_left, textvariable=def_ko_var,
              font=("Malgun Gothic", 10)).pack(fill="x")
 
+    def_check_btns = {}
+    def_inherited = {"layers": set(), "groups": set(), "areas": set(),
+                     "behind": False, "shell": False, "rot": set()}
+
     def _check_group(title, names, columns=3, parent=None):
         parent = parent or def_col_left
         tk.Label(parent, text=title, bg="#22242c", fg="#8b8fa3",
@@ -4207,15 +4211,21 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                 padx=0, pady=0)
             btn.grid(row=i // columns, column=i % columns, sticky="ew")
 
-            def _hl(*_a, b=btn, v=var):
+            def _hl(*_a, b=btn, v=var, t=title, n=name):
                 on = v.get()
-                b.config(bg="#3d5a80" if on else "#22242c",
-                         fg="#ffffff" if on else "#cfd3dc",
+                key = {"레이어": "layers", "커버파츠": "groups"}.get(
+                    t, "areas")
+                inh = on and n in def_inherited[key]
+                b.config(bg="#6b5320" if inh else
+                         ("#3d5a80" if on else "#22242c"),
+                         fg="#ffd98a" if inh else
+                         ("#ffffff" if on else "#cfd3dc"),
                          font=("Malgun Gothic", 9, "bold") if on
                          else ("Malgun Gothic", 9))
             var.trace_add("write", _hl)
             _hl()
             vars_[name] = var
+            def_check_btns[(title, name)] = (btn, _hl)
         return vars_
 
     def_layer_vars = _check_group("레이어", KNOWN_LAYERS)
@@ -4250,8 +4260,13 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
                        (_inherit_btn, def_inherit_var)):
         def _hl2(*_a, b=_btn, v=_var):
             on = v.get()
-            b.config(bg="#3d5a80" if on else "#22242c",
-                     fg="#ffffff" if on else "#cfd3dc",
+            inh = on and ((b is _behind_btn and def_inherited["behind"])
+                          or (b is _shell_btn
+                              and def_inherited["shell"]))
+            b.config(bg="#6b5320" if inh else
+                     ("#3d5a80" if on else "#22242c"),
+                     fg="#ffd98a" if inh else
+                     ("#ffffff" if on else "#cfd3dc"),
                      font=("Malgun Gothic", 10, "bold") if on
                      else ("Malgun Gothic", 10))
         _var.trace_add("write", _hl2)
@@ -4308,7 +4323,22 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             return
         _xml, block, _dn = found
         ko_found = find_ko_label(item.root, _dn)
-        eff = effective_def_values(parse_def_values(block))
+        _vals = parse_def_values(block)
+        eff = effective_def_values(_vals)
+        _bl, _bg = BASE_APPAREL.get(eff["parent"], (set(), set()))
+        _ba, _bb = BASE_EXTENSION.get(eff["parent"], (set(), False))
+        def_inherited["layers"] = set() if _vals["layers_no_inherit"] \
+            else (_bl - _vals["layers"])
+        def_inherited["groups"] = set() if _vals["groups_no_inherit"] \
+            else (_bg - _vals["groups"])
+        def_inherited["areas"] = set() if _vals["ext_no_inherit"] \
+            else (_ba - _vals["areas"])
+        def_inherited["behind"] = (not _vals["ext_no_inherit"]
+                                   and _bb and not _vals["behind"])
+        def_inherited["shell"] = _vals["shell_behind_head"] is None
+        def_inherited["rot"] = set() if _vals["ext_no_inherit"] else {
+            r for r in BASE_BEHIND_BY_ROT.get(eff["parent"], {})
+            if r not in (_vals.get("behind_by_rot") or {})}
         def_parent_var.set(eff["parent"] or KNOWN_BASES[0])
         def_label_var.set(eff["label"])
         def_ko_var.set(ko_found or getattr(item, "ko_label", "") or "")
@@ -4332,6 +4362,9 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             vv = (eff.get("visible_by_rot") or {}).get(rot)
             def_rot_visible_vars[rot].set(
                 "기본" if vv is None else ("표시" if vv else "숨김"))
+        for _b, _h in def_check_btns.values():
+            _h()
+        _behind_btn.event_generate("<<Inherit>>")
 
 
     def collect_def_eff():
@@ -5862,17 +5895,31 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             refresh(f"{edit_scope_label()} 기울기 {t.angle:+g}° "
                     f"({'시계' if t.angle > 0 else '반시계' if t.angle < 0 else '없음'})")
         elif shift and key in ("left", "right", "up", "down"):
-            # Shift+방향키: 사이즈 모드에서도 상하좌우 이동 조정 (1px)
-            for tt in edit_targets():
-                if key == "left":
-                    tt.dx -= 1
-                elif key == "right":
-                    tt.dx += 1
-                elif key == "up":
-                    tt.dy -= 1
-                else:
-                    tt.dy += 1
-            refresh()
+            if state["mode"] == "move":
+                # 이동 모드 Shift+방향키: 사이즈 조절 (1%)
+                for tt in edit_targets():
+                    if key == "left":
+                        tt.sx = max(0.1, tt.sx - 0.01)
+                    elif key == "right":
+                        tt.sx = min(3.0, tt.sx + 0.01)
+                    elif key == "down":
+                        tt.sy = max(0.1, tt.sy - 0.01)
+                    else:
+                        tt.sy = min(3.0, tt.sy + 0.01)
+                refresh(f"{edit_scope_label()} 크기 가로 {t.sx:.0%} "
+                        f"x 세로 {t.sy:.0%}")
+            else:
+                # 사이즈 모드 Shift+방향키: 상하좌우 이동 조정 (1px)
+                for tt in edit_targets():
+                    if key == "left":
+                        tt.dx -= 1
+                    elif key == "right":
+                        tt.dx += 1
+                    elif key == "up":
+                        tt.dy -= 1
+                    else:
+                        tt.dy += 1
+                refresh()
         elif key == "escape":
             if state["mode"] == "size":
                 state["mode"] = "move"

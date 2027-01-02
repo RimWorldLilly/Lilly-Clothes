@@ -857,7 +857,16 @@
   "WhiteStraplessDetachedSleevePanelDress",
   "WhiteStraplessGiantSideBowRuffleDress",
   "WhiteStraplessGoldDiamondTealShawlLongGown",
-  "WhiteStraplessPinkBowDetachedPuffSleeveDress"
+  "WhiteStraplessPinkBowDetachedPuffSleeveDress",
+  "WhiteStraplessBowRuffleTrainWeddingDress",
+  "WhiteStraplessGiantBowBallGown",
+  "WhiteStraplessWrapSideBowMiniDress",
+  "WhiteSweaterBeigePlaidSkirtSet",
+  "WhiteTweedCapeBowFurCuffCoat",
+  "WhiteTweedFurCapeCoatDress",
+  "WhiteWavyCollarBlouseBeigeWrapSkirtSet",
+  "WineBowCollarCableKnitBlackRuffleSkirtSet",
+  "WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet"
  ],
  "failed": [],
  "remake": [
@@ -1095,6 +1104,11 @@
    "name": "DarkNavyPurpleBandVeilWitchHat",
    "kind": "headwear",
    "time": 1798815690.943097
+  },
+  {
+   "name": "WhiteStraplessMagentaBandLavenderSleeveDress",
+   "kind": "clothing",
+   "time": 1798863677.9431586
   }
  ],
  "instructions": [
@@ -1301,6 +1315,24 @@
    "kind": "headwear",
    "text": "정면만 괜찬음",
    "time": 1798818924.5571191
+  },
+  {
+   "name": "WhiteStraplessDrapedRoseOverskirtGown",
+   "kind": "clothing",
+   "text": "림월드 체형에 맞게 비율 맞추기",
+   "time": 1798863643.559409
+  },
+  {
+   "name": "WhiteStraplessPinkWaistBowTieredRuffleDress",
+   "kind": "clothing",
+   "text": "이미지 잘못 잘랐어",
+   "time": 1798863687.6153688
+  },
+  {
+   "name": "WhiteStraplessSilverFloralWrapDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "팔이 너무 붕 떠",
+   "time": 1798863697.2605631
   }
  ],
  "history": [
@@ -25656,6 +25688,208 @@
    },
    "exception_line_added": true,
    "time": 1798819249.3534884
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessBowRuffleTrainWeddingDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessBowRuffleTrainWeddingDress",
+    "docs\\previews\\clothing\\WhiteStraplessBowRuffleTrainWeddingDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessBowRuffleTrainWeddingDress": [
+      "  <Lilly_WhiteStraplessBowRuffleTrainWeddingDress.label>흰 스트랩리스 리본 러플 트레인 웨딩드레스</Lilly_WhiteStraplessBowRuffleTrainWeddingDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863623.705876
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteStraplessDrapedRoseOverskirtGown",
+   "kind": "clothing",
+   "text": "림월드 체형에 맞게 비율 맞추기",
+   "was_failed": false,
+   "time": 1798863643.55941
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessGiantBowBallGown",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessGiantBowBallGown",
+    "docs\\previews\\clothing\\WhiteStraplessGiantBowBallGown.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessGiantBowBallGown": [
+      "  <Lilly_WhiteStraplessGiantBowBallGown.label>흰 스트랩리스 거대 리본 볼가운</Lilly_WhiteStraplessGiantBowBallGown.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863671.8641007
+  },
+  {
+   "action": "remake",
+   "name": "WhiteStraplessMagentaBandLavenderSleeveDress",
+   "kind": "clothing",
+   "was_failed": false,
+   "time": 1798863677.9431598
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteStraplessPinkWaistBowTieredRuffleDress",
+   "kind": "clothing",
+   "text": "이미지 잘못 잘랐어",
+   "was_failed": false,
+   "time": 1798863687.6153703
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteStraplessSilverFloralWrapDetachedSleeveDress",
+   "kind": "clothing",
+   "text": "팔이 너무 붕 떠",
+   "was_failed": false,
+   "time": 1798863697.2605646
+  },
+  {
+   "action": "pass",
+   "name": "WhiteStraplessWrapSideBowMiniDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteStraplessWrapSideBowMiniDress",
+    "docs\\previews\\clothing\\WhiteStraplessWrapSideBowMiniDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteStraplessWrapSideBowMiniDress": [
+      "  <Lilly_WhiteStraplessWrapSideBowMiniDress.label>흰 스트랩리스 랩 옆 리본 미니 드레스</Lilly_WhiteStraplessWrapSideBowMiniDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863744.429308
+  },
+  {
+   "action": "pass",
+   "name": "WhiteSweaterBeigePlaidSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteSweaterBeigePlaidSkirtSet",
+    "docs\\previews\\clothing\\WhiteSweaterBeigePlaidSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteSweaterBeigePlaidSkirtSet": [
+      "  <Lilly_WhiteSweaterBeigePlaidSkirtSet.label>흰 스웨터 베이지 체크 스커트 세트</Lilly_WhiteSweaterBeigePlaidSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863767.3814254
+  },
+  {
+   "action": "pass",
+   "name": "WhiteTweedCapeBowFurCuffCoat",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteTweedCapeBowFurCuffCoat",
+    "docs\\previews\\clothing\\WhiteTweedCapeBowFurCuffCoat.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteTweedCapeBowFurCuffCoat": [
+      "  <Lilly_WhiteTweedCapeBowFurCuffCoat.label>흰 트위드 케이프 리본 퍼 커프스 코트</Lilly_WhiteTweedCapeBowFurCuffCoat.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863789.2703054
+  },
+  {
+   "action": "pass",
+   "name": "WhiteTweedFurCapeCoatDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteTweedFurCapeCoatDress",
+    "docs\\previews\\clothing\\WhiteTweedFurCapeCoatDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteTweedFurCapeCoatDress": [
+      "  <Lilly_WhiteTweedFurCapeCoatDress.label>흰 트위드 퍼 케이프 코트 드레스</Lilly_WhiteTweedFurCapeCoatDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863802.4592857
+  },
+  {
+   "action": "pass",
+   "name": "WhiteWavyCollarBlouseBeigeWrapSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteWavyCollarBlouseBeigeWrapSkirtSet",
+    "docs\\previews\\clothing\\WhiteWavyCollarBlouseBeigeWrapSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteWavyCollarBlouseBeigeWrapSkirtSet": [
+      "  <Lilly_WhiteWavyCollarBlouseBeigeWrapSkirtSet.label>흰 물결 칼라 블라우스 베이지 랩 스커트 세트</Lilly_WhiteWavyCollarBlouseBeigeWrapSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863839.7629435
+  },
+  {
+   "action": "pass",
+   "name": "WineBowCollarCableKnitBlackRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineBowCollarCableKnitBlackRuffleSkirtSet",
+    "docs\\previews\\clothing\\WineBowCollarCableKnitBlackRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineBowCollarCableKnitBlackRuffleSkirtSet": [
+      "  <Lilly_WineBowCollarCableKnitBlackRuffleSkirtSet.label>와인 리본 칼라 케이블 니트 검정 러플 스커트 세트</Lilly_WineBowCollarCableKnitBlackRuffleSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863958.3258622
+  },
+  {
+   "action": "pass",
+   "name": "WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet",
+    "docs\\previews\\clothing\\WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet": [
+      "  <Lilly_WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet.label>와인 케이블 니트 갈색 리본 하트 브로치 러플 스커트 세트</Lilly_WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798863980.0755167
   }
  ],
  "coord_done": [
