@@ -771,4 +771,21 @@
       </li>
     </modExtensions>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_NavyStarHairClip</defName>
+    <label>navy star hair clip</label>
+    <graphicData>
+      <texPath>Apparel/General/NavyStarHairClip/NavyStarHairClip</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/NavyStarHairClip/NavyStarHairClip</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+        <areas>HeadTop</areas>
+        <northVisible>false</northVisible>
+      </li>
+    </modExtensions>
+  </ThingDef>
 </Defs>

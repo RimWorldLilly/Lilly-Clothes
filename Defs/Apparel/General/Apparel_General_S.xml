@@ -347,4 +347,26 @@
       <wornGraphicPath>Apparel/General/SkyBlueSailorCoat/SkyBlueSailorCoat</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SilverWingBowHairOrnament</defName>
+    <label>silver wing bow hair ornament</label>
+    <graphicData>
+      <texPath>Apparel/General/SilverWingBowHairOrnament/SilverWingBowHairOrnament</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/SilverWingBowHairOrnament/SilverWingBowHairOrnament</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_SkyBlueLongTailTwinHairRibbons</defName>
+    <label>sky blue long tail twin hair ribbons</label>
+    <graphicData>
+      <texPath>Apparel/General/SkyBlueLongTailTwinHairRibbons/SkyBlueLongTailTwinHairRibbons</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/SkyBlueLongTailTwinHairRibbons/SkyBlueLongTailTwinHairRibbons</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

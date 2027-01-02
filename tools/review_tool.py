@@ -2120,7 +2120,9 @@ class Composer:
             for e in entries:
                 if e["behind"]:
                     continue
-                if not head_done and e["order"] >= 48:
+                if not head_done and (e["order"] >= 44 or e["head"]
+                                      or e["kind"] in ("hair",
+                                                       "headwear")):
                     panel.alpha_composite(
                         with_opacity(head, body_opacity), (hx, hy + hx))
                     if sample is not None:
@@ -2517,11 +2519,73 @@ BASE_EXTENSION = {
     "LillyClothes_HeadBehindBase": ({"HeadTop"}, True),
 }
 # 베이스 방향별 Behind 기본값 (Apparel_Base.xml과 일치)
+BASE_SHELL = {}
 BASE_BEHIND_BY_ROT = {
     "LillyClothes_BackAccessoryBase": {"South": True},
     "LillyClothes_HaloAccessoryBase": {"South": True},
     "LillyClothes_EarringAccessoryBase": {"East": False, "West": False},
 }
+
+
+def refresh_base_maps(root):
+    """Apparel_Base.xml을 읽어 베이스 기본값 맵을 실제 Def와 동기화."""
+    import xml.etree.ElementTree as ET
+    path = Path(root) / "Defs" / "Apparel" / "Apparel_Base.xml"
+    if not path.exists():
+        # bak에는 베이스가 없으니 본 폴더에서 찾는다
+        path = Path(root).parent / "Lilly-Clothes" / "Defs" / \
+            "Apparel" / "Apparel_Base.xml"
+    if not path.exists():
+        return
+    try:
+        tree = ET.parse(path)
+    except Exception:
+        return
+    raw = {}
+    for node in tree.getroot().findall("ThingDef"):
+        name = node.get("Name")
+        if not name:
+            continue
+        block = ET.tostring(node, encoding="unicode")
+        vals = parse_def_values(block)
+        vals["parent"] = node.get("ParentName") or ""
+        raw[name] = vals
+
+    def resolve(name, seen=()):
+        if name not in raw or name in seen:
+            return {"layers": set(), "groups": set(), "areas": set(),
+                    "behind": False, "behind_by_rot": {},
+                    "shell_behind_head": None}
+        v = raw[name]
+        base = resolve(v["parent"], seen + (name,))
+        return {
+            "layers": v["layers"] if v["layers_no_inherit"]
+            else base["layers"] | v["layers"],
+            "groups": v["groups"] if v["groups_no_inherit"]
+            else base["groups"] | v["groups"],
+            "areas": v["areas"] if v["ext_no_inherit"]
+            else base["areas"] | v["areas"],
+            "behind": v["behind"] if v["ext_no_inherit"]
+            else (base["behind"] or v["behind"]),
+            "behind_by_rot": dict(v.get("behind_by_rot") or {})
+            if v["ext_no_inherit"] else {
+                **base["behind_by_rot"],
+                **(v.get("behind_by_rot") or {})},
+            "shell_behind_head": v["shell_behind_head"]
+            if v["shell_behind_head"] is not None
+            else base["shell_behind_head"],
+        }
+
+    for name in raw:
+        r = resolve(name)
+        BASE_APPAREL[name] = (r["layers"], r["groups"])
+        BASE_EXTENSION[name] = (r["areas"], r["behind"])
+        if r["behind_by_rot"]:
+            BASE_BEHIND_BY_ROT[name] = r["behind_by_rot"]
+        elif name in BASE_BEHIND_BY_ROT:
+            del BASE_BEHIND_BY_ROT[name]
+        BASE_SHELL[name] = r["shell_behind_head"]
+
 
 
 def find_def_block(root, name):
@@ -4318,6 +4382,7 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         if item is None or def_edit_state["item"] == item.name:
             return
         def_edit_state["item"] = item.name
+        refresh_base_maps(item.root)
         found = find_def_block(item.root, item.name)
         if not found:
             return
@@ -4349,7 +4414,10 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
         for name, var in def_area_vars.items():
             var.set(name in eff["areas"])
         def_behind_var.set(eff["behind"])
-        def_shell_var.set(bool(eff["shell_behind_head"]))
+        _shell_eff = eff["shell_behind_head"]
+        if _shell_eff is None:
+            _shell_eff = BASE_SHELL.get(eff["parent"])
+        def_shell_var.set(bool(_shell_eff))
         def_inherit_var.set(bool(eff.get("inherit_missing")))
         def_order_var.set("" if eff.get("render_order") is None
                           else str(eff["render_order"]))
@@ -5889,9 +5957,8 @@ def run_gui(root, similarity_threshold=None, hash_size=None):
             # 판정 모드의 D(삭제)와 달리 편집 모드에서만 동작한다.
             step = 5.0 if shift else 1.0
             for tt in edit_targets():
-                tt.angle = max(-45.0, min(45.0,
-                                          tt.angle + (step if key == "d"
-                                                      else -step)))
+                tt.angle = (tt.angle + (step if key == "d"
+                                        else -step)) % 360.0
             refresh(f"{edit_scope_label()} 기울기 {t.angle:+g}° "
                     f"({'시계' if t.angle > 0 else '반시계' if t.angle < 0 else '없음'})")
         elif shift and key in ("left", "right", "up", "down"):

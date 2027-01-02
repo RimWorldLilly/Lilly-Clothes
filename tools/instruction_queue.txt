@@ -39,3 +39,24 @@ headwear	BlackTealBowButterflyHairpin	정면만 괜찬음
 clothing	WhiteStraplessDrapedRoseOverskirtGown	림월드 체형에 맞게 비율 맞추기
 clothing	WhiteStraplessPinkWaistBowTieredRuffleDress	이미지 잘못 잘랐어
 clothing	WhiteStraplessSilverFloralWrapDetachedSleeveDress	팔이 너무 붕 떠
+clothing	WineDoubleBreastedCoatPlaidDressSet	치마색과 상의 색이 똑같아
+clothing	WineVelvetFurStoleTrainDress	옷과 외투 분할
+headwear	BurgundyUprightTopBowHeadband	띠 부분이 안맞음
+headwear	GoldHornHeadband	측면 띠와 뿔 방향 안맞음
+headwear	NavySilverCrescentBeret	측면 다시
+headwear	NavySkullRibbonHairpin	측면도 정면처럼 다시
+headwear	PaleBlueButterflyWingBeadDangleHairpin	측면은 화면 방향 보도록
+headwear	PaleBlueWhiteRoseClusterHairpin	측면 다시
+headwear	PeachUprightSideRibbonHairpin	측면 다시
+headwear	PinkBowWhiteCatEarHeadband	측면 띠 방향 틀림
+headwear	PinkLargeTopBowHairRibbon	측면 다시
+headwear	PinkSakuraFlowerHairpin	측면 다시
+headwear	PinkWhiteBlueStripeSideBowHairRibbon	측면 다시
+headwear	PinkWhiteTwinBowHairpins	다시
+headwear	PurpleSmallSideBowHairRibbon	측면이 화면 방향으로
+headwear	RedRoseSideBowHairRibbon	측면 다시
+headwear	RedTwinSideBowHairRibbons	측면 다시
+headwear	SkyBlueSideBowHairRibbon	측면 다시
+headwear	TealCatEarWhiteBowHeadband	측면 다시
+headwear	TealLargeFloralTopBowHairRibbon	측면 다시
+headwear	WhiteBigBowHeadband	측면 다시

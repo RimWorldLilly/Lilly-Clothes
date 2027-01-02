@@ -51,3 +51,9 @@ clothing	PalePinkBowRibbonTie
 headwear	DarkGreenLeafWreathWitchHat
 headwear	DarkNavyPurpleBandVeilWitchHat
 clothing	WhiteStraplessMagentaBandLavenderSleeveDress
+headwear	GoldBowMeshHeadband
+headwear	GoldSmallFlowerHairpin
+headwear	LavenderWhiteFlowerBowHat
+headwear	NavyTwinSideBowHairpins
+headwear	RedHeartCrownHairpin
+headwear	RedTwinBigBowHeadband

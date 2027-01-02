@@ -915,4 +915,15 @@
       <wornGraphicPath>Apparel/General/BlackZipperPullChoker/BlackZipperPullChoker</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_DoublePearlBarHairpin</defName>
+    <label>double pearl bar hairpin</label>
+    <graphicData>
+      <texPath>Apparel/General/DoublePearlBarHairpin/DoublePearlBarHairpin</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/DoublePearlBarHairpin/DoublePearlBarHairpin</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

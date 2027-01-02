@@ -869,7 +869,30 @@
   "WineCableKnitBrownRibbonHeartBroochRuffleSkirtSet",
   "WineCrestCroppedBlazerStripedTieBlackMiniSkirtUniform",
   "WineFurCollarCapeletScallopCoatDress",
-  "WineOffShoulderBowCardiganPlaidSkirtSet"
+  "WineOffShoulderBowCardiganPlaidSkirtSet",
+  "WineOffShoulderBrownBowKnitRuffleSkirtSet",
+  "WineCrestBlazerStripedTieNavyPleatedSkirtUniform",
+  "WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet",
+  "WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet",
+  "WineVelvetColdShoulderFurTrimSantaDress",
+  "YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet",
+  "YellowJacketBlackBandeauShortsSet",
+  "PearlChainGoldTasselWaistBelt",
+  "CreamHornMaidHeaddress",
+  "CreamTwinLeafHairOrnaments",
+  "DoublePearlBarHairpin",
+  "DustyPinkRoseHairpin",
+  "GoldMeshTasselHeadband",
+  "NavyStarHairClip",
+  "OrangeFoxEarBlackHeadband",
+  "OrangeFuzzyHairband",
+  "PinkGinghamHairClips",
+  "PinkInnerBunnyEarMaidHeaddress",
+  "RedLargeSideBowHairRibbon",
+  "RedWoolBeret",
+  "SilverWingBowHairOrnament",
+  "SkyBlueLongTailTwinHairRibbons",
+  "WhiteBlueBandSideBowBeret"
  ],
  "failed": [],
  "remake": [
@@ -1112,6 +1135,36 @@
    "name": "WhiteStraplessMagentaBandLavenderSleeveDress",
    "kind": "clothing",
    "time": 1798863677.9431586
+  },
+  {
+   "name": "GoldBowMeshHeadband",
+   "kind": "headwear",
+   "time": 1798875957.038938
+  },
+  {
+   "name": "GoldSmallFlowerHairpin",
+   "kind": "headwear",
+   "time": 1798876101.3287947
+  },
+  {
+   "name": "LavenderWhiteFlowerBowHat",
+   "kind": "headwear",
+   "time": 1798876104.144727
+  },
+  {
+   "name": "NavyTwinSideBowHairpins",
+   "kind": "headwear",
+   "time": 1798876245.8587708
+  },
+  {
+   "name": "RedHeartCrownHairpin",
+   "kind": "headwear",
+   "time": 1798876562.779212
+  },
+  {
+   "name": "RedTwinBigBowHeadband",
+   "kind": "headwear",
+   "time": 1798876617.4964411
   }
  ],
  "instructions": [
@@ -1336,6 +1389,132 @@
    "kind": "clothing",
    "text": "팔이 너무 붕 떠",
    "time": 1798863697.2605631
+  },
+  {
+   "name": "WineDoubleBreastedCoatPlaidDressSet",
+   "kind": "clothing",
+   "text": "치마색과 상의 색이 똑같아",
+   "time": 1798871471.7079024
+  },
+  {
+   "name": "WineVelvetFurStoleTrainDress",
+   "kind": "clothing",
+   "text": "옷과 외투 분할",
+   "time": 1798871942.5837107
+  },
+  {
+   "name": "BurgundyUprightTopBowHeadband",
+   "kind": "headwear",
+   "text": "띠 부분이 안맞음",
+   "time": 1798874441.7118616
+  },
+  {
+   "name": "GoldHornHeadband",
+   "kind": "headwear",
+   "text": "측면 띠와 뿔 방향 안맞음",
+   "time": 1798876013.2756178
+  },
+  {
+   "name": "NavySilverCrescentBeret",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876144.8131526
+  },
+  {
+   "name": "NavySkullRibbonHairpin",
+   "kind": "headwear",
+   "text": "측면도 정면처럼 다시",
+   "time": 1798876169.477682
+  },
+  {
+   "name": "PaleBlueButterflyWingBeadDangleHairpin",
+   "kind": "headwear",
+   "text": "측면은 화면 방향 보도록",
+   "time": 1798876337.1368315
+  },
+  {
+   "name": "PaleBlueWhiteRoseClusterHairpin",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876345.4727886
+  },
+  {
+   "name": "PeachUprightSideRibbonHairpin",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876351.1599329
+  },
+  {
+   "name": "PinkBowWhiteCatEarHeadband",
+   "kind": "headwear",
+   "text": "측면 띠 방향 틀림",
+   "time": 1798876364.0559564
+  },
+  {
+   "name": "PinkLargeTopBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876482.8306234
+  },
+  {
+   "name": "PinkSakuraFlowerHairpin",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876485.4751673
+  },
+  {
+   "name": "PinkWhiteBlueStripeSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876492.0869915
+  },
+  {
+   "name": "PinkWhiteTwinBowHairpins",
+   "kind": "headwear",
+   "text": "다시",
+   "time": 1798876495.966731
+  },
+  {
+   "name": "PurpleSmallSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면이 화면 방향으로",
+   "time": 1798876540.2987251
+  },
+  {
+   "name": "RedRoseSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876614.344379
+  },
+  {
+   "name": "RedTwinSideBowHairRibbons",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876620.3280518
+  },
+  {
+   "name": "SkyBlueSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876729.2734423
+  },
+  {
+   "name": "TealCatEarWhiteBowHeadband",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876742.8097026
+  },
+  {
+   "name": "TealLargeFloralTopBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876745.058332
+  },
+  {
+   "name": "WhiteBigBowHeadband",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "time": 1798876747.610071
   }
  ],
  "history": [
@@ -25950,6 +26129,785 @@
    },
    "exception_line_added": true,
    "time": 1798865350.8655884
+  },
+  {
+   "action": "pass",
+   "name": "WineOffShoulderBrownBowKnitRuffleSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineOffShoulderBrownBowKnitRuffleSkirtSet",
+    "docs\\previews\\clothing\\WineOffShoulderBrownBowKnitRuffleSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineOffShoulderBrownBowKnitRuffleSkirtSet": [
+      "  <Lilly_WineOffShoulderBrownBowKnitRuffleSkirtSet.label>와인 오프숄더 갈색 리본 니트 러플 스커트 세트</Lilly_WineOffShoulderBrownBowKnitRuffleSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871402.030473
+  },
+  {
+   "action": "pass",
+   "name": "WineCrestBlazerStripedTieNavyPleatedSkirtUniform",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineCrestBlazerStripedTieNavyPleatedSkirtUniform",
+    "docs\\previews\\clothing\\WineCrestBlazerStripedTieNavyPleatedSkirtUniform.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineCrestBlazerStripedTieNavyPleatedSkirtUniform": [
+      "  <Lilly_WineCrestBlazerStripedTieNavyPleatedSkirtUniform.label>와인 문장 블레이저 줄무늬 넥타이 네이비 플리츠 스커트 교복</Lilly_WineCrestBlazerStripedTieNavyPleatedSkirtUniform.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871455.643898
+  },
+  {
+   "action": "instruction",
+   "name": "WineDoubleBreastedCoatPlaidDressSet",
+   "kind": "clothing",
+   "text": "치마색과 상의 색이 똑같아",
+   "was_failed": false,
+   "time": 1798871471.7079034
+  },
+  {
+   "action": "pass",
+   "name": "WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet",
+    "docs\\previews\\clothing\\WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet": [
+      "  <Lilly_WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet.label>와인 오프숄더 어깨 리본 케이블 니트 검정 플리츠 스커트 세트</Lilly_WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871508.3190172
+  },
+  {
+   "action": "pass",
+   "name": "WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet",
+    "docs\\previews\\clothing\\WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet": [
+      "  <Lilly_WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet.label>와인 터틀넥 케이블 벌룬 스웨터 검정 플리츠 스커트 세트</Lilly_WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871903.0647867
+  },
+  {
+   "action": "pass",
+   "name": "WineVelvetColdShoulderFurTrimSantaDress",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\WineVelvetColdShoulderFurTrimSantaDress",
+    "docs\\previews\\clothing\\WineVelvetColdShoulderFurTrimSantaDress.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WineVelvetColdShoulderFurTrimSantaDress": [
+      "  <Lilly_WineVelvetColdShoulderFurTrimSantaDress.label>와인 벨벳 오프숄더 퍼 트림 산타 드레스</Lilly_WineVelvetColdShoulderFurTrimSantaDress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871926.8007615
+  },
+  {
+   "action": "instruction",
+   "name": "WineVelvetFurStoleTrainDress",
+   "kind": "clothing",
+   "text": "옷과 외투 분할",
+   "was_failed": false,
+   "time": 1798871942.583712
+  },
+  {
+   "action": "pass",
+   "name": "YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet",
+    "docs\\previews\\clothing\\YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet": [
+      "  <Lilly_YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet.label>노란 가디건 레이스 칼라 분홍 리본 체크 플리츠 스커트 세트</Lilly_YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871962.4606588
+  },
+  {
+   "action": "pass",
+   "name": "YellowJacketBlackBandeauShortsSet",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\YellowJacketBlackBandeauShortsSet",
+    "docs\\previews\\clothing\\YellowJacketBlackBandeauShortsSet.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "YellowJacketBlackBandeauShortsSet": [
+      "  <Lilly_YellowJacketBlackBandeauShortsSet.label>노란 재킷 검정 반도 쇼츠 세트</Lilly_YellowJacketBlackBandeauShortsSet.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798871988.6309924
+  },
+  {
+   "action": "pass",
+   "name": "PearlChainGoldTasselWaistBelt",
+   "kind": "clothing",
+   "moved": [
+    "Textures\\Apparel\\General\\PearlChainGoldTasselWaistBelt",
+    "docs\\previews\\clothing\\PearlChainGoldTasselWaistBelt.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PearlChainGoldTasselWaistBelt": [
+      "  <Lilly_PearlChainGoldTasselWaistBelt.label>진주 체인 금 태슬 허리 벨트</Lilly_PearlChainGoldTasselWaistBelt.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798872036.4195485
+  },
+  {
+   "action": "instruction",
+   "name": "BurgundyUprightTopBowHeadband",
+   "kind": "headwear",
+   "text": "띠 부분이 안맞음",
+   "was_failed": false,
+   "time": 1798874441.7118623
+  },
+  {
+   "action": "pass",
+   "name": "CreamHornMaidHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamHornMaidHeaddress",
+    "docs\\previews\\headwear\\CreamHornMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamHornMaidHeaddress": [
+      "  <Lilly_CreamHornMaidHeaddress.label>크림 뿔 메이드 헤드드레스</Lilly_CreamHornMaidHeaddress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798874459.9552703
+  },
+  {
+   "action": "pass",
+   "name": "CreamTwinLeafHairOrnaments",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\CreamTwinLeafHairOrnaments",
+    "docs\\previews\\headwear\\CreamTwinLeafHairOrnaments.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "CreamTwinLeafHairOrnaments": [
+      "  <Lilly_CreamTwinLeafHairOrnaments.label>크림색 트윈 잎사귀 머리 장식</Lilly_CreamTwinLeafHairOrnaments.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798874480.437091
+  },
+  {
+   "action": "pass",
+   "name": "DoublePearlBarHairpin",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\DoublePearlBarHairpin",
+    "docs\\previews\\headwear\\DoublePearlBarHairpin.png",
+    "Defs\\Apparel\\General\\Apparel_General_B.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "DoublePearlBarHairpin": [
+      "  <Lilly_DoublePearlBarHairpin.label>이중 진주 바 헤어핀</Lilly_DoublePearlBarHairpin.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798875873.3408744
+  },
+  {
+   "action": "pass",
+   "name": "DustyPinkRoseHairpin",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\DustyPinkRoseHairpin",
+    "docs\\previews\\headwear\\DustyPinkRoseHairpin.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "DustyPinkRoseHairpin": [
+      "  <Lilly_DustyPinkRoseHairpin.label>더스티 핑크 장미 헤어핀</Lilly_DustyPinkRoseHairpin.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798875951.046685
+  },
+  {
+   "action": "remake",
+   "name": "GoldBowMeshHeadband",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798875957.03894
+  },
+  {
+   "action": "instruction",
+   "name": "GoldHornHeadband",
+   "kind": "headwear",
+   "text": "측면 띠와 뿔 방향 안맞음",
+   "was_failed": false,
+   "time": 1798876013.2756193
+  },
+  {
+   "action": "pass",
+   "name": "GoldMeshTasselHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\GoldMeshTasselHeadband",
+    "docs\\previews\\headwear\\GoldMeshTasselHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_C-G.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "GoldMeshTasselHeadband": [
+      "  <Lilly_GoldMeshTasselHeadband.label>금 메쉬 태슬 헤어밴드</Lilly_GoldMeshTasselHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876084.3315568
+  },
+  {
+   "action": "remake",
+   "name": "GoldSmallFlowerHairpin",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798876101.328796
+  },
+  {
+   "action": "remake",
+   "name": "LavenderWhiteFlowerBowHat",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798876104.1447277
+  },
+  {
+   "action": "instruction",
+   "name": "NavySilverCrescentBeret",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876144.8131535
+  },
+  {
+   "action": "instruction",
+   "name": "NavySkullRibbonHairpin",
+   "kind": "headwear",
+   "text": "측면도 정면처럼 다시",
+   "was_failed": false,
+   "time": 1798876169.4776833
+  },
+  {
+   "action": "pass",
+   "name": "NavyStarHairClip",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\NavyStarHairClip",
+    "docs\\previews\\headwear\\NavyStarHairClip.png",
+    "Defs\\Apparel\\General\\Apparel_General_H-N.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "NavyStarHairClip": [
+      "  <Lilly_NavyStarHairClip.label>남색 별 헤어클립</Lilly_NavyStarHairClip.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876236.2358873
+  },
+  {
+   "action": "remake",
+   "name": "NavyTwinSideBowHairpins",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798876245.8587718
+  },
+  {
+   "action": "pass",
+   "name": "OrangeFoxEarBlackHeadband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\OrangeFoxEarBlackHeadband",
+    "docs\\previews\\headwear\\OrangeFoxEarBlackHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "OrangeFoxEarBlackHeadband": [
+      "  <Lilly_OrangeFoxEarBlackHeadband.label>주황 여우귀 검정 헤드밴드</Lilly_OrangeFoxEarBlackHeadband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876276.1429307
+  },
+  {
+   "action": "pass",
+   "name": "OrangeFuzzyHairband",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\OrangeFuzzyHairband",
+    "docs\\previews\\headwear\\OrangeFuzzyHairband.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "OrangeFuzzyHairband": [
+      "  <Lilly_OrangeFuzzyHairband.label>주황 퍼 헤어밴드</Lilly_OrangeFuzzyHairband.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876296.269227
+  },
+  {
+   "action": "instruction",
+   "name": "PaleBlueButterflyWingBeadDangleHairpin",
+   "kind": "headwear",
+   "text": "측면은 화면 방향 보도록",
+   "was_failed": false,
+   "time": 1798876337.1368325
+  },
+  {
+   "action": "instruction",
+   "name": "PaleBlueWhiteRoseClusterHairpin",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876345.4727893
+  },
+  {
+   "action": "instruction",
+   "name": "PeachUprightSideRibbonHairpin",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876351.1599338
+  },
+  {
+   "action": "instruction",
+   "name": "PinkBowWhiteCatEarHeadband",
+   "kind": "headwear",
+   "text": "측면 띠 방향 틀림",
+   "was_failed": false,
+   "time": 1798876364.0559576
+  },
+  {
+   "action": "delete",
+   "name": "PinkFrillBandMaidHeaddress",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-165248_PinkFrillBandMaidHeaddress",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkFrillBandMaidHeaddress",
+    "docs\\previews\\headwear\\PinkFrillBandMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_PinkFrillBandMaidHeaddress.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkFrillBandMaidHeaddress": [
+      "  <Lilly_PinkFrillBandMaidHeaddress.label>분홍 프릴 밴드 메이드 헤드드레스</Lilly_PinkFrillBandMaidHeaddress.label>\n"
+     ]
+    }
+   },
+   "time": 1798876368.1082165
+  },
+  {
+   "action": "pass",
+   "name": "PinkGinghamHairClips",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkGinghamHairClips",
+    "docs\\previews\\headwear\\PinkGinghamHairClips.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkGinghamHairClips": [
+      "  <Lilly_PinkGinghamHairClips.label>분홍 체크 헤어클립</Lilly_PinkGinghamHairClips.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876441.6791084
+  },
+  {
+   "action": "pass",
+   "name": "PinkInnerBunnyEarMaidHeaddress",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkInnerBunnyEarMaidHeaddress",
+    "docs\\previews\\headwear\\PinkInnerBunnyEarMaidHeaddress.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkInnerBunnyEarMaidHeaddress": [
+      "  <Lilly_PinkInnerBunnyEarMaidHeaddress.label>분홍 안쪽 토끼귀 메이드 헤드드레스</Lilly_PinkInnerBunnyEarMaidHeaddress.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876468.5210748
+  },
+  {
+   "action": "instruction",
+   "name": "PinkLargeTopBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876482.8306243
+  },
+  {
+   "action": "instruction",
+   "name": "PinkSakuraFlowerHairpin",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876485.475168
+  },
+  {
+   "action": "instruction",
+   "name": "PinkWhiteBlueStripeSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876492.0869927
+  },
+  {
+   "action": "instruction",
+   "name": "PinkWhiteTwinBowHairpins",
+   "kind": "headwear",
+   "text": "다시",
+   "was_failed": false,
+   "time": 1798876495.9667318
+  },
+  {
+   "action": "delete",
+   "name": "PinkWideHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-165459_PinkWideHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\PinkWideHeadband",
+    "docs\\previews\\headwear\\PinkWideHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_PinkWideHeadband.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "PinkWideHeadband": [
+      "  <Lilly_PinkWideHeadband.label>분홍 넓은 헤어밴드</Lilly_PinkWideHeadband.label>\n"
+     ]
+    }
+   },
+   "time": 1798876499.317745
+  },
+  {
+   "action": "instruction",
+   "name": "PurpleSmallSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면이 화면 방향으로",
+   "was_failed": false,
+   "time": 1798876540.2987258
+  },
+  {
+   "action": "delete",
+   "name": "RedBlueBandBowWitchHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-165545_RedBlueBandBowWitchHat",
+   "moved": [
+    "Textures\\Apparel\\General\\RedBlueBandBowWitchHat",
+    "docs\\previews\\headwear\\RedBlueBandBowWitchHat.png",
+    "Defs\\Apparel\\General\\Apparel_RedBlueBandBowWitchHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedBlueBandBowWitchHat": [
+      "  <Lilly_RedBlueBandBowWitchHat.label>빨간 파란 밴드 리본 마녀 모자</Lilly_RedBlueBandBowWitchHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798876545.2625418
+  },
+  {
+   "action": "delete",
+   "name": "RedFurSantaHat",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-165546_RedFurSantaHat",
+   "moved": [
+    "Textures\\Apparel\\General\\RedFurSantaHat",
+    "docs\\previews\\headwear\\RedFurSantaHat.png",
+    "Defs\\Apparel\\General\\Apparel_RedFurSantaHat.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedFurSantaHat": [
+      "  <Lilly_RedFurSantaHat.label>빨간 털 산타 모자</Lilly_RedFurSantaHat.label>\n"
+     ]
+    }
+   },
+   "time": 1798876546.4217741
+  },
+  {
+   "action": "remake",
+   "name": "RedHeartCrownHairpin",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798876562.7792134
+  },
+  {
+   "action": "pass",
+   "name": "RedLargeSideBowHairRibbon",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\RedLargeSideBowHairRibbon",
+    "docs\\previews\\headwear\\RedLargeSideBowHairRibbon.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedLargeSideBowHairRibbon": [
+      "  <Lilly_RedLargeSideBowHairRibbon.label>빨간 큰 옆 리본 머리 장식</Lilly_RedLargeSideBowHairRibbon.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876605.557644
+  },
+  {
+   "action": "instruction",
+   "name": "RedRoseSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876614.34438
+  },
+  {
+   "action": "remake",
+   "name": "RedTwinBigBowHeadband",
+   "kind": "headwear",
+   "was_failed": false,
+   "time": 1798876617.4964418
+  },
+  {
+   "action": "instruction",
+   "name": "RedTwinSideBowHairRibbons",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876620.3280525
+  },
+  {
+   "action": "delete",
+   "name": "RedVelvetBowHeadband",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-165701_RedVelvetBowHeadband",
+   "moved": [
+    "Textures\\Apparel\\General\\RedVelvetBowHeadband",
+    "docs\\previews\\headwear\\RedVelvetBowHeadband.png",
+    "Defs\\Apparel\\General\\Apparel_RedVelvetBowHeadband.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedVelvetBowHeadband": [
+      "  <Lilly_RedVelvetBowHeadband.label>빨간 벨벳 리본 머리띠</Lilly_RedVelvetBowHeadband.label>\n"
+     ]
+    }
+   },
+   "time": 1798876621.9830217
+  },
+  {
+   "action": "pass",
+   "name": "RedWoolBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\RedWoolBeret",
+    "docs\\previews\\headwear\\RedWoolBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_O-R.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "RedWoolBeret": [
+      "  <Lilly_RedWoolBeret.label>빨간 울 베레모</Lilly_RedWoolBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876645.6651223
+  },
+  {
+   "action": "pass",
+   "name": "SilverWingBowHairOrnament",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\SilverWingBowHairOrnament",
+    "docs\\previews\\headwear\\SilverWingBowHairOrnament.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SilverWingBowHairOrnament": [
+      "  <Lilly_SilverWingBowHairOrnament.label>은빛 날개 리본 헤어 장식</Lilly_SilverWingBowHairOrnament.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876673.1436903
+  },
+  {
+   "action": "pass",
+   "name": "SkyBlueLongTailTwinHairRibbons",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueLongTailTwinHairRibbons",
+    "docs\\previews\\headwear\\SkyBlueLongTailTwinHairRibbons.png",
+    "Defs\\Apparel\\General\\Apparel_General_S.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SkyBlueLongTailTwinHairRibbons": [
+      "  <Lilly_SkyBlueLongTailTwinHairRibbons.label>하늘색 긴 꼬리 쌍둥이 헤어 리본</Lilly_SkyBlueLongTailTwinHairRibbons.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876723.8589604
+  },
+  {
+   "action": "delete",
+   "name": "SkyBlueSailorBeret",
+   "kind": "headwear",
+   "source": "staging",
+   "was_passed": false,
+   "exception_lines": [],
+   "bundle": "tools\\review_deleted\\20270102-165845_SkyBlueSailorBeret",
+   "moved": [
+    "Textures\\Apparel\\General\\SkyBlueSailorBeret",
+    "docs\\previews\\headwear\\SkyBlueSailorBeret.png",
+    "Defs\\Apparel\\General\\Apparel_SkyBlueSailorBeret.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "SkyBlueSailorBeret": [
+      "  <Lilly_SkyBlueSailorBeret.label>하늘색 세일러 베레모</Lilly_SkyBlueSailorBeret.label>\n"
+     ]
+    }
+   },
+   "time": 1798876725.47932
+  },
+  {
+   "action": "instruction",
+   "name": "SkyBlueSideBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876729.273443
+  },
+  {
+   "action": "instruction",
+   "name": "TealCatEarWhiteBowHeadband",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876742.8097036
+  },
+  {
+   "action": "instruction",
+   "name": "TealLargeFloralTopBowHairRibbon",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876745.0583327
+  },
+  {
+   "action": "instruction",
+   "name": "WhiteBigBowHeadband",
+   "kind": "headwear",
+   "text": "측면 다시",
+   "was_failed": false,
+   "time": 1798876747.610072
+  },
+  {
+   "action": "pass",
+   "name": "WhiteBlueBandSideBowBeret",
+   "kind": "headwear",
+   "moved": [
+    "Textures\\Apparel\\General\\WhiteBlueBandSideBowBeret",
+    "docs\\previews\\headwear\\WhiteBlueBandSideBowBeret.png",
+    "Defs\\Apparel\\General\\Apparel_General_T-Z.xml"
+   ],
+   "injected": {
+    "Languages\\Korean\\DefInjected\\ThingDef\\ThingDef.xml": {
+     "WhiteBlueBandSideBowBeret": [
+      "  <Lilly_WhiteBlueBandSideBowBeret.label>흰 파란 밴드 옆 리본 베레모</Lilly_WhiteBlueBandSideBowBeret.label>\n"
+     ]
+    }
+   },
+   "exception_line_added": true,
+   "time": 1798876785.994486
   }
  ],
  "coord_done": [

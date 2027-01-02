@@ -2057,4 +2057,92 @@
       <wornGraphicPath>Apparel/General/WineOffShoulderBowCardiganPlaidSkirtSet/WineOffShoulderBowCardiganPlaidSkirtSet</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineOffShoulderBrownBowKnitRuffleSkirtSet</defName>
+    <label>wine off-shoulder brown bow knit ruffle skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WineOffShoulderBrownBowKnitRuffleSkirtSet/WineOffShoulderBrownBowKnitRuffleSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineOffShoulderBrownBowKnitRuffleSkirtSet/WineOffShoulderBrownBowKnitRuffleSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineCrestBlazerStripedTieNavyPleatedSkirtUniform</defName>
+    <label>wine crest blazer striped tie navy pleated skirt uniform</label>
+    <graphicData>
+      <texPath>Apparel/General/WineCrestBlazerStripedTieNavyPleatedSkirtUniform/WineCrestBlazerStripedTieNavyPleatedSkirtUniform</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineCrestBlazerStripedTieNavyPleatedSkirtUniform/WineCrestBlazerStripedTieNavyPleatedSkirtUniform</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet</defName>
+    <label>wine off-shoulder shoulder bow cable knit black pleated skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet/WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet/WineOffShoulderShoulderBowCableKnitBlackPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet</defName>
+    <label>wine turtleneck cable balloon sweater black pleated skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet/WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet/WineTurtleneckCableBalloonSweaterBlackPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_WineVelvetColdShoulderFurTrimSantaDress</defName>
+    <label>wine velvet cold-shoulder fur trim santa dress</label>
+    <graphicData>
+      <texPath>Apparel/General/WineVelvetColdShoulderFurTrimSantaDress/WineVelvetColdShoulderFurTrimSantaDress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WineVelvetColdShoulderFurTrimSantaDress/WineVelvetColdShoulderFurTrimSantaDress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet</defName>
+    <label>yellow cardigan lace collar pink bow plaid pleated skirt set</label>
+    <graphicData>
+      <texPath>Apparel/General/YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet/YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet/YellowCardiganLaceCollarPinkBowPlaidPleatedSkirtSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_ClothingBase">
+    <defName>Lilly_YellowJacketBlackBandeauShortsSet</defName>
+    <label>yellow jacket black bandeau shorts set</label>
+    <graphicData>
+      <texPath>Apparel/General/YellowJacketBlackBandeauShortsSet/YellowJacketBlackBandeauShortsSet</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/YellowJacketBlackBandeauShortsSet/YellowJacketBlackBandeauShortsSet</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_WhiteBlueBandSideBowBeret</defName>
+    <label>white blue band side bow beret</label>
+    <graphicData>
+      <texPath>Apparel/General/WhiteBlueBandSideBowBeret/WhiteBlueBandSideBowBeret</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/WhiteBlueBandSideBowBeret/WhiteBlueBandSideBowBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

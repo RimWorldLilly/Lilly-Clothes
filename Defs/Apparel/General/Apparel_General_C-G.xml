@@ -1368,4 +1368,48 @@
       <wornGraphicPath>Apparel/General/GreyCatEarWhiteBowHeadband/GreyCatEarWhiteBowHeadband</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CreamHornMaidHeaddress</defName>
+    <label>cream horn maid headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamHornMaidHeaddress/CreamHornMaidHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/CreamHornMaidHeaddress/CreamHornMaidHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_CreamTwinLeafHairOrnaments</defName>
+    <label>cream twin leaf hair ornaments</label>
+    <graphicData>
+      <texPath>Apparel/General/CreamTwinLeafHairOrnaments/CreamTwinLeafHairOrnaments</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/CreamTwinLeafHairOrnaments/CreamTwinLeafHairOrnaments</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_DustyPinkRoseHairpin</defName>
+    <label>dusty pink rose hairpin</label>
+    <graphicData>
+      <texPath>Apparel/General/DustyPinkRoseHairpin/DustyPinkRoseHairpin</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/DustyPinkRoseHairpin/DustyPinkRoseHairpin</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_GoldMeshTasselHeadband</defName>
+    <label>gold mesh tassel headband</label>
+    <graphicData>
+      <texPath>Apparel/General/GoldMeshTasselHeadband/GoldMeshTasselHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/GoldMeshTasselHeadband/GoldMeshTasselHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>

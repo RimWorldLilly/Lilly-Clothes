@@ -1475,4 +1475,93 @@
       <wornGraphicPath>Apparel/General/RedHoodedCapeCoat/RedHoodedCapeCoat</wornGraphicPath>
     </apparel>
   </ThingDef>
+  <ThingDef ParentName="LillyClothes_WaistAccessoryBase">
+    <defName>Lilly_PearlChainGoldTasselWaistBelt</defName>
+    <label>pearl chain gold tassel waist belt</label>
+    <graphicData>
+      <texPath>Apparel/General/PearlChainGoldTasselWaistBelt/PearlChainGoldTasselWaistBelt</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PearlChainGoldTasselWaistBelt/PearlChainGoldTasselWaistBelt</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_OrangeFoxEarBlackHeadband</defName>
+    <label>orange fox ear black headband</label>
+    <graphicData>
+      <texPath>Apparel/General/OrangeFoxEarBlackHeadband/OrangeFoxEarBlackHeadband</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/OrangeFoxEarBlackHeadband/OrangeFoxEarBlackHeadband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_OrangeFuzzyHairband</defName>
+    <label>orange fuzzy hairband</label>
+    <graphicData>
+      <texPath>Apparel/General/OrangeFuzzyHairband/OrangeFuzzyHairband</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/OrangeFuzzyHairband/OrangeFuzzyHairband</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_PinkGinghamHairClips</defName>
+    <label>pink gingham hair clips</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkGinghamHairClips/PinkGinghamHairClips</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkGinghamHairClips/PinkGinghamHairClips</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+        <areas>HeadTop</areas>
+        <northVisible>false</northVisible>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_PinkInnerBunnyEarMaidHeaddress</defName>
+    <label>pink inner bunny ear maid headdress</label>
+    <graphicData>
+      <texPath>Apparel/General/PinkInnerBunnyEarMaidHeaddress/PinkInnerBunnyEarMaidHeaddress</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/PinkInnerBunnyEarMaidHeaddress/PinkInnerBunnyEarMaidHeaddress</wornGraphicPath>
+    </apparel>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_RedLargeSideBowHairRibbon</defName>
+    <label>red large side bow hair ribbon</label>
+    <graphicData>
+      <texPath>Apparel/General/RedLargeSideBowHairRibbon/RedLargeSideBowHairRibbon</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/RedLargeSideBowHairRibbon/RedLargeSideBowHairRibbon</wornGraphicPath>
+    </apparel>
+    <modExtensions Inherit="False">
+      <li Class="Lilly.ALM.RenderExtension" MayRequire="Lilly.ApparelLayerManager">
+        <areas>HeadTop</areas>
+        <southBehind>true</southBehind>
+      </li>
+    </modExtensions>
+  </ThingDef>
+  <ThingDef ParentName="LillyClothes_HeadwearBase">
+    <defName>Lilly_RedWoolBeret</defName>
+    <label>red wool beret</label>
+    <graphicData>
+      <texPath>Apparel/General/RedWoolBeret/RedWoolBeret</texPath>
+    </graphicData>
+    <apparel>
+      <shellRenderedBehindHead>false</shellRenderedBehindHead>
+      <wornGraphicPath>Apparel/General/RedWoolBeret/RedWoolBeret</wornGraphicPath>
+    </apparel>
+  </ThingDef>
 </Defs>
